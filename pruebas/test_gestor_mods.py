@@ -402,3 +402,37 @@ def test_cifrar_datos_ida_y_vuelta(tmp_path, entorno):
 	assert json.loads((dist / "data" / "idiomas" / "en" / "textos" / "juego.json").read_text(encoding="utf-8")) == {"textos": {"Hola": "Hello"}}
 	assert not list(dist.rglob("*.omd"))
 	assert cifrar_datos.main([str(tmp_path / "no_existe")]) == 1
+
+
+def test_de_serie_anuncia_la_version_que_publicara_construir(entorno, tmp_path):
+	"""La compilación apunta lo de serie antes de publicar los componentes: si el contenido ha cambiado
+	desde la última publicación, lo que viaja dentro es ya la versión siguiente. Si no, el juego ofrecería
+	descargar lo que ya trae (pasó con Horizontes en la 0.1.1)."""
+	crear_mod_ejemplo.crear(entorno["mods"])
+	definiciones = tmp_path / "definiciones"
+	(definiciones / "leyes").mkdir(parents=True)
+	(definiciones / "leyes" / "componente.json").write_text(json.dumps({"id": "mod-ejemplo_leyes", "tipo": "mod", "nombre": "Leyes",
+		"archivos": [{"origen": str(entorno["mods"] / "ejemplo_leyes"), "destino": "data/mods/ejemplo_leyes"}]}), encoding="utf-8")
+	salida = tmp_path / "salida"
+	estado = tmp_path / "estado.json"
+	clave = _clave_de_prueba(tmp_path)
+	dist = tmp_path / "dist"
+	(dist / "data" / "mods").mkdir(parents=True)
+
+	def compilar() -> int:
+		shutil.copytree(entorno["mods"] / "ejemplo_leyes", dist / "data" / "mods" / "ejemplo_leyes", dirs_exist_ok=True)
+		ruta = publicar_componentes.de_serie(dist, definiciones, estado)
+		return json.loads(ruta.read_text(encoding="utf-8"))["componentes"]["mod-ejemplo_leyes"]
+
+	# Nunca publicado: la 1, igual que la primera publicación.
+	assert compilar() == 1
+	publicar_componentes.construir(definiciones, salida, estado, clave, comprobar_clave=False)
+	# Sin cambios: la misma.
+	assert compilar() == 1
+	# Con cambios: la siguiente, y es la que construir publica después.
+	(entorno["mods"] / "ejemplo_leyes" / "LEEME.txt").write_text("nuevo", encoding="utf-8")
+	assert compilar() == 2
+	catalogo = publicar_componentes.construir(definiciones, salida, estado, clave, comprobar_clave=False)
+	lista = K.interpretar(json.loads(catalogo.read_text(encoding="utf-8")), "", (firma.publica_de(SEMILLA),))
+	assert lista[0].version == 2
+	assert compilar() == 2

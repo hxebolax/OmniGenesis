@@ -202,20 +202,27 @@ def de_serie(dist: Path, definiciones: Path = DEFINICIONES, estado: Path = ESTAD
 
 	Apunta qué componentes viajan ya dentro del juego (todos sus archivos están en ``dist``) y
 	con qué versión, para que el juego no los ofrezca como «no instalados». La versión es la
-	última publicada, o 1 si el componente aún no se ha publicado nunca. Un archivo cuenta
-	como presente también si está en su forma protegida (``.omd`` en lugar de ``.json``).
+	última publicada si el contenido no ha cambiado desde entonces; si ha cambiado, la
+	siguiente, que es la que le dará ``construir`` al publicarlo (si no, el juego ofrecería
+	descargar lo que ya trae). Un archivo cuenta como presente también si está en su forma
+	protegida (``.omd`` en lugar de ``.json``).
 	"""
 	publicado = leer_estado(estado)
 	incluidos: dict[str, int] = {}
 	for carpeta, definicion in leer_definiciones(definiciones):
-		destinos = [destino for destino, _origen in archivos_de(carpeta, definicion)]
+		archivos = archivos_de(carpeta, definicion)
+		destinos = [destino for destino, _origen in archivos]
 
 		def presente(destino: str) -> bool:
 			ruta = dist / destino
 			return ruta.is_file() or (ruta.suffix == ".json" and ruta.with_suffix(".omd").is_file())
 
 		if destinos and all(presente(destino) for destino in destinos):
-			incluidos[definicion["id"]] = max(1, int(publicado.get(definicion["id"], {}).get("version", 0)))
+			anterior = publicado.get(definicion["id"], {})
+			version = int(anterior.get("version", 0))
+			if anterior.get("huella") != huella_de(definicion, archivos) or not anterior.get("entrada"):
+				version += 1
+			incluidos[definicion["id"]] = max(1, version)
 	destino_archivo = dist / "data" / "componentes_de_serie.json"
 	destino_archivo.parent.mkdir(parents=True, exist_ok=True)
 	destino_archivo.write_text(json.dumps({"componentes": dict(sorted(incluidos.items()))}, ensure_ascii=False, indent="\t") + "\n", encoding="utf-8", newline="\n")

@@ -107,6 +107,59 @@ En la primera pasada la actualización de componente fue de la versión 1 a la 2
 - **Dos copias del juego abiertas a la vez sobre los mismos datos:** se puede (ocurrió por error durante la prueba) y no hay aviso.
 - El registro dice «narrador neuronal activo» aunque el modelo de voz no esté instalado: la palabra se refiere a la opción, no al motor.
 
+## 0.1.0 a 0.1.1
+
+Prueba hecha el 30 de noviembre de 2026, ya con dos versiones publicadas de verdad: se partió del ZIP oficial de la release `v0.1.0` (no de una compilación marcada a mano) y se actualizó a la release `v0.1.1`, la «latest». Sin `OMNIGENESIS_DATA`. Manejo por la interfaz nativa con `herramientas/manejar_ventana.py`.
+
+Datos del jugador creados en la 0.1.0: primer arranque (nombre), partida nueva con semilla fija, un turno y guardada (queda también el autoguardado), una pista de música propia en `data/musica/menu` y un mod propio escrito a mano en `data/mods` (estos dos, a mano). Huellas SHA-256 tomadas con el juego cerrado.
+
+| Qué se comprobó | Resultado |
+|---|---|
+| La 0.1.0 ofrece la 0.1.1 al arrancar, con sus novedades | Correcto (tras el saludo del narrador) |
+| Firma, tamaño (183.207.309 bytes) y SHA-256 | Correcto, apuntado en el registro |
+| Instala al cerrarse y se reabre solo | Correcto: unos 19 segundos de descarga y 6 entre la extracción y el arranque de la 0.1.1 |
+| Versión tras reiniciar | 0.1.1 en el registro y en «Acerca de» |
+| Partida y autoguardado | Idénticos byte a byte; «Continuar» la abre en el turno 1 |
+| Música propia y mod propio | Idénticos byte a byte |
+| Opciones | Conservadas (nombre, interfaz, última partida); el archivo cambia por la fecha de comprobación |
+| Horizontes y mods de ejemplo | Puestos al día por el instalador: los edificios de Horizontes quedan iguales a los del repositorio |
+| Temporales | `data/actualizacion` vacía |
+| «Buscar una versión nueva» en la 0.1.1 | «Tienes la última versión, la 0.1.1.» |
+| Registros | Sin rutas del equipo ni datos personales; sin errores |
+| Estado de la voz neuronal (sin modelo) | «El motor de voz neuronal no está instalado…» y ofrece abrir los componentes; el registro dice «narrador neuronal sin modelo» (la 0.1.0 decía «activo») |
+| Segunda copia sobre los mismos datos | Avisa «El juego ya está abierto. Te llevo a esa ventana.», se cierra y la primera queda delante; el registro lo anota |
+| Componentes | Listados por secciones (Voces 1, Mods 2, Escenarios 1); Horizontes 2 instalado desde el juego |
+
+Registro de la sesión que actualizó:
+
+```
+INFO [MainThread] omnigenesis.iniciar: OmniGénesis 0.1.0. Python 3.15.0. Windows 11. Compilado: True
+INFO [actualizaciones] omnigenesis.servicios.actualizador.comprobar: Hay una versión nueva: 0.1.1 (manifiesto con firma válida)
+INFO [tarea] omnigenesis.servicios.actualizador.preparar: Versión 0.1.1 descargada: tamaño (183207309 bytes) y SHA-256 comprobados
+INFO [tarea] omnigenesis.servicios.actualizador.preparar: Versión 0.1.1 extraída; el instalador queda listo para cuando se cierre el juego
+INFO [MainThread] omnigenesis.iniciar: OmniGénesis 0.1.1. Python 3.15.0. Windows 11. Compilado: True
+INFO [MainThread] omnigenesis.presentacion.aplicacion.registrar_arranque: Arranque: interfaz hablada, idioma es, voz NVDA, sonido con dispositivo, pack , mods cargados 2 de 4, narrador neuronal sin modelo
+```
+
+El registro del instalador terminó en `TERMINADA bien`, con los mismos pasos que en la prueba anterior (todos los códigos por debajo de 8).
+
+### Defecto encontrado
+
+- **La 0.1.1 ofrecía descargar Horizontes aunque ya lo traía al día.** El juego compilado declara en `data/componentes_de_serie.json` la versión de cada componente que lleva dentro. La compilación lo escribe antes de publicar los componentes, y `de_serie` usaba la última versión publicada (la 1), mientras que `construir` publicó después el mismo contenido como versión 2. Resultado: «Un componente instalado tiene versión nueva» y 18 MB de descarga para nada. Corregido en `herramientas/publicar_componentes.py`: si el contenido ha cambiado desde lo publicado, `de_serie` apunta ya la versión siguiente, la misma que asignará `construir`. Prueba nueva en `pruebas/test_gestor_mods.py`. Afecta solo a la 0.1.1 ya publicada; se arregla en la próxima compilación.
+
+### Observaciones sin arreglar
+
+- Tras actualizar, el juego se reabre con la interfaz guardada en las opciones, no con la de la línea de órdenes (`--nativa`). Aquí la de las opciones era la hablada.
+- El aviso «Juego actualizado a la versión 0.1.1» se da en la sesión que abre el instalador; como fue en la interfaz hablada y se cerró sin manejarla, no se vio. Las novedades no se vuelven a ofrecer en el siguiente arranque.
+- Al instalar Horizontes 2, el detalle del componente enseñaba las novedades de la versión 1.
+- El mod propio escrito a mano lo rechaza el juego compilado («Está escrito a mano…»), como está previsto; se conservó intacto.
+
+### Sin comprobar en esta pasada
+
+- Interfaz hablada tras actualizar (arrancó, no se manejó).
+- Lector de pantalla: nada se oyó.
+- Casos negativos con el ejecutable (firma mala, hash distinto, descarga cortada): siguen cubiertos solo por las pruebas automáticas.
+
 ## Cómo repetirla
 
 1. Compila una copia antigua: pon `VERSION = "0.0.9"` en `omnigenesis/nucleo/version.py`, ejecuta `python herramientas/compilar.py --sin-pruebas`, copia `dist/OmniGenesis` a otra carpeta y restaura `VERSION`.
