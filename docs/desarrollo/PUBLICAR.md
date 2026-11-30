@@ -8,6 +8,8 @@ Guía para quien publica OmniGénesis. Nada de lo que hay aquí sube archivos po
 - `version.json` va **firmado con Ed25519**. El juego comprueba la firma antes de leer ningún otro campo y no instala nada que no esté firmado.
 - Después descarga el ZIP (se puede retomar), comprueba tamaño y SHA-256, lo extrae de forma segura y un `.bat` sustituye el programa cuando el juego se cierra, con copia de seguridad y vuelta atrás si falla.
 - Solo https, también en las redirecciones.
+- Los mods que vienen con el juego (los de ejemplo y Horizontes) se ponen al día con él, pero solo si el jugador los conserva: uno que haya desinstalado no vuelve, y los mods propios no se tocan. En la versión extraída viajan aparte, en `data/mods_de_serie`.
+- El instalador deja en `data/logs/actualizacion.log` solo los pasos y sus códigos de resultado, nunca nombres de carpetas.
 - Lo del jugador no se toca nunca: `data/partidas`, `data/config`, `data/mods`, `data/logs`, `data/cache`, `data/exportaciones`, `data/actualizacion`, `data/componentes.json` y la música que haya añadido (la de serie empieza por `gen_`).
 
 ### Formato de `version.json`
@@ -45,14 +47,14 @@ La firma cubre el JSON sin el campo `firma_ed25519`, con las claves ordenadas y 
 5. Protege los datos: `python herramientas/cifrar_datos.py`. Convierte cada `.json` del juego en `.omd`.
 6. Comprueba que la compilación está limpia: `python herramientas/comprobar_limpio.py`. Falla si hay partidas, opciones, registros, claves o rutas de tu equipo dentro de cualquier archivo.
 7. Prepara la publicación: `python herramientas/publicar.py version`. Vuelve a comprobar la limpieza, crea `publicacion/OmniGenesis_v<versión>.zip`, escribe `publicacion/version.json` firmado, lo verifica como lo hará el juego y deja `notas_github.md` y `comando_release.txt`.
-8. Prueba la actualización de verdad desde la versión anterior, en una copia, antes de publicar.
+8. Prueba la actualización de verdad desde la versión anterior, en una copia, antes de publicar. El método y sus herramientas están en `PRUEBA_ACTUALIZACION.md`.
 9. Ejecuta tú el comando de `publicacion/comando_release.txt`.
 
 Para comprobar un manifiesto cualquiera: `python herramientas/publicar.py verificar publicacion/version.json`.
 
 ## Componentes
 
-Un componente es algo que se publica sin esperar a una versión nueva. El juego los enseña por secciones en Opciones, Actualizaciones, Componentes.
+Un componente es algo que se publica sin esperar a una versión nueva. El juego los enseña por secciones en el menú principal, Componentes y actualizaciones.
 
 | Tipo | Sección | Dónde puede escribir | Reinicio |
 |---|---|---|---|

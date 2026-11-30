@@ -3,7 +3,7 @@
 	"tipo": "mod",
 	"nombre": "Leyes de ejemplo",
 	"nombres": {"en": "Example laws"},
-	"descripcion": "Cuatro leyes nuevas sobre trabajo, bosques y enseñanza. Plantilla para hacer mods.",
+	"descripcion": "Cuatro leyes nuevas sobre trabajo, bosques y enseñanza. Sirve de plantilla para tu primer mod.",
 	"descripciones": {"en": "Four new laws about work, forests and teaching. A template for making mods."},
 	"autor": "Héctor J. Benítez Corredera",
 	"licencia": "MIT",

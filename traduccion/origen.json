@@ -21211,8 +21211,8 @@
 		" Restablecerla permitirá que se recupere.": [
 			"omnigenesis/nucleo/sistemas/logistica.py:407"
 		],
-		". Están en Opciones, Actualizaciones, Componentes.": [
-			"omnigenesis/servicios/componentes.py:488"
+		". Están en el menú principal, en Componentes y actualizaciones.": [
+			"omnigenesis/servicios/componentes.py:501"
 		],
 		"A {faccion} le faltan {cantidad} de {recurso} en su capital.": [
 			"omnigenesis/nucleo/sistemas/diplomacia.py:637"
@@ -22232,10 +22232,10 @@
 			"omnigenesis/nucleo/sistemas/misiones.py:818"
 		],
 		"FALLO paso=%PASO% codigo=%RC% motivo=copia": [
-			"omnigenesis/servicios/actualizador.py:440"
+			"omnigenesis/servicios/actualizador.py:442"
 		],
 		"FALLO paso=%PASO% codigo=0 motivo=sigue_abierto": [
-			"omnigenesis/servicios/actualizador.py:424"
+			"omnigenesis/servicios/actualizador.py:426"
 		],
 		"Falta combustible en {lugar}: {faltas}.": [
 			"omnigenesis/nucleo/sistemas/misiones.py:517"
@@ -22467,7 +22467,7 @@
 			"omnigenesis/nucleo/sistemas/logistica.py:142"
 		],
 		"Hay una versión nueva de {juego}: la {version}. Ocupa {megas} megas. Tienes la {actual}.": [
-			"omnigenesis/servicios/actualizador.py:540"
+			"omnigenesis/servicios/actualizador.py:544"
 		],
 		"Hay {n} cascos y solo puede haber uno.": [
 			"omnigenesis/nucleo/sistemas/ingenieria.py:156"
@@ -22567,16 +22567,16 @@
 			"omnigenesis/nucleo/sistemas/victoria.py:148"
 		],
 		"La actualización ha fallado al {paso}. Se ha restaurado la versión anterior. Suele deberse a un antivirus o a falta de permisos en la carpeta.": [
-			"omnigenesis/servicios/actualizador.py:521"
+			"omnigenesis/servicios/actualizador.py:525"
 		],
 		"La actualización no se ha instalado porque un programa del juego seguía abierto al {paso}. Sigues con la versión anterior.": [
-			"omnigenesis/servicios/actualizador.py:520"
+			"omnigenesis/servicios/actualizador.py:524"
 		],
 		"La actualización no se ha podido instalar y no ha quedado registro del motivo.": [
-			"omnigenesis/servicios/actualizador.py:508"
+			"omnigenesis/servicios/actualizador.py:512"
 		],
 		"La actualización no se ha podido instalar.": [
-			"omnigenesis/servicios/actualizador.py:517"
+			"omnigenesis/servicios/actualizador.py:521"
 		],
 		"La autonomía es de solo {turnos} turnos: añade víveres o reciclaje para viajes largos.": [
 			"omnigenesis/nucleo/sistemas/ingenieria.py:201"
@@ -23385,10 +23385,10 @@
 			"omnigenesis/nucleo/condiciones.py:112"
 		],
 		"PASO esperar_cierre": [
-			"omnigenesis/servicios/actualizador.py:408"
+			"omnigenesis/servicios/actualizador.py:410"
 		],
 		"PASO esperar_programas": [
-			"omnigenesis/servicios/actualizador.py:414"
+			"omnigenesis/servicios/actualizador.py:416"
 		],
 		"Packs de sonidos": [
 			"omnigenesis/servicios/componentes.py:61"
@@ -23836,10 +23836,10 @@
 			"omnigenesis/nucleo/sistemas/conflictos.py:123"
 		],
 		"TERMINADA bien": [
-			"omnigenesis/servicios/actualizador.py:436"
+			"omnigenesis/servicios/actualizador.py:438"
 		],
 		"TERMINADA mal": [
-			"omnigenesis/servicios/actualizador.py:445"
+			"omnigenesis/servicios/actualizador.py:447"
 		],
 		"Te rindes ante {faccion}. La guerra ha terminado.": [
 			"omnigenesis/nucleo/sistemas/conflictos.py:1359"
@@ -23979,7 +23979,7 @@
 			"omnigenesis/nucleo/sistemas/logistica.py:132"
 		],
 		"Un componente instalado tiene versión nueva": [
-			"omnigenesis/servicios/componentes.py:483"
+			"omnigenesis/servicios/componentes.py:495"
 		],
 		"Un diseño necesita al menos un componente.": [
 			"omnigenesis/nucleo/sistemas/ingenieria.py:390",
@@ -24190,13 +24190,13 @@
 			"omnigenesis/nucleo/piloto.py:47"
 		],
 		"copiar el contenido del juego": [
-			"omnigenesis/servicios/actualizador.py:492"
+			"omnigenesis/servicios/actualizador.py:496"
 		],
 		"copiar la versión nueva": [
-			"omnigenesis/servicios/actualizador.py:490"
+			"omnigenesis/servicios/actualizador.py:494"
 		],
 		"copiar las bibliotecas": [
-			"omnigenesis/servicios/actualizador.py:491"
+			"omnigenesis/servicios/actualizador.py:495"
 		],
 		"debe ser un identificador": [
 			"omnigenesis/nucleo/datos.py:252"
@@ -24247,10 +24247,10 @@
 			"omnigenesis/nucleo/sistemas/misiones.py:68"
 		],
 		"esperar a que el juego se cerrara": [
-			"omnigenesis/servicios/actualizador.py:487"
+			"omnigenesis/servicios/actualizador.py:491"
 		],
 		"esperar a que se cerrara el editor": [
-			"omnigenesis/servicios/actualizador.py:488"
+			"omnigenesis/servicios/actualizador.py:492"
 		],
 		"espiral barrada": [
 			"omnigenesis/nucleo/universo.py:57",
@@ -24260,22 +24260,22 @@
 			"omnigenesis/nucleo/datos.py:520"
 		],
 		"goto abrir": [
-			"omnigenesis/servicios/actualizador.py:424"
+			"omnigenesis/servicios/actualizador.py:426"
 		],
 		"goto copiar": [
-			"omnigenesis/servicios/actualizador.py:419"
+			"omnigenesis/servicios/actualizador.py:421"
 		],
 		"goto espera": [
-			"omnigenesis/servicios/actualizador.py:413"
+			"omnigenesis/servicios/actualizador.py:415"
 		],
 		"goto fin": [
-			"omnigenesis/servicios/actualizador.py:438"
+			"omnigenesis/servicios/actualizador.py:440"
 		],
 		"goto mirar": [
-			"omnigenesis/servicios/actualizador.py:423"
+			"omnigenesis/servicios/actualizador.py:425"
 		],
 		"hacer la copia de seguridad": [
-			"omnigenesis/servicios/actualizador.py:489"
+			"omnigenesis/servicios/actualizador.py:493"
 		],
 		"hacia el este galáctico": [
 			"omnigenesis/nucleo/universo.py:61"
@@ -24308,13 +24308,13 @@
 			"omnigenesis/nucleo/universo.py:62"
 		],
 		"hay un componente nuevo para descargar": [
-			"omnigenesis/servicios/componentes.py:485"
+			"omnigenesis/servicios/componentes.py:497"
 		],
 		"hay una versión nueva": [
 			"omnigenesis/servicios/componentes.py:78"
 		],
 		"hay {n} componentes nuevos para descargar": [
-			"omnigenesis/servicios/componentes.py:485"
+			"omnigenesis/servicios/componentes.py:497"
 		],
 		"identificador repetido en el mismo archivo": [
 			"omnigenesis/nucleo/datos.py:383"
@@ -24360,7 +24360,7 @@
 			"omnigenesis/nucleo/sistemas/misiones.py:68"
 		],
 		"restaurar la versión anterior": [
-			"omnigenesis/servicios/actualizador.py:493"
+			"omnigenesis/servicios/actualizador.py:497"
 		],
 		"sin asentamiento": [
 			"omnigenesis/nucleo/sistemas/megaestructuras.py:250",
@@ -24821,7 +24821,7 @@
 			"omnigenesis/nucleo/sistemas/colonizacion.py:185"
 		],
 		"{n} componentes instalados tienen versión nueva": [
-			"omnigenesis/servicios/componentes.py:483"
+			"omnigenesis/servicios/componentes.py:495"
 		],
 		"{n} habitantes de {lugar} se evacúan a {destino}.": [
 			"omnigenesis/nucleo/sistemas/poblacion.py:540"

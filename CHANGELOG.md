@@ -47,6 +47,7 @@ Primera versión.
 - «Continuar» carga el guardado más reciente, también si es un autoguardado.
 - Corregidos: capacidad industrial de las fábricas con el almacén lleno, pedidos de astillero que no se podían cancelar, pueblos que morían de sed por el orden de los pozos, crisis de soporte vital en la capital natal, linajes grandes que perdían siempre frente a los microbios, claves internas a la vista en varias pantallas y frases que quedaban en español en la versión inglesa.
 - Verificación: tres partidas completas de la cosmogénesis a la ascensión jugadas por las pantallas (hablada pacífica, hablada con guerras y nativa con Horizontes). Informe en `docs/desarrollo/VERIFICACION.md`.
+- Actualización y componentes probados de verdad con el juego compilado y contra GitHub (`docs/desarrollo/PRUEBA_ACTUALIZACION.md`). De esa prueba: el registro del instalador ya no nombra carpetas del equipo; los mods que vienen con el juego se ponen al día con él si se conservan; un componente de serie desinstalado queda como «no instalado»; el título de la ventana nativa cambia con cada turno; dos mods con el mismo identificador ya no se cargan los dos.
 
 ### Limitaciones conocidas
 

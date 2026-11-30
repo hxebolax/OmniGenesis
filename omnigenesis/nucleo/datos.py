@@ -482,6 +482,13 @@ def ordenar_mods(fichas: list[FichaMod], preferencia: list[str] | None = None) -
 	respeta siempre que no obligue a cargar un mod antes que otro del que depende.
 	Apunta en cada ficha lo que impide cargarla: dependencia ausente, conflicto o ciclo.
 	"""
+	vistos: set[str] = set()
+	for ficha in fichas:
+		if ficha.activo and not ficha.errores:
+			if ficha.id in vistos:
+				# Dos carpetas con el mismo mod: solo se carga la primera.
+				ficha.errores.append(f"hay otro mod instalado con el mismo identificador, «{ficha.id}»")
+			vistos.add(ficha.id)
 	activos = {f.id: f for f in fichas if f.activo and not f.errores}
 	for ficha in list(activos.values()):
 		for dependencia in ficha.dependencias:

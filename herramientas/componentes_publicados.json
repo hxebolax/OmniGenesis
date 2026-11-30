@@ -18,20 +18,36 @@
 	},
 	"mod-ejemplo_leyes": {
 		"entrada": {
-			"file": "mod-ejemplo_leyes_1.zip",
-			"sha256": "b418827c5a06cac7695ef3b8453ddab1b59d22e667192c0ddf65f4628fd8ecf2",
-			"size": 2125,
-			"url": "https://github.com/hxebolax/OmniGenesis/releases/download/componentes/mod-ejemplo_leyes_1.zip"
+			"file": "mod-ejemplo_leyes_3.zip",
+			"sha256": "4ff6daf52f1ad5ab15648dfbd6de18e28c8655281c62dd01af0adf9573110fe2",
+			"size": 2126,
+			"url": "https://github.com/hxebolax/OmniGenesis/releases/download/componentes/mod-ejemplo_leyes_3.zip"
 		},
-		"huella": "99b2c05b6b1db0299da7dfd5a95f460f6728f4b1de091c115232cd6e6a7c6c07",
+		"huella": "b675ceade8981a9889aa3f4e780d9f301fb3281daa24b236bd0c2c5cf8721b33",
 		"novedades": [
 			{
 				"juego": "0.1.0",
 				"texto": "Primera versión.",
 				"version": 1
+			},
+			{
+				"juego": "0.1.0",
+				"texto": "Descripción revisada del componente. Sin cambios en las leyes.",
+				"textos": {
+					"en": "Revised component description. No changes to the laws."
+				},
+				"version": 2
+			},
+			{
+				"juego": "0.1.0",
+				"texto": "Revisión menor de la ficha del mod. Sin cambios en las leyes.",
+				"textos": {
+					"en": "Minor revision of the mod card. No changes to the laws."
+				},
+				"version": 3
 			}
 		],
-		"version": 1
+		"version": 3
 	},
 	"mod-horizontes": {
 		"entrada": {

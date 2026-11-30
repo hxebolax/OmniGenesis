@@ -266,7 +266,7 @@
 	"omnigenesis/presentacion/vistas_vida.py:484: AMENAZAS.get(tipo, tipo)",
 	"omnigenesis/presentacion/vistas_vida.py:76: rasgo['nombre']",
 	"omnigenesis/presentacion/vistas_vida.py:78: rasgo['descripcion']",
-	"omnigenesis/servicios/actualizador.py:518: PASOS.get(paso, paso)",
+	"omnigenesis/servicios/actualizador.py:522: PASOS.get(paso, paso)",
 	"omnigenesis/servicios/gestor_mods.py:127: ficha.nombre",
 	"omnigenesis/servicios/gestor_mods.py:323: A_MANO",
 	"omnigenesis/servicios/gestor_mods.py:400: (nombres or {}).get(identificador, identificador)",

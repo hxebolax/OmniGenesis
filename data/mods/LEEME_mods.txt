@@ -13,7 +13,7 @@ CÓMO SE USAN
   En el juego, Opciones, Mods: ahí se activan y se desactivan, se ve el orden de carga y, si un
   mod tiene errores, se lee por qué no se carga. Los cambios valen al reiniciar el juego.
   Para instalar un mod que te han pasado en un ZIP: Opciones, Mods, Instalar desde un archivo.
-  Para descargar los publicados: Opciones, Actualizaciones, Componentes, Mods.
+  Para descargar los publicados: menú principal, Componentes y actualizaciones, Componentes, Mods.
 
 CÓMO SE HACEN
   Con el editor del juego (EditorOmniGenesis.exe), que es accesible con lector de pantalla,

@@ -13,7 +13,7 @@ HOW TO USE THEM
   In the game, Options, Mods: turn them on and off, see the load order and, if a mod has errors,
   read why it is not loaded. Changes take effect when the game restarts.
   To install a mod someone gave you as a ZIP: Options, Mods, Install from a file.
-  To download the published ones: Options, Updates, Components, Mods.
+  To download the published ones: main menu, Components and updates, Components, Mods.
 
 HOW TO MAKE THEM
   With the game's editor (EditorOmniGenesis.exe), which works with a screen reader, checks the

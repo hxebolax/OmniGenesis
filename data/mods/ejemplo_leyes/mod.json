@@ -1,7 +1,7 @@
 {
 	"id": "ejemplo_leyes",
 	"nombre": "Leyes de ejemplo",
-	"version": "1.0",
+	"version": "1.2",
 	"autor": "Héctor J. Benítez Corredera",
 	"descripcion": "Cuatro leyes nuevas sobre trabajo, bosques y enseñanza. Sirve de plantilla para hacer tus propios mods.",
 	"requiere_juego": "0.1.0",

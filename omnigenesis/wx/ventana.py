@@ -187,6 +187,14 @@ class VentanaJuego(wx.Frame):
 				cima.refrescar()
 			self._al_cambiar_pila(restaurar_foco=True)
 
+	def _titular(self, cima: Any) -> None:
+		"""Pone en la barra de título el de la pantalla de arriba (cambia con cada turno)."""
+		titulo = cima.titulo()
+		# El menú principal ya lleva el nombre del juego: no se repite.
+		nuevo = titulo if titulo and NOMBRE_JUEGO in titulo else (f"{titulo} - {NOMBRE_JUEGO}" if titulo else NOMBRE_JUEGO)
+		if nuevo != self.GetTitle():
+			self.SetTitle(nuevo)
+
 	def _al_cambiar_pila(self, restaurar_foco: bool = False) -> None:
 		"""Enseña el panel de arriba, le da el foco y pone al día título, atajos y menús."""
 		cima = self.cima()
@@ -194,9 +202,7 @@ class VentanaJuego(wx.Frame):
 			return
 		cima.Show()
 		self.zona.Layout()
-		titulo = cima.titulo()
-		# El menú principal ya lleva el nombre del juego: no se repite.
-		self.SetTitle(titulo if titulo and NOMBRE_JUEGO in titulo else (f"{titulo} - {NOMBRE_JUEGO}" if titulo else NOMBRE_JUEGO))
+		self._titular(cima)
 		destino = cima.foco_guardado if restaurar_foco and cima.foco_guardado else cima.control_inicial()
 		if destino and not self.pruebas:
 			dialogos.enfocar(destino)
@@ -235,6 +241,7 @@ class VentanaJuego(wx.Frame):
 		cima = self.cima()
 		if cima is not None and not paneles:
 			cima.refrescar()
+			self._titular(cima)
 			self.actualizar_menus()
 
 	def _aplanar(self, cosa: Any) -> list[Any]:
@@ -357,6 +364,7 @@ class VentanaJuego(wx.Frame):
 			cima = self.cima()
 			if cima is not None:
 				cima.refrescar()
+				self._titular(cima)
 		elif control.accion == "salir":
 			if self.pruebas:
 				self._cerrando = True

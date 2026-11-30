@@ -129,6 +129,7 @@ Si cambias la forma del estado de un modo que no se resuelve con un valor de ser
 - `compilar.bat` deja el juego en `dist/OmniGenesis`. Lo que hace cada paso está en el docstring de `herramientas/compilar.py`.
 - El modelo de voz no viaja con el juego salvo con `--con-modelo-voz`.
 - Publicar una versión y sus componentes, con la firma, está en `PUBLICAR.md`.
+- La prueba real de actualización y de componentes con el juego compilado, y cómo repetirla, está en `PRUEBA_ACTUALIZACION.md`.
 - La clave privada vive en `herramientas/claves`, fuera del repositorio. Guarda una copia en otro sitio.
 
 ## Documentación

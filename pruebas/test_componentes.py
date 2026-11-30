@@ -177,3 +177,18 @@ def test_mod_como_componente_va_a_la_carpeta_de_mods_y_se_protege_en_compilado(t
 	gestor.desinstalar("mod-cmp_mod")
 	assert not carpeta.exists()
 	assert (tmp_path / "usuario" / "mods").exists()
+
+
+def test_de_serie_actualizado_y_desinstalado_queda_como_no_instalado(gestor):
+	"""Visto en la prueba real: tras actualizar y quitar un componente de serie, volvía a salir «hay una versión nueva»."""
+	cifrado.escribir_json(gestor.carpeta_datos / K.ARCHIVO_DE_SERIE, {"componentes": {"sonidos-retro": 1}}, protegido=False)
+	paquete = crear_zip({"data/sonidos/retro/exito.ogg": b"nuevo"})
+	dos = K.interpretar(json.loads(_catalogo(_entrada("sonidos-retro", "sonidos", paquete, 2))), URL, CLAVES)[0]
+	assert gestor.estados([dos])[0].estado == K.ACTUALIZABLE
+	gestor.instalar(dos, abrir=ServidorFalso({BASE + "sonidos-retro_2.zip": paquete}))
+	assert gestor.estados([dos])[0].estado == K.INSTALADO
+	gestor.desinstalar("sonidos-retro")
+	assert not (gestor.carpeta_datos / "sonidos" / "retro" / "exito.ogg").exists()
+	assert gestor.estados([dos])[0].estado == K.NO_INSTALADO and gestor.version_instalada("sonidos-retro") == 0
+	gestor.instalar(dos, abrir=ServidorFalso({BASE + "sonidos-retro_2.zip": paquete}))
+	assert gestor.estados([dos])[0].estado == K.INSTALADO and "sonidos-retro" not in gestor.quitados()

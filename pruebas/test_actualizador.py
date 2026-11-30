@@ -273,3 +273,23 @@ def test_limpiar_no_toca_los_componentes(tmp_path):
 	(tmp_path / "nueva").mkdir()
 	A.limpiar(tmp_path)
 	assert [p.name for p in tmp_path.iterdir()] == ["componentes"]
+
+
+def test_los_mods_de_serie_viajan_aparte_y_solo_se_ponen_al_dia_si_siguen_instalados(tmp_path):
+	"""La carpeta de mods es del jugador, pero los mods que vienen con el juego deben poder actualizarse con él."""
+	nueva = tmp_path / "Juego" / "data" / "actualizacion" / "nueva"
+	for mod in ("horizontes", "ejemplo_leyes"):
+		(nueva / "data" / "mods" / mod).mkdir(parents=True)
+		(nueva / "data" / "mods" / mod / "mod.omd").write_bytes(b"x")
+	(nueva / "data" / "mods" / "LEEME_mods.txt").write_text("hola", encoding="utf-8")
+	A.quitar_lo_del_jugador(nueva)
+	assert not (nueva / "data" / "mods").exists()
+	assert sorted(p.name for p in (nueva / "data" / A.MODS_DE_SERIE).iterdir()) == ["ejemplo_leyes", "horizontes"]
+	texto = A.escribir_instalador(nueva, tmp_path / "Juego", pid=1, version="9.0.0").read_bytes().decode("utf-8")
+	# No se copian a ciegas con el resto: cada uno, solo si el jugador lo conserva.
+	copiar = next(linea for linea in texto.splitlines() if '"%NUEVA%" "%APP%"' in linea)
+	assert f'"%NUEVA%\\data\\{A.MODS_DE_SERIE}"' in copiar
+	for mod in ("horizontes", "ejemplo_leyes"):
+		assert f'if not exist "%APP%\\data\\mods\\{mod}" goto sin_mod_{mod}' in texto
+		assert f'"%NUEVA%\\data\\{A.MODS_DE_SERIE}\\{mod}" "%APP%\\data\\mods\\{mod}" /mir' in texto
+	assert not A.nombre_de_mod_seguro("mal & nombre") and not A.nombre_de_mod_seguro("..")

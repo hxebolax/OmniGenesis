@@ -95,7 +95,7 @@ ESCENARIOS: list[dict[str, Any]] = [
 MODS_DE_EJEMPLO: list[dict[str, Any]] = [
 	{
 		"manifiesto": {
-			"id": "ejemplo_leyes", "nombre": "Leyes de ejemplo", "version": "1.0", "autor": "Héctor J. Benítez Corredera",
+			"id": "ejemplo_leyes", "nombre": "Leyes de ejemplo", "version": "1.2", "autor": "Héctor J. Benítez Corredera",
 			"descripcion": "Cuatro leyes nuevas sobre trabajo, bosques y enseñanza. Sirve de plantilla para hacer tus propios mods.",
 			"requiere_juego": "0.1.0", "dependencias": [], "conflictos": [], "cargar_despues_de": [],
 		},
@@ -144,7 +144,7 @@ CÓMO SE USAN
   En el juego, Opciones, Mods: ahí se activan y se desactivan, se ve el orden de carga y, si un
   mod tiene errores, se lee por qué no se carga. Los cambios valen al reiniciar el juego.
   Para instalar un mod que te han pasado en un ZIP: Opciones, Mods, Instalar desde un archivo.
-  Para descargar los publicados: Opciones, Actualizaciones, Componentes, Mods.
+  Para descargar los publicados: menú principal, Componentes y actualizaciones, Componentes, Mods.
 
 CÓMO SE HACEN
   Con el editor del juego (EditorOmniGenesis.exe), que es accesible con lector de pantalla,
@@ -175,7 +175,7 @@ HOW TO USE THEM
   In the game, Options, Mods: turn them on and off, see the load order and, if a mod has errors,
   read why it is not loaded. Changes take effect when the game restarts.
   To install a mod someone gave you as a ZIP: Options, Mods, Install from a file.
-  To download the published ones: Options, Updates, Components, Mods.
+  To download the published ones: main menu, Components and updates, Components, Mods.
 
 HOW TO MAKE THEM
   With the game's editor (EditorOmniGenesis.exe), which works with a screen reader, checks the

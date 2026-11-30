@@ -191,8 +191,18 @@ class Gestor:
 		registro = documento.get("instalados", {}) if isinstance(documento, dict) else {}
 		return {str(k): v for k, v in registro.items() if isinstance(v, dict)}
 
-	def _guardar_instalados(self, registro: dict[str, dict[str, Any]]) -> None:
-		cifrado.escribir_json(self._ruta_instalados(), {"formato": FORMATO, "instalados": registro}, protegido=self.compilado)
+	def quitados(self) -> set[str]:
+		"""Componentes de serie que el jugador ha desinstalado: ya no cuentan como instalados."""
+		try:
+			documento = cifrado.leer_json(self._ruta_instalados())
+		except (OSError, ValueError, cifrado.ErrorProteccion):
+			return set()
+		lista = documento.get("quitados", []) if isinstance(documento, dict) else []
+		return {str(i) for i in lista} if isinstance(lista, list) else set()
+
+	def _guardar_instalados(self, registro: dict[str, dict[str, Any]], quitados: set[str] | None = None) -> None:
+		quitados = (self.quitados() if quitados is None else quitados) - set(registro)
+		cifrado.escribir_json(self._ruta_instalados(), {"formato": FORMATO, "instalados": registro, "quitados": sorted(quitados)}, protegido=self.compilado)
 
 	def de_serie(self) -> dict[str, int]:
 		"""Componentes que ya venían con el juego: id -> versión."""
@@ -201,7 +211,8 @@ class Gestor:
 		except (OSError, ValueError, cifrado.ErrorProteccion):
 			return {}
 		origen = documento.get("componentes", {}) if isinstance(documento, dict) else {}
-		return {str(k): int(v) for k, v in origen.items() if isinstance(v, int)}
+		quitados = self.quitados()
+		return {str(k): int(v) for k, v in origen.items() if isinstance(v, int) and str(k) not in quitados}
 
 	def version_instalada(self, identificador: str) -> int:
 		"""Versión instalada de un componente (0 si no lo está)."""
@@ -363,7 +374,8 @@ class Gestor:
 		permitidas = TIPOS.get(str(ficha.get("tipo")), ())
 		borrados = [r for r in sorted(ficha.get("archivos", []), reverse=True) if isinstance(r, str) and _dentro(r, permitidas) and self._quitar(r)]
 		del registro[identificador]
-		self._guardar_instalados(registro)
+		# Si además venía con el juego, se apunta como quitado: si no, volvería a contar como instalado.
+		self._guardar_instalados(registro, self.quitados() | {identificador})
 		log.info("Componente desinstalado: %s (%s archivos)", identificador, len(borrados))
 		return borrados
 
@@ -485,4 +497,5 @@ def resumen_pendientes(nuevos: list[EstadoComponente], actualizables: list[Estad
 		trozos.append(i18n.tr("hay {n} componentes nuevos para descargar", n=len(nuevos)) if len(nuevos) != 1 else i18n.tr("hay un componente nuevo para descargar"))
 	if not trozos:
 		return ""
-	return ", ".join(trozos) + i18n.tr(". Están en Opciones, Actualizaciones, Componentes.")
+	frase = ", ".join(trozos)
+	return frase[:1].upper() + frase[1:] + i18n.tr(". Están en el menú principal, en Componentes y actualizaciones.")

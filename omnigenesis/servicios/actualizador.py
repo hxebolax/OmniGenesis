@@ -54,6 +54,9 @@ INTOCABLES = ("partidas", "config", "mods", "logs", "cache", "exportaciones", "a
 # Archivos sueltos de ``data`` que son del jugador.
 ARCHIVOS_INTOCABLES = ("componentes.json", "componentes.omd")
 PREFIJO_MUSICA_DE_SERIE = "gen_"
+# Los mods que vienen con el juego viajan aparte en la versión extraída: la carpeta de mods es del
+# jugador y no se copia, pero los de serie que siga teniendo instalados sí se ponen al día.
+MODS_DE_SERIE = "mods_de_serie"
 
 MAX_MIEMBROS = 80000
 MAX_EXPANDIDO = 8 * 1024**3
@@ -174,7 +177,7 @@ def comprobar(fuente: str = "github", url_personalizada: str = "", canal: str = 
 	info = interpretar(manifiesto, url, fuente, claves)
 	if comparar_versiones(info.version, version_actual or VERSION) <= 0:
 		return None
-	log.info("Hay una versión nueva: %s", info.version)
+	log.info("Hay una versión nueva: %s (manifiesto con firma válida)", info.version)
 	return info
 
 
@@ -272,9 +275,20 @@ def extraer_miembro(paquete: zipfile.ZipFile, miembro: zipfile.ZipInfo, destino:
 			salida.write(bloque)
 
 
+def nombre_de_mod_seguro(nombre: str) -> bool:
+	"""Nombre de carpeta de mod que se puede escribir tal cual en el instalador."""
+	return bool(nombre) and len(nombre) <= 64 and all(c.isascii() and (c.isalnum() or c in "_-") for c in nombre)
+
+
 def quitar_lo_del_jugador(arbol: Path) -> None:
 	"""Quita de una versión extraída todo lo que pertenece al jugador, por si lo trajera."""
 	datos = arbol / "data"
+	mods = datos / "mods"
+	if mods.is_dir():
+		for sub in sorted(mods.iterdir()):
+			if sub.is_dir() and nombre_de_mod_seguro(sub.name) and any((sub / n).is_file() for n in ("mod.json", "mod.omd")):
+				(datos / MODS_DE_SERIE).mkdir(exist_ok=True)
+				os.replace(sub, datos / MODS_DE_SERIE / sub.name)
 	for nombre in INTOCABLES:
 		_borrar(datos / nombre)
 	for nombre in ARCHIVOS_INTOCABLES:
@@ -374,11 +388,13 @@ def escribir_instalador(nueva: Path, programa: Path | None = None, pid: int | No
 		raise ErrorActualizacion("El juego está en una carpeta con símbolos especiales en el nombre y no se puede actualizar solo. Descarga la versión nueva a mano.")
 	trabajo = nueva.parent
 	copia = trabajo / "anterior"
-	callado = '/njh /njs /ndl /nfl /np /log+:"%REG%"'
+	# La salida de robocopy no va al registro: nombra carpetas del equipo (con /mir, incluso con /ndl).
+	# Del resultado basta el código de cada paso.
+	callado = "/njh /njs /ndl /nfl /np >nul 2>&1"
 	# Con su ruta entera: con otro «find» por delante en el PATH (Git Bash), las esperas no esperarían.
 	robocopy, tasklist, find, ping = ('"%SYS%\\' + n + '"' for n in ("robocopy.exe", "tasklist.exe", "find.exe", "ping.exe"))
 	# Rutas completas, no nombres: «config» o «cache» existen también dentro de las bibliotecas.
-	excluir_nueva = " ".join(f'"%NUEVA%\\data\\{n}"' for n in INTOCABLES)
+	excluir_nueva = " ".join(f'"%NUEVA%\\data\\{n}"' for n in (*INTOCABLES, MODS_DE_SERIE))
 	excluir_app = " ".join(f'"%APP%\\data\\{n}"' for n in INTOCABLES)
 	excluir_archivos = " ".join(f'"{n}"' for n in ARCHIVOS_INTOCABLES)
 	limpio = "".join(c for c in version if c.isalnum() or c in ".-_")
@@ -431,6 +447,12 @@ def escribir_instalador(nueva: Path, programa: Path | None = None, pid: int | No
 	# Las bibliotecas y el contenido de serie se dejan idénticos a los nuevos: lo que sobra de la versión vieja estorba.
 	lineas += paso("copiar_lib", f'{robocopy} "%NUEVA%\\lib" "%APP%\\lib" /mir /r:3 /w:1 {callado}', si="%NUEVA%\\lib")
 	lineas += paso("copiar_contenido", f'{robocopy} "%NUEVA%\\data\\contenido" "%APP%\\data\\contenido" /mir /r:3 /w:1 {callado}', si="%NUEVA%\\data\\contenido")
+	# Los mods de serie que el jugador conserva se ponen al día; los que quitó no vuelven, y los suyos no se tocan.
+	de_serie = nueva / "data" / MODS_DE_SERIE
+	for sub in sorted(de_serie.iterdir()) if de_serie.is_dir() else []:
+		if sub.is_dir() and nombre_de_mod_seguro(sub.name):
+			lineas += paso(f"mod_{sub.name}", f'{robocopy} "%NUEVA%\\data\\{MODS_DE_SERIE}\\{sub.name}" "%APP%\\data\\mods\\{sub.name}" /mir /r:2 /w:1 {callado}',
+				vital=False, si=f"%APP%\\data\\mods\\{sub.name}")
 	lineas += [
 		'rmdir /s /q "%NUEVA%"', 'rmdir /s /q "%COPIA%"',
 		apunta("TERMINADA bien"),
@@ -469,11 +491,13 @@ def preparar(info: InfoVersion, progreso: Progreso | None = None, cancelado: Cal
 		abrir: Abridor | None = None) -> Path:
 	"""Descarga, extrae y deja escrito el instalador. Devuelve la ruta del ``.bat`` (falta lanzarlo y cerrar)."""
 	paquete = descargar(info, None, progreso, cancelado, abrir)
+	log.info("Versión %s descargada: tamaño (%s bytes) y SHA-256 comprobados", info.version, info.tamano)
 	nueva = extraer(paquete)
 	problemas = problemas_para_instalar(nueva)
 	if problemas:
 		raise ErrorActualizacion(problemas[0])
 	instalador = escribir_instalador(nueva, version=info.version)
+	log.info("Versión %s extraída; el instalador queda listo para cuando se cierre el juego", info.version)
 	try:
 		paquete.unlink()
 	except OSError:

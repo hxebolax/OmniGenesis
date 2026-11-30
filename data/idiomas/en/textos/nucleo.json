@@ -1,7 +1,7 @@
 {
 	"textos": {
 		" Restablecerla permitirá que se recupere.": " Restoring it will let it recover.",
-		". Están en Opciones, Actualizaciones, Componentes.": ". They are in Options, Updates, Components.",
+		". Están en el menú principal, en Componentes y actualizaciones.": ". They are in the main menu, under Components and updates.",
 		"A {faccion} le faltan {cantidad} de {recurso} en su capital.": "{faccion} is short of {cantidad} of {recurso} in its capital.",
 		"A {v} por ciento de la velocidad de la luz hace falta un escudo deflector y las naves no lo llevan.": "At {v} percent of the speed of light a deflector shield is needed and the ships do not carry one.",
 		"Acabas de tener un gesto con {faccion}; otro tan pronto no tendría efecto. Espera {turnos} turnos.": "You have just made a gesture toward {faccion}; another so soon would have no effect. Wait {turnos} turns.",
