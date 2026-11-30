@@ -43,29 +43,62 @@ def _nombre(mundo: Mundo, edificio: str) -> str:
 	return str(mundo.contenido.de("edificios").get(edificio, {}).get("nombre", edificio))
 
 
-def puede_construir(mundo: Mundo, faccion: E.Faccion, asentamiento: E.Asentamiento, edificio: str, cantidad: int = 1) -> tuple[bool, str, dict[str, Any]]:
-	"""¿Se puede encargar ese edificio aquí? Devuelve también el motivo si no (plantilla y huecos)."""
+def puede_construir(mundo: Mundo, faccion: E.Faccion, asentamiento: E.Asentamiento, edificio: str, cantidad: int = 1,
+		_ctx: dict[str, Any] | None = None) -> tuple[bool, str, dict[str, Any]]:
+	"""¿Se puede encargar ese edificio aquí? Devuelve también el motivo si no (plantilla y huecos).
+
+	``_ctx`` es un diccionario de trabajo de quien pregunta por muchos edificios del mismo asentamiento seguidos
+	(la lista de edificios disponibles): guarda lo que no cambia de uno a otro. No altera el resultado.
+	"""
 	datos = mundo.contenido.de("edificios").get(edificio)
 	if datos is None:
 		return False, "No existe ningún edificio llamado {edificio}.", {"edificio": edificio}
 	nombre = datos.get("nombre", edificio)
-	if not mundo.era_alcanzada(faccion, datos.get("era_minima", "primitiva")):
-		era = mundo.contenido.de("eras").get(datos.get("era_minima", ""), {}).get("nombre", datos.get("era_minima", ""))
-		return False, "{edificio} pertenece a una era que aún no has alcanzado: {era}.", {"edificio": nombre, "era": era}
-	faltan = [t for t in datos.get("requiere_tec", []) if not mundo.tiene_tec(faccion, t)]
-	if faltan:
-		tecnologias = mundo.contenido.de("tecnologias")
-		lista = ", ".join(str(tecnologias.get(t, {}).get("nombre", t)) for t in faltan)
-		return False, "Para construir {edificio} hace falta llevar a producción industrial: {lista}.", {"edificio": nombre, "lista": lista}
+	# La era y las técnicas dependen solo de la facción: quien pregunta por muchos asentamientos de la misma
+	# (el gobernante automático) trae en ``_ctx["faccion"]`` lo ya resuelto para ella en esta pasada.
+	de_faccion = _ctx.get("faccion") if _ctx is not None else None
+	if de_faccion is not None and edificio in de_faccion:
+		rechazo = de_faccion[edificio]
+	else:
+		rechazo = None
+		if not mundo.era_alcanzada(faccion, datos.get("era_minima", "primitiva")):
+			era = mundo.contenido.de("eras").get(datos.get("era_minima", ""), {}).get("nombre", datos.get("era_minima", ""))
+			rechazo = (False, "{edificio} pertenece a una era que aún no has alcanzado: {era}.", {"edificio": nombre, "era": era})
+		else:
+			faltan = [t for t in datos.get("requiere_tec", []) if not mundo.tiene_tec(faccion, t)]
+			if faltan:
+				tecnologias = mundo.contenido.de("tecnologias")
+				lista = ", ".join(str(tecnologias.get(t, {}).get("nombre", t)) for t in faltan)
+				rechazo = (False, "Para construir {edificio} hace falta llevar a producción industrial: {lista}.", {"edificio": nombre, "lista": lista})
+		if de_faccion is not None:
+			de_faccion[edificio] = rechazo
+	if rechazo is not None:
+		return rechazo
 	if datos.get("unico"):
 		ya = asentamiento.edificios.get(edificio)
-		en_cola = any(o.edificio == edificio and not o.desmantelar for o in asentamiento.obras)
+		if _ctx is None:
+			en_cola = any(o.edificio == edificio and not o.desmantelar for o in asentamiento.obras)
+		else:
+			if "en_cola" not in _ctx:
+				_ctx["en_cola"] = {o.edificio for o in asentamiento.obras if not o.desmantelar}
+			en_cola = edificio in _ctx["en_cola"]
 		if (ya and ya.cantidad > 0) or en_cola or cantidad > 1:
 			return False, "Solo puede haber un {edificio} en cada asentamiento.", {"edificio": nombre}
-	habitat = POB.habitat_de(mundo, asentamiento)
+	if _ctx is None:
+		habitat = POB.habitat_de(mundo, asentamiento)
+	else:
+		if "habitat" not in _ctx:
+			_ctx["habitat"] = POB.habitat_de(mundo, asentamiento)
+		habitat = _ctx["habitat"]
 	yacimiento = datos.get("requiere_yacimiento")
 	if yacimiento:
-		habitat_mina, _factor = ECO.habitat_del_yacimiento(mundo, asentamiento, yacimiento)
+		if _ctx is None:
+			habitat_mina, _factor = ECO.habitat_del_yacimiento(mundo, asentamiento, yacimiento)
+		else:
+			clave_mina = ("mina", yacimiento)
+			if clave_mina not in _ctx:
+				_ctx[clave_mina] = ECO.habitat_del_yacimiento(mundo, asentamiento, yacimiento)
+			habitat_mina, _factor = _ctx[clave_mina]
 		if habitat is None or habitat_mina is None or habitat_mina.yacimientos.get(yacimiento, 0.0) <= 0.0:
 			return False, "En la región de {lugar} no hay yacimiento de {recurso}, ni en las regiones vecinas libres.", {"lugar": asentamiento.nombre, "recurso": ECO.nombre_recurso(mundo, yacimiento)}
 	medio = str(datos.get("medio", ""))
@@ -75,7 +108,13 @@ def puede_construir(mundo: Mundo, faccion: E.Faccion, asentamiento: E.Asentamien
 		return False, "{edificio} solo se puede montar en una estación o un hábitat en órbita.", {"edificio": nombre}
 	if medio == "superficie" and asentamiento.tipo in ("estacion", "habitat_orbital"):
 		return False, "{edificio} necesita suelo firme; no se puede montar en órbita.", {"edificio": nombre}
-	if len(asentamiento.obras) >= int(_aj(mundo, "obras_maximas", 8)):
+	if _ctx is None:
+		llena = len(asentamiento.obras) >= int(_aj(mundo, "obras_maximas", 8))
+	else:
+		if "cola_llena" not in _ctx:
+			_ctx["cola_llena"] = len(asentamiento.obras) >= int(_aj(mundo, "obras_maximas", 8))
+		llena = _ctx["cola_llena"]
+	if llena:
 		return False, "La cola de obras de {lugar} está llena.", {"lugar": asentamiento.nombre}
 	return True, "", {}
 
@@ -105,6 +144,8 @@ def _terminar(mundo: Mundo, asentamiento: E.Asentamiento, obra: E.Obra) -> None:
 		mundo.contar("obra", "En {lugar} se termina de desmantelar {edificio}.", asentamiento.faccion, asentamiento.id, E.NORMAL, "construccion",
 			"construccion_terminada", lugar=asentamiento.nombre, edificio=_nombre(mundo, obra.edificio))
 		return
+	if obra.sustituye:
+		_retirar_sustituidos(mundo, asentamiento, obra)
 	if edificado is None:
 		edificado = E.Edificado()
 		asentamiento.edificios[obra.edificio] = edificado
@@ -114,6 +155,39 @@ def _terminar(mundo: Mundo, asentamiento: E.Asentamiento, obra: E.Obra) -> None:
 	texto = "En {lugar} se termina {edificio}." if obra.cantidad == 1 else "En {lugar} se terminan {n} unidades de {edificio}."
 	mundo.contar("obra", texto, asentamiento.faccion, asentamiento.id, E.NORMAL, "construccion", "construccion_terminada",
 		lugar=asentamiento.nombre, edificio=_nombre(mundo, obra.edificio), n=obra.cantidad)
+
+
+def _retirar_sustituidos(mundo: Mundo, asentamiento: E.Asentamiento, obra: E.Obra) -> None:
+	"""Al acabar una modernización se retiran los edificios antiguos y vuelve al almacén parte de sus materiales."""
+	viejo = asentamiento.edificios.get(obra.sustituye)
+	if viejo is None or viejo.cantidad <= 0:
+		return
+	quitados = min(viejo.cantidad, obra.cantidad)
+	recuperable = float(_aj(mundo, "recuperacion_modernizar", 0.6)) * viejo.condicion
+	for recurso, cantidad in sorted(mundo.contenido.de("edificios").get(obra.sustituye, {}).get("coste", {}).items()):
+		devuelto = cantidad * quitados * recuperable
+		comun.meter(asentamiento.inventario, recurso, devuelto)
+		comun.apuntar_flujo(asentamiento, recurso, "producido", devuelto)
+	viejo.cantidad -= quitados
+	if viejo.cantidad <= 0:
+		del asentamiento.edificios[obra.sustituye]
+
+
+def sucesor_de(mundo: Mundo, faccion: E.Faccion, edificio: str) -> str:
+	"""Edificio más moderno que la facción ya puede levantar en lugar de este (vacío si no hay)."""
+	catalogo = mundo.contenido.de("edificios")
+	mejor = ""
+	actual = edificio
+	vistos = {edificio}
+	while True:
+		siguiente = str(catalogo.get(actual, {}).get("obsoleto_por", "") or "")
+		if not siguiente or siguiente in vistos or siguiente not in catalogo:
+			break
+		vistos.add(siguiente)
+		if ECO._puede_edificar(mundo, faccion, siguiente):
+			mejor = siguiente
+		actual = siguiente
+	return mejor
 
 
 def _avanzar_obras(mundo: Mundo, faccion: E.Faccion, asentamiento: E.Asentamiento) -> None:
@@ -137,6 +211,9 @@ def _avanzar_obras(mundo: Mundo, faccion: E.Faccion, asentamiento: E.Asentamient
 		turnos = max(1, int(datos.get("turnos", 1)))
 		if obra.desmantelar:
 			turnos = max(1, turnos // 2)
+		elif obra.sustituye:
+			# Se aprovecha el solar, los cimientos y las acometidas del edificio antiguo.
+			turnos = max(1, round(turnos * float(_aj(mundo, "tiempo_modernizar", 0.6))))
 		avance = min(1.0 - obra.progreso, velocidad * dotacion / turnos)
 		obra.parada_por = ""
 		if dotacion <= 0.01:
@@ -170,6 +247,11 @@ def _desgaste(mundo: Mundo, faccion: E.Faccion, asentamiento: E.Asentamiento) ->
 	catalogo = mundo.contenido.de("edificios")
 	cuidado = 1.0 - 0.3 * ECO.nivel_gasto(mundo, faccion, "infraestructura")
 	factor = mundo.factor(faccion, "mantenimiento")
+	recuperacion = float(_aj(mundo, "recuperacion_mantenido", 0.01))
+	sin_mantener = float(_aj(mundo, "desgaste_sin_mantener", 0.03))
+	conservacion_base = float(_aj(mundo, "conservacion", 0.002))
+	desgaste_base = float(_aj(mundo, "desgaste_base", 0.003))
+	ruina = float(_aj(mundo, "condicion_ruina", 0.12))
 	for identificador in sorted(asentamiento.edificios):
 		edificado = asentamiento.edificios[identificador]
 		datos = catalogo.get(identificador, {})
@@ -180,21 +262,21 @@ def _desgaste(mundo: Mundo, faccion: E.Faccion, asentamiento: E.Asentamiento) ->
 			for recurso, cantidad in sorted(pedido.items()):
 				usado = comun.sacar(asentamiento.inventario, recurso, cantidad * fraccion)
 				comun.apuntar_flujo(asentamiento, recurso, "consumido", usado)
-			cambio = float(_aj(mundo, "recuperacion_mantenido", 0.01)) * fraccion - float(_aj(mundo, "desgaste_sin_mantener", 0.03)) * (1.0 - fraccion)
+			cambio = recuperacion * fraccion - sin_mantener * (1.0 - fraccion)
 		else:
 			# Sin mantenimiento declarado, la conservación corriente gasta una pizca de los materiales de la obra.
-			conservacion = float(_aj(mundo, "conservacion", 0.002)) * factor
+			conservacion = conservacion_base * factor
 			pedido = {recurso: cantidad * edificado.cantidad * conservacion for recurso, cantidad in datos.get("coste", {}).items()}
 			fraccion = comun.fraccion_pagable(asentamiento.inventario, pedido) if pedido else 1.0
 			for recurso, cantidad in sorted(pedido.items()):
 				usado = comun.sacar(asentamiento.inventario, recurso, cantidad * fraccion)
 				comun.apuntar_flujo(asentamiento, recurso, "consumido", usado)
-			desgaste = float(_aj(mundo, "desgaste_base", 0.003)) * (0.5 if not edificado.activo else 1.0)
-			cambio = float(_aj(mundo, "recuperacion_mantenido", 0.01)) * 0.5 * fraccion - desgaste * (1.0 - fraccion)
+			desgaste = desgaste_base * (0.5 if not edificado.activo else 1.0)
+			cambio = recuperacion * 0.5 * fraccion - desgaste * (1.0 - fraccion)
 		if cambio < 0.0:
 			cambio *= cuidado
 		edificado.condicion = comun.limitar(edificado.condicion + cambio)
-		if edificado.condicion < float(_aj(mundo, "condicion_ruina", 0.12)) and edificado.cantidad > 0:
+		if edificado.condicion < ruina and edificado.cantidad > 0:
 			# Una unidad se viene abajo; las demás quedan algo mejor porque se aprovechan sus restos.
 			edificado.cantidad -= 1
 			edificado.condicion = 0.4
@@ -204,12 +286,21 @@ def _desgaste(mundo: Mundo, faccion: E.Faccion, asentamiento: E.Asentamiento) ->
 				del asentamiento.edificios[identificador]
 
 
+def _resiliencia_electrica(mundo: Mundo, asentamiento: E.Asentamiento) -> float:
+	"""Margen y redundancia de la red eléctrica, de 0 a 1 (lo mismo que da ``estado_redes``, sin calcular lo demás)."""
+	catalogo = mundo.contenido.de("edificios")
+	generadores = [i for i in sorted(asentamiento.edificios) if "energia" in catalogo.get(i, {}).get("salidas", {}) and asentamiento.edificios[i].activo]
+	generada = asentamiento.energia_generada
+	pedida = asentamiento.energia_pedida
+	margen = comun.limitar((generada - pedida) / pedida) if pedida > 0.0 else 1.0
+	return comun.limitar(margen * 2.0 + 0.25 * max(0, len(generadores) - 1))
+
+
 def _averias(mundo: Mundo, faccion: E.Faccion, asentamiento: E.Asentamiento) -> None:
 	"""Una red eléctrica sin margen ni redundancia sufre averías de vez en cuando."""
 	if not mundo.era_alcanzada(faccion, "industrial") or asentamiento.energia_pedida <= 0.0:
 		return
-	redes = estado_redes(mundo, asentamiento.id)
-	riesgo = float(_aj(mundo, "riesgo_averia", 0.03)) * (1.0 - redes["energia"]["resiliencia"])
+	riesgo = float(_aj(mundo, "riesgo_averia", 0.03)) * (1.0 - _resiliencia_electrica(mundo, asentamiento))
 	if riesgo <= 0.0 or not mundo.azar.probabilidad(riesgo):
 		return
 	catalogo = mundo.contenido.de("edificios")
@@ -335,6 +426,74 @@ def _desmantelar(mundo: Mundo, orden: dict[str, Any]) -> Resultado:
 	return resultado
 
 
+def _modernizar(mundo: Mundo, orden: dict[str, Any]) -> Resultado:
+	"""Sustituye edificios obsoletos por su sucesor: los antiguos siguen trabajando hasta que el nuevo está listo."""
+	faccion, asentamiento, rechazo = _lugar(mundo, orden)
+	if rechazo or faccion is None or asentamiento is None:
+		return rechazo or mal("Orden incompleta.")
+	edificio = str(orden.get("edificio", ""))
+	edificado = asentamiento.edificios.get(edificio)
+	if edificado is None or edificado.cantidad <= 0:
+		return mal("En {lugar} no hay ningún edificio de ese tipo que modernizar.", lugar=asentamiento.nombre)
+	sucesor = sucesor_de(mundo, faccion, edificio)
+	if not sucesor:
+		return mal("{edificio} no tiene todavía un sucesor que sepas construir.", edificio=_nombre(mundo, edificio))
+	en_marcha = sum(o.cantidad for o in asentamiento.obras if o.sustituye == edificio) + sum(o.cantidad for o in asentamiento.obras if o.desmantelar and o.edificio == edificio)
+	libres = edificado.cantidad - en_marcha
+	pedida = orden.get("cantidad", 1)
+	try:
+		cantidad = libres if pedida in (0, "0", "todos", "") else int(pedida)
+	except (TypeError, ValueError):
+		return mal("La cantidad debe ser un número entero.")
+	if libres <= 0:
+		return mal("Todos los edificios de ese tipo en {lugar} están ya en obras.", lugar=asentamiento.nombre)
+	if cantidad < 1 or cantidad > libres:
+		return mal("En {lugar} solo quedan {n} edificios de ese tipo sin modernizar.", lugar=asentamiento.nombre, n=libres)
+	datos = mundo.contenido.de("edificios")[sucesor]
+	if datos.get("unico"):
+		cantidad = 1
+	puede, motivo, huecos = puede_construir(mundo, faccion, asentamiento, sucesor, cantidad)
+	if not puede:
+		return mal(motivo, **huecos)
+	obra = encolar(mundo, asentamiento, sucesor, cantidad, str(orden.get("ordenada_por", "jugador")))
+	obra.sustituye = edificio
+	faltas = comun.falta_para(asentamiento.inventario, datos.get("coste", {}), cantidad)
+	porcentaje = int(float(_aj(mundo, "recuperacion_modernizar", 0.6)) * 100)
+	if faltas:
+		lista = ", ".join(f"{ECO.nombre_recurso(mundo, r)} ({round(c, 1)})" for r, c in sorted(faltas.items()))
+		resultado = bien("Modernización encargada en {lugar}: {n} de {viejo} pasarán a ser {nuevo}. Los antiguos siguen trabajando hasta entonces. Aviso: ahora mismo faltan materiales: {lista}.",
+			lugar=asentamiento.nombre, n=cantidad, viejo=_nombre(mundo, edificio), nuevo=_nombre(mundo, sucesor), lista=lista)
+	else:
+		resultado = bien("Modernización encargada en {lugar}: {n} de {viejo} pasarán a ser {nuevo}. Los antiguos siguen trabajando hasta entonces y al acabar recuperas el {p} por ciento de sus materiales.",
+			lugar=asentamiento.nombre, n=cantidad, viejo=_nombre(mundo, edificio), nuevo=_nombre(mundo, sucesor), p=porcentaje)
+	resultado.datos["obra"] = obra.id
+	resultado.datos["sucesor"] = sucesor
+	return resultado
+
+
+def modernizables(mundo: Mundo, id_asentamiento: str) -> list[dict[str, Any]]:
+	"""Edificios del asentamiento que ya tienen un sucesor construible, con lo que cuesta y lo que se recupera."""
+	asentamiento = mundo.partida.asentamientos.get(id_asentamiento)
+	faccion = POB.faccion_de(mundo, asentamiento) if asentamiento else None
+	if asentamiento is None or faccion is None:
+		return []
+	catalogo = mundo.contenido.de("edificios")
+	recuperable = float(_aj(mundo, "recuperacion_modernizar", 0.6))
+	filas: list[dict[str, Any]] = []
+	for identificador in sorted(asentamiento.edificios):
+		edificado = asentamiento.edificios[identificador]
+		sucesor = sucesor_de(mundo, faccion, identificador) if edificado.cantidad > 0 else ""
+		if not sucesor:
+			continue
+		en_marcha = sum(o.cantidad for o in asentamiento.obras if o.sustituye == identificador or (o.desmantelar and o.edificio == identificador))
+		puede, motivo, huecos = puede_construir(mundo, faccion, asentamiento, sucesor)
+		filas.append({"id": identificador, "nombre": _nombre(mundo, identificador), "tiene": edificado.cantidad, "libres": max(0, edificado.cantidad - en_marcha),
+			"sucesor": sucesor, "nombre_sucesor": _nombre(mundo, sucesor), "coste": dict(catalogo[sucesor].get("coste", {})),
+			"recupera": {r: c * recuperable * edificado.condicion for r, c in catalogo.get(identificador, {}).get("coste", {}).items()},
+			"faltan_materiales": comun.falta_para(asentamiento.inventario, catalogo[sucesor].get("coste", {})), "puede": puede, "motivo": motivo, "huecos": huecos})
+	return filas
+
+
 def coste_reparacion(mundo: Mundo, asentamiento: E.Asentamiento, edificio: str) -> dict[str, float]:
 	"""Materiales que cuesta dejar como nuevos los edificios de un tipo."""
 	edificado = asentamiento.edificios.get(edificio)
@@ -386,6 +545,7 @@ ORDENES = {
 	"cancelar_obra": _cancelar,
 	"priorizar_obra": _priorizar,
 	"desmantelar": _desmantelar,
+	"modernizar_edificio": _modernizar,
 	"reparar": _reparar,
 	"activar_edificio": _activar,
 }
@@ -393,32 +553,74 @@ ORDENES = {
 
 # --- Consultas ------------------------------------------------------------------------
 
-def edificios_disponibles(mundo: Mundo, id_asentamiento: str, todos: bool = False) -> list[dict[str, Any]]:
-	"""Edificios de la era de la facción (o todos), con si se pueden encargar y qué falta."""
+def edificios_disponibles(mundo: Mundo, id_asentamiento: str, todos: bool = False, _memo: dict[str, Any] | None = None) -> list[dict[str, Any]]:
+	"""Edificios de la era de la facción (o todos), con si se pueden encargar y qué falta.
+
+	``_memo`` es un diccionario que quien llama conserva mientras la era y las técnicas de la facción no pueden
+	cambiar (una pasada del gobernante automático) y comparte entre los asentamientos de esa facción: ahí queda lo
+	que es igual para todos. No cambia lo que se devuelve; las fichas hechas así comparten los mapas de coste,
+	entradas y salidas, que nadie debe modificar.
+	"""
 	asentamiento = mundo.partida.asentamientos.get(id_asentamiento)
 	faccion = POB.faccion_de(mundo, asentamiento) if asentamiento else None
 	if asentamiento is None or faccion is None:
 		return []
 	catalogo = mundo.contenido.de("edificios")
 	filas: list[dict[str, Any]] = []
-	for identificador in sorted(catalogo, key=lambda i: (catalogo[i].get("categoria", ""), i)):
+	# El orden del catálogo y la era de cada edificio no cambian durante la partida: se calculan una vez.
+	ordenados = getattr(mundo, "_orden_edificios", None)
+	if ordenados is None or ordenados[0] != len(catalogo) or ordenados[2] is not catalogo:
+		ordenados = (len(catalogo), [(i, mundo.orden_era(catalogo[i].get("era_minima", "primitiva"))) for i in sorted(catalogo, key=lambda i: (catalogo[i].get("categoria", ""), i))], catalogo)
+		mundo._orden_edificios = ordenados  # type: ignore[attr-defined]
+	era_faccion = mundo.orden_era(faccion.era)
+	ctx: dict[str, Any] = {}
+	sucesor_listo: dict[str, bool] = {}
+	plantillas: dict[str, dict[str, Any]] | None = None
+	if _memo is not None:
+		ctx["faccion"] = _memo.setdefault("veredictos", {})
+		sucesor_listo = _memo.setdefault("sucesores", {})
+		plantillas = _memo.setdefault("plantillas", {})
+	edificados = asentamiento.edificios
+	inventario = asentamiento.inventario
+	for identificador, era_edificio in ordenados[1]:
 		datos = catalogo[identificador]
-		en_era = mundo.era_alcanzada(faccion, datos.get("era_minima", "primitiva"))
+		en_era = era_faccion >= era_edificio
 		if not en_era and not todos:
 			continue
-		puede, motivo, huecos = puede_construir(mundo, faccion, asentamiento, identificador)
-		faltas = comun.falta_para(asentamiento.inventario, datos.get("coste", {}))
-		obsoleto = bool(datos.get("obsoleto_por")) and ECO._puede_edificar(mundo, faccion, datos["obsoleto_por"])
-		filas.append({"id": identificador, "nombre": datos.get("nombre", identificador), "descripcion": datos.get("descripcion", ""),
-			"categoria": datos.get("categoria", ""), "puede": puede, "motivo": motivo, "huecos": huecos, "coste": dict(datos.get("coste", {})),
-			"faltan_materiales": faltas, "turnos": int(datos.get("turnos", 1)), "trabajadores": float(datos.get("trabajadores", 0.0)),
-			"entradas": dict(datos.get("entradas", {})), "salidas": dict(datos.get("salidas", {})), "energia": float(datos.get("energia", 0.0)),
-			"tiene": asentamiento.edificios[identificador].cantidad if identificador in asentamiento.edificios else 0, "obsoleto": obsoleto})
+		puede, motivo, huecos = puede_construir(mundo, faccion, asentamiento, identificador, 1, ctx)
+		faltas = comun.falta_para(inventario, datos.get("coste", {}))
+		sucesor = datos.get("obsoleto_por")
+		if sucesor and sucesor not in sucesor_listo:
+			sucesor_listo[sucesor] = ECO._puede_edificar(mundo, faccion, sucesor)
+		obsoleto = bool(sucesor) and sucesor_listo[sucesor]
+		if plantillas is None:
+			fila = {"id": identificador, "nombre": datos.get("nombre", identificador), "descripcion": datos.get("descripcion", ""),
+				"categoria": datos.get("categoria", ""), "coste": dict(datos.get("coste", {})), "turnos": int(datos.get("turnos", 1)), "trabajadores": float(datos.get("trabajadores", 0.0)),
+				"entradas": dict(datos.get("entradas", {})), "salidas": dict(datos.get("salidas", {})), "energia": float(datos.get("energia", 0.0))}
+		else:
+			plantilla = plantillas.get(identificador)
+			if plantilla is None:
+				plantilla = plantillas[identificador] = {"id": identificador, "nombre": datos.get("nombre", identificador), "descripcion": datos.get("descripcion", ""),
+					"categoria": datos.get("categoria", ""), "coste": dict(datos.get("coste", {})), "turnos": int(datos.get("turnos", 1)), "trabajadores": float(datos.get("trabajadores", 0.0)),
+					"entradas": dict(datos.get("entradas", {})), "salidas": dict(datos.get("salidas", {})), "energia": float(datos.get("energia", 0.0))}
+			fila = dict(plantilla)
+		fila["puede"] = puede
+		fila["motivo"] = motivo
+		fila["huecos"] = huecos
+		fila["faltan_materiales"] = faltas
+		fila["tiene"] = edificados[identificador].cantidad if identificador in edificados else 0
+		fila["obsoleto"] = obsoleto
+		filas.append(fila)
 		recurso_mina = datos.get("requiere_yacimiento")
 		if recurso_mina:
 			# De qué región saldría lo extraído: la propia o, con peor rendimiento, una vecina sin dueño ajeno.
-			habitat_mina, rinde = ECO.habitat_del_yacimiento(mundo, asentamiento, recurso_mina)
-			propia = POB.habitat_de(mundo, asentamiento)
+			clave_mina = ("mina", recurso_mina)
+			if clave_mina not in ctx:
+				ctx[clave_mina] = ECO.habitat_del_yacimiento(mundo, asentamiento, recurso_mina)
+			habitat_mina, rinde = ctx[clave_mina]
+			if "habitat" not in ctx:
+				ctx["habitat"] = POB.habitat_de(mundo, asentamiento)
+			propia = ctx["habitat"]
 			filas[-1]["yacimiento"] = {"recurso": recurso_mina, "region": habitat_mina.id if habitat_mina else "", "nombre_region": habitat_mina.nombre if habitat_mina else "",
 				"vecina": habitat_mina is not None and habitat_mina is not propia, "rendimiento": rinde,
 				"queda": ECO.disponible_en_yacimiento(mundo, habitat_mina, recurso_mina) * ECO.profundidad_minera(mundo, faccion, recurso_mina) if habitat_mina else 0.0}
@@ -441,7 +643,7 @@ def cola_de_obras(mundo: Mundo, id_asentamiento: str) -> list[dict[str, Any]]:
 			motivo = ("", {})
 		filas.append({"id": obra.id, "posicion": posicion, "edificio": obra.edificio, "nombre": _nombre(mundo, obra.edificio), "cantidad": obra.cantidad,
 			"progreso": obra.progreso, "desmantelar": obra.desmantelar, "parada_por": obra.parada_por, "motivo": motivo[0], "huecos": motivo[1],
-			"ordenada_por": obra.ordenada_por, "pagado": dict(obra.pagado)})
+			"ordenada_por": obra.ordenada_por, "pagado": dict(obra.pagado), "sustituye": obra.sustituye, "nombre_sustituido": _nombre(mundo, obra.sustituye) if obra.sustituye else ""})
 	return filas
 
 

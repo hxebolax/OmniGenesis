@@ -254,6 +254,28 @@ def disponible(idioma: str = "es", ejecutar: Callable[[list[str]], int] | None =
 	return codigo == 0
 
 
+def situacion(idioma: str = "es", activada: bool = True) -> str:
+	"""Estado del narrador neuronal sin lanzar ninguna prueba: barato y cierto.
+
+	Devuelve ``apagado`` (opción desactivada), ``sin_modelo`` (falta el modelo, que se instala
+	como componente), ``sin_voces`` (no hay voces de ese idioma), ``sin_procesador`` (faltan
+	instrucciones del procesador), ``fallo`` (se probó y no funciona) o ``activo``.
+	"""
+	if not activada:
+		return "apagado"
+	base = carpeta_motor()
+	if any(not (base / n).is_file() for n in ("config.json", "tokenizer.json", "model.q8.gguf")):
+		return "sin_modelo"
+	if not reparto(idioma) or not any(carpeta_voces_motor(idioma).glob("*.safetensors")):
+		return "sin_voces"
+	if any(tiene is False for tiene in capacidades().values()):
+		return "sin_procesador"
+	recuerdo = _leer_recuerdo()
+	if recuerdo is not None and not recuerdo.get("ok"):
+		return "fallo"
+	return "activo"
+
+
 def motivo() -> str:
 	"""Por qué no está disponible el motor (vacío si lo está o aún no se ha mirado)."""
 	return str(_estado["motivo"])

@@ -21,7 +21,7 @@ from .sesion import Sesion
 
 # Órdenes del núcleo que estas pantallas permiten dar (lo comprueban las pruebas).
 ORDENES_CUBIERTAS = ("fundar_asentamiento", "trasladar_poblacion", "renombrar_asentamiento", "abandonar_asentamiento", "construir", "cancelar_obra",
-	"priorizar_obra", "desmantelar", "reparar", "activar_edificio", "fijar_prioridad", "comerciar_interno")
+	"priorizar_obra", "desmantelar", "modernizar_edificio", "reparar", "activar_edificio", "fijar_prioridad", "comerciar_interno")
 
 TIPOS = {"campamento": "campamento", "aldea": "aldea", "pueblo": "pueblo", "ciudad": "ciudad", "metropolis": "metrópolis", "colonia": "colonia",
 	"estacion": "estación", "habitat_orbital": "hábitat orbital", "habitat_asteroide": "hábitat en un asteroide", "ciudad_submarina": "ciudad submarina",
@@ -199,7 +199,12 @@ def _sugerencias(s: Sesion, identificador: str | None) -> list[dict[str, Any]]:
 	asentamiento = _asentamiento(s, identificador)
 	if asentamiento is None or s.jugador is None:
 		return []
-	return planificacion.obras_para_necesidades(s.mundo, s.jugador, asentamiento, 12)
+	propuestas = list(planificacion.obras_para_necesidades(s.mundo, s.jugador, asentamiento, 12))
+	for fila in infraestructura.modernizables(s.mundo, identificador or ""):
+		if fila["libres"] > 0 and fila["puede"]:
+			propuestas.append({"edificio": fila["sucesor"], "cantidad": fila["libres"], "moderniza": fila["id"],
+				"motivo": "Modernizar los edificios antiguos de la misma función: rinden menos desde que sabes construir este, y al sustituirlos recuperas parte de sus materiales."})
+	return propuestas
 
 
 def vista_sugerencias(s: Sesion, id_asentamiento: str) -> Vista:
@@ -215,6 +220,9 @@ def vista_sugerencias(s: Sesion, id_asentamiento: str) -> Vista:
 		sugerencia = una(fila)
 		if sugerencia is None:
 			return tr("Esa propuesta ya no hace falta.")
+		if sugerencia.get("moderniza"):
+			return tr("Se propone sustituir {n} de {viejo} por {edificio}. Motivo: {motivo}", n=numero(int(sugerencia.get("cantidad", 1))), viejo=textos.nombre(s.contenido, "edificios", sugerencia["moderniza"]),
+				edificio=textos.nombre(s.contenido, "edificios", sugerencia["edificio"]), motivo=tr(sugerencia.get("motivo", ""))) + "\n" + _detalle_edificio_catalogo(s, id_asentamiento, sugerencia["edificio"])
 		return tr("Se propone construir {n} de {edificio}. Motivo: {motivo}", n=numero(int(sugerencia.get("cantidad", 1))), edificio=textos.nombre(s.contenido, "edificios", sugerencia["edificio"]),
 			motivo=tr(sugerencia.get("motivo", ""))) + "\n" + _detalle_edificio_catalogo(s, id_asentamiento, sugerencia["edificio"])
 
@@ -222,7 +230,9 @@ def vista_sugerencias(s: Sesion, id_asentamiento: str) -> Vista:
 	return Vista("sugerencias", tr("Qué conviene construir en {lugar}", lugar=asentamiento.nombre if asentamiento else ""), [tr("Edificio"), tr("Cuántos"), tr("Motivo")], filas, detalle, [
 		Accion("encargar", tr("Encargar esta obra"), tr("Encarga la obra propuesta. La lista se recalcula después: lo ya encargado deja de proponerse."),
 			disponible=lambda fila: "" if una(fila) else tr("Esa propuesta ya no hace falta."),
-			orden=lambda fila, v: {"tipo": "construir", "asentamiento": id_asentamiento, "edificio": (una(fila) or {}).get("edificio", ""), "cantidad": int((una(fila) or {}).get("cantidad", 1))}),
+			orden=lambda fila, v: ({"tipo": "modernizar_edificio", "asentamiento": id_asentamiento, "edificio": (una(fila) or {}).get("moderniza", ""), "cantidad": int((una(fila) or {}).get("cantidad", 1))}
+				if (una(fila) or {}).get("moderniza") else
+				{"tipo": "construir", "asentamiento": id_asentamiento, "edificio": (una(fila) or {}).get("edificio", ""), "cantidad": int((una(fila) or {}).get("cantidad", 1))})),
 	], ayuda=tr("Propuestas de un consejero: obras que cubrirían lo que le falta a este asentamiento (energía, lo que su gente necesita, vivienda). Son consejos, no órdenes: decide tú."),
 		vacia=tr("Ahora mismo no hay ninguna obra urgente que proponer aquí: las necesidades están cubiertas o ya hay obras encargadas para ellas."))
 
@@ -303,6 +313,33 @@ def _campo_prioridad() -> Campo:
 		ayuda=tr("De 0 a 10. Lo que tiene más prioridad recibe trabajadores antes. Con 0 no se le asigna nadie."))
 
 
+def _modernizable(s: Sesion, id_asentamiento: str, edificio: str | None) -> dict[str, Any] | None:
+	"""Ficha de modernización de un edificio del asentamiento, o nada si no tiene sucesor construible."""
+	return next((f for f in infraestructura.modernizables(s.mundo, id_asentamiento) if f["id"] == edificio), None)
+
+
+def _no_modernizable(s: Sesion, id_asentamiento: str, edificio: str | None) -> str:
+	"""Por qué no se puede modernizar (vacío si se puede)."""
+	ficha = _modernizable(s, id_asentamiento, edificio)
+	if ficha is None:
+		return tr("Este edificio no tiene todavía un sucesor que sepas construir.")
+	if ficha["libres"] <= 0:
+		return tr("Todos los de este tipo están ya en obras.")
+	if not ficha["puede"]:
+		return textos.rellenar(ficha["motivo"], ficha["huecos"])
+	return ""
+
+
+def _confirmar_modernizar(s: Sesion, id_asentamiento: str, edificio: str | None, cantidad: int) -> str:
+	ficha = _modernizable(s, id_asentamiento, edificio) or {}
+	partes = [tr("¿Sustituir {n} de {viejo} por {nuevo}?", n=cantidad, viejo=tr(ficha.get("nombre", "")), nuevo=tr(ficha.get("nombre_sucesor", "")))]
+	if ficha.get("coste"):
+		partes.append(tr("Coste de cada uno: {lista}.", lista=textos.lista_recursos(ficha["coste"], s.contenido)))
+	if ficha.get("recupera"):
+		partes.append(tr("Al terminar recuperas de cada antiguo: {lista}.", lista=textos.lista_recursos(ficha["recupera"], s.contenido)))
+	return " ".join(partes)
+
+
 def vista_edificios(s: Sesion, id_asentamiento: str) -> Vista:
 	"""Edificios de un asentamiento con su rendimiento y la causa de cada cuello de botella."""
 	def filas() -> list[tuple[str, list[str]]]:
@@ -332,6 +369,12 @@ def vista_edificios(s: Sesion, id_asentamiento: str) -> Vista:
 		Accion("reparar", tr("Reparar"), tr("Paga materiales para devolver el edificio a buen estado."),
 			disponible=lambda i: tr("Está en buen estado; no necesita reparación.") if _asentamiento(s, id_asentamiento).edificios[i].condicion >= 0.99 else "",
 			orden=lambda i, _v: {"tipo": "reparar", "asentamiento": id_asentamiento, "edificio": i}),
+		Accion("modernizar", tr("Modernizar"), tr("Sustituye edificios de este tipo por su sucesor más moderno. Los antiguos siguen trabajando hasta que el nuevo está listo, la obra tarda menos que una nueva y recuperas parte de los materiales."),
+			disponible=lambda i: _no_modernizable(s, id_asentamiento, i),
+			campos=lambda i: [Campo("cantidad", tr("Cuántos modernizar"), "entero", defecto=max(1, (_modernizable(s, id_asentamiento, i) or {}).get("libres", 1)), minimo=1,
+				maximo=max(1, (_modernizable(s, id_asentamiento, i) or {}).get("libres", 1)), ayuda=tr("De serie, todos los de este tipo que no estén ya en obras."))],
+			orden=lambda i, v: {"tipo": "modernizar_edificio", "asentamiento": id_asentamiento, "edificio": i, "cantidad": int(v.get("cantidad") or 1)},
+			confirmar=lambda i, v: _confirmar_modernizar(s, id_asentamiento, i, int(v.get("cantidad") or 1))),
 		Accion("desmantelar", tr("Desmantelar"), tr("Derriba edificios de este tipo y recupera parte de sus materiales. Es una obra más de la cola."),
 			campos=lambda i: [Campo("cantidad", tr("Cuántos"), "entero", defecto=1, minimo=1, maximo=max(1, _asentamiento(s, id_asentamiento).edificios[i].cantidad),
 				ayuda=tr("No puedes derribar más de los que hay."))],
@@ -359,13 +402,15 @@ def _detalle_obra(s: Sesion, id_asentamiento: str, id_obra: str) -> str:
 	fila = _obra(s, id_asentamiento, id_obra)
 	if fila is None:
 		return tr("Esa obra ya ha terminado o se ha cancelado.")
-	accion = tr("Desmantelar") if fila["desmantelar"] else tr("Construir")
+	accion = tr("Desmantelar") if fila["desmantelar"] else (tr("Modernizar") if fila.get("sustituye") else tr("Construir"))
 	partes = [tr("{accion} {n} de {edificio}. Es la obra número {posicion} de la cola. Avance: {avance}.", accion=accion, n=fila["cantidad"], edificio=tr(fila["nombre"]),
 		posicion=fila["posicion"] + 1, avance=_pct(min(1.0, fila["progreso"])))]
 	if fila["motivo"]:
 		partes.append(textos.rellenar(fila["motivo"], fila["huecos"]))
 	else:
 		partes.append(tr("Avanza con normalidad."))
+	if fila.get("sustituye"):
+		partes.append(tr("Sustituye a {viejo}, que sigue trabajando hasta que esta obra termine.", viejo=tr(fila["nombre_sustituido"])))
 	if fila["pagado"]:
 		partes.append(tr("Materiales ya pagados: {lista}.", lista=textos.lista_recursos(fila["pagado"], s.contenido)))
 	coste = s.contenido.de("edificios").get(fila["edificio"], {}).get("coste", {})
@@ -380,7 +425,7 @@ def vista_obras(s: Sesion, id_asentamiento: str) -> Vista:
 	def filas() -> list[tuple[str, list[str]]]:
 		resultado = []
 		for fila in infraestructura.cola_de_obras(s.mundo, id_asentamiento):
-			tipo = tr("desmantelar") if fila["desmantelar"] else tr("construir")
+			tipo = tr("desmantelar") if fila["desmantelar"] else (tr("modernizar") if fila.get("sustituye") else tr("construir"))
 			estado = textos.rellenar(fila["motivo"], fila["huecos"]) if fila["motivo"] else tr("en marcha")
 			resultado.append((fila["id"], [tr("{edificio} ({tipo})", edificio=tr(fila["nombre"]), tipo=tipo), numero(fila["cantidad"]), _pct(min(1.0, fila["progreso"])), estado, numero(fila["posicion"] + 1)]))
 		return resultado

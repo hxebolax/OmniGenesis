@@ -10,7 +10,7 @@ que el jugador no tenga (todo sale de las consultas públicas de población e in
 from __future__ import annotations
 
 import math
-from typing import Any
+from typing import Any, Callable
 
 from . import estado as E
 from .simulacion import Mundo
@@ -61,7 +61,8 @@ def _mejor_edificio(asentamiento: E.Asentamiento, fichas: list[dict[str, Any]], 
 	return None
 
 
-def obras_para_necesidades(mundo: Mundo, faccion: E.Faccion, asentamiento: E.Asentamiento, tope: int = 12, fichas: list[dict[str, Any]] | None = None) -> list[dict[str, Any]]:
+def obras_para_necesidades(mundo: Mundo, faccion: E.Faccion, asentamiento: E.Asentamiento, tope: int = 12,
+		fichas: list[dict[str, Any]] | Callable[[], list[dict[str, Any]]] | None = None) -> list[dict[str, Any]]:
 	"""Órdenes ``construir`` (con su cantidad y un campo ``motivo``) que cubrirían las carencias del asentamiento.
 
 	No encarga nada de un recurso que ya tiene una obra en la cola, para no duplicar pedidos, y
@@ -80,8 +81,21 @@ def obras_para_necesidades(mundo: Mundo, faccion: E.Faccion, asentamiento: E.Ase
 			en_cola["vivienda"] = 1.0
 	habitantes = asentamiento.cohortes.total()
 	libres = asentamiento.cohortes.adultos * max(0.0, asentamiento.desempleo)
-	if fichas is None:
-		fichas = infraestructura.edificios_disponibles(mundo, asentamiento.id)
+	# La lista de edificios es lo más caro de calcular: se pide solo cuando de verdad falta algo. Quien llama
+	# puede dar la lista hecha o una función que la dé.
+	origen_fichas = fichas
+	lista_fichas: list[list[dict[str, Any]]] = []
+
+	def las_fichas() -> list[dict[str, Any]]:
+		if not lista_fichas:
+			if origen_fichas is None:
+				lista_fichas.append(infraestructura.edificios_disponibles(mundo, asentamiento.id))
+			elif callable(origen_fichas):
+				lista_fichas.append(origen_fichas())
+			else:
+				lista_fichas.append(origen_fichas)
+		return lista_fichas[0]
+
 	ordenes: list[dict[str, Any]] = []
 
 	def encargar(ficha: dict[str, Any], cantidad: int, motivo: str) -> None:
@@ -93,7 +107,7 @@ def obras_para_necesidades(mundo: Mundo, faccion: E.Faccion, asentamiento: E.Ase
 
 	# Energía: sin ella nada de lo demás funciona.
 	if asentamiento.energia_pedida > (asentamiento.energia_generada + en_cola.get("energia", 0.0)) * 0.95:
-		ficha = _mejor_edificio(asentamiento, fichas, "energia")
+		ficha = _mejor_edificio(asentamiento, las_fichas(), "energia")
 		if ficha is not None:
 			falta = asentamiento.energia_pedida * 1.15 - asentamiento.energia_generada - en_cola.get("energia", 0.0)
 			encargar(ficha, math.ceil(falta / max(1.0, float(ficha["salidas"].get("energia", 0.0)))) if ficha["salidas"].get("energia") else 2, "Falta energía.")
@@ -108,7 +122,7 @@ def obras_para_necesidades(mundo: Mundo, faccion: E.Faccion, asentamiento: E.Ase
 		# Con almacén para muchos turnos no corre prisa; sin él, cualquier déficit es urgente.
 		if falta <= pedido * 0.05 or (reserva > pedido * 30 and recurso not in asentamiento.carencias):
 			continue
-		ficha = _mejor_edificio(asentamiento, fichas, recurso)
+		ficha = _mejor_edificio(asentamiento, las_fichas(), recurso)
 		if ficha is None:
 			continue
 		# Si lo elegido es un paso previo de la cadena (la materia prima que falta), se empieza con unos pocos.
@@ -116,7 +130,7 @@ def obras_para_necesidades(mundo: Mundo, faccion: E.Faccion, asentamiento: E.Ase
 		encargar(ficha, cuantos, "La gente necesita más de lo que llega.")
 	# Vivienda: el hacinamiento frena el crecimiento y dispara la mortalidad.
 	if "vivienda" not in en_cola and habitantes > poblacion.capacidad_vivienda(mundo, asentamiento) * 0.95:
-		casas = [(float(definiciones.get(f["id"], {}).get("efectos", {}).get("vivienda", 0.0)), f["id"], f) for f in fichas if f.get("puede") and not f.get("obsoleto")]
+		casas = [(float(definiciones.get(f["id"], {}).get("efectos", {}).get("vivienda", 0.0)), f["id"], f) for f in las_fichas() if f.get("puede") and not f.get("obsoleto")]
 		casas = [c for c in casas if c[0] > 0]
 		if casas:
 			falta = habitantes * 1.15 - poblacion.capacidad_vivienda(mundo, asentamiento)

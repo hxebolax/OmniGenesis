@@ -47,15 +47,45 @@ def _extremos(mundo: Mundo, ruta: E.Ruta) -> tuple[E.Asentamiento | None, E.Asen
 	return mundo.partida.asentamientos.get(ruta.origen), mundo.partida.asentamientos.get(ruta.destino)
 
 
+def _rutas_de(mundo: Mundo) -> dict[str, list[E.Ruta]]:
+	"""Rutas que tocan cada asentamiento, en el orden de la partida (caché de un turno).
+
+	Con cientos de rutas, recorrerlas todas para cada ruta era lo más caro de la logística. El índice solo
+	dice qué rutas mirar: lo que se lee de cada una (si está activa, lo que lleva en camino) se lee en el
+	momento, así que el resultado es el mismo que recorriéndolas todas.
+	"""
+	rutas = mundo.partida.rutas
+	guardado = mundo.cache.get("logistica_rutas_de")
+	if guardado is not None and guardado[0] == len(rutas):
+		return guardado[1]
+	indice: dict[str, list[E.Ruta]] = {}
+	for r in rutas.values():
+		indice.setdefault(r.origen, []).append(r)
+		if r.destino != r.origen:
+			indice.setdefault(r.destino, []).append(r)
+	mundo.cache["logistica_rutas_de"] = (len(rutas), indice)
+	return indice
+
+
 def capacidad_ruta(mundo: Mundo, ruta: E.Ruta) -> float:
 	"""Carga por turno y sentido: la del extremo más débil, repartida entre sus rutas del mismo tipo."""
 	origen, destino = _extremos(mundo, ruta)
 	if origen is None or destino is None:
 		return 0.0
 	capacidad = math.inf
+	rutas_de = _rutas_de(mundo)
 	for extremo in (origen, destino):
-		iguales = sum(1 for r in mundo.partida.rutas.values() if r.activa and r.tipo == ruta.tipo and extremo.id in (r.origen, r.destino))
-		capacidad = min(capacidad, INF.capacidad_transporte(mundo, extremo, ruta.tipo) / max(1, iguales))
+		iguales = sum(1 for r in rutas_de.get(extremo.id, ()) if r.activa and r.tipo == ruta.tipo)
+		recordado = mundo.cache.get("logistica_transporte")
+		if recordado is None:
+			transporte = INF.capacidad_transporte(mundo, extremo, ruta.tipo)
+		else:
+			# Mientras se despachan las rutas del turno no cambian ni los edificios ni la gente del asentamiento.
+			clave = (extremo.id, ruta.tipo)
+			if clave not in recordado:
+				recordado[clave] = INF.capacidad_transporte(mundo, extremo, ruta.tipo)
+			transporte = recordado[clave]
+		capacidad = min(capacidad, transporte / max(1, iguales))
 	return max(0.0, capacidad)
 
 
@@ -182,6 +212,17 @@ def _gasto(mundo: Mundo, asentamiento: E.Asentamiento, recurso: str) -> float:
 
 def _pendiente_obras(mundo: Mundo, asentamiento: E.Asentamiento) -> dict[str, float]:
 	"""Materiales que aún piden las obras en cola."""
+	recordado = mundo.cache.get("logistica_obras")
+	if recordado is not None:
+		# Mientras se despachan las rutas del turno las obras no cambian: se calcula una vez por asentamiento.
+		if asentamiento.id not in recordado:
+			recordado[asentamiento.id] = _pendiente_obras_ahora(mundo, asentamiento)
+		return recordado[asentamiento.id]
+	return _pendiente_obras_ahora(mundo, asentamiento)
+
+
+def _pendiente_obras_ahora(mundo: Mundo, asentamiento: E.Asentamiento) -> dict[str, float]:
+	"""Materiales que aún piden las obras en cola, calculados en el momento."""
 	catalogo = mundo.contenido.de("edificios")
 	pendiente: dict[str, float] = {}
 	for obra in asentamiento.obras:
@@ -256,7 +297,7 @@ def _plan_automatico(mundo: Mundo, ruta: E.Ruta, desde: E.Asentamiento, hacia: E
 	obras_desde = _pendiente_obras(mundo, desde)
 	de_paso = _falta_de_paso(mundo, ruta, desde, hacia)
 	en_camino: dict[str, float] = {}
-	for otra in mundo.partida.rutas.values():
+	for otra in _rutas_de(mundo).get(hacia.id, ()):
 		for envio in otra.en_transito:
 			if envio["hacia"] == hacia.id:
 				en_camino[str(envio["recurso"])] = en_camino.get(str(envio["recurso"]), 0.0) + float(envio["cantidad"])
@@ -446,18 +487,24 @@ def turno(mundo: Mundo) -> None:
 	"""Entrega lo que llega, despacha la carga del turno y revisa los suministros."""
 	p = mundo.partida
 	_bloqueos_por_patrullas(mundo)
-	for identificador in sorted(p.rutas):
-		ruta = p.rutas[identificador]
-		ruta.movido_ultimo = {}
-		if not ruta.activa:
-			continue
-		abierta = _revisar(mundo, ruta)
-		if not ruta.activa or not abierta:
-			continue
-		_entregar(mundo, ruta)
-		origen, destino = _extremos(mundo, ruta)
-		if origen is not None and destino is not None:
-			_despachar(mundo, ruta, origen, destino)
+	mundo.cache["logistica_obras"] = {}
+	mundo.cache["logistica_transporte"] = {}
+	try:
+		for identificador in sorted(p.rutas):
+			ruta = p.rutas[identificador]
+			ruta.movido_ultimo = {}
+			if not ruta.activa:
+				continue
+			abierta = _revisar(mundo, ruta)
+			if not ruta.activa or not abierta:
+				continue
+			_entregar(mundo, ruta)
+			origen, destino = _extremos(mundo, ruta)
+			if origen is not None and destino is not None:
+				_despachar(mundo, ruta, origen, destino)
+	finally:
+		mundo.cache.pop("logistica_obras", None)
+		mundo.cache.pop("logistica_transporte", None)
 	_suministros(mundo)
 
 

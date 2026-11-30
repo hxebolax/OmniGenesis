@@ -709,6 +709,10 @@ def _pilotar(mundo: Mundo, faccion: E.Faccion, diario: list[dict[str, Any]]) -> 
 	"""
 	pesos = pesos_de(mundo, faccion)
 	mando = piloto.Mando(mundo, faccion, lambda orden: _ordenar(mundo, orden))
+	# Un rival con muchos asentamientos no repasa todas sus ciudades cada vez: atiende siempre la capital y la
+	# ciudad mayor y va rotando el resto. Es lo que hace soportable el turno de una partida larga.
+	mando.ronda = int(_aj(mundo, "piloto_ronda", 3))
+	mando.umbral_ronda = int(_aj(mundo, "piloto_umbral_ronda", 12))
 	pacifica = float(pesos.get("militar", 0.3)) < 0.7
 	piloto.gobernar(mando, pacifica)
 	p = mundo.partida

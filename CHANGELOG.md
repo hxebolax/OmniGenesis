@@ -4,6 +4,30 @@ Todos los cambios visibles de OmniGénesis, por versión. Las novedades en lengu
 
 *English: this file lists every visible change per version. User-facing notes are in `data/docs/en/novedades.html`.*
 
+## Versión 0.1.1 (sin publicar)
+
+### Novedades
+
+- Orden `modernizar_edificio` y acción «Modernizar» en la lista de edificios de cada asentamiento: sustituye los edificios de un tipo por su sucesor más moderno (campo `obsoleto_por`), todos o los que se digan. Los antiguos siguen trabajando hasta que el nuevo está listo, la obra tarda el 60 % de una nueva y al terminar se recupera el 60 % de los materiales de los antiguos. «Qué conviene construir aquí», el gobernador automático, el jugador automático y la IA rival la usan.
+- Ningún recurso depende ya solo de un yacimiento. Edificios nuevos que funcionan en cualquier región, con menos rendimiento: cuadrilla de canteros de superficie (piedra) y balsa de decantación (arcilla) en la era antigua; planta de crudo sintético (petróleo) en la industrial; planta de biogás (gas) y planta de recuperación de tierras raras en la contemporánea; destilería de volátiles (volátiles y hielo) en la interplanetaria; colisionador de materia exótica en la interestelar.
+- Dos rutas nuevas de cambio de era para las civilizaciones que no pueden colonizar mucho: «Un mundo volcado en las estrellas» hacia la era interestelar (una sola colonia poblada, dos grandes obras espaciales y dos misiones de sonda o interestelares) y «Una galaxia madura» hacia la trascendencia (una megaestructura galáctica, ocho sistemas con 2.000 habitantes, tres millones de habitantes y estabilidad). Ninguna pone plazos.
+- «Estado de la voz neuronal del narrador» en Opciones: dice si el motor de voz está instalado, apagado, sin voces para el idioma o sin soporte del procesador y, si falta, lleva a instalarlo desde Componentes. «Probar la voz del narrador» hace lo mismo cuando no hay motor.
+- Una sola copia del juego por carpeta de datos: al abrir una segunda se trae al frente la que ya está abierta y se avisa, en lugar de dejar que las dos se pisen las partidas.
+
+### Correcciones
+
+- El registro de la sesión decía «narrador neuronal activo» aunque faltara el modelo de voz. Ahora dice el estado real («sin modelo», «sin voces», «sin procesador», «fallo», «apagado» o «activo»).
+
+### Rendimiento
+
+- Turnos tardíos a la mitad de tiempo (medidas en `docs/desarrollo/RENDIMIENTO.md`). Sin cambiar ningún resultado: índice de rutas por asentamiento en la logística (antes se recorrían todas las rutas para cada ruta), orden de las eras, grupos de ajustes y estados de tecnología consultados sin búsquedas, lista de edificios disponibles con lo que depende solo de la facción resuelto una vez por pasada, y lo que no cambia dentro de un sistema calculado una vez por turno.
+- Con cambio de comportamiento, solo para la IA rival: un rival con más de doce asentamientos atiende en cada pasada de obras la capital, la ciudad mayor y un tercio de los demás, que van rotando (ajustes `ia.piloto_ronda` e `ia.piloto_umbral_ronda`). Las partidas guardadas siguen valiendo; lo que hagan los rivales grandes a partir de ahí puede diferir de lo que habrían hecho con la versión anterior.
+
+### Para quien hace mods
+
+- `obsoleto_por` en un edificio es ahora también el destino de «Modernizar» (documentado en `MODS_FORMATO.md`). Ajustes nuevos en `infraestructura`: `recuperacion_modernizar` y `tiempo_modernizar`.
+- Herramientas nuevas: `herramientas/perfil_tardio.py` y `herramientas/huellas_referencia.py`.
+
 ## Versión 0.1.0 - 2026-11-29
 
 Primera versión.

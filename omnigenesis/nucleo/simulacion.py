@@ -103,6 +103,11 @@ class Mundo:
 			self.azar.restaurar(partida.azar_estado)
 		# Datos derivados que se recalculan y nunca se guardan (cachés de un turno).
 		self.cache: dict[str, Any] = {}
+		# El contenido no cambia durante una partida: el orden de las eras y los grupos de ajustes se consultan
+		# cientos de miles de veces por turno y se guardan aquí la primera vez. Se guarda el diccionario de valores
+		# de cada grupo, no una copia: un cambio hecho en él (las pruebas lo hacen) se sigue viendo.
+		self._orden_eras: dict[str, int] = {}
+		self._ajustes: dict[str, dict[str, Any]] = {}
 
 	# --- Cronología y avisos -------------------------------------------------
 
@@ -149,7 +154,13 @@ class Mundo:
 
 	def orden_era(self, era: str) -> int:
 		"""Posición de una era en la sucesión (0 = cosmogénesis)."""
-		return int(self.contenido.de("eras").get(era, {}).get("orden", 0))
+		orden = self._orden_eras.get(era)
+		if orden is None:
+			eras = self.contenido.de("eras")
+			orden = int(eras.get(era, {}).get("orden", 0))
+			if era in eras:
+				self._orden_eras[era] = orden
+		return orden
 
 	def era_alcanzada(self, faccion: E.Faccion, era: str) -> bool:
 		"""¿Está la facción en esa era o en una posterior?"""
@@ -167,14 +178,24 @@ class Mundo:
 
 	def ajuste(self, grupo: str, clave: str, de_serie: Any) -> Any:
 		"""Número de equilibrio leído de los datos, con su valor de serie."""
-		return self.contenido.ajuste(grupo, clave, de_serie)
+		valores = self._ajustes.get(grupo)
+		if valores is None:
+			valores = self.contenido.secciones.get("ajustes", {}).get(grupo, {}).get("valores")
+			if valores is None:
+				return de_serie
+			self._ajustes[grupo] = valores
+		return valores.get(clave, de_serie)
 
 	def tiene_tec(self, faccion: E.Faccion, tecnologia: str, minimo: str = E.TEC_PRODUCCION) -> bool:
 		"""¿Tiene la facción esa tecnología al menos en el estado indicado?"""
 		situacion = faccion.tecnologias.get(tecnologia)
 		if situacion is None:
 			return False
-		return E.ORDEN_TEC.index(situacion.estado) >= E.ORDEN_TEC.index(minimo)
+		return _PUESTO_TEC[situacion.estado] >= _PUESTO_TEC[minimo]
+
+
+# Puesto de cada estado de una tecnología, para no buscarlo en la lista cada vez.
+_PUESTO_TEC = {estado: puesto for puesto, estado in enumerate(E.ORDEN_TEC)}
 
 
 class Motor:

@@ -858,6 +858,57 @@
 			"energia": 600,
 			"contaminacion": 8,
 			"medio": "superficie"
+		},
+		{
+			"id": "planta_biogas",
+			"nombre": "Planta de biogás",
+			"descripcion": "Fermenta restos de cosechas y residuos para obtener gas combustible. Produce menos que un pozo y consume alimento, pero no depende de ningún yacimiento.",
+			"categoria": "industria",
+			"era_minima": "contemporanea",
+			"coste": {
+				"materiales": 260,
+				"maquinaria": 15
+			},
+			"turnos": 5,
+			"trabajadores": 90,
+			"requiere_tec": [
+				"gas_natural"
+			],
+			"entradas": {
+				"alimento": 60,
+				"agua": 25
+			},
+			"salidas": {
+				"gas": 22
+			},
+			"energia": 40,
+			"contaminacion": 1
+		},
+		{
+			"id": "recuperadora_tierras_raras",
+			"nombre": "Planta de recuperación de tierras raras",
+			"descripcion": "Separa con ácidos y mucha energía los elementos escasos que hay, en cantidades mínimas, en la roca corriente y en la chatarra. Rinde mucho menos que una mina, pero funciona en cualquier región y no se agota.",
+			"categoria": "industria",
+			"era_minima": "contemporanea",
+			"coste": {
+				"materiales": 320,
+				"aleaciones": 80,
+				"maquinaria": 20
+			},
+			"turnos": 6,
+			"trabajadores": 110,
+			"requiere_tec": [
+				"semiconductores"
+			],
+			"entradas": {
+				"mineral": 110,
+				"agua": 60
+			},
+			"salidas": {
+				"tierras_raras": 1.6
+			},
+			"energia": 220,
+			"contaminacion": 4
 		}
 	]
 }

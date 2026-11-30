@@ -831,6 +831,30 @@
 				"madera": 140
 			},
 			"medio": "superficie"
+		},
+		{
+			"id": "planta_crudo_sintetico",
+			"nombre": "Planta de crudo sintético",
+			"descripcion": "Convierte carbón y agua en un aceite parecido al petróleo. Rinde mucho menos que un pozo y gasta carbón, que se puede hacer con madera, pero no necesita yacimiento: es la salida de los mundos sin petróleo o con los pozos agotados.",
+			"categoria": "industria",
+			"era_minima": "industrial",
+			"coste": {
+				"materiales": 220,
+				"herramientas": 60
+			},
+			"turnos": 6,
+			"trabajadores": 110,
+			"requiere_tec": [
+				"quimica_industrial"
+			],
+			"entradas": {
+				"carbon": 45,
+				"agua": 30
+			},
+			"salidas": {
+				"petroleo": 18
+			},
+			"contaminacion": 6
 		}
 	]
 }

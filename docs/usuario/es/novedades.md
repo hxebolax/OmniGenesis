@@ -2,6 +2,21 @@
 
 Lo que cambia en cada versión, empezando por la última.
 
+## Versión 0.1.1 (en preparación)
+
+### Novedades
+
+- «Modernizar»: en la lista de edificios de un asentamiento puedes sustituir los edificios antiguos por su sucesor más moderno, todos a la vez o los que digas. Los antiguos siguen trabajando hasta que el nuevo está listo y recuperas parte de sus materiales. «Qué conviene construir aquí» también lo propone.
+- Ningún recurso depende ya solo de un yacimiento: hay edificios nuevos que obtienen piedra, arcilla, petróleo, gas, tierras raras, volátiles y materia exótica en cualquier región, con menos rendimiento. Un mundo sin petróleo o con las minas agotadas ya no se queda sin salida.
+- Dos caminos nuevos para cambiar de era si tu civilización no puede colonizar mucho: uno hacia la era interestelar con una sola colonia y más obra espacial, y otro hacia la trascendencia con una galaxia poblada y estable. Sigue sin haber límite de turnos.
+- «Estado de la voz neuronal del narrador», en Opciones, dice si el motor de voz está instalado y, si falta, te lleva a instalarlo.
+- Si abres el juego dos veces, la segunda te lleva a la ventana que ya estaba abierta en vez de arriesgar tus partidas.
+
+### Mejoras
+
+- Los turnos de las partidas largas tardan la mitad.
+- El registro para informar de fallos dice el estado real de la voz neuronal.
+
 ## Versión 0.1.0 - 2026-11-29
 
 Primera versión.

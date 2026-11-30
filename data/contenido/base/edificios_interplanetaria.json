@@ -482,6 +482,30 @@
 			},
 			"energia": 60.0,
 			"contaminacion": 0.002
+		},
+		{
+			"id": "destileria_volatiles",
+			"nombre": "Destilería de volátiles",
+			"descripcion": "Separa del agua corriente y de los residuos orgánicos los compuestos ligeros que la industria espacial saca del hielo de los cometas. Rinde poco y gasta mucha energía, pero no depende de ningún yacimiento.",
+			"categoria": "industria",
+			"era_minima": "interplanetaria",
+			"coste": {
+				"aleaciones": 240,
+				"componentes": 60
+			},
+			"turnos": 7,
+			"trabajadores": 80,
+			"requiere_tec": [
+				"mineria_espacial"
+			],
+			"entradas": {
+				"agua": 90
+			},
+			"salidas": {
+				"volatiles": 10,
+				"hielo": 24
+			},
+			"energia": 400
 		}
 	]
 }

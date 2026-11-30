@@ -48,8 +48,11 @@ def _defs(mundo: Mundo) -> dict[str, dict[str, Any]]:
 	return mundo.contenido.de("tecnologias")
 
 
+_PUESTO = {estado: puesto for puesto, estado in enumerate(E.ORDEN_TEC)}
+
+
 def _indice(estado: str) -> int:
-	return E.ORDEN_TEC.index(estado)
+	return _PUESTO[estado]
 
 
 def _conocida(faccion: E.Faccion, tec: str) -> bool:

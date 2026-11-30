@@ -36,6 +36,11 @@ class Mando:
 		self._ordenar = ordenar
 		self.rechazos: dict[str, int] = {}
 		self.hechas = 0
+		# Imperios grandes gobernados por turnos: con ``ronda`` mayor que 1 y más asentamientos que ``umbral_ronda``,
+		# cada pasada de obras atiende la capital, la ciudad mayor y una parte de los demás, que van rotando.
+		# Lo usa la IA para sus rivales; el jugador automático atiende siempre todos.
+		self.ronda = 1
+		self.umbral_ronda = 12
 
 	def ordenar(self, orden: dict[str, Any]) -> Resultado:
 		"""Da una orden en nombre de la facción y lleva la cuenta de las rechazadas, con su motivo."""
@@ -55,6 +60,20 @@ class Mando:
 		return resultado
 
 
+def _de_turno(mando: Mando, lugares: list[E.Asentamiento], cada: int, siempre: tuple[str, ...] = ()) -> list[E.Asentamiento]:
+	"""Asentamientos que toca atender en esta pasada (todos, salvo en los imperios grandes gobernados por turnos).
+
+	``cada`` es cada cuántos turnos se ejecuta el paso que pregunta, para que la rotación avance una posición
+	por ejecución. Ningún asentamiento queda sin atender: cada uno recibe su visita una de cada ``ronda`` veces.
+	"""
+	ronda = int(getattr(mando, "ronda", 1))
+	if ronda <= 1 or len(lugares) <= int(getattr(mando, "umbral_ronda", 12)):
+		return lugares
+	fase = mando.partida.turno // max(1, cada)
+	fijos = set(siempre) | {mando.faccion.capital}
+	return [a for indice, a in enumerate(lugares) if a.id in fijos or (indice + fase) % ronda == 0]
+
+
 # Fichas de edificios ya consultadas en esta pasada del piloto: la consulta es cara y el piloto la repite en cada paso.
 _FICHAS: dict[tuple[int, str], list[dict[str, Any]]] | None = None
 
@@ -71,7 +90,10 @@ def _disponibles(mundo: Mundo, id_asentamiento: str) -> list[dict[str, Any]]:
 		return infraestructura.edificios_disponibles(mundo, id_asentamiento)
 	clave = (id(mundo), id_asentamiento)
 	if clave not in _FICHAS:
-		_FICHAS[clave] = infraestructura.edificios_disponibles(mundo, id_asentamiento)
+		# Lo que depende solo de la facción (era y técnicas) se resuelve una vez por pasada y vale para todos sus asentamientos.
+		lugar = mundo.partida.asentamientos.get(id_asentamiento)
+		memo = _FICHAS.setdefault((id(mundo), "faccion", lugar.faccion if lugar is not None else ""), {})  # type: ignore[arg-type]
+		_FICHAS[clave] = infraestructura.edificios_disponibles(mundo, id_asentamiento, False, memo)  # type: ignore[arg-type]
 	return _FICHAS[clave]
 
 
@@ -275,7 +297,7 @@ def _construir(motor: Motor, jugador: E.Faccion, objetivos: dict[str, Any]) -> N
 			for recurso, cantidad in tecnologias.get(identificador, {}).get("prototipo", {}).items():
 				if capital.inventario.get(recurso, 0.0) < cantidad:
 					para_prototipos.add(recurso)
-	for a in lugares:
+	for a in _de_turno(motor, lugares, 2, (principal.id,) if principal is not None else ()):
 		for identificador, edificado in sorted(a.edificios.items()):
 			if edificado.condicion < 0.7 and not comun.falta_para(a.inventario, infraestructura.coste_reparacion(mundo, a, identificador)):
 				motor.ordenar({"tipo": "reparar", "asentamiento": a.id, "edificio": identificador})
@@ -895,7 +917,7 @@ def _necesidades(motor: Motor, jugador: E.Faccion, objetivos: dict[str, Any]) ->
 		return
 	definiciones = mundo.contenido.de("edificios")
 	vitales = {"alimento", "agua", "energia"}
-	for asentamiento in p.asentamientos_de(jugador.id):
+	for asentamiento in _de_turno(motor, p.asentamientos_de(jugador.id), 3):
 		habitantes = asentamiento.cohortes.total()
 		colonia = asentamiento.cuerpo != comun.cuerpo_natal_de(mundo, jugador) and habitantes >= 20 and era >= mundo.orden_era("orbital")
 		gran_ciudad = habitantes >= 2000 and era >= mundo.orden_era("interestelar")
@@ -904,7 +926,7 @@ def _necesidades(motor: Motor, jugador: E.Faccion, objetivos: dict[str, Any]) ->
 			_repartir_manos(motor, asentamiento, definiciones)
 		if solo_vital and habitantes < 300:
 			continue
-		for orden in planificacion.obras_para_necesidades(mundo, jugador, asentamiento, 12 if gran_ciudad else 3, _disponibles(mundo, asentamiento.id)):
+		for orden in planificacion.obras_para_necesidades(mundo, jugador, asentamiento, 12 if gran_ciudad else 3, lambda lugar=asentamiento: _disponibles(mundo, lugar.id)):
 			ficha = definiciones.get(orden["edificio"], {})
 			if solo_vital and not (set(ficha.get("salidas", {})) & vitales or ficha.get("efectos", {}).get("vivienda")):
 				continue
@@ -940,6 +962,32 @@ def _industria(motor: Motor, jugador: E.Faccion, objetivos: dict[str, Any]) -> N
 			peso = max(1.0, mundo.orden_era(edificios[mejor["id"]].get("era_minima", "primitiva")) - 2.0)
 			faltan = int((pide - tecnologia.capacidad_industrial(mundo, jugador)) / peso) + 1
 			motor.ordenar({"tipo": "construir", "asentamiento": lugar.id, "edificio": mejor["id"], "cantidad": max(3, min(25, faltan))})
+
+
+def _modernizar(motor: Motor, jugador: E.Faccion, objetivos: dict[str, Any]) -> None:
+	"""Sustituye poco a poco los edificios anticuados por su sucesor, cuando hay materiales y materias primas para él."""
+	from omnigenesis.nucleo.sistemas import infraestructura
+
+	p = motor.partida
+	mundo = motor.mundo
+	if (p.turno + 3) % 8:
+		return
+	edificios = mundo.contenido.de("edificios")
+	for lugar in p.asentamientos_de(jugador.id):
+		if len(lugar.obras) >= 3 or any(o.sustituye for o in lugar.obras):
+			continue
+		for ficha in infraestructura.modernizables(mundo, lugar.id):
+			if ficha["libres"] <= 0 or not ficha["puede"]:
+				continue
+			nuevo = edificios.get(ficha["sucesor"], {})
+			lote = min(ficha["libres"], 4)
+			if comun.falta_para(lugar.inventario, nuevo.get("coste", {}), lote):
+				continue
+			# Solo si lo que el edificio moderno consume ya llega aquí: no se cambia una fábrica que trabaja por otra parada.
+			if any(lugar.inventario.get(r, 0.0) <= 1.0 for r in nuevo.get("entradas", {})):
+				continue
+			if motor.ordenar({"tipo": "modernizar_edificio", "asentamiento": lugar.id, "edificio": ficha["id"], "cantidad": lote}).ok:
+				break
 
 
 def _abastecer_proyectos(motor: Motor, jugador: E.Faccion, objetivos: dict[str, Any]) -> None:
@@ -1182,7 +1230,7 @@ def _desbloquear(motor: Motor, jugador: E.Faccion, objetivos: dict[str, Any]) ->
 	for asentamiento in propios:
 		for recurso, flujo in asentamiento.flujos.items():
 			producido[recurso] = producido.get(recurso, 0.0) + flujo.get("producido", 0.0)
-	for asentamiento in propios:
+	for asentamiento in _de_turno(motor, propios, 3):
 		if asentamiento.cohortes.total() < 150:
 			continue
 		en_cola = {recurso for obra in asentamiento.obras for recurso in definiciones.get(obra.edificio, {}).get("salidas", {})}
@@ -1340,7 +1388,7 @@ def _pasada(motor: Mando, pacifica: bool) -> None:
 	_expandir(motor, jugador, objetivos)
 	if p.turno % 2 == 0:
 		_construir(motor, jugador, objetivos)
-	for paso in (_comerciar, _desbloquear, _necesidades, _industria, _abastecer_proyectos, _explorar_cielo, _espacio, _rutas_espaciales, _megas, _dominios):
+	for paso in (_comerciar, _desbloquear, _necesidades, _industria, _abastecer_proyectos, _explorar_cielo, _espacio, _rutas_espaciales, _megas, _dominios, _modernizar):
 		try:
 			paso(motor, jugador, objetivos)
 		except Exception:

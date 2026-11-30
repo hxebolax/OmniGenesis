@@ -204,7 +204,7 @@
 			"peso": 2.0,
 			"riesgo": 0.1,
 			"recompensas": {
-				"recurso:hz_caucho": 235,
+				"recurso:hz_caucho": 220,
 				"conocimiento": 60.0
 			},
 			"falso_positivo": 0.2,
@@ -235,7 +235,7 @@
 			"peso": 2.0,
 			"riesgo": 0.05,
 			"recompensas": {
-				"recurso:hz_fertilizantes": 294
+				"recurso:hz_fertilizantes": 275
 			},
 			"falso_positivo": 0.25,
 			"estudio": 20.0,
@@ -298,7 +298,7 @@
 			"riesgo": 0.15,
 			"recompensas": {
 				"conocimiento": 1000,
-				"recurso:medicinas": 53.0
+				"recurso:medicinas": 30.5
 			},
 			"falso_positivo": 0.25,
 			"estudio": 25.0,
@@ -345,7 +345,7 @@
 			"riesgo": 0.1,
 			"recompensas": {
 				"conocimiento": 600,
-				"recurso:quimicos": 212
+				"recurso:quimicos": 122
 			},
 			"falso_positivo": 0.35,
 			"estudio": 25.0,
@@ -360,7 +360,7 @@
 			"peso": 1.5,
 			"riesgo": 0.2,
 			"recompensas": {
-				"recurso:aleaciones": 212
+				"recurso:aleaciones": 122
 			},
 			"falso_positivo": 0.2,
 			"estudio": 25.0,
@@ -532,7 +532,7 @@
 			"peso": 1.0,
 			"riesgo": 0.1,
 			"recompensas": {
-				"recurso:hz_superconductores": 188,
+				"recurso:hz_superconductores": 176,
 				"conocimiento": 638
 			},
 			"falso_positivo": 0.35,
@@ -548,7 +548,7 @@
 			"peso": 1.5,
 			"riesgo": 0.15,
 			"recompensas": {
-				"recurso:componentes": 188,
+				"recurso:componentes": 176,
 				"conocimiento": 638
 			},
 			"falso_positivo": 0.2,
@@ -598,7 +598,7 @@
 			"riesgo": 0.15,
 			"recompensas": {
 				"conocimiento": 1650,
-				"recurso:hz_cristales_datos": 4100
+				"recurso:hz_cristales_datos": 0.5
 			},
 			"falso_positivo": 0.3,
 			"estudio": 70.0,
@@ -630,7 +630,7 @@
 			"riesgo": 0.25,
 			"recompensas": {
 				"tecnologia": 1,
-				"recurso:nanomateriales": 4100,
+				"recurso:nanomateriales": 0.5,
 				"crisis": 1
 			},
 			"falso_positivo": 0.25,

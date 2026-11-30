@@ -260,6 +260,10 @@ Each settlement has energy, water, communication and transport networks. If ener
 
 If you do not know where to start, every settlement has an action "What is worth building here": an adviser proposes the constructions that would cover what is lacking (energy, what people need, housing), with the reason for each, and you can order them from there. Mines and wells say in their explanation which deposit they live on: the one in their own region or, at a lower yield, the one in a free neighboring region.
 
+Over time you learn to build better buildings that do the same job: the farm replaces the crop field, the blast furnace replaces the smelter. From then on the old ones yield less. In a settlement's list of buildings, the "Modernize" action replaces those of one type with their most modern successor, all at once or as many as you say. The old ones keep working until the new one is ready, the work takes less time than a new construction and, when it is done, you recover part of the materials of the old ones. "What is worth building here" also proposes these modernizations.
+
+No resource depends on a deposit alone. For everything that comes out of a mine or a well there is another building that obtains it in any region: it gives less and costs more to run, but it never runs out. For example, the synthetic crude plant makes oil from coal and water, the biogas plant makes gas from crop leftovers, and the recovery plant takes rare earths from ordinary rock. If your world lacks a deposit, or you have exhausted it, look for them in the list of buildings.
+
 ### Routes
 
 Routes carry resources between settlements: by land, sea, air, orbit, between planets and between stars. They have a capacity and a travel time, and goods in transit really exist. A route can be interrupted by a war, a crisis or a broken treaty. A colony that depends on a route suffers when it is cut and recovers when it is restored.
@@ -388,6 +392,7 @@ The introduction to each era and other lines are spoken by a narrator with a neu
 - Under "Options", "Narration", you can turn narration off.
 - "How your name is pronounced" lets you write it the way it sounds if the voice says it wrong.
 - "Test the narrator's voice" generates a test line.
+- "Status of the narrator's neural voice", under "Options", says whether the voice engine is installed and working. The engine does not ship with the game because it takes about 95 megabytes: it is installed from "Components and updates", "Components", section "Voices". Until then, the narrator uses the prerecorded lines and your screen reader says the rest; if you test the voice without it, the game offers to take you to install it.
 - Besides the introductions, the voices tell the milestones of your history, give advice (the science adviser, the military adviser, the diplomat) and explain each section the first time you open it. At most one plays per turn. They are tuned with "Narrated milestones", "Advisers" and "Narration frequency", and the spoken tutorial with "Tutorial on".
 - "How to play" holds "Voices of the game", to hear every line, "Hear the explanations again" and "Tutorials", with step-by-step guides that remember where you were.
 

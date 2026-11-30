@@ -191,6 +191,8 @@ class Obra:
 	ordenada_por: str = "jugador"
 	# Unidades iguales que se levantan a la vez en esta obra.
 	cantidad: int = 1
+	# Modernización: edificio antiguo al que sustituye esta obra al terminar (vacío en una obra normal).
+	sustituye: str = ""
 
 
 @dataclass

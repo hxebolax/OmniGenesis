@@ -55,6 +55,8 @@
 				"obras_maximas": 8,
 				"cantidad_maxima_obra": 1000,
 				"recuperacion_desmantelar": 0.5,
+				"recuperacion_modernizar": 0.6,
+				"tiempo_modernizar": 0.6,
 				"recuperacion_cancelar": 0.8,
 				"recuperacion_mantenido": 0.02,
 				"desgaste_sin_mantener": 0.03,

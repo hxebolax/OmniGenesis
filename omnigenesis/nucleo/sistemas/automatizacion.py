@@ -36,6 +36,7 @@ from .. import comun
 from .. import estado as E
 from ..simulacion import Mundo, Resultado, bien, mal
 from . import conflictos, diplomacia, ia
+from . import infraestructura as INF
 
 log = logging.getLogger(__name__)
 
@@ -123,6 +124,13 @@ def _plan_gobernador(mundo: Mundo, faccion: E.Faccion, politica: E.Politica) -> 
 		for identificador in sorted(asentamiento.edificios):
 			sucesor = fichas.get(identificador, {}).get("obsoleto_por")
 			edificado = asentamiento.edificios[identificador]
+			moderno = INF.sucesor_de(mundo, faccion, identificador) if edificado.cantidad > 0 else ""
+			if moderno and not any(o.sustituye == identificador for o in asentamiento.obras) and len(asentamiento.obras) < 4:
+				lote = min(edificado.cantidad, 3)
+				if not comun.falta_para(asentamiento.inventario, fichas.get(moderno, {}).get("coste", {}), lote):
+					propias.append(_accion({"tipo": "modernizar_edificio", "faccion": faccion.id, "asentamiento": asentamiento.id, "edificio": identificador, "cantidad": lote, "ordenada_por": f"gobernador:{politica.id}"},
+						"{edificio} ha quedado anticuado en {lugar}: conviene modernizarlo.", "construir", valor_de(mundo, fichas.get(moderno, {}).get("coste", {})) * lote, lugar=asentamiento.nombre, edificio=fichas[identificador].get("nombre", identificador)))
+					continue
 			if sucesor and sucesor in asentamiento.edificios and edificado.cantidad > 0 and asentamiento.edificios[sucesor].cantidad >= edificado.cantidad:
 				propias.append(_accion({"tipo": "desmantelar", "faccion": faccion.id, "asentamiento": asentamiento.id, "edificio": identificador, "ordenada_por": f"gobernador:{politica.id}"},
 					"{edificio} ha quedado obsoleto en {lugar}.", "desmantelar", 0.0, lugar=asentamiento.nombre, edificio=fichas[identificador].get("nombre", identificador)))

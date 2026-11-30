@@ -138,3 +138,14 @@ Si cambias la forma del estado de un modo que no se resuelve con un valor de ser
 - Las listas de opciones, atajos, sonidos y esquemas salen del código con marcadores `{{...}}`.
 - `generar_docs.py --comprobar` valida el HTML y que español e inglés tengan los mismos encabezados.
 - Cada cambio visible lleva su línea en `docs/usuario/<idioma>/novedades.md` y en `CHANGELOG.md`.
+
+## Una sola copia por carpeta de datos
+
+`omnigenesis/servicios/instancia.py` toma al arrancar un cerrojo con nombre (un *mutex* de Windows) derivado de la carpeta de datos, sin revelar su ruta. Si otra copia del juego ya lo tiene, `main.py` trae su ventana al frente, enseña un aviso del sistema y termina: dos copias sobre las mismas partidas y opciones se pisarían al guardar. Con `OMNIGENESIS_DATA` distinto el cerrojo es otro, así que las pruebas y las copias con datos separados no se estorban. El argumento `--otra-copia` lo salta (solo para depurar). El editor de mods no lo usa.
+
+## Medir el rendimiento sin cambiar resultados
+
+- `python herramientas/perfil_tardio.py preparar [semilla] [carpeta]` juega hasta la trascendencia y guarda la partida; `python herramientas/perfil_tardio.py medir [carpeta] [turnos] [--perfil]` la carga, juega los turnos pedidos y da los milisegundos por turno, la huella del estado y, con `--perfil`, las funciones más caras.
+- `python herramientas/huellas_referencia.py archivo.json` juega cuatro partidas fijas y guarda la huella final de cada una; al repetirlo, compara y falla si alguna cambia. Una optimización que conserva los resultados deja las huellas iguales. Un cambio de equilibrio o de contenido las cambia todas: entonces se borra el archivo y se vuelve a crear antes de optimizar.
+- Las cachés que el motor usa durante un turno viven en `Mundo.cache` (se vacía al empezar cada turno) y las que solo valen dentro de un sistema se crean y se quitan en su propio `turno` (`logistica_obras`, `logistica_transporte`, `economia_sucesores`). El orden de las eras y los grupos de ajustes se guardan en el propio `Mundo` porque el contenido no cambia durante una partida.
+- El gobierno automático de un rival con más de `ia.piloto_umbral_ronda` asentamientos (12) atiende en cada pasada de obras la capital, la ciudad mayor y uno de cada `ia.piloto_ronda` (3) de los demás, rotando. Con `piloto_ronda` a 1 vuelve a repasarlos todos.

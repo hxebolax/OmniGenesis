@@ -407,8 +407,18 @@ def _operar(mundo: Mundo, faccion: E.Faccion, asentamiento: E.Asentamiento, iden
 	if categoria == "agricultura" and habitat is not None and datos.get("medio", "") != "artificial":
 		productividad *= (0.5 + 0.5 * comun.limitar(habitat.nutrientes / max(1.0, habitat.nutrientes_max))) * (1.0 - 0.5 * comun.limitar(habitat.degradacion))
 	obsoleto = datos.get("obsoleto_por")
-	if obsoleto and _puede_edificar(mundo, faccion, obsoleto):
-		productividad *= float(_aj(mundo, "penalizacion_obsoleto", 0.85))
+	if obsoleto:
+		# Durante el turno económico las técnicas no cambian: lo que la facción sabe construir se mira una vez.
+		sabidos = mundo.cache.get("economia_sucesores")
+		if sabidos is None:
+			sabe = _puede_edificar(mundo, faccion, obsoleto)
+		else:
+			clave = (faccion.id, obsoleto)
+			if clave not in sabidos:
+				sabidos[clave] = _puede_edificar(mundo, faccion, obsoleto)
+			sabe = sabidos[clave]
+		if sabe:
+			productividad *= float(_aj(mundo, "penalizacion_obsoleto", 0.85))
 	salidas: dict[str, float] = dict(datos.get("salidas", {}))
 	yacimiento = datos.get("requiere_yacimiento")
 	if yacimiento and rendimiento > 0.0 and habitat is not None and habitat.id in mundo.partida.banderas.get("protegidos", []):
@@ -730,13 +740,17 @@ def _oportunidades(mundo: Mundo, faccion: E.Faccion, asentamiento: E.Asentamient
 
 def turno(mundo: Mundo) -> None:
 	"""Produce en cada asentamiento y cierra las cuentas de cada facción."""
-	for faccion in comun.facciones_vivas(mundo):
-		lugares = mundo.partida.asentamientos_de(faccion.id)
-		pib = 0.0
-		for asentamiento in lugares:
-			pib += _producir(mundo, faccion, asentamiento)
-		_finanzas(mundo, faccion, pib, lugares)
-		_sectores(mundo, faccion, pib, lugares)
+	mundo.cache["economia_sucesores"] = {}
+	try:
+		for faccion in comun.facciones_vivas(mundo):
+			lugares = mundo.partida.asentamientos_de(faccion.id)
+			pib = 0.0
+			for asentamiento in lugares:
+				pib += _producir(mundo, faccion, asentamiento)
+			_finanzas(mundo, faccion, pib, lugares)
+			_sectores(mundo, faccion, pib, lugares)
+	finally:
+		mundo.cache.pop("economia_sucesores", None)
 
 
 # --- Órdenes --------------------------------------------------------------------------

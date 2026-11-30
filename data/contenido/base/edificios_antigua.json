@@ -651,6 +651,52 @@
 				"capacidad_observacion": 2
 			},
 			"unico": true
+		},
+		{
+			"id": "recogida_de_cantos",
+			"nombre": "Cuadrilla de canteros de superficie",
+			"descripcion": "Recoge y desbasta la piedra suelta de laderas, ramblas y campos. Rinde mucho menos que una cantera sobre un buen banco de roca, pero trabaja en cualquier región y no se agota.",
+			"categoria": "extraccion",
+			"era_minima": "antigua",
+			"coste": {
+				"madera": 20,
+				"herramientas": 6
+			},
+			"turnos": 4,
+			"trabajadores": 20,
+			"requiere_tec": [
+				"mineria"
+			],
+			"entradas": {
+				"herramientas": 0.1
+			},
+			"salidas": {
+				"piedra": 14
+			},
+			"medio": "superficie"
+		},
+		{
+			"id": "balsa_de_barro",
+			"nombre": "Balsa de decantación",
+			"descripcion": "Mezcla tierra corriente con agua y deja posar el barro fino. Da menos arcilla que un barrero de ribera y gasta agua, pero sirve donde no hay vetas de arcilla.",
+			"categoria": "extraccion",
+			"era_minima": "antigua",
+			"coste": {
+				"madera": 15,
+				"herramientas": 4
+			},
+			"turnos": 4,
+			"trabajadores": 12,
+			"requiere_tec": [
+				"albanileria"
+			],
+			"entradas": {
+				"agua": 6
+			},
+			"salidas": {
+				"arcilla": 9
+			},
+			"medio": "superficie"
 		}
 	]
 }

@@ -883,7 +883,7 @@
 				}
 			],
 			"preparacion": {
-				"medicinas": 58.8
+				"medicinas": 55.0
 			},
 			"preparacion_tesoro": 15.0,
 			"respuestas": [
@@ -993,7 +993,7 @@
 			],
 			"recuperacion": [],
 			"preparacion": {
-				"carbon": 352
+				"carbon": 330
 			},
 			"preparacion_tesoro": 15.0,
 			"respuestas": [
@@ -1083,7 +1083,7 @@
 				}
 			],
 			"preparacion": {
-				"combustible": 318
+				"combustible": 183
 			},
 			"preparacion_tesoro": 18.8,
 			"respuestas": [
@@ -1314,7 +1314,7 @@
 				}
 			],
 			"preparacion": {
-				"plasticos": 106
+				"plasticos": 61.0
 			},
 			"preparacion_tesoro": 18.8,
 			"respuestas": [
@@ -1673,7 +1673,7 @@
 				{
 					"op": "recurso",
 					"recurso": "alimento",
-					"cantidad": -50.0
+					"cantidad": -47.0
 				},
 				{
 					"op": "asentamiento",
@@ -1689,7 +1689,7 @@
 				}
 			],
 			"preparacion": {
-				"alimento": 250
+				"alimento": 235
 			},
 			"preparacion_tesoro": 55.0,
 			"respuestas": [
@@ -1972,7 +1972,7 @@
 			],
 			"recuperacion": [],
 			"preparacion": {
-				"componentes": 8200
+				"componentes": 1.0
 			},
 			"preparacion_tesoro": 95.0,
 			"respuestas": [
@@ -2067,7 +2067,7 @@
 				}
 			],
 			"preparacion": {
-				"medicinas": 8200
+				"medicinas": 1.0
 			},
 			"preparacion_tesoro": 95.0,
 			"respuestas": [
@@ -2144,7 +2144,7 @@
 				{
 					"op": "recurso",
 					"recurso": "alimento",
-					"cantidad": -2050
+					"cantidad": -0.25
 				},
 				{
 					"op": "habitat",
@@ -2154,8 +2154,8 @@
 			],
 			"recuperacion": [],
 			"preparacion": {
-				"alimento": 12301,
-				"quimicos": 4100
+				"alimento": 1.5,
+				"quimicos": 0.5
 			},
 			"preparacion_tesoro": 95.0,
 			"respuestas": [

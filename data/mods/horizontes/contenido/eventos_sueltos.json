@@ -2714,7 +2714,7 @@
 						{
 							"op": "recurso",
 							"recurso": "hz_cristales_datos",
-							"cantidad": -1230
+							"cantidad": -0.15
 						},
 						{
 							"op": "asentamiento",

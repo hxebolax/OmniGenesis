@@ -108,7 +108,7 @@ CAMPOS: dict[str, tuple[str, str]] = {
 	"requiere_yacimiento": (es("Yacimiento necesario"), es("Recurso que debe haber en la región.")),
 	"contaminacion": (es("Contaminación"), es("La que añade a la región cada turno.")),
 	"unico": (es("Único"), es("Solo puede haber uno, o solo ocurre una vez.")),
-	"obsoleto_por": (es("Lo deja obsoleto"), es("Edificio que lo sustituye cuando se puede construir.")),
+	"obsoleto_por": (es("Lo deja obsoleto"), es("Edificio más moderno que lo sustituye. Cuando el jugador sabe construirlo, este rinde menos y la orden «Modernizar» lo convierte en él.")),
 	"rama": (es("Rama"), es("Rama del árbol tecnológico.")),
 	"tipo": (es("Tipo"), es("Clase a la que pertenece.")),
 	"requiere_edificio": (es("Edificio necesario"), es("Instalación que hace falta para el prototipo.")),

@@ -260,6 +260,10 @@ Cada asentamiento tiene redes de energía, agua, comunicaciones y transporte. Si
 
 Si no sabes por dónde empezar, en cada asentamiento hay una acción «Qué conviene construir aquí»: un consejero propone las obras que cubrirían lo que falta (energía, lo que la gente necesita, vivienda), con el motivo de cada una, y puedes encargarlas desde ahí. Las minas y los pozos dicen en su explicación de qué yacimiento viven: el de su región o, con menos rendimiento, el de una región vecina libre.
 
+Con el tiempo aprendes a construir edificios mejores que hacen el mismo trabajo: la granja sustituye al campo de cultivo, el alto horno a la fundición. Desde ese momento los antiguos rinden menos. En la lista de edificios de un asentamiento, la acción «Modernizar» sustituye los de un tipo por su sucesor más moderno, todos a la vez o los que digas. Los antiguos siguen trabajando hasta que el nuevo está listo, la obra tarda menos que una nueva y, al terminar, recuperas parte de los materiales de los antiguos. «Qué conviene construir aquí» también propone estas modernizaciones.
+
+Ningún recurso depende solo de un yacimiento. Para cada cosa que sale de una mina o de un pozo hay otro edificio que la obtiene en cualquier región: da menos y gasta más, pero no se agota. Por ejemplo, la planta de crudo sintético hace petróleo con carbón y agua, la planta de biogás hace gas con restos de cosecha, y la planta de recuperación saca tierras raras de roca corriente. Si tu mundo no tiene un yacimiento, o lo has agotado, búscalos en la lista de edificios.
+
 ### Rutas
 
 Las rutas llevan recursos entre asentamientos: por tierra, mar, aire, órbita, entre planetas y entre estrellas. Tienen capacidad y tiempo de viaje, y la mercancía en tránsito existe de verdad. Una ruta se puede interrumpir por una guerra, una crisis o un tratado roto. Una colonia que depende de una ruta sufre cuando se corta y se recupera cuando se restablece.
@@ -388,6 +392,7 @@ Las introducciones de cada era y otras frases las dice un narrador con voz neuro
 - En «Opciones», «Narración», puedes apagar la narración.
 - «Cómo se pronuncia tu nombre» sirve para escribirlo como suena si la voz lo dice mal.
 - «Probar la voz del narrador» genera una frase de prueba.
+- «Estado de la voz neuronal del narrador», en «Opciones», dice si el motor de voz está instalado y funcionando. El motor no viene con el juego porque ocupa unos 95 megas: se instala desde «Componentes y actualizaciones», «Componentes», sección «Voces». Mientras no esté, el narrador usa las frases ya grabadas y tu lector de pantalla dice las demás; si pruebas la voz sin tenerlo, el juego te ofrece ir a instalarlo.
 - Además de las introducciones, las voces cuentan los hitos de tu historia, dan consejo (la consejera científica, el consejero militar, la diplomática) y explican cada sección la primera vez que la abres. Como mucho suena una por turno. Se regulan con «Hitos narrados», «Consejeros» y «Frecuencia de la narración», y el tutorial hablado con «Tutorial activo».
 - En «Cómo se juega» están «Voces del juego», para oír todas las frases, «Volver a oír las explicaciones» y «Tutoriales», con guías paso a paso que recuerdan por dónde ibas.
 

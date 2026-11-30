@@ -85,7 +85,11 @@ ERAS = [
 		"condiciones": [{"ruta": "Capacidad de alcanzar otras estrellas", "todas": [frac("interplanetaria", 0.5), {"tipo": "asentamientos_fuera_min", "ambito": "cuerpo", "valor": 2, "poblacion": 200, "texto": "Colonias pobladas en otros mundos"},
 			{"tipo": "autonomia_colonias_min", "valor": 0.5}, {"tipo": "megaestructura", "valor": 1, "texto": "Una gran obra espacial terminada"}, {"tipo": "misiones_min", "tipos": ["sonda", "expedicion_interestelar", "nave_generacional"], "valor": 1, "texto": "Misiones de sonda o interestelares completadas"}]},
 			{"ruta": "Civilización de hábitats orbitales", "todas": [frac("interplanetaria", 0.6), {"tipo": "asentamientos_fuera_min", "ambito": "orbita", "valor": 4, "poblacion": 150, "texto": "Grandes hábitats habitados en órbita"},
-			{"tipo": "megaestructura", "valor": 1, "texto": "Una gran obra espacial terminada"}, {"tipo": "misiones_min", "tipos": ["sonda", "expedicion_interestelar", "nave_generacional"], "valor": 1, "texto": "Misiones de sonda o interestelares completadas"}]}],
+			{"tipo": "megaestructura", "valor": 1, "texto": "Una gran obra espacial terminada"}, {"tipo": "misiones_min", "tipos": ["sonda", "expedicion_interestelar", "nave_generacional"], "valor": 1, "texto": "Misiones de sonda o interestelares completadas"}]},
+			# Para los sistemas donde casi no hay dónde vivir (una luna sola, mundos lejanos u hostiles): una sola colonia
+			# arraigada basta si la civilización lo compensa con más obra espacial y más exploración de las estrellas.
+			{"ruta": "Un mundo volcado en las estrellas", "todas": [frac("interplanetaria", 0.7), {"tipo": "asentamientos_fuera_min", "ambito": "cuerpo", "valor": 1, "poblacion": 200, "texto": "Una colonia poblada en otro mundo"},
+			{"tipo": "megaestructura", "valor": 2, "texto": "Dos grandes obras espaciales terminadas"}, {"tipo": "misiones_min", "tipos": ["sonda", "expedicion_interestelar", "nave_generacional"], "valor": 2, "texto": "Misiones de sonda o interestelares completadas"}]}],
 		"retroceso": perdida("interplanetaria")},
 	{"id": "galactica", "nombre": "Era galáctica", "orden": 9, "fase": "social", "anios_por_turno": 10,
 		"descripcion": "Federaciones, sectores, crisis y proyectos colosales.", "narracion": "intro_galactica",
@@ -101,7 +105,11 @@ ERAS = [
 		"descripcion": "Mentes digitales, ingeniería estelar y destinos abiertos.", "narracion": "intro_trascendencia",
 		"condiciones": [
 			{"ruta": "Civilización de muchas galaxias", "todas": [frac("intergalactica", 0.5), {"tipo": "dominios_min", "valor": 1}]},
-			{"ruta": "Dominio de lo posbiológico", "todas": [frac("intergalactica", 0.6), {"tipo": "megaestructura", "tipos": MEGAS_GALACTICAS, "valor": 2, "texto": "Dos megaestructuras de escala galáctica terminadas"}]}],
+			{"ruta": "Dominio de lo posbiológico", "todas": [frac("intergalactica", 0.6), {"tipo": "megaestructura", "tipos": MEGAS_GALACTICAS, "valor": 2, "texto": "Dos megaestructuras de escala galáctica terminadas"}]},
+			# Para quien crece hacia dentro: una galaxia poblada, estable y con una gran obra galáctica ya es una
+			# civilización madura, aunque no haya cruzado a otra galaxia ni terminado la segunda megaestructura.
+			{"ruta": "Una galaxia madura", "todas": [frac("intergalactica", 0.6), {"tipo": "megaestructura", "tipos": MEGAS_GALACTICAS, "valor": 1, "texto": "Una megaestructura de escala galáctica terminada"},
+				{"tipo": "sistemas_min", "valor": 8, "poblacion": 2000}, {"tipo": "poblacion_min", "valor": 3000000}, {"tipo": "estabilidad_min", "valor": 0.6}]}],
 		"retroceso": perdida("intergalactica")},
 ]
 

@@ -2,6 +2,21 @@
 
 What changes in each version, starting with the latest.
 
+## Version 0.1.1 (in preparation)
+
+### New
+
+- "Modernize": in a settlement's list of buildings you can replace old buildings with their most modern successor, all at once or as many as you say. The old ones keep working until the new one is ready and you recover part of their materials. "What is worth building here" proposes it too.
+- No resource depends on a deposit alone any more: new buildings obtain stone, clay, oil, gas, rare earths, volatiles and exotic matter in any region, with a lower yield. A world with no oil or with exhausted mines is no longer left without a way forward.
+- Two new ways to change era if your civilization cannot colonize much: one toward the interstellar era with a single colony and more space works, and one toward transcendence with a populated, stable galaxy. There is still no turn limit.
+- "Status of the narrator's neural voice", under Options, says whether the voice engine is installed and, if it is missing, takes you to install it.
+- If you open the game twice, the second one takes you to the window that was already open instead of putting your saved games at risk.
+
+### Improvements
+
+- Turns in long games take half the time.
+- The log for reporting problems states the real status of the neural voice.
+
 ## Version 0.1.0 - 2026-11-29
 
 First version.

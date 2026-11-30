@@ -588,14 +588,15 @@
 				"maquinaria": 3.0
 			},
 			"turnos": 6,
-			"trabajadores": 50,
+			"trabajadores": 100,
 			"entradas": {
-				"madera": 58.8,
-				"quimicos": 23.5
+				"madera": 55.0,
+				"quimicos": 22.0
 			},
 			"salidas": {
-				"hz_caucho": 70.5
+				"hz_caucho": 66.0
 			},
+			"energia": 20,
 			"contaminacion": 0.02
 		},
 		{
@@ -614,13 +615,14 @@
 				"maquinaria": 3.0
 			},
 			"turnos": 6,
-			"trabajadores": 50,
+			"trabajadores": 100,
 			"entradas": {
-				"quimicos": 47.0
+				"quimicos": 44.0
 			},
 			"salidas": {
-				"hz_fertilizantes": 94.0
+				"hz_fertilizantes": 88.0
 			},
+			"energia": 20,
 			"contaminacion": 0.02
 		},
 		{
@@ -640,8 +642,8 @@
 			"turnos": 6,
 			"trabajadores": 60,
 			"entradas": {
-				"hz_fertilizantes": 23.5,
-				"herramientas": 5.88
+				"hz_fertilizantes": 22.0,
+				"herramientas": 5.5
 			},
 			"salidas": {
 				"alimento": 915
@@ -663,8 +665,8 @@
 			"turnos": 6,
 			"trabajadores": 15,
 			"entradas": {
-				"quimicos": 11.8,
-				"hz_papel": 11.8
+				"quimicos": 11.0,
+				"hz_papel": 11.0
 			},
 			"salidas": {
 				"servicios": 22.5
@@ -712,7 +714,7 @@
 			"turnos": 10,
 			"trabajadores": 20,
 			"entradas": {
-				"carbon": 58.8
+				"carbon": 55.0
 			},
 			"salidas": {
 				"energia": 406
@@ -759,7 +761,7 @@
 			"turnos": 6,
 			"trabajadores": 15,
 			"entradas": {
-				"medicinas": 17.6
+				"medicinas": 16.5
 			},
 			"salidas": {
 				"servicios": 25.0
@@ -786,7 +788,7 @@
 			"turnos": 6,
 			"trabajadores": 40,
 			"entradas": {
-				"quimicos": 23.5
+				"quimicos": 22.0
 			},
 			"salidas": {
 				"medicinas": 13.0,
@@ -810,14 +812,15 @@
 				"maquinaria": 3.0
 			},
 			"turnos": 6,
-			"trabajadores": 50,
+			"trabajadores": 100,
 			"entradas": {
-				"metales": 94.0,
-				"carbon": 35.2
+				"metales": 88.0,
+				"carbon": 33.0
 			},
 			"salidas": {
 				"aleaciones": 24.0
 			},
+			"energia": 20,
 			"contaminacion": 0.03
 		},
 		{
@@ -902,14 +905,15 @@
 				"maquinaria": 3.0
 			},
 			"turnos": 6,
-			"trabajadores": 50,
+			"trabajadores": 100,
 			"entradas": {
-				"piedra": 70.5,
-				"carbon": 47.0
+				"piedra": 66.0,
+				"carbon": 44.0
 			},
 			"salidas": {
-				"hz_vidrio": 141
+				"hz_vidrio": 132
 			},
+			"energia": 20,
 			"contaminacion": 0.02
 		},
 		{
@@ -928,14 +932,15 @@
 				"maquinaria": 3.0
 			},
 			"turnos": 6,
-			"trabajadores": 50,
+			"trabajadores": 100,
 			"entradas": {
-				"madera": 94.0,
-				"quimicos": 11.8
+				"madera": 88.0,
+				"quimicos": 11.0
 			},
 			"salidas": {
-				"hz_papel": 153
+				"hz_papel": 143
 			},
+			"energia": 20,
 			"contaminacion": 0.03
 		},
 		{
@@ -956,7 +961,7 @@
 			"turnos": 6,
 			"trabajadores": 150,
 			"entradas": {
-				"electronica": 2.12
+				"electronica": 1.22
 			},
 			"salidas": {
 				"servicios": 100
@@ -984,8 +989,8 @@
 			"turnos": 6,
 			"trabajadores": 150,
 			"entradas": {
-				"petroleo": 53.0,
-				"quimicos": 21.2
+				"petroleo": 30.5,
+				"quimicos": 12.2
 			},
 			"salidas": {
 				"plasticos": 108
@@ -1011,8 +1016,8 @@
 			"turnos": 6,
 			"trabajadores": 100,
 			"entradas": {
-				"hz_fertilizantes": 31.8,
-				"agua": 31.8
+				"hz_fertilizantes": 18.3,
+				"agua": 18.3
 			},
 			"salidas": {
 				"alimento": 4160
@@ -1036,13 +1041,13 @@
 			"turnos": 6,
 			"trabajadores": 40,
 			"entradas": {
-				"hz_sal": 5.3
+				"hz_sal": 3.05
 			},
 			"salidas": {
 				"energia": 774
 			},
 			"mantenimiento": {
-				"hz_vidrio": 2.12
+				"hz_vidrio": 1.22
 			}
 		},
 		{
@@ -1062,12 +1067,12 @@
 			"turnos": 6,
 			"trabajadores": 150,
 			"entradas": {
-				"bienes": 10.6
+				"bienes": 6.1
 			},
 			"salidas": {
 				"metales": 24.0,
 				"plasticos": 27.0,
-				"hz_vidrio": 21.2
+				"hz_vidrio": 12.2
 			},
 			"energia": 100,
 			"contaminacion": -0.03
@@ -1116,7 +1121,7 @@
 			"turnos": 6,
 			"trabajadores": 150,
 			"entradas": {
-				"electronica": 2.12
+				"electronica": 1.22
 			},
 			"efectos": {
 				"capacidad_administrativa": 20.0,
@@ -1143,7 +1148,7 @@
 			"turnos": 6,
 			"trabajadores": 150,
 			"entradas": {
-				"electronica": 3.18
+				"electronica": 1.83
 			},
 			"salidas": {
 				"servicios": 120
@@ -1171,7 +1176,7 @@
 			"turnos": 6,
 			"trabajadores": 150,
 			"entradas": {
-				"medicinas": 10.6
+				"medicinas": 6.1
 			},
 			"salidas": {
 				"servicios": 90.0
@@ -1222,7 +1227,7 @@
 			"turnos": 6,
 			"trabajadores": 60,
 			"entradas": {
-				"electronica": 5.3
+				"electronica": 3.05
 			},
 			"salidas": {
 				"conocimiento": 280
@@ -1268,7 +1273,7 @@
 			"turnos": 6,
 			"trabajadores": 150,
 			"entradas": {
-				"electronica": 3.18
+				"electronica": 1.83
 			},
 			"efectos": {
 				"transporte_aerea": 4000
@@ -1570,16 +1575,16 @@
 				"aleaciones": 240,
 				"componentes": 60.0
 			},
-			"turnos": 8,
-			"trabajadores": 60,
+			"turnos": 7,
+			"trabajadores": 80,
 			"entradas": {
-				"tierras_raras": 25.0,
-				"aleaciones": 25.0
+				"tierras_raras": 23.5,
+				"aleaciones": 23.5
 			},
 			"salidas": {
-				"hz_superconductores": 18.8
+				"hz_superconductores": 17.6
 			},
-			"energia": 600
+			"energia": 400
 		},
 		{
 			"id": "hz_mina_cometaria",
@@ -1597,8 +1602,8 @@
 			"turnos": 8,
 			"trabajadores": 30,
 			"salidas": {
-				"hielo": 68.0,
-				"volatiles": 12.6
+				"hielo": 43.6,
+				"volatiles": 7.8
 			},
 			"energia": 80,
 			"medio": "orbital"
@@ -1620,7 +1625,7 @@
 			"turnos": 8,
 			"trabajadores": 100,
 			"entradas": {
-				"agua": 12.5
+				"agua": 11.8
 			},
 			"salidas": {
 				"alimento": 8400
@@ -1631,7 +1636,7 @@
 			},
 			"energia": 5000,
 			"mantenimiento": {
-				"hz_vidrio": 1.25
+				"hz_vidrio": 1.18
 			}
 		},
 		{
@@ -1666,12 +1671,11 @@
 				"hz_comercio_interplanetario"
 			],
 			"coste": {
-				"aleaciones": 200,
-				"componentes": 40.0,
-				"materiales": 100
+				"aleaciones": 240,
+				"componentes": 60.0
 			},
 			"turnos": 8,
-			"trabajadores": 0,
+			"trabajadores": 60,
 			"salidas": {
 				"servicios": 420
 			},
@@ -1679,7 +1683,7 @@
 				"ingresos": 7500,
 				"transporte_interplanetaria": 600
 			},
-			"energia": 100,
+			"energia": 600,
 			"unico": true
 		},
 		{
@@ -1699,7 +1703,7 @@
 			"turnos": 8,
 			"trabajadores": 100,
 			"entradas": {
-				"componentes": 2.5
+				"componentes": 2.35
 			},
 			"salidas": {
 				"servicios": 420,
@@ -1727,8 +1731,8 @@
 			"turnos": 8,
 			"trabajadores": 100,
 			"entradas": {
-				"hz_biomateriales": 6.25,
-				"medicinas": 12.5
+				"hz_biomateriales": 5.88,
+				"medicinas": 11.8
 			},
 			"salidas": {
 				"servicios": 336
@@ -1748,19 +1752,18 @@
 				"hz_espejos_orbitales"
 			],
 			"coste": {
-				"aleaciones": 200,
-				"componentes": 40.0,
-				"materiales": 100
+				"aleaciones": 240,
+				"componentes": 60.0
 			},
 			"turnos": 8,
-			"trabajadores": 0,
+			"trabajadores": 60,
 			"entradas": {
-				"componentes": 2.5
+				"componentes": 2.35
 			},
 			"efectos": {
 				"terraformacion": 1.0
 			},
-			"energia": 100,
+			"energia": 600,
 			"unico": true,
 			"medio": "orbital"
 		},
@@ -1781,7 +1784,7 @@
 			"turnos": 12,
 			"trabajadores": 80,
 			"entradas": {
-				"volatiles": 6.25
+				"volatiles": 5.88
 			},
 			"salidas": {
 				"energia": 24000
@@ -1810,7 +1813,7 @@
 				"almacenamiento": 30000
 			},
 			"mantenimiento": {
-				"hz_superconductores": 1.25
+				"hz_superconductores": 1.18
 			}
 		},
 		{
@@ -1830,11 +1833,11 @@
 			"turnos": 15,
 			"trabajadores": 200,
 			"entradas": {
-				"silicatos": 820,
-				"nanomateriales": 205
+				"silicatos": 0.1,
+				"nanomateriales": 0.025
 			},
 			"salidas": {
-				"hz_cristales_datos": 205
+				"hz_cristales_datos": 0.025
 			},
 			"energia": 40000
 		},
@@ -1855,7 +1858,7 @@
 			"turnos": 10,
 			"trabajadores": 800,
 			"entradas": {
-				"hz_cristales_datos": 20.5
+				"hz_cristales_datos": 0.0025
 			},
 			"salidas": {
 				"conocimiento": 3900
@@ -1905,7 +1908,7 @@
 			"turnos": 10,
 			"trabajadores": 1000,
 			"entradas": {
-				"volatiles": 410
+				"volatiles": 0.05
 			},
 			"efectos": {
 				"terraformacion": 2.0
@@ -1998,7 +2001,7 @@
 			"turnos": 10,
 			"trabajadores": 50,
 			"entradas": {
-				"hz_biomateriales": 205
+				"hz_biomateriales": 0.025
 			},
 			"efectos": {
 				"capacidad_soporte": 450000,
@@ -2150,7 +2153,7 @@
 			"trabajadores": 300,
 			"salidas": {
 				"volatiles": 300,
-				"gas": 176
+				"gas": 96.8
 			},
 			"energia": 50000,
 			"medio": "orbital"

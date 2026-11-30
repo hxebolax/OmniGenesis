@@ -585,6 +585,38 @@
 							"texto": "Misiones de sonda o interestelares completadas"
 						}
 					]
+				},
+				{
+					"ruta": "Un mundo volcado en las estrellas",
+					"todas": [
+						{
+							"tipo": "tecs_era_fraccion_min",
+							"era": "interplanetaria",
+							"valor": 0.7
+						},
+						{
+							"tipo": "asentamientos_fuera_min",
+							"ambito": "cuerpo",
+							"valor": 1,
+							"poblacion": 200,
+							"texto": "Una colonia poblada en otro mundo"
+						},
+						{
+							"tipo": "megaestructura",
+							"valor": 2,
+							"texto": "Dos grandes obras espaciales terminadas"
+						},
+						{
+							"tipo": "misiones_min",
+							"tipos": [
+								"sonda",
+								"expedicion_interestelar",
+								"nave_generacional"
+							],
+							"valor": 2,
+							"texto": "Misiones de sonda o interestelares completadas"
+						}
+					]
 				}
 			],
 			"retroceso": [
@@ -778,6 +810,48 @@
 							],
 							"valor": 2,
 							"texto": "Dos megaestructuras de escala galáctica terminadas"
+						}
+					]
+				},
+				{
+					"ruta": "Una galaxia madura",
+					"todas": [
+						{
+							"tipo": "tecs_era_fraccion_min",
+							"era": "intergalactica",
+							"valor": 0.6
+						},
+						{
+							"tipo": "megaestructura",
+							"tipos": [
+								"acelerador_galactico",
+								"cerebro_matrioshka",
+								"enjambre_dyson",
+								"levantador_estelar",
+								"motor_estelar",
+								"esfera_dyson",
+								"generador_penrose",
+								"red_portales",
+								"arca_intergalactica",
+								"baliza_cosmologica",
+								"cosechador_intergalactico",
+								"enjambre_galactico"
+							],
+							"valor": 1,
+							"texto": "Una megaestructura de escala galáctica terminada"
+						},
+						{
+							"tipo": "sistemas_min",
+							"valor": 8,
+							"poblacion": 2000
+						},
+						{
+							"tipo": "poblacion_min",
+							"valor": 3000000
+						},
+						{
+							"tipo": "estabilidad_min",
+							"valor": 0.6
 						}
 					]
 				}

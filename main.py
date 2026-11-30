@@ -27,6 +27,22 @@ def principal() -> int:
 	try:
 		from omnigenesis.presentacion.sesion import Sesion
 
+		from omnigenesis.servicios import instancia
+
+		if "--otra-copia" not in sys.argv and not instancia.tomar():
+			from omnigenesis.nucleo import i18n
+			from omnigenesis.nucleo.i18n import tr
+
+			log.info("Ya hay otra copia del juego abierta con estos datos; esta no arranca")
+			try:
+				from omnigenesis import config as configuracion
+
+				i18n.cargar(str(configuracion.cfg().get("general.idioma") or "es"))
+			except Exception:
+				log.debug("No se pudo cargar el idioma para el aviso", exc_info=True)
+			traida = instancia.traer_al_frente()
+			instancia.avisar(tr("El juego ya está abierto. Te llevo a esa ventana.") if traida else tr("El juego ya está abierto en este equipo con las mismas partidas. Cierra la otra copia antes de abrir esta."))
+			return 0
 		sesion = Sesion()
 		interfaz = str(sesion.opcion("general.interfaz", "preguntar") or "preguntar")
 		if "--hablada" in sys.argv:

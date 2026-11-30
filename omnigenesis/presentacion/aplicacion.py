@@ -710,6 +710,7 @@ def opciones_juego(s: Sesion) -> Eleccion:
 		for clave, titulo in configuracion.SECCIONES.items() if clave not in ("teclado", "mods") and any(_campo_de_opcion(s, o) for o in s.cfg.de_seccion(clave))]
 	lista += [
 		OpcionSimple(tr("Voces del juego"), lambda: hitos.voces_del_juego(s), tr("Escucha todas las frases narradas, agrupadas por voz, y comprueba cómo pronuncian.")),
+		OpcionSimple(tr("Estado de la voz neuronal del narrador"), lambda: estado_narrador(s), tr("Dice si el motor de voz neuronal está instalado y funcionando y, si falta, te lleva a instalarlo.")),
 		OpcionSimple(tr("Probar la voz del narrador"), lambda: probar_narrador(s), tr("Genera y reproduce una frase con tu nombre para comprobar cómo lo pronuncia."), callado=True),
 		OpcionSimple(tr("Atajos de teclado"), lambda: atajos(s), tr("Consulta y cambia las teclas rápidas de la interfaz nativa.")),
 		OpcionSimple(tr("Registro para informar de fallos"), lambda: menu_registro(s), tr("Dónde está el registro de la sesión y cómo prepararlo para enviarlo.")),
@@ -718,8 +719,36 @@ def opciones_juego(s: Sesion) -> Eleccion:
 	return Eleccion(tr("Opciones"), lista)
 
 
-def probar_narrador(s: Sesion) -> Mensaje | None:
+def _situacion_narrador(s: Sesion) -> str:
+	"""Estado real del narrador neuronal: ``apagado``, ``sin_modelo``, ``sin_voces``, ``sin_procesador``, ``fallo`` o ``activo``."""
+	from ..audio import narrador
+
+	try:
+		return narrador.situacion(getattr(s.audio.narrador, "idioma", i18n.codigo()), bool(getattr(s.audio.narrador, "activa", False)))
+	except Exception:
+		log.debug("No se pudo mirar el estado del narrador", exc_info=True)
+		return "apagado"
+
+
+def estado_narrador(s: Sesion) -> Any:
+	"""Dice en qué estado está la voz neuronal y, si falta el modelo, lleva a instalarlo."""
+	situacion = _situacion_narrador(s)
+	textos_estado = {
+		"activo": tr("La voz neuronal del narrador está instalada y activada."),
+		"apagado": tr("La voz neuronal del narrador está desactivada en las opciones de narración. Las frases las dice tu lector de pantalla."),
+		"sin_voces": tr("El motor de voz está instalado, pero no tiene voces para este idioma. Las frases nuevas las dice tu lector de pantalla."),
+		"sin_procesador": tr("Este procesador no tiene las instrucciones que pide el motor de voz neuronal. Se usan las frases grabadas y tu lector de pantalla."),
+		"fallo": tr("El motor de voz neuronal está instalado, pero la última prueba falló en este equipo. Se usan las frases grabadas y tu lector de pantalla."),
+	}
+	if situacion != "sin_modelo":
+		return Mensaje(textos_estado[situacion], sin_interrumpir=True)
+	return Pregunta(tr("El motor de voz neuronal no está instalado: el narrador usa las frases ya grabadas y tu lector de pantalla dice el resto. Se instala desde Componentes, Voces, y ocupa unos 95 megas. ¿Abrir ahora los componentes?"), lambda: buscar_componentes(s))
+
+
+def probar_narrador(s: Sesion) -> Any:
 	"""Dice una frase personalizada con la voz del narrador (o con el lector si no hay motor de voz)."""
+	if _situacion_narrador(s) == "sin_modelo":
+		return estado_narrador(s)
 	texto = "Hola, {jugador}. Así suena mi voz cuando te cuento la historia de tu pueblo."
 	try:
 		como = s.audio.narrar("", texto, "narrador", s.huecos_narracion())
@@ -1278,7 +1307,7 @@ def registrar_arranque(s: Sesion) -> None:
 		log.info("Arranque: interfaz %s, idioma %s, voz %s, sonido %s, pack %s, mods cargados %s de %s, narrador neuronal %s",
 			s.opcion("general.interfaz", "preguntar"), i18n.codigo(), audio.voz.motor(),
 			"con dispositivo" if audio.mezclador.hay_salida() else "sin dispositivo",
-			audio.sonidos.pack, len(s.contenido.mods_activos()), len(s.contenido.mods), "activo" if getattr(audio.narrador, "activa", False) else "apagado")
+			audio.sonidos.pack, len(s.contenido.mods_activos()), len(s.contenido.mods), _situacion_narrador(s).replace("_", " "))
 	except Exception:
 		log.debug("No se pudo apuntar el arranque", exc_info=True)
 
