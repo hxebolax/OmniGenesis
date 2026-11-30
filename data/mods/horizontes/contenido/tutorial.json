@@ -1,0 +1,26 @@
+{
+	"formato": 1,
+	"seccion": "tutorial",
+	"elementos": [
+		{
+			"id": "hz_primeros_pasos_con_horizontes",
+			"nombre": "Primeros pasos con Horizontes",
+			"descripcion": "Qué añade la expansión y por dónde empezar.",
+			"era": "antigua",
+			"pasos": [
+				{
+					"texto": "Horizontes añade recursos nuevos, como la sal, el vidrio y el papel. Ninguno es obligatorio, pero abren edificios mejores."
+				},
+				{
+					"texto": "Busca en el árbol tecnológico las tecnologías que empiezan una cadena: recolección de sal, vidrio soplado, papel y tinta."
+				},
+				{
+					"texto": "Algunos sucesos forman historias largas: lo que decidas en uno cambia cuál llega después."
+				},
+				{
+					"texto": "Las leyes y gobiernos nuevos traen grupos de interés nuevos. Mira a quién contentas y a quién no antes de promulgar."
+				}
+			]
+		}
+	]
+}

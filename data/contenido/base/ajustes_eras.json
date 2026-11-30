@@ -1,0 +1,23 @@
+{
+	"formato": 1,
+	"seccion": "ajustes",
+	"elementos": [
+		{
+			"id": "eras",
+			"valores": {
+				"personas_por_unidad": 6.0,
+				"clan_inicial_max": 400.0,
+				"clan_inicial_min": 50.0,
+				"turnos_estables": 3,
+				"turnos_para_retroceder": 8,
+				"reservas_iniciales": {
+					"alimento": 3.0,
+					"agua": 3.0,
+					"madera": 0.6,
+					"piedra": 0.3,
+					"fibras": 0.3
+				}
+			}
+		}
+	]
+}

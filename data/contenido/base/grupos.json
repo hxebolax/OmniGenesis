@@ -1,0 +1,207 @@
+{
+	"formato": 1,
+	"seccion": "grupos",
+	"elementos": [
+		{
+			"id": "ancianos",
+			"nombre": "Ancianos",
+			"descripcion": "Guardianes de la costumbre.",
+			"era_minima": "primitiva",
+			"peso_base": 1.0,
+			"intereses": {
+				"tradicion": 1.0,
+				"orden": 0.6,
+				"paz": 0.4
+			},
+			"era_maxima": "antigua"
+		},
+		{
+			"id": "guerreros",
+			"nombre": "Guerreros",
+			"descripcion": "Quienes defienden al clan y viven del prestigio de las armas.",
+			"era_minima": "primitiva",
+			"peso_base": 0.9,
+			"intereses": {
+				"militar": 1.0,
+				"expansion": 0.7,
+				"paz": -0.4
+			},
+			"era_maxima": "antigua"
+		},
+		{
+			"id": "sacerdotes",
+			"nombre": "Chamanes y sacerdotes",
+			"descripcion": "Intermediarios con lo sagrado.",
+			"era_minima": "primitiva",
+			"peso_base": 0.8,
+			"intereses": {
+				"fe": 1.0,
+				"tradicion": 0.6,
+				"ciencia": -0.3
+			}
+		},
+		{
+			"id": "campesinos",
+			"nombre": "Cazadores y campesinos",
+			"descripcion": "La mayoría que da de comer a todos.",
+			"era_minima": "primitiva",
+			"peso_base": 1.4,
+			"intereses": {
+				"bienestar": 1.0,
+				"paz": 0.6,
+				"igualdad": 0.5
+			},
+			"era_maxima": "contemporanea"
+		},
+		{
+			"id": "artesanos",
+			"nombre": "Artesanos",
+			"descripcion": "Talleres y gremios.",
+			"era_minima": "antigua",
+			"peso_base": 0.8,
+			"intereses": {
+				"comercio": 0.8,
+				"bienestar": 0.6,
+				"libertad": 0.4
+			},
+			"era_maxima": "industrial"
+		},
+		{
+			"id": "mercaderes",
+			"nombre": "Mercaderes",
+			"descripcion": "Viven de que las rutas sigan abiertas.",
+			"era_minima": "antigua",
+			"peso_base": 0.8,
+			"intereses": {
+				"comercio": 1.0,
+				"riqueza": 0.7,
+				"paz": 0.5,
+				"libertad": 0.3
+			}
+		},
+		{
+			"id": "nobleza",
+			"nombre": "Nobleza",
+			"descripcion": "Linajes con tierras y privilegios.",
+			"era_minima": "antigua",
+			"peso_base": 0.9,
+			"intereses": {
+				"tradicion": 0.8,
+				"orden": 0.6,
+				"igualdad": -0.8,
+				"autonomia": 0.4
+			},
+			"era_maxima": "industrial"
+		},
+		{
+			"id": "burocratas",
+			"nombre": "Funcionarios",
+			"descripcion": "El Estado, visto desde dentro.",
+			"era_minima": "antigua",
+			"peso_base": 0.5,
+			"intereses": {
+				"orden": 0.9,
+				"honradez": 0.4,
+				"autonomia": -0.5
+			}
+		},
+		{
+			"id": "intelectuales",
+			"nombre": "Intelectuales",
+			"descripcion": "Maestros, científicos y escritores.",
+			"era_minima": "antigua",
+			"peso_base": 0.5,
+			"intereses": {
+				"ciencia": 1.0,
+				"libertad": 0.8,
+				"honradez": 0.4
+			}
+		},
+		{
+			"id": "trabajadores",
+			"nombre": "Trabajadores",
+			"descripcion": "Quienes viven de un salario.",
+			"era_minima": "industrial",
+			"peso_base": 1.5,
+			"intereses": {
+				"bienestar": 1.0,
+				"igualdad": 0.9,
+				"paz": 0.3
+			}
+		},
+		{
+			"id": "industriales",
+			"nombre": "Industriales",
+			"descripcion": "Dueños de fábricas y capitales.",
+			"era_minima": "industrial",
+			"peso_base": 0.8,
+			"intereses": {
+				"riqueza": 1.0,
+				"comercio": 0.6,
+				"igualdad": -0.5,
+				"ecologia": -0.3
+			}
+		},
+		{
+			"id": "militares",
+			"nombre": "Militares",
+			"descripcion": "El ejército profesional y su industria.",
+			"era_minima": "industrial",
+			"peso_base": 0.6,
+			"intereses": {
+				"militar": 1.0,
+				"orden": 0.7,
+				"expansion": 0.4
+			}
+		},
+		{
+			"id": "ecologistas",
+			"nombre": "Ecologistas",
+			"descripcion": "Defienden la biosfera frente a la prisa.",
+			"era_minima": "contemporanea",
+			"peso_base": 0.6,
+			"intereses": {
+				"ecologia": 1.0,
+				"bienestar": 0.4,
+				"expansion": -0.3
+			}
+		},
+		{
+			"id": "tecnologos",
+			"nombre": "Tecnólogos",
+			"descripcion": "Ingenieros y emprendedores que quieren ir más deprisa.",
+			"era_minima": "contemporanea",
+			"peso_base": 0.6,
+			"intereses": {
+				"ciencia": 1.0,
+				"expansion": 0.5,
+				"tradicion": -0.5
+			}
+		},
+		{
+			"id": "colonos",
+			"nombre": "Colonos",
+			"descripcion": "Quienes viven lejos del mundo natal y quieren decidir por sí mismos.",
+			"era_minima": "interplanetaria",
+			"peso_base": 0.8,
+			"intereses": {
+				"autonomia": 1.0,
+				"expansion": 0.7,
+				"libertad": 0.5
+			}
+		},
+		{
+			"id": "sinteticos",
+			"nombre": "Mentes sintéticas",
+			"descripcion": "Personas que no nacieron: fueron construidas o copiadas.",
+			"era_minima": "interestelar",
+			"peso_base": 0.7,
+			"intereses": {
+				"igualdad": 0.8,
+				"ciencia": 0.7,
+				"libertad": 0.6,
+				"tradicion": -0.4
+			}
+		}
+	]
+}

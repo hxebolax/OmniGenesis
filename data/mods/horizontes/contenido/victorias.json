@@ -1,0 +1,128 @@
+{
+	"formato": 1,
+	"seccion": "victorias",
+	"elementos": [
+		{
+			"id": "hz_jardin_de_mundos",
+			"nombre": "Jardín de mundos",
+			"descripcion": "Poblar cinco mundos más sin estropear el primero.",
+			"condiciones": [
+				{
+					"tipo": "asentamientos_fuera_min",
+					"ambito": "cuerpo",
+					"valor": 5,
+					"texto": "Asentamientos en cinco mundos más"
+				},
+				{
+					"tipo": "contaminacion_max",
+					"valor": 0.15
+				},
+				{
+					"tipo": "biodiversidad_min",
+					"valor": 0.45
+				}
+			]
+		},
+		{
+			"id": "hz_ruta_de_las_estrellas",
+			"nombre": "Ruta de las estrellas",
+			"descripcion": "Una red de comercio entre sistemas que enriquezca a todos sus socios.",
+			"condiciones": [
+				{
+					"tipo": "rutas_min",
+					"tipos": [
+						"interestelar"
+					],
+					"valor": 4,
+					"texto": "Cuatro rutas interestelares activas"
+				},
+				{
+					"tipo": "tratados_min",
+					"tipos": [
+						"comercio"
+					],
+					"valor": 3,
+					"texto": "Tres tratados de comercio"
+				},
+				{
+					"tipo": "tesoro_min",
+					"valor": 500000
+				}
+			]
+		},
+		{
+			"id": "hz_arquitectos",
+			"nombre": "Arquitectos del cielo",
+			"descripcion": "Terminar cinco megaestructuras.",
+			"condiciones": [
+				{
+					"tipo": "megaestructura",
+					"valor": 5,
+					"texto": "Cinco megaestructuras terminadas"
+				}
+			]
+		},
+		{
+			"id": "hz_concordia",
+			"nombre": "Concordia",
+			"descripcion": "Una federación estable de muchos sistemas, en paz.",
+			"condiciones": [
+				{
+					"tipo": "tratados_min",
+					"tipos": [
+						"federacion"
+					],
+					"valor": 1,
+					"texto": "Una federación en vigor"
+				},
+				{
+					"tipo": "sistemas_min",
+					"valor": 6
+				},
+				{
+					"tipo": "estabilidad_min",
+					"valor": 0.7
+				},
+				{
+					"tipo": "en_paz"
+				}
+			]
+		},
+		{
+			"id": "hz_memoria_del_universo",
+			"nombre": "Memoria del universo",
+			"descripcion": "Que nada de lo aprendido se pierda: el archivo eterno y un pueblo culto.",
+			"condiciones": [
+				{
+					"tipo": "tec",
+					"tec": "hz_archivo_eterno",
+					"estado": "produccion"
+				},
+				{
+					"tipo": "educacion_min",
+					"valor": 0.8
+				}
+			]
+		},
+		{
+			"id": "hz_los_que_quedan",
+			"nombre": "Los que quedan",
+			"descripcion": "Superar la última gran crisis y seguir aquí para contarlo.",
+			"condiciones": [
+				{
+					"tipo": "era_min",
+					"era": "galactica"
+				},
+				{
+					"tipo": "bandera",
+					"clave": "hz_gran_crisis_superada",
+					"texto": "Haber superado una crisis de fin de era"
+				},
+				{
+					"tipo": "poblacion_min",
+					"valor": 100000
+				}
+			]
+		}
+	]
+}

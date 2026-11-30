@@ -1,0 +1,22 @@
+{
+	"formato": 1,
+	"seccion": "anomalias",
+	"elementos": [
+		{
+			"id": "ruinas_antiguas",
+			"nombre": "Ruinas antiguas",
+			"descripcion": "Construcciones de un pueblo desaparecido.",
+			"era_minima": "primitiva",
+			"donde": "region",
+			"peso": 3,
+			"riesgo": 0.1,
+			"recompensas": {
+				"conocimiento": 30,
+				"recurso:piedra": 40,
+				"recurso:hz_vidrio": 6.5
+			},
+			"falso_positivo": 0.2,
+			"estudio": 20
+		}
+	]
+}

@@ -1,0 +1,961 @@
+{
+	"formato": 1,
+	"seccion": "anomalias",
+	"elementos": [
+		{
+			"id": "hz_salar",
+			"nombre": "Salar",
+			"descripcion": "Una llanura blanca que cruje al pisarla.",
+			"era_minima": "primitiva",
+			"donde": "region",
+			"peso": 2.5,
+			"riesgo": 0.05,
+			"recompensas": {
+				"recurso:hz_sal": 19.5,
+				"conocimiento": 7.5
+			},
+			"falso_positivo": 0.15,
+			"estudio": 10.0,
+			"sonido": "hz_hallazgo"
+		},
+		{
+			"id": "hz_arbol_viejisimo",
+			"nombre": "El árbol más viejo",
+			"descripcion": "Un árbol que ya era viejo cuando llegaron los primeros abuelos.",
+			"era_minima": "primitiva",
+			"donde": "region",
+			"peso": 2.0,
+			"riesgo": 0.0,
+			"recompensas": {
+				"conocimiento": 15.0,
+				"bandera:hz_arbol_sagrado": 1
+			},
+			"falso_positivo": 0.1,
+			"estudio": 10.0,
+			"sonido": "hz_hallazgo"
+		},
+		{
+			"id": "hz_cantera_de_silex",
+			"nombre": "Cantera de sílex",
+			"descripcion": "Nódulos de sílex del tamaño de una cabeza.",
+			"era_minima": "primitiva",
+			"donde": "region",
+			"peso": 2.5,
+			"riesgo": 0.05,
+			"recompensas": {
+				"recurso:piedra": 26.0,
+				"recurso:herramientas": 6.5
+			},
+			"falso_positivo": 0.2,
+			"estudio": 10.0,
+			"sonido": "hz_hallazgo"
+		},
+		{
+			"id": "hz_huellas_gigantes",
+			"nombre": "Huellas gigantes",
+			"descripcion": "Pisadas enormes en el barro seco. Lo que las dejó puede seguir cerca.",
+			"era_minima": "primitiva",
+			"donde": "region",
+			"peso": 1.5,
+			"riesgo": 0.15,
+			"recompensas": {
+				"recurso:alimento": 39.0,
+				"conocimiento": 7.5
+			},
+			"falso_positivo": 0.3,
+			"estudio": 10.0,
+			"sonido": "hz_hallazgo"
+		},
+		{
+			"id": "hz_manantial_caliente",
+			"nombre": "Manantial caliente",
+			"descripcion": "Agua tibia todo el año.",
+			"era_minima": "primitiva",
+			"donde": "region",
+			"peso": 2.0,
+			"riesgo": 0.0,
+			"recompensas": {
+				"yacimiento:agua": 300,
+				"bandera:hz_manantial": 1
+			},
+			"falso_positivo": 0.1,
+			"estudio": 10.0,
+			"sonido": "hz_hallazgo"
+		},
+		{
+			"id": "hz_otro_fuego",
+			"nombre": "El humo de otro fuego",
+			"descripcion": "Al otro lado del valle alguien más enciende hogueras.",
+			"era_minima": "primitiva",
+			"donde": "region",
+			"peso": 1.5,
+			"riesgo": 0.1,
+			"recompensas": {
+				"contacto": 1,
+				"conocimiento": 7.5
+			},
+			"falso_positivo": 0.25,
+			"estudio": 10.0,
+			"sonido": "hz_hallazgo"
+		},
+		{
+			"id": "hz_naufragio_antiguo",
+			"nombre": "Naufragio antiguo",
+			"descripcion": "Un barco hundido con la carga aún en las ánforas.",
+			"era_minima": "antigua",
+			"donde": "region",
+			"peso": 2.0,
+			"riesgo": 0.1,
+			"recompensas": {
+				"tesoro": 36.0,
+				"recurso:hz_licores": 13.0,
+				"conocimiento": 57.5
+			},
+			"falso_positivo": 0.2,
+			"estudio": 22.5,
+			"sonido": "hz_hallazgo"
+		},
+		{
+			"id": "hz_selva_de_especias",
+			"nombre": "Selva de especias",
+			"descripcion": "Árboles cuya corteza huele a riqueza.",
+			"era_minima": "antigua",
+			"donde": "region",
+			"peso": 1.5,
+			"riesgo": 0.15,
+			"recompensas": {
+				"recurso:hz_especias": 26.0,
+				"bandera:hz_selva_de_especias": 1
+			},
+			"falso_positivo": 0.25,
+			"estudio": 22.5,
+			"sonido": "hz_hallazgo"
+		},
+		{
+			"id": "hz_ciudad_bajo_la_arena",
+			"nombre": "Ciudad bajo la arena",
+			"descripcion": "Las dunas dejan ver, a veces, la punta de unas torres.",
+			"era_minima": "antigua",
+			"donde": "region",
+			"peso": 1.5,
+			"riesgo": 0.15,
+			"recompensas": {
+				"conocimiento": 230,
+				"tesoro": 28.8
+			},
+			"falso_positivo": 0.3,
+			"estudio": 22.5,
+			"sonido": "hz_hallazgo"
+		},
+		{
+			"id": "hz_arenas_blancas",
+			"nombre": "Arenas blancas",
+			"descripcion": "Arena tan pura que da un vidrio transparente.",
+			"era_minima": "antigua",
+			"donde": "region",
+			"peso": 2.0,
+			"riesgo": 0.0,
+			"recompensas": {
+				"recurso:hz_vidrio": 19.5,
+				"yacimiento:silicatos": 300
+			},
+			"falso_positivo": 0.15,
+			"estudio": 22.5,
+			"sonido": "hz_hallazgo"
+		},
+		{
+			"id": "hz_biblioteca_enterrada",
+			"nombre": "Biblioteca enterrada",
+			"descripcion": "Una cámara sellada llena de tablillas.",
+			"era_minima": "antigua",
+			"donde": "region",
+			"peso": 1.0,
+			"riesgo": 0.1,
+			"recompensas": {
+				"conocimiento": 345,
+				"tecnologia": 1
+			},
+			"falso_positivo": 0.3,
+			"estudio": 22.5,
+			"sonido": "hz_hallazgo"
+		},
+		{
+			"id": "hz_paso_de_montana",
+			"nombre": "Paso de montaña",
+			"descripcion": "Un camino que nadie conocía entre dos valles.",
+			"era_minima": "antigua",
+			"donde": "region",
+			"peso": 2.0,
+			"riesgo": 0.1,
+			"recompensas": {
+				"mapa_regiones": 1,
+				"contacto": 1
+			},
+			"falso_positivo": 0.2,
+			"estudio": 22.5,
+			"sonido": "hz_hallazgo"
+		},
+		{
+			"id": "hz_arboles_del_caucho",
+			"nombre": "Árboles que lloran",
+			"descripcion": "Una savia blanca que rebota al secarse.",
+			"era_minima": "industrial",
+			"donde": "region",
+			"peso": 2.0,
+			"riesgo": 0.1,
+			"recompensas": {
+				"recurso:hz_caucho": 235,
+				"conocimiento": 60.0
+			},
+			"falso_positivo": 0.2,
+			"estudio": 20.0,
+			"sonido": "hz_hallazgo"
+		},
+		{
+			"id": "hz_cuenca_carbonifera",
+			"nombre": "Cuenca carbonífera",
+			"descripcion": "Capas negras que afloran en el corte del río.",
+			"era_minima": "industrial",
+			"donde": "region",
+			"peso": 2.0,
+			"riesgo": 0.05,
+			"recompensas": {
+				"yacimiento:carbon": 450
+			},
+			"falso_positivo": 0.25,
+			"estudio": 20.0,
+			"sonido": "hz_hallazgo"
+		},
+		{
+			"id": "hz_yacimiento_de_fosfatos",
+			"nombre": "Isla de guano",
+			"descripcion": "Siglos de excrementos de aves: el mejor abono conocido.",
+			"era_minima": "industrial",
+			"donde": "region",
+			"peso": 2.0,
+			"riesgo": 0.05,
+			"recompensas": {
+				"recurso:hz_fertilizantes": 294
+			},
+			"falso_positivo": 0.25,
+			"estudio": 20.0,
+			"sonido": "hz_hallazgo"
+		},
+		{
+			"id": "hz_huesos_de_gigantes",
+			"nombre": "Huesos de gigantes",
+			"descripcion": "Esqueletos de piedra de animales que ya no existen.",
+			"era_minima": "industrial",
+			"donde": "region",
+			"peso": 1.5,
+			"riesgo": 0.0,
+			"recompensas": {
+				"conocimiento": 300
+			},
+			"falso_positivo": 0.2,
+			"estudio": 20.0,
+			"sonido": "hz_hallazgo"
+		},
+		{
+			"id": "hz_fuente_de_gas",
+			"nombre": "Fuego que sale del suelo",
+			"descripcion": "Una llama que nadie encendió y que no se apaga.",
+			"era_minima": "industrial",
+			"donde": "region",
+			"peso": 1.5,
+			"riesgo": 0.15,
+			"recompensas": {
+				"yacimiento:gas": 300,
+				"yacimiento:petroleo": 180
+			},
+			"falso_positivo": 0.3,
+			"estudio": 20.0,
+			"sonido": "hz_hallazgo"
+		},
+		{
+			"id": "hz_polo_magnetico",
+			"nombre": "Donde la brújula se vuelve loca",
+			"descripcion": "Una expedición llega al punto hacia el que apuntan todas las agujas.",
+			"era_minima": "industrial",
+			"donde": "cuerpo",
+			"peso": 1.0,
+			"riesgo": 0.2,
+			"recompensas": {
+				"conocimiento": 360,
+				"mapa_regiones": 1
+			},
+			"falso_positivo": 0.3,
+			"estudio": 20.0,
+			"sonido": "hz_hallazgo"
+		},
+		{
+			"id": "hz_fosa_oceanica",
+			"nombre": "Fosa oceánica",
+			"descripcion": "En lo más hondo hay vida que no necesita el sol.",
+			"era_minima": "contemporanea",
+			"donde": "region",
+			"peso": 1.5,
+			"riesgo": 0.15,
+			"recompensas": {
+				"conocimiento": 1000,
+				"recurso:medicinas": 53.0
+			},
+			"falso_positivo": 0.25,
+			"estudio": 25.0,
+			"sonido": "hz_hallazgo"
+		},
+		{
+			"id": "hz_nodulos_del_fondo",
+			"nombre": "Nódulos del fondo marino",
+			"descripcion": "El fondo está sembrado de bolas de metal.",
+			"era_minima": "contemporanea",
+			"donde": "region",
+			"peso": 1.5,
+			"riesgo": 0.1,
+			"recompensas": {
+				"yacimiento:mineral": 450,
+				"yacimiento:tierras_raras": 150
+			},
+			"falso_positivo": 0.3,
+			"estudio": 25.0,
+			"sonido": "hz_hallazgo"
+		},
+		{
+			"id": "hz_lago_bajo_el_hielo",
+			"nombre": "Lago bajo el hielo",
+			"descripcion": "Agua líquida aislada del mundo durante millones de años.",
+			"era_minima": "contemporanea",
+			"donde": "region",
+			"peso": 1.0,
+			"riesgo": 0.1,
+			"recompensas": {
+				"conocimiento": 1200
+			},
+			"falso_positivo": 0.3,
+			"estudio": 25.0,
+			"sonido": "hz_hallazgo"
+		},
+		{
+			"id": "hz_microbio_util",
+			"nombre": "Un microbio con talento",
+			"descripcion": "Una bacteria que fabrica algo que la industria paga caro.",
+			"era_minima": "contemporanea",
+			"donde": "region",
+			"peso": 1.5,
+			"riesgo": 0.1,
+			"recompensas": {
+				"conocimiento": 600,
+				"recurso:quimicos": 212
+			},
+			"falso_positivo": 0.35,
+			"estudio": 25.0,
+			"sonido": "hz_hallazgo"
+		},
+		{
+			"id": "hz_pecio_de_la_guerra",
+			"nombre": "Pecio de una guerra vieja",
+			"descripcion": "Un acorazado hundido, lleno de metal bueno y de munición vieja.",
+			"era_minima": "contemporanea",
+			"donde": "region",
+			"peso": 1.5,
+			"riesgo": 0.2,
+			"recompensas": {
+				"recurso:aleaciones": 212
+			},
+			"falso_positivo": 0.2,
+			"estudio": 25.0,
+			"sonido": "hz_hallazgo"
+		},
+		{
+			"id": "hz_senal_de_radio_propia",
+			"nombre": "Una señal que resulta ser nuestra",
+			"descripcion": "El eco de una emisión propia rebotado en un asteroide.",
+			"era_minima": "contemporanea",
+			"donde": "sistema",
+			"peso": 1.0,
+			"riesgo": 0.0,
+			"recompensas": {
+				"conocimiento": 400
+			},
+			"falso_positivo": 0.6,
+			"estudio": 25.0,
+			"sonido": "hz_hallazgo"
+		},
+		{
+			"id": "hz_satelite_antiguo",
+			"nombre": "Un satélite olvidado",
+			"descripcion": "Uno de los primeros, mudo desde hace un siglo y aún en órbita.",
+			"era_minima": "orbital",
+			"donde": "cuerpo",
+			"peso": 1.5,
+			"riesgo": 0.1,
+			"recompensas": {
+				"conocimiento": 300,
+				"recurso:electronica": 80.0
+			},
+			"falso_positivo": 0.2,
+			"estudio": 25.0,
+			"sonido": "hz_hallazgo"
+		},
+		{
+			"id": "hz_tubo_de_lava_lunar",
+			"nombre": "Tubo de lava en la luna",
+			"descripcion": "Una cueva en la que cabría una ciudad.",
+			"era_minima": "orbital",
+			"donde": "cuerpo",
+			"peso": 1.5,
+			"riesgo": 0.1,
+			"recompensas": {
+				"bandera:refugio_natural": 1,
+				"conocimiento": 200
+			},
+			"falso_positivo": 0.25,
+			"estudio": 25.0,
+			"sonido": "hz_hallazgo"
+		},
+		{
+			"id": "hz_hielo_en_la_sombra",
+			"nombre": "Hielo en la sombra eterna",
+			"descripcion": "Un cráter polar donde nunca da el sol.",
+			"era_minima": "orbital",
+			"donde": "cuerpo",
+			"peso": 1.5,
+			"riesgo": 0.05,
+			"recompensas": {
+				"yacimiento:hielo": 600
+			},
+			"falso_positivo": 0.3,
+			"estudio": 25.0,
+			"sonido": "hz_hallazgo"
+		},
+		{
+			"id": "hz_asteroide_cercano_rico",
+			"nombre": "Asteroide cercano y rico",
+			"descripcion": "Pasa cerca cada pocos años y es casi todo metal.",
+			"era_minima": "orbital",
+			"donde": "sistema",
+			"peso": 1.5,
+			"riesgo": 0.1,
+			"recompensas": {
+				"yacimiento:mineral": 600,
+				"yacimiento:tierras_raras": 300
+			},
+			"falso_positivo": 0.3,
+			"estudio": 25.0,
+			"sonido": "hz_hallazgo"
+		},
+		{
+			"id": "hz_basura_peligrosa",
+			"nombre": "Un enjambre de chatarra",
+			"descripcion": "Los restos de una vieja colisión, en una órbita muy usada.",
+			"era_minima": "orbital",
+			"donde": "cuerpo",
+			"peso": 1.0,
+			"riesgo": 0.25,
+			"recompensas": {
+				"crisis": 1,
+				"conocimiento": 100
+			},
+			"falso_positivo": 0.2,
+			"estudio": 25.0,
+			"sonido": "hz_hallazgo"
+		},
+		{
+			"id": "hz_luna_troyana",
+			"nombre": "Compañeros de órbita",
+			"descripcion": "Rocas que comparten la órbita del planeta, fáciles de alcanzar.",
+			"era_minima": "orbital",
+			"donde": "sistema",
+			"peso": 1.0,
+			"riesgo": 0.05,
+			"recompensas": {
+				"yacimiento:silicatos": 450,
+				"mapa": 1
+			},
+			"falso_positivo": 0.3,
+			"estudio": 25.0,
+			"sonido": "hz_hallazgo"
+		},
+		{
+			"id": "hz_cometa_interestelar",
+			"nombre": "Un visitante de otra estrella",
+			"descripcion": "Un cometa que no nació aquí cruza el sistema una sola vez.",
+			"era_minima": "interplanetaria",
+			"donde": "sistema",
+			"peso": 1.0,
+			"riesgo": 0.15,
+			"recompensas": {
+				"conocimiento": 1275,
+				"yacimiento:volatiles": 150
+			},
+			"falso_positivo": 0.25,
+			"estudio": 40.0,
+			"sonido": "hz_hallazgo"
+		},
+		{
+			"id": "hz_oceano_subterraneo",
+			"nombre": "Océano bajo la corteza",
+			"descripcion": "Bajo kilómetros de hielo, agua líquida y calor.",
+			"era_minima": "interplanetaria",
+			"donde": "cuerpo",
+			"peso": 1.5,
+			"riesgo": 0.15,
+			"recompensas": {
+				"yacimiento:agua": 900,
+				"conocimiento": 850
+			},
+			"falso_positivo": 0.3,
+			"estudio": 40.0,
+			"sonido": "hz_hallazgo"
+		},
+		{
+			"id": "hz_fosiles_en_otro_mundo",
+			"nombre": "Fósiles en otro mundo",
+			"descripcion": "En una roca hay formas que parecen haber estado vivas.",
+			"era_minima": "interplanetaria",
+			"donde": "cuerpo",
+			"peso": 1.0,
+			"riesgo": 0.05,
+			"recompensas": {
+				"conocimiento": 1700
+			},
+			"falso_positivo": 0.4,
+			"estudio": 40.0,
+			"sonido": "hz_hallazgo"
+		},
+		{
+			"id": "hz_veta_superconductora",
+			"nombre": "Mineral que conduce sin pérdidas",
+			"descripcion": "Un mineral raro que hace de superconductor casi en caliente.",
+			"era_minima": "interplanetaria",
+			"donde": "cuerpo",
+			"peso": 1.0,
+			"riesgo": 0.1,
+			"recompensas": {
+				"recurso:hz_superconductores": 188,
+				"conocimiento": 638
+			},
+			"falso_positivo": 0.35,
+			"estudio": 40.0,
+			"sonido": "hz_hallazgo"
+		},
+		{
+			"id": "hz_nave_abandonada_propia",
+			"nombre": "Una nave de los pioneros",
+			"descripcion": "A la deriva desde hace generaciones, con el diario de a bordo intacto.",
+			"era_minima": "interplanetaria",
+			"donde": "sistema",
+			"peso": 1.5,
+			"riesgo": 0.15,
+			"recompensas": {
+				"recurso:componentes": 188,
+				"conocimiento": 638
+			},
+			"falso_positivo": 0.2,
+			"estudio": 40.0,
+			"sonido": "hz_hallazgo"
+		},
+		{
+			"id": "hz_tormenta_perpetua",
+			"nombre": "La tormenta que no cesa",
+			"descripcion": "Un huracán más viejo que tu civilización, lleno de energía.",
+			"era_minima": "interplanetaria",
+			"donde": "cuerpo",
+			"peso": 1.0,
+			"riesgo": 0.2,
+			"recompensas": {
+				"conocimiento": 1062,
+				"yacimiento:volatiles": 450
+			},
+			"falso_positivo": 0.2,
+			"estudio": 40.0,
+			"sonido": "hz_hallazgo"
+		},
+		{
+			"id": "hz_planeta_errante",
+			"nombre": "Un planeta sin estrella",
+			"descripcion": "Un mundo oscuro que vaga solo entre los soles.",
+			"era_minima": "interestelar",
+			"donde": "galaxia",
+			"peso": 1.0,
+			"riesgo": 0.15,
+			"recompensas": {
+				"conocimiento": 1100,
+				"yacimiento:hielo": 600,
+				"mapa": 1
+			},
+			"falso_positivo": 0.3,
+			"estudio": 70.0,
+			"sonido": "hz_hallazgo"
+		},
+		{
+			"id": "hz_biosfera_de_cristal",
+			"nombre": "Vida de cristal",
+			"descripcion": "Algo que crece, se reproduce y no tiene nada de orgánico.",
+			"era_minima": "interestelar",
+			"donde": "cuerpo",
+			"peso": 1.0,
+			"riesgo": 0.15,
+			"recompensas": {
+				"conocimiento": 1650,
+				"recurso:hz_cristales_datos": 4100
+			},
+			"falso_positivo": 0.3,
+			"estudio": 70.0,
+			"sonido": "hz_hallazgo"
+		},
+		{
+			"id": "hz_mensaje_en_una_botella",
+			"nombre": "Mensaje en una botella",
+			"descripcion": "Una sonda antiquísima con una placa grabada.",
+			"era_minima": "interestelar",
+			"donde": "sistema",
+			"peso": 1.0,
+			"riesgo": 0.05,
+			"recompensas": {
+				"conocimiento": 1100,
+				"contacto": 1
+			},
+			"falso_positivo": 0.3,
+			"estudio": 70.0,
+			"sonido": "hz_hallazgo"
+		},
+		{
+			"id": "hz_cementerio_de_naves",
+			"nombre": "Cementerio de naves",
+			"descripcion": "Cientos de cascos de un diseño desconocido, en silencio.",
+			"era_minima": "interestelar",
+			"donde": "sistema",
+			"peso": 1.0,
+			"riesgo": 0.25,
+			"recompensas": {
+				"tecnologia": 1,
+				"recurso:nanomateriales": 4100,
+				"crisis": 1
+			},
+			"falso_positivo": 0.25,
+			"estudio": 70.0,
+			"sonido": "hz_hallazgo"
+		},
+		{
+			"id": "hz_mundo_jardin_intacto",
+			"nombre": "Un mundo jardín",
+			"descripcion": "Aire respirable, agua y bosques. Nadie que hable.",
+			"era_minima": "interestelar",
+			"donde": "cuerpo",
+			"peso": 0.8,
+			"riesgo": 0.05,
+			"recompensas": {
+				"bandera:mundo_jardin": 1,
+				"conocimiento": 1100
+			},
+			"falso_positivo": 0.25,
+			"estudio": 70.0,
+			"sonido": "hz_hallazgo"
+		},
+		{
+			"id": "hz_pulsar_reloj",
+			"nombre": "Un púlsar exacto",
+			"descripcion": "Gira con una regularidad que sirve de reloj para toda la galaxia.",
+			"era_minima": "interestelar",
+			"donde": "galaxia",
+			"peso": 1.0,
+			"riesgo": 0.0,
+			"recompensas": {
+				"conocimiento": 1100,
+				"mapa": 1
+			},
+			"falso_positivo": 0.2,
+			"estudio": 70.0,
+			"sonido": "hz_hallazgo"
+		},
+		{
+			"id": "hz_estrella_fria",
+			"nombre": "Una estrella demasiado fría",
+			"descripcion": "Brilla menos de lo que debería. Algo se lleva su energía.",
+			"era_minima": "galactica",
+			"donde": "galaxia",
+			"peso": 1.0,
+			"riesgo": 0.15,
+			"recompensas": {
+				"conocimiento": 9000,
+				"contacto": 1
+			},
+			"falso_positivo": 0.3,
+			"estudio": 200,
+			"sonido": "hz_hallazgo"
+		},
+		{
+			"id": "hz_anillo_de_escombros",
+			"nombre": "Lo que queda de una obra",
+			"descripcion": "Los restos de una megaestructura que nadie terminó.",
+			"era_minima": "galactica",
+			"donde": "sistema",
+			"peso": 1.0,
+			"riesgo": 0.15,
+			"recompensas": {
+				"recurso:nanomateriales": 1505,
+				"tecnologia": 1
+			},
+			"falso_positivo": 0.25,
+			"estudio": 200,
+			"sonido": "hz_hallazgo"
+		},
+		{
+			"id": "hz_vacio_local",
+			"nombre": "Una burbuja vacía",
+			"descripcion": "Una región sin estrellas, limpia como si la hubieran barrido.",
+			"era_minima": "galactica",
+			"donde": "galaxia",
+			"peso": 0.8,
+			"riesgo": 0.1,
+			"recompensas": {
+				"conocimiento": 13500,
+				"crisis": 1
+			},
+			"falso_positivo": 0.3,
+			"estudio": 200,
+			"sonido": "hz_hallazgo"
+		},
+		{
+			"id": "hz_estrella_de_neutrones_minable",
+			"nombre": "Corteza de estrella muerta",
+			"descripcion": "Materia degenerada casi al alcance de la mano.",
+			"era_minima": "galactica",
+			"donde": "sistema",
+			"peso": 1.0,
+			"riesgo": 0.25,
+			"recompensas": {
+				"recurso:hz_materia_degenerada": 1505,
+				"conocimiento": 6750
+			},
+			"falso_positivo": 0.25,
+			"estudio": 200,
+			"sonido": "hz_hallazgo"
+		},
+		{
+			"id": "hz_archivo_de_otros",
+			"nombre": "El archivo de otros",
+			"descripcion": "Una biblioteca que no hicimos nosotros, y que alguien dejó abierta.",
+			"era_minima": "galactica",
+			"donde": "cuerpo",
+			"peso": 0.8,
+			"riesgo": 0.1,
+			"recompensas": {
+				"tecnologia": 2,
+				"conocimiento": 13500
+			},
+			"falso_positivo": 0.3,
+			"estudio": 200,
+			"sonido": "hz_hallazgo"
+		},
+		{
+			"id": "hz_nebulosa_fertil",
+			"nombre": "Nebulosa fértil",
+			"descripcion": "Gas denso y rico, a punto de dar estrellas.",
+			"era_minima": "galactica",
+			"donde": "galaxia",
+			"peso": 1.0,
+			"riesgo": 0.05,
+			"recompensas": {
+				"yacimiento:volatiles": 900,
+				"yacimiento:gas": 900
+			},
+			"falso_positivo": 0.2,
+			"estudio": 200,
+			"sonido": "hz_hallazgo"
+		},
+		{
+			"id": "hz_galaxia_enana_oscura",
+			"nombre": "Una galaxia que casi no se ve",
+			"descripcion": "Casi toda materia oscura y unas pocas estrellas viejísimas.",
+			"era_minima": "intergalactica",
+			"donde": "universo",
+			"peso": 1.0,
+			"riesgo": 0.1,
+			"recompensas": {
+				"conocimiento": 30000,
+				"mapa": 1
+			},
+			"falso_positivo": 0.3,
+			"estudio": 300,
+			"sonido": "hz_hallazgo"
+		},
+		{
+			"id": "hz_estrella_fugitiva",
+			"nombre": "Una estrella que huye",
+			"descripcion": "Expulsada de su galaxia, cruza el vacío con sus planetas a cuestas.",
+			"era_minima": "intergalactica",
+			"donde": "universo",
+			"peso": 1.0,
+			"riesgo": 0.1,
+			"recompensas": {
+				"conocimiento": 22500,
+				"bandera:hz_estrella_fugitiva": 1
+			},
+			"falso_positivo": 0.25,
+			"estudio": 300,
+			"sonido": "hz_hallazgo"
+		},
+		{
+			"id": "hz_faro_ajeno",
+			"nombre": "Un faro que no es nuestro",
+			"descripcion": "Alguien, muy lejos, enciende y apaga una estrella.",
+			"era_minima": "intergalactica",
+			"donde": "universo",
+			"peso": 0.8,
+			"riesgo": 0.1,
+			"recompensas": {
+				"contacto": 1,
+				"conocimiento": 30000
+			},
+			"falso_positivo": 0.3,
+			"estudio": 300,
+			"sonido": "hz_hallazgo"
+		},
+		{
+			"id": "hz_filamento_cosmico",
+			"nombre": "Un hilo de la gran telaraña",
+			"descripcion": "Gas tenue que une cúmulos enteros.",
+			"era_minima": "intergalactica",
+			"donde": "universo",
+			"peso": 1.0,
+			"riesgo": 0.05,
+			"recompensas": {
+				"yacimiento:gas": 900,
+				"conocimiento": 22500
+			},
+			"falso_positivo": 0.2,
+			"estudio": 300,
+			"sonido": "hz_hallazgo"
+		},
+		{
+			"id": "hz_ruinas_entre_galaxias",
+			"nombre": "Ruinas en mitad de la nada",
+			"descripcion": "Una estación más vieja que tu estrella natal.",
+			"era_minima": "intergalactica",
+			"donde": "universo",
+			"peso": 0.6,
+			"riesgo": 0.2,
+			"recompensas": {
+				"tecnologia": 2,
+				"conocimiento": 30000,
+				"crisis": 1
+			},
+			"falso_positivo": 0.3,
+			"estudio": 300,
+			"sonido": "hz_hallazgo"
+		},
+		{
+			"id": "hz_eco_de_una_colision",
+			"nombre": "El eco de dos galaxias",
+			"descripcion": "El rastro de un choque de galaxias, con todo lo que removió.",
+			"era_minima": "intergalactica",
+			"donde": "universo",
+			"peso": 1.0,
+			"riesgo": 0.0,
+			"recompensas": {
+				"conocimiento": 37500,
+				"yacimiento:materia_exotica": 150
+			},
+			"falso_positivo": 0.25,
+			"estudio": 300,
+			"sonido": "hz_hallazgo"
+		},
+		{
+			"id": "hz_grieta_en_las_leyes",
+			"nombre": "Un lugar donde las cuentas no salen",
+			"descripcion": "Aquí una constante física vale un poco distinto.",
+			"era_minima": "trascendencia",
+			"donde": "universo",
+			"peso": 0.8,
+			"riesgo": 0.25,
+			"recompensas": {
+				"conocimiento": 150000,
+				"tecnologia": 1
+			},
+			"falso_positivo": 0.3,
+			"estudio": 400,
+			"sonido": "hz_hallazgo"
+		},
+		{
+			"id": "hz_universo_vecino",
+			"nombre": "Algo al otro lado",
+			"descripcion": "Una señal que solo se explica si viene de fuera del universo.",
+			"era_minima": "trascendencia",
+			"donde": "universo",
+			"peso": 0.6,
+			"riesgo": 0.2,
+			"recompensas": {
+				"conocimiento": 200000,
+				"contacto": 1
+			},
+			"falso_positivo": 0.4,
+			"estudio": 400,
+			"sonido": "hz_hallazgo"
+		},
+		{
+			"id": "hz_mente_dormida",
+			"nombre": "Una mente que duerme",
+			"descripcion": "Una computadora del tamaño de una estrella, apagada hace eones.",
+			"era_minima": "trascendencia",
+			"donde": "universo",
+			"peso": 0.6,
+			"riesgo": 0.2,
+			"recompensas": {
+				"tecnologia": 2,
+				"conocimiento": 100000
+			},
+			"falso_positivo": 0.3,
+			"estudio": 400,
+			"sonido": "hz_hallazgo"
+		},
+		{
+			"id": "hz_jardin_abandonado",
+			"nombre": "Un jardín sin jardinero",
+			"descripcion": "Estrellas colocadas con intención, y nadie que las cuide.",
+			"era_minima": "trascendencia",
+			"donde": "universo",
+			"peso": 0.8,
+			"riesgo": 0.1,
+			"recompensas": {
+				"conocimiento": 125000,
+				"bandera:hz_jardin_heredado": 1
+			},
+			"falso_positivo": 0.3,
+			"estudio": 400,
+			"sonido": "hz_hallazgo"
+		},
+		{
+			"id": "hz_ultima_estrella_vieja",
+			"nombre": "La estrella más vieja",
+			"descripcion": "Nació poco después que el universo, y sigue ardiendo.",
+			"era_minima": "trascendencia",
+			"donde": "universo",
+			"peso": 0.8,
+			"riesgo": 0.0,
+			"recompensas": {
+				"conocimiento": 150000
+			},
+			"falso_positivo": 0.2,
+			"estudio": 400,
+			"sonido": "hz_hallazgo"
+		},
+		{
+			"id": "hz_carta_para_nosotros",
+			"nombre": "Una carta con nuestro nombre",
+			"descripcion": "Un mensaje dejado hace mil millones de años por alguien que previó que vendríamos.",
+			"era_minima": "trascendencia",
+			"donde": "universo",
+			"peso": 0.5,
+			"riesgo": 0.0,
+			"recompensas": {
+				"conocimiento": 250000,
+				"tecnologia": 1
+			},
+			"falso_positivo": 0.3,
+			"estudio": 400,
+			"sonido": "hz_hallazgo"
+		}
+	]
+}

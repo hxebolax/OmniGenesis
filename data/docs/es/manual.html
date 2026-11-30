@@ -1,0 +1,462 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Manual de OmniGénesis</title>
+<style>body{font-family:Segoe UI,Arial,sans-serif;font-size:1.1rem;line-height:1.6;max-width:52rem;margin:1rem auto;padding:0 1rem;color:#111;background:#fff}
+h1,h2,h3,h4{line-height:1.25}a{color:#0b3d91}a:focus{outline:3px solid #b35900}
+table{border-collapse:collapse;margin:1rem 0}th,td{border:1px solid #444;padding:.35rem .6rem;text-align:left;vertical-align:top}
+th{background:#e8e8e8}code{background:#eee;padding:0 .2rem}pre{background:#eee;padding:.6rem;overflow:auto}
+@media (prefers-color-scheme:dark){body{color:#f2f2f2;background:#121212}a{color:#9cc4ff}th{background:#333}code,pre{background:#2a2a2a}th,td{border-color:#aaa}}</style>
+</head>
+<body>
+<main>
+<h1>Manual de OmniGénesis</h1>
+<nav aria-label="Contenido">
+<h2 id="indice">Contenido</h2>
+<ul>
+<li><a href="#que-vas-a-encontrar">Qué vas a encontrar</a></li>
+<li><a href="#requisitos">Requisitos</a></li>
+<li><a href="#instalar-y-abrir-el-juego">Instalar y abrir el juego</a></li>
+<li><a href="#las-dos-interfaces">Las dos interfaces</a></li>
+<li><a href="#primer-arranque">Primer arranque</a></li>
+<li><a href="#como-se-juega">Cómo se juega</a></li>
+<li><a href="#tutorial-tus-primeros-turnos">Tutorial: tus primeros turnos</a></li>
+<li><a href="#las-eras">Las eras</a></li>
+<li><a href="#los-sistemas-del-juego">Los sistemas del juego</a></li>
+<li><a href="#guardar-y-cargar">Guardar y cargar</a></li>
+<li><a href="#opciones">Opciones</a></li>
+<li><a href="#sonidos-y-musica">Sonidos y música</a></li>
+<li><a href="#el-narrador-y-tu-nombre">El narrador y tu nombre</a></li>
+<li><a href="#mods-y-componentes">Mods y componentes</a></li>
+<li><a href="#actualizaciones">Actualizaciones</a></li>
+<li><a href="#datos-protegidos">Datos protegidos</a></li>
+<li><a href="#avisar-de-un-fallo">Avisar de un fallo</a></li>
+<li><a href="#preguntas-frecuentes">Preguntas frecuentes</a></li>
+<li><a href="#licencias-y-creditos">Licencias y créditos</a></li>
+</ul>
+</nav>
+<p>OmniGénesis es un juego de estrategia y simulación por turnos para Windows. Empiezas con la química de un mundo joven y, si todo va bien, acabas dirigiendo una civilización que cruza galaxias. Está pensado desde el principio para jugarse sin ver la pantalla: con lector de pantalla o con la voz de Windows, y solo con el teclado o con un mando.</p>
+<p>Este manual se recorre por encabezados. Cada capítulo es independiente: no hace falta leerlo en orden.</p>
+<h2 id="que-vas-a-encontrar">Qué vas a encontrar</h2>
+<ul>
+<li>Una sola partida continua, sin reinicios al cambiar de era. Tu especie, tus asentamientos, tu historia y tus tratados siguen contigo de la primera era a la última.</li>
+<li>Doce eras: cosmogénesis, evolución, sociedades primitivas, civilizaciones antiguas y medievales, industrialización, era contemporánea, orbital, interplanetaria, interestelar, galáctica, intergaláctica y trascendencia.</li>
+<li>Ninguna partida es igual a otra: el universo, los nombres, los sucesos y los rivales salen de una semilla al azar.</li>
+<li>Sin final obligatorio. Las victorias son objetivos que eliges tú, y una derrota no termina la partida si queda alguien que recoja el legado.</li>
+<li>La guerra nunca es necesaria para progresar.</li>
+<li>Dos interfaces que ofrecen exactamente lo mismo: una hablada, como un audiojuego, y una nativa, con ventanas de Windows.</li>
+<li>Español e inglés, con voces de narrador en los dos idiomas, y preparado para añadir más idiomas.</li>
+<li>Mods, un editor accesible para crearlos, y componentes descargables: idiomas, voces, sonidos, música y mods.</li>
+<li>Funciona entero sin conexión a internet.</li>
+</ul>
+<h2 id="requisitos">Requisitos</h2>
+<ul>
+<li>Windows 10 u 11 de 64 bits.</li>
+<li>Un lector de pantalla abierto (NVDA o JAWS) o, si no lo hay, la voz de Windows.</li>
+<li>Auriculares o altavoces. El juego se puede jugar con el sonido apagado: todo lo que suena también se dice.</li>
+<li>Para las voces neuronales del narrador, un procesador con AVX2. Si el tuyo no lo tiene, las frases las dice tu lector de pantalla y no pierdes nada del juego.</li>
+</ul>
+<h2 id="instalar-y-abrir-el-juego">Instalar y abrir el juego</h2>
+<p>El juego es portable: no se instala.</p>
+<ol>
+<li>Descomprime el archivo ZIP en una carpeta donde puedas escribir, por ejemplo en Documentos.</li>
+<li>Abre la carpeta y ejecuta <code>OmniGenesis.exe</code>.</li>
+<li>Espera a oír «OmniGénesis. Menú principal».</li>
+</ol>
+<p>Todo lo tuyo se guarda dentro de la carpeta del juego, en <code>data</code>: partidas, opciones, mods y registros. Para llevarte el juego a otro equipo, copia la carpeta entera.</p>
+<h2 id="las-dos-interfaces">Las dos interfaces</h2>
+<p>El juego tiene dos formas de presentarse. Las dos tienen las mismas pantallas, las mismas acciones y los mismos textos.</p>
+<h3 id="interfaz-hablada">Interfaz hablada</h3>
+<p>Una ventana que enseña en letras grandes lo último que se ha dicho. El juego habla por tu lector de pantalla, cada cosa tiene su sonido y todo se maneja con menús: flechas, Intro y Escape. Es la interfaz de serie.</p>
+<h3 id="interfaz-nativa">Interfaz nativa</h3>
+<p>Una ventana de Windows con listas, cuadros de texto, botones y una barra de menús. Lo que hay en la ventana lo lee tu lector de pantalla por sí mismo; la voz del juego solo dice lo que el lector no puede saber, como el resultado de una orden o los avisos del turno.</p>
+<h3 id="cambiar-de-interfaz">Cambiar de interfaz</h3>
+<ol>
+<li>En el menú principal, entra en «Opciones».</li>
+<li>Entra en «General».</li>
+<li>Cambia «Interfaz del juego».</li>
+<li>Cierra el juego y vuelve a abrirlo.</li>
+</ol>
+<p>También puedes forzar una interfaz al abrir el juego añadiendo <code>--hablada</code> o <code>--nativa</code> a la línea de órdenes.</p>
+<h2 id="primer-arranque">Primer arranque</h2>
+<p>La primera vez, el juego hace tres preguntas:</p>
+<ol>
+<li>Tu nombre. El narrador lo usará para dirigirse a ti. Puedes dejarlo vacío.</li>
+<li>Cómo quieres que te trate: en masculino, en femenino o en neutro.</li>
+<li>Qué interfaz prefieres.</li>
+</ol>
+<p>Todo se puede cambiar después en «Opciones».</p>
+<h2 id="como-se-juega">Cómo se juega</h2>
+<h3 id="el-tiempo-va-por-turnos">El tiempo va por turnos</h3>
+<p>Tú decides y el tiempo solo avanza cuando pasas el turno. No hay prisa ni límites de tiempo. Lo que dura un turno depende de la era: millones de años al principio y un año en las eras modernas.</p>
+<h3 id="el-menu-principal">El menú principal</h3>
+<ul>
+<li>«Continuar»: sigue con tu última partida.</li>
+<li>«Partida nueva».</li>
+<li>«Cargar partida».</li>
+<li>«Cómo se juega»: ayuda rápida, teclas y este manual.</li>
+<li>«Aprender los sonidos».</li>
+<li>«Opciones».</li>
+<li>«Mods».</li>
+<li>«Componentes y actualizaciones».</li>
+<li>«Acerca de».</li>
+<li>«Salir».</li>
+</ul>
+<h3 id="el-centro-de-mando">El centro de mando</h3>
+<p>Durante la partida todo sale del centro de mando. Es un menú cuyo título dice el turno, la fecha y la era. Contiene:</p>
+<ul>
+<li>«Pasar al turno siguiente».</li>
+<li>«Decisiones pendientes», cuando hay alguna.</li>
+<li>«Situación», «Avisos» y «Qué hacer ahora».</li>
+<li>Las secciones del juego. Cuando hay muchas, se agrupan por áreas: «Asentamientos y economía», «Vida y ecología», «Ciencia y tecnología», «Gobierno y sociedad», «Diplomacia, defensa y automatización», «Universo y espacio» e «Historia, progreso y objetivos».</li>
+<li>«Avanzar varios turnos», «Avance automático», «Guardar la partida» y «Menú de la partida».</li>
+</ul>
+<p>Con el avance automático (F10) el tiempo pasa solo, un turno cada pocos segundos. Se detiene con cualquier tecla, y también solo, igual que el avance de varios turnos (F9): cuando empieza algo grave en tu pueblo, cuando una crisis te pide decidir o cuando llega una narración. Lo que ya venía pasando (una escasez que continúa, por ejemplo) no lo detiene otra vez, y las desgracias de otros pueblos tampoco. Al detenerse dice en qué turno y por qué; si completa los turnos pedidos, resume lo ocurrido. En «Opciones», «Juego», «Qué detiene el avance de varios turnos» eliges entre cinco niveles: cualquier aviso; lo importante que empieza, las decisiones y lo crítico; solo lo crítico que empieza y las crisis que piden decidir (de serie); solo las decisiones; o nada. La velocidad del avance automático se cambia en el mismo sitio.</p>
+<p>Las secciones aparecen cuando tienen sentido. Al principio solo verás las de la vida; las naves no aparecen hasta que tu civilización se acerca al espacio.</p>
+<h3 id="las-tablas">Las tablas</h3>
+<p>Casi todas las secciones son una tabla: una fila por cosa (un asentamiento, una tecnología, un tratado) y varias columnas. En cada fila puedes:</p>
+<ul>
+<li>Oír la fila entera.</li>
+<li>Recorrer sus columnas una a una.</li>
+<li>Abrir la explicación completa, que dice también el porqué de cada cifra.</li>
+<li>Abrir sus acciones: lo que puedes hacer con ella.</li>
+</ul>
+<p>Algunas acciones no dependen de una fila, como «Fundar un asentamiento». Son las acciones generales de la tabla.</p>
+<h3 id="los-formularios">Los formularios</h3>
+<p>Cuando una orden necesita datos, se abre un formulario: un campo por línea y, al final, «Aceptar». Cada campo tiene su ayuda. Muchos formularios ofrecen «Oír qué pasará», que dice el resultado previsto antes de confirmar.</p>
+<p>Si una acción no se puede hacer, el juego dice por qué y qué falta.</p>
+<h3 id="avisos">Avisos</h3>
+<p>Al terminar cada turno el juego dice lo más importante, con un tope para no inundarte. Todo queda en la sección «Avisos», donde puedes repasarlo, filtrarlo por importancia y marcarlo como leído. Los avisos iguales del mismo turno se agrupan.</p>
+<h3 id="decisiones">Decisiones</h3>
+<p>A veces el juego te pide una decisión: un suceso, una crisis, una propuesta. Están en «Decisiones pendientes». Una decisión nueva detiene el avance de varios turnos según el nivel que hayas elegido en las opciones; una que ya conocías no lo vuelve a detener. Si no decides en un plazo, se aplica la opción de serie que el suceso declara. Solo dos decisiones detienen siempre el tiempo hasta que respondes: la extinción de tu linaje y la derrota.</p>
+<h3 id="la-ayuda-siempre-a-mano">La ayuda siempre a mano</h3>
+<ul>
+<li>La ayuda de cada opción, cada acción y cada campo se oye con una tecla. Consulta el documento de teclas.</li>
+<li>«Progreso de era» dice qué falta exactamente para la era siguiente.</li>
+<li>«Qué hacer ahora» propone los pasos más útiles según tu situación.</li>
+</ul>
+<h2 id="tutorial-tus-primeros-turnos">Tutorial: tus primeros turnos</h2>
+<h3 id="crear-la-partida">Crear la partida</h3>
+<ol>
+<li>En el menú principal, elige «Partida nueva».</li>
+<li>Deja «Dónde empieza» en «Campaña completa: desde el origen de la vida».</li>
+<li>En «Mundo natal» elige «Mundo oceánico templado»: es el más amable.</li>
+<li>Deja lo demás como está y baja hasta «Empezar la partida».</li>
+<li>Escucha la introducción. Puedes saltarla.</li>
+</ol>
+<h3 id="elegir-la-cuna-de-la-vida">Elegir la cuna de la vida</h3>
+<ol>
+<li>En el centro de mando, entra en «Hábitats».</li>
+<li>Recorre los hábitats. La explicación de cada uno dice cuánta energía química, luz y calor ofrece.</li>
+<li>En uno con buena energía, abre sus acciones y elige la de elegir la cuna.</li>
+<li>Elige la fuente de energía. Si un hábitat apenas tiene energía de esa clase, el juego lo dirá y no te dejará.</li>
+<li>Pasa turnos hasta que aparezcan los primeros replicadores. El juego te avisa.</li>
+</ol>
+<h3 id="adoptar-rasgos">Adoptar rasgos</h3>
+<p>Tu linaje acumula variación genética cada turno, más cuanta más población tiene. Esa variación se gasta en rasgos.</p>
+<ol>
+<li>Entra en «Linaje y rasgos».</li>
+<li>Recorre los rasgos. La explicación de cada uno dice su coste, lo que aporta, lo que cuesta mantenerlo y, si no se puede adoptar, qué falta.</li>
+<li>Adopta primero lo básico: replicación, membrana y un metabolismo.</li>
+<li>Pasa turnos y repite.</li>
+</ol>
+<p>Cada rasgo tiene un coste de energía permanente. Un linaje con muchos rasgos que no usa vive peor. Puedes perder un rasgo que ya no te sirve.</p>
+<h3 id="extenderse-a-otros-habitats">Extenderse a otros hábitats</h3>
+<ol>
+<li>En «Hábitats», abre la explicación de un hábitat vecino: dice tu aptitud allí, factor a factor.</li>
+<li>Si es buena, usa la acción de migrar y elige qué parte de tu población va.</li>
+</ol>
+<p>Vivir en varios hábitats te protege de las catástrofes. «Clima y amenazas naturales» avisa con tiempo de impactos, glaciaciones y erupciones.</p>
+<h3 id="llegar-a-tener-mente">Llegar a tener mente</h3>
+<p>Para que nazcan los primeros clanes tu linaje necesita cognición, socialidad, manipulación y comunicación. Hay más de un camino: una mente individual o una mente colonial. «Progreso de era» te dice en cada momento qué niveles te faltan.</p>
+<p>Si tu linaje se extingue pero quedan parientes, el juego te deja continuar con un descendiente.</p>
+<h3 id="tus-primeros-clanes">Tus primeros clanes</h3>
+<p>Cuando tu especie cruza el umbral, sus poblaciones más numerosas se convierten en clanes. El centro de mando gana secciones nuevas.</p>
+<ol>
+<li>Entra en «Asentamientos» y abre la explicación de tu primer campamento: población, necesidades y carencias con su causa.</li>
+<li>Abre «Construir». Cada edificio dice su coste, lo que produce y lo que falta para poder encargarlo.</li>
+<li>Entra en «Investigación» y elige qué estudiar.</li>
+<li>Cuando tengas gente de sobra, funda un segundo asentamiento desde el primero: los colonos y sus provisiones salen de él.</li>
+<li>Entra en «Gobierno» y «Leyes» cuando «Progreso de era» te lo pida.</li>
+</ol>
+<h2 id="las-eras">Las eras</h2>
+<p>Cada era declara condiciones materiales, sociales y tecnológicas para entrar en ella, a menudo con varias rutas alternativas. Nunca es una fecha ni un contador. Las cifras exactas se consultan en «Progreso de era», que marca cada condición como cumplida o dice cuánto falta.</p>
+<p>Una civilización también puede retroceder si pierde lo que la sostiene, y recuperarse después. Cada pueblo lleva su propia era: conviven niveles distintos.</p>
+<h3 id="cosmogenesis-y-abiogenesis">Cosmogénesis y abiogénesis</h3>
+<p>Eliges el mundo y la cuna de la vida, y acompañas la química prebiótica hasta los primeros replicadores. Para pasar a la evolución hace falta un ecosistema que se sostenga solo: tu linaje con replicación, membrana y un metabolismo, población suficiente y al menos otro linaje vivo.</p>
+<h3 id="evolucion-biologica">Evolución biológica</h3>
+<p>Genomas abstractos, metabolismo, simbiosis, depredación, enfermedades, extinciones, multicelularidad y cognición. Orientas los rasgos con sus costes y compites por los hábitats. Para pasar a las sociedades hace falta una especie con capacidad social y cognitiva suficiente, por la ruta de la mente individual o por la de la mente colonial.</p>
+<h3 id="sociedades-primitivas">Sociedades primitivas</h3>
+<p>Clanes, fuego, lenguaje, herramientas, migración, agricultura y domesticación. Asignas trabajo, exploras, almacenas y negocias. Para pasar a la era antigua hacen falta asentamientos estables, un gobierno y una base de conocimientos. Hay rutas de pueblos agricultores, de pastores y navegantes, y de ciudad única.</p>
+<h3 id="civilizaciones-antiguas-y-medievales">Civilizaciones antiguas y medievales</h3>
+<p>Ciudades, estados, leyes, religiones, escritura, moneda, rutas y fortificaciones. Para industrializarte hacen falta capacidad institucional y productiva: por la ruta del estado manufacturero o por la de la potencia comercial.</p>
+<h3 id="industrializacion">Industrialización</h3>
+<p>Máquinas, minería, ferrocarril, electricidad, urbanización, clases sociales, sindicatos y contaminación. Para pasar a la era contemporánea hacen falta energía, educación y población capaces de sostener tecnología avanzada.</p>
+<h3 id="era-contemporanea-y-digital">Era contemporánea y digital</h3>
+<p>Computación, comunicaciones, medicina, automatización, energía nuclear y política global. Para pasar a la era orbital hacen falta cohetes, una plataforma de lanzamiento y lanzamientos con éxito.</p>
+<h3 id="era-orbital">Era orbital</h3>
+<p>Cohetes, satélites, estaciones, soporte vital y basura orbital. Para pasar a la era interplanetaria hace falta una presencia permanente: estaciones habitadas con una logística fiable, o un primer asentamiento en otro mundo.</p>
+<h3 id="era-interplanetaria">Era interplanetaria</h3>
+<p>Colonias, asteroides, hábitats, minería, terraformación y ascensores espaciales. Para pasar a la era interestelar hacen falta colonias pobladas y autónomas y una misión más allá de tu sistema.</p>
+<h3 id="era-interestelar">Era interestelar</h3>
+<p>Sondas, naves generacionales, primer contacto y fronteras. Para pasar a la era galáctica hace falta una red de varios sistemas con rutas estables, o una federación de mundos.</p>
+<h3 id="era-galactica">Era galáctica</h3>
+<p>Federaciones, sectores, crisis mayores y megaestructuras. Para pasar a la era intergaláctica hacen falta muchos sistemas, una megaestructura terminada y energía a gran escala.</p>
+<h3 id="era-intergalactica">Era intergaláctica</h3>
+<p>Otras galaxias, viajes inmensos, órdenes que tardan en llegar y regiones que se vuelven autónomas. Para pasar a la trascendencia hace falta un dominio en otra galaxia o el dominio de lo posbiológico.</p>
+<h3 id="era-de-trascendencia">Era de trascendencia</h3>
+<p>Mentes digitales, civilizaciones de máquinas e ingeniería estelar. Eliges un camino: continuidad biológica, integración, transformación o expansión. No hay final obligatorio.</p>
+<h2 id="los-sistemas-del-juego">Los sistemas del juego</h2>
+<h3 id="vida-y-ecologia">Vida y ecología</h3>
+<p>Cada hábitat tiene temperatura, luz, energía química, humedad, nutrientes y una capacidad de carga. La aptitud de un linaje en un hábitat sale de comparar sus rasgos con esas condiciones, y el juego la explica factor a factor.</p>
+<p>En las eras sociales la sección «Ecología» enseña la salud de cada región: contaminación, degradación y biodiversidad. La industria contamina; la contaminación daña la salud de la gente y reduce lo que la tierra regenera. Puedes restaurar y proteger hábitats, y más adelante terraformar mundos, despacio y con riesgo.</p>
+<h3 id="poblacion">Población</h3>
+<p>La población se cuenta por edades: jóvenes, adultos y mayores. Crece o mengua según el alimento, el agua, la salud, el bienestar y el soporte vital. Cada carencia tiene una consecuencia explicada. La gente migra entre tus asentamientos y los asentamientos crecen de campamento a aldea, pueblo, ciudad y metrópolis.</p>
+<h3 id="economia-y-deficits">Economía y déficits</h3>
+<p>Los edificios transforman entradas en salidas con el trabajo de la gente. Nada aparece de la nada: todo sale de un yacimiento, de una receta o de un intercambio. Los yacimientos se agotan; los renovables se regeneran si el hábitat está sano.</p>
+<p>Cuando algo falta, «Economía» enseña los déficits arriba y la acción de explicar el déficit dice de dónde viene y qué herramientas tienes para corregirlo. En la hacienda fijas impuestos, repartes el gasto público y gestionas crédito y deuda. Gastar sin respaldo trae inflación.</p>
+<h3 id="infraestructura">Infraestructura</h3>
+<p>Construir lleva turnos, materiales y gente. Los materiales se pagan según avanza la obra. Las obras se paran, con su motivo, si falta algo. Los edificios se desgastan, se reparan y se desmantelan recuperando parte. Desbloquear una tecnología no crea edificios: hay que construirlos.</p>
+<p>Cada asentamiento tiene redes de energía, agua, comunicaciones y transporte. Si la energía no alcanza, los edificios rinden menos y el juego dice cuál es el cuello de botella.</p>
+<p>Si no sabes por dónde empezar, en cada asentamiento hay una acción «Qué conviene construir aquí»: un consejero propone las obras que cubrirían lo que falta (energía, lo que la gente necesita, vivienda), con el motivo de cada una, y puedes encargarlas desde ahí. Las minas y los pozos dicen en su explicación de qué yacimiento viven: el de su región o, con menos rendimiento, el de una región vecina libre.</p>
+<h3 id="rutas">Rutas</h3>
+<p>Las rutas llevan recursos entre asentamientos: por tierra, mar, aire, órbita, entre planetas y entre estrellas. Tienen capacidad y tiempo de viaje, y la mercancía en tránsito existe de verdad. Una ruta se puede interrumpir por una guerra, una crisis o un tratado roto. Una colonia que depende de una ruta sufre cuando se corta y se recupera cuando se restablece.</p>
+<h3 id="ciencia-en-cuatro-pasos">Ciencia en cuatro pasos</h3>
+<p>Una tecnología pasa por cuatro pasos visibles:</p>
+<ol>
+<li>Conocimiento: se investiga con los puntos que producen los edificios de ciencia y la gente educada.</li>
+<li>Prototipo: consume materiales y puede exigir un edificio.</li>
+<li>Producción industrial: exige capacidad de industria.</li>
+<li>Adopción social: avanza poco a poco según la educación, las leyes y la desigualdad.</li>
+</ol>
+<p>El árbol tecnológico es una lista por eras y ramas. La ficha de cada tecnología dice sus prerrequisitos directos e indirectos y lo que desbloquea. Hay búsqueda por texto y una acción que dice la ruta hasta una tecnología. Algunas tecnologías se excluyen entre sí, y un colapso puede hacer que se olviden.</p>
+<h3 id="politica">Política</h3>
+<p>Eliges gobierno entre muchos, cada uno con ventajas, costes y tensiones según el contexto: ninguno es la solución universal. Promulgas leyes, que gustan a unos grupos de interés y molestan a otros. La legitimidad, la corrupción y la estabilidad cambian con lo que haces. Hay protestas, reformas, elecciones, sucesiones, golpes, secesiones y guerras civiles. «Efectos sobre tu civilización» dice de dónde sale cada modificador.</p>
+<h3 id="diplomacia">Diplomacia</h3>
+<p>Antes de negociar hace falta contacto y, con otras especies, aprender a entenderse. Propones tratados con una cesta de lo que ofreces y lo que pides, y el juego te dice honestamente qué aceptaría el otro. Hay tratados de comercio, fronteras, no agresión, defensa, alianza, federación, vasallaje y más. Romper un tratado deja memoria: lo recuerdan el otro y quienes lo vieron. Las demás civilizaciones negocian y pelean entre ellas sin ti.</p>
+<h3 id="conflictos-siempre-opcionales">Conflictos, siempre opcionales</h3>
+<p>Reclutas fuerzas de tierra, mar, aire y espacio con gente real de tu población. Cuentan la moral, la preparación, los suministros, el terreno y la sorpresa. El informe de cada batalla explica el resultado factor a factor. Perder la capital no te elimina si conservas algo. Puedes rendirte, pedir la paz o no entrar nunca en guerra.</p>
+<p>Las demás civilizaciones también pueden declarar guerras, entre ellas y contra ti, pero nunca sin motivo ni por sorpresa. Las más belicosas atacan a quien ven débil, a quien les disputa una tierra, a quien rompió una promesa o a la rival que les quita el primer puesto. Antes concentran tropas, y te llega un aviso: si refuerzas tus defensas o mejoras la relación, desisten. Quien empieza una guerra busca una parte del vecino, no borrarlo: cuando la tiene, deja de avanzar y ofrece la paz a cambio de quedarse con lo tomado. Si prefieres no preocuparte de esto, al crear la partida elige «Mundo en paz» en «Guerras de las demás civilizaciones»: entonces solo hay guerra si la declaras tú.</p>
+<p>Al dar la orden de atacar puedes marcar «Dirigir yo la batalla, ronda a ronda». Entonces, cuando el ejército llega, la batalla no se resuelve de golpe: cada turno se combate una ronda y tú eliges en «Batallas que diriges» si sigues combatiendo, cargas, resistes o te retiras. Cargar hace la ronda más sangrienta para los dos bandos; resistir, menos. Si pasas el turno sin elegir, decide tu comandante. Una batalla que espera tu decisión cuenta como decisión pendiente y se abre con F4.</p>
+<h3 id="exploracion-y-niebla">Exploración y niebla</h3>
+<p>Lo que tu pueblo sabe no es lo que hay. El «Explorador del universo» solo enseña lo conocido, con su incertidumbre: los valores estimados se afinan al estudiar. Va por niveles: universo, galaxia, sistema, cuerpo, región y asentamientos. Cada lugar dice su distancia y su dirección en palabras. No hay ningún mapa gráfico que haga falta.</p>
+<p>Las anomalías y las señales pueden ser falsos positivos. Estudiarlas tiene riesgo y recompensa.</p>
+<h3 id="diseno-de-naves-y-misiones">Diseño de naves y misiones</h3>
+<p>Diseñas naves por componentes: casco, propulsión, energía, combustible, sensores, comunicaciones, soporte vital, carga y más. El juego valida el diseño y explica cada problema, por ejemplo cuánta potencia falta. Hay plantillas para no empezar de cero.</p>
+<p>Una misión se planifica antes de lanzarla: el juego dice si es viable, cuánto tarda, qué consume y, si no es viable, por qué. Una nave sin combustible, potencia o soporte vital suficientes no sale.</p>
+<p>La física del viaje se elige al crear la partida: simplificada, clásica (con combustible, ventanas de lanzamiento y retardos) o de ciencia ficción.</p>
+<h3 id="colonizacion">Colonización</h3>
+<p>Colonizar no es pulsar un botón. Eliges destino con su evaluación explicada, envías una expedición con colonos reales y suministros, y la colonia nace dependiendo de lo que le mandes. En mundos hostiles necesita soporte vital. Una colonia puede fallar; se puede reforzar, evacuar y rescatar.</p>
+<p>Al fundar una colonia o enviar refuerzos, la casilla «Llevar la carga recomendada» reparte la bodega de las naves entre víveres, agua, componentes, materiales y medicinas sin vaciar el asentamiento de origen; F1 sobre la casilla lee las cantidades. Debajo tienes tres cargas a mano para añadir otros recursos o cambiar una cantidad.</p>
+<h3 id="megaestructuras">Megaestructuras</h3>
+<p>Proyectos por fases con recursos reales, mantenimiento y riesgo: anillos orbitales, ascensores espaciales, enjambres de Dyson y otros. El juego marca cuáles son físicamente plausibles y cuáles especulativos.</p>
+<h3 id="dominios-y-escala-intergalactica">Dominios y escala intergaláctica</h3>
+<p>Cuando tu civilización es muy grande, agrupas asentamientos lejanos en dominios que se gobiernan en conjunto, sin perder ni duplicar gente. A los dominios les das una política general. Con la distancia, las órdenes tardan en llegar y los dominios divergen: pueden pedir autonomía o independizarse.</p>
+<h3 id="trascendencia">Trascendencia</h3>
+<p>En la última era eliges un camino entre varios, cada uno con requisitos, costes y efectos distintos. Ninguno es una victoria obligatoria.</p>
+<h3 id="crisis">Crisis</h3>
+<p>Sequías, epidemias, crisis financieras, colapsos ecológicos y amenazas mayores. Siempre avisan antes. Puedes prepararte gastando recursos y, cuando llegan, elegir entre varias respuestas. «Crisis y riesgos» dice qué se está gestando y por qué. Al crear la partida eliges su frecuencia.</p>
+<h3 id="automatizacion-y-gobernadores">Automatización y gobernadores</h3>
+<p>Puedes delegar asentamientos, sectores, investigación, comercio, exploración, logística, flotas y diplomacia. Cada política de automatización tiene:</p>
+<ul>
+<li>Un presupuesto por turno que no puede superar.</li>
+<li>Permisos por acción, todos apagados al crearla.</li>
+<li>Prioridades y excepciones.</li>
+<li>Una vista previa de lo que haría, sin hacerlo.</li>
+<li>Un historial de lo que ha hecho y por qué.</li>
+</ul>
+<p>Lo que ordenas a mano prevalece: un gobernador no deshace tus decisiones.</p>
+<h3 id="objetivos-y-victorias">Objetivos y victorias</h3>
+<p>Las victorias son opcionales: científica, cultural, diplomática, económica, ecológica, militar y de supervivencia. Las eliges al crear la partida y las puedes cambiar. Al lograr una, el juego lo anota y sigues jugando.</p>
+<p>Cada victoria, y el camino que elijas en la era de trascendencia, tiene su cierre: una voz lo cuenta y se abre un menú con tres opciones. «Leer la crónica de tu civilización» resume en una página las eras que has cruzado con su turno, lo logrado y los momentos que marcaron tu historia. «Seguir jugando» vuelve a la partida. «Guardar y volver al menú principal» la guarda y sale. Nada termina la partida por ti.</p>
+<h3 id="derrota-y-continuacion">Derrota y continuación</h3>
+<p>Si tu pueblo lo pierde todo pero existe un pueblo heredero, de tu misma especie o escindido del tuyo, puedes continuar con él. La historia solo termina cuando no queda nadie.</p>
+<h2 id="guardar-y-cargar">Guardar y cargar</h2>
+<ul>
+<li>La partida se guarda sola cada pocos turnos, en la ranura «autoguardado».</li>
+<li>Guardas a mano desde el centro de mando o desde el «Menú de la partida».</li>
+<li>«Guardar con otro nombre» crea una ranura nueva.</li>
+<li>Cada guardado conserva copias de seguridad de los anteriores. Si un archivo se daña, el juego carga la copia y te lo dice.</li>
+<li>Las partidas apuntan con qué mods se guardaron. Si al cargar son distintos, el juego te avisa.</li>
+</ul>
+<h2 id="opciones">Opciones</h2>
+<p>Las opciones se abren desde el menú principal y desde el «Menú de la partida». Cada cambio se aplica y se guarda al momento.</p>
+<h3 id="general">General</h3>
+<table>
+<thead><tr><th scope="col">Opción</th><th scope="col">De serie</th></tr></thead>
+<tbody>
+<tr><td>Idioma</td><td>auto</td></tr>
+<tr><td>Interfaz del juego</td><td>Preguntar al arrancar</td></tr>
+<tr><td>Buscar actualizaciones al arrancar</td><td>sí</td></tr>
+<tr><td>Buscar componentes nuevos al arrancar</td><td>sí</td></tr>
+<tr><td>Actualizar solos los componentes instalados</td><td>no</td></tr>
+<tr><td>Autoguardado cada cuántos turnos</td><td>5</td></tr>
+<tr><td>Número de autoguardados que se conservan</td><td>3</td></tr>
+<tr><td>Tu nombre</td><td>vacío</td></tr>
+<tr><td>Cómo quieres que el juego se dirija a ti</td><td>En masculino</td></tr>
+</tbody>
+</table>
+<h3 id="voz-y-lector-de-pantalla">Voz y lector de pantalla</h3>
+<table>
+<thead><tr><th scope="col">Opción</th><th scope="col">De serie</th></tr></thead>
+<tbody>
+<tr><td>Quién habla</td><td>El lector de pantalla</td></tr>
+<tr><td>Velocidad de la voz de Windows</td><td>5</td></tr>
+<tr><td>Tono de la voz de Windows</td><td>0</td></tr>
+<tr><td>Volumen de la voz de Windows</td><td>100</td></tr>
+<tr><td>Cuánto detalle se dice</td><td>Normal</td></tr>
+<tr><td>Seguir hablando cuando la ventana no está en primer plano</td><td>no</td></tr>
+<tr><td>Enviar los mensajes también a la línea braille</td><td>sí</td></tr>
+<tr><td>Decir la posición en menús y tablas</td><td>sí</td></tr>
+<tr><td>Guardar en el historial lo que se dice al moverse por los menús</td><td>no</td></tr>
+<tr><td>Decir los avisos nuevos al terminar cada turno</td><td>sí</td></tr>
+<tr><td>Máximo de avisos que se dicen por turno</td><td>5</td></tr>
+</tbody>
+</table>
+<h3 id="sonido-y-musica">Sonido y música</h3>
+<table>
+<thead><tr><th scope="col">Opción</th><th scope="col">De serie</th></tr></thead>
+<tbody>
+<tr><td>Sonido activado</td><td>sí</td></tr>
+<tr><td>Volumen general</td><td>0.8</td></tr>
+<tr><td>Volumen de los sonidos de la interfaz</td><td>0.7</td></tr>
+<tr><td>Volumen de los avisos</td><td>0.9</td></tr>
+<tr><td>Volumen del ambiente</td><td>0.4</td></tr>
+<tr><td>Volumen de la música</td><td>0.35</td></tr>
+<tr><td>Volumen de la narración</td><td>1.0</td></tr>
+<tr><td>Volumen de los sonidos de guía</td><td>0.9</td></tr>
+<tr><td>Pack de sonidos</td><td>vacío</td></tr>
+<tr><td>Sonido mono</td><td>no</td></tr>
+<tr><td>Qué música suena</td><td>La generada y la mía</td></tr>
+<tr><td>Ambiente sonoro de cada era</td><td>sí</td></tr>
+<tr><td>Bajar la música y el ambiente mientras habla la voz</td><td>sí</td></tr>
+</tbody>
+</table>
+<h3 id="narracion">Narración</h3>
+<table>
+<thead><tr><th scope="col">Opción</th><th scope="col">De serie</th></tr></thead>
+<tbody>
+<tr><td>Narración con voces grabadas</td><td>sí</td></tr>
+<tr><td>Generar en tu equipo las frases personalizadas</td><td>sí</td></tr>
+<tr><td>Narrar los momentos importantes de la historia</td><td>sí</td></tr>
+<tr><td>Consejeros con voz</td><td>sí</td></tr>
+<tr><td>Cuánto hablan las voces</td><td>Normal</td></tr>
+<tr><td>Cómo se pronuncia tu nombre</td><td>vacío</td></tr>
+<tr><td>Núcleos del procesador para generar voces</td><td>2</td></tr>
+</tbody>
+</table>
+<h3 id="juego">Juego</h3>
+<table>
+<thead><tr><th scope="col">Opción</th><th scope="col">De serie</th></tr></thead>
+<tbody>
+<tr><td>Segundos entre turnos en el avance automático</td><td>2.0</td></tr>
+<tr><td>Qué detiene el avance de varios turnos</td><td>Solo lo crítico que empieza y las crisis que piden decidir</td></tr>
+<tr><td>Agrupar los avisos repetidos</td><td>sí</td></tr>
+<tr><td>Cifras grandes</td><td>Con palabras</td></tr>
+<tr><td>Enseñar las bonificaciones de dificultad de la IA</td><td>sí</td></tr>
+<tr><td>Confirmar las acciones que no se pueden deshacer</td><td>sí</td></tr>
+<tr><td>Tutorial activo</td><td>sí</td></tr>
+<tr><td>Consejos durante la partida</td><td>sí</td></tr>
+<tr><td>Decir un resumen breve al empezar cada turno</td><td>sí</td></tr>
+</tbody>
+</table>
+<h3 id="accesibilidad">Accesibilidad</h3>
+<table>
+<thead><tr><th scope="col">Opción</th><th scope="col">De serie</th></tr></thead>
+<tbody>
+<tr><td>Alto contraste</td><td>no</td></tr>
+<tr><td>Tamaño de la letra</td><td>12</td></tr>
+<tr><td>Decir la posición en las listas</td><td>sí</td></tr>
+<tr><td>Qué se lee de cada fila de una tabla</td><td>Todas las columnas con su nombre</td></tr>
+<tr><td>Sonidos de guía con posición</td><td>sí</td></tr>
+<tr><td>Sonido al llegar al principio o al final de una lista</td><td>sí</td></tr>
+</tbody>
+</table>
+<h3 id="actualizaciones-y-componentes">Actualizaciones y componentes</h3>
+<table>
+<thead><tr><th scope="col">Opción</th><th scope="col">De serie</th></tr></thead>
+<tbody>
+<tr><td>De dónde se actualiza el juego</td><td>GitHub</td></tr>
+<tr><td>Dirección personalizada</td><td>vacío</td></tr>
+<tr><td>Canal</td><td>Versiones estables</td></tr>
+</tbody>
+</table>
+<h3 id="registro-para-informar-de-fallos">Registro para informar de fallos</h3>
+<table>
+<thead><tr><th scope="col">Opción</th><th scope="col">De serie</th></tr></thead>
+<tbody>
+<tr><td>Detalle del registro</td><td>Normal</td></tr>
+</tbody>
+</table>
+<p>Todas las opciones tienen efecto. «Cifras grandes» decide si se dice «3 millones» o el número completo; «Número de autoguardados» conserva varios guardados automáticos seguidos (autoguardado, autoguardado_2...); «Bajar la música y el ambiente mientras habla la voz» se puede quitar; y «Detalle del registro» sirve para buscar un fallo.</p>
+<h2 id="sonidos-y-musica">Sonidos y música</h2>
+<h3 id="aprender-los-sonidos">Aprender los sonidos</h3>
+<p>En el menú principal y en el «Menú de la partida» está «Aprender los sonidos»: todos los sonidos del juego por grupos, con su nombre y lo que significa.</p>
+<h3 id="packs-de-sonidos">Packs de sonidos</h3>
+<p>El juego trae dos packs con exactamente los mismos sonidos: el sintetizado y el grabado. Se cambia en «Opciones», «Sonido y música», o en «Aprender los sonidos». Las guías de orientación suenan igual en todos los packs.</p>
+<h3 id="tu-propia-musica">Tu propia música</h3>
+<p>La música se organiza por momentos. Cada momento es una carpeta dentro de <code>data/musica</code>. Cualquier archivo de audio que pongas en una de esas carpetas entra en la rotación. En «Qué música suena» eliges solo la generada, solo la tuya o las dos mezcladas.</p>
+<p>El documento «Sonidos y música» tiene la lista completa de archivos y carpetas.</p>
+<h2 id="el-narrador-y-tu-nombre">El narrador y tu nombre</h2>
+<p>Las introducciones de cada era y otras frases las dice un narrador con voz neuronal, en español o en inglés. Las frases que llevan tu nombre o el de tu pueblo se generan en tu equipo la primera vez y después se reutilizan.</p>
+<ul>
+<li>En «Opciones», «Narración», puedes apagar la narración.</li>
+<li>«Cómo se pronuncia tu nombre» sirve para escribirlo como suena si la voz lo dice mal.</li>
+<li>«Probar la voz del narrador» genera una frase de prueba.</li>
+<li>Además de las introducciones, las voces cuentan los hitos de tu historia, dan consejo (la consejera científica, el consejero militar, la diplomática) y explican cada sección la primera vez que la abres. Como mucho suena una por turno. Se regulan con «Hitos narrados», «Consejeros» y «Frecuencia de la narración», y el tutorial hablado con «Tutorial activo».</li>
+<li>En «Cómo se juega» están «Voces del juego», para oír todas las frases, «Volver a oír las explicaciones» y «Tutoriales», con guías paso a paso que recuerdan por dónde ibas.</li>
+</ul>
+<p>Si el motor de voz no está instalado o tu procesador no lo admite, las frases las dice tu lector de pantalla.</p>
+<h2 id="mods-y-componentes">Mods y componentes</h2>
+<ul>
+<li>«Mods» lista los mods instalados. Puedes activar y desactivar sin borrar nada, cambiar el orden en que se cargan («Cargar antes» y «Cargar después»), instalar desde un archivo ZIP, exportar, desinstalar y abrir el editor.</li>
+<li>El juego trae incluida una gran expansión, «Horizontes», que empieza desactivada: actívala en «Mods» si quieres mucho más contenido (tecnologías, edificios, especies, sucesos encadenados, escenarios).</li>
+<li>«Avisos de contenido» lista las claves de efectos de los mods que ningún sistema del juego conoce.</li>
+<li>Los mods son solo datos: el juego nunca ejecuta código de un mod.</li>
+<li>Un mod con errores se rechaza entero, con una explicación, y el juego sigue sin él.</li>
+<li>«Componentes y actualizaciones» descarga, solo cuando tú lo pides, idiomas, voces, guías, packs de sonidos, música, mods y escenarios. Cada componente se puede instalar, actualizar y desinstalar.</li>
+</ul>
+<p>La guía «Crear mods» explica el formato y el editor.</p>
+<h2 id="actualizaciones">Actualizaciones</h2>
+<p>El juego puede mirar al arrancar si hay una versión nueva. Nunca instala nada sin preguntarte.</p>
+<ol>
+<li>En el menú principal, entra en «Componentes y actualizaciones».</li>
+<li>Elige «Buscar una versión nueva del juego».</li>
+<li>Si hay una, el juego dice sus novedades y pregunta.</li>
+<li>Si aceptas, la descarga, comprueba su firma y su huella, se cierra, la instala y se vuelve a abrir.</li>
+</ol>
+<p>Tus partidas, opciones, mods y música no se tocan. Si algo falla, se deja todo como estaba.</p>
+<h2 id="datos-protegidos">Datos protegidos</h2>
+<p>En el juego compilado, el contenido, las opciones, los mods y las partidas se guardan en un formato protegido que detecta cualquier cambio hecho a mano. Para modificar contenido se usa el editor de mods, que lee y escribe ese formato.</p>
+<h2 id="avisar-de-un-fallo">Avisar de un fallo</h2>
+<ol>
+<li>Cuando notes algo raro, pulsa F12. Deja una marca en el registro en ese momento.</li>
+<li>Entra en «Opciones», «Registro para informar de fallos».</li>
+<li>Elige «Comprimir el registro de esta sesión».</li>
+<li>Envía el archivo ZIP, que queda en <code>data/exportaciones</code>, por la página de incidencias del proyecto, contando qué hacías.</li>
+</ol>
+<p>El registro no contiene datos personales ni rutas de tu equipo.</p>
+<h2 id="preguntas-frecuentes">Preguntas frecuentes</h2>
+<h3 id="el-juego-no-habla">El juego no habla</h3>
+<p>Comprueba que tu lector de pantalla está abierto. Si no usas lector, en «Opciones», «Voz y lector de pantalla», pon «Quién habla» en la voz de Windows.</p>
+<h3 id="no-oigo-sonidos">No oigo sonidos</h3>
+<p>En «Opciones», «Sonido y música», comprueba «Sonido activado» y «Volumen general». El juego funciona también sin tarjeta de sonido.</p>
+<h3 id="mi-poblacion-no-crece">Mi población no crece</h3>
+<p>Abre la explicación del asentamiento: dice qué carencia lo frena y su causa.</p>
+<h3 id="no-se-que-hacer">No sé qué hacer</h3>
+<p>Abre «Qué hacer ahora» y «Progreso de era».</p>
+<h3 id="he-perdido-una-partida">He perdido una partida</h3>
+<p>Carga la ranura «autoguardado» o deja que el juego recupere la copia de seguridad.</p>
+<h2 id="licencias-y-creditos">Licencias y créditos</h2>
+<ul>
+<li>El juego es software libre con licencia MIT. Autor: Héctor J. Benítez Corredera.</li>
+<li>Las voces neuronales usan el motor Phonon, con licencia Creative Commons de uso no comercial.</li>
+<li>Los sonidos grabados son de dominio público (CC0); cada pack lleva su archivo de créditos.</li>
+<li>Los sonidos y la música de serie los genera el propio juego.</li>
+</ul>
+<p>Si el juego te gusta, en «Acerca de» está «Invítame a un café».</p>
+</main>
+</body>
+</html>

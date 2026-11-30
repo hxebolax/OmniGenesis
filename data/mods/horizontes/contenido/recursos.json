@@ -1,0 +1,132 @@
+{
+	"formato": 1,
+	"seccion": "recursos",
+	"elementos": [
+		{
+			"id": "hz_sal",
+			"nombre": "Sal",
+			"descripcion": "Conserva la comida y da sabor. Se saca del agua o de la roca.",
+			"categoria": "primario",
+			"valor_base": 1.5,
+			"era_minima": "primitiva",
+			"almacenable": true,
+			"unidad": "sacos"
+		},
+		{
+			"id": "hz_especias",
+			"nombre": "Especias",
+			"descripcion": "Semillas, cortezas y resinas aromáticas: un lujo que viaja lejos.",
+			"categoria": "consumo",
+			"valor_base": 9.0,
+			"era_minima": "antigua",
+			"almacenable": true,
+			"unidad": "fardos",
+			"sustituye_a": [
+				"lujos"
+			]
+		},
+		{
+			"id": "hz_vidrio",
+			"nombre": "Vidrio",
+			"descripcion": "Para recipientes, ventanas, lentes y, mucho después, fibra óptica.",
+			"categoria": "intermedio",
+			"valor_base": 4.0,
+			"era_minima": "antigua",
+			"almacenable": true,
+			"unidad": "piezas"
+		},
+		{
+			"id": "hz_papel",
+			"nombre": "Papel",
+			"descripcion": "Soporte barato para escribir, contar y enseñar.",
+			"categoria": "intermedio",
+			"valor_base": 3.0,
+			"era_minima": "antigua",
+			"almacenable": true,
+			"unidad": "resmas"
+		},
+		{
+			"id": "hz_tintes",
+			"nombre": "Tintes",
+			"descripcion": "Colores que no se van con el agua.",
+			"categoria": "intermedio",
+			"valor_base": 5.0,
+			"era_minima": "antigua",
+			"almacenable": true,
+			"unidad": "tinajas"
+		},
+		{
+			"id": "hz_licores",
+			"nombre": "Licores",
+			"descripcion": "Bebidas fermentadas y destiladas para la mesa y la fiesta.",
+			"categoria": "consumo",
+			"valor_base": 6.0,
+			"era_minima": "antigua",
+			"almacenable": true,
+			"unidad": "barricas",
+			"sustituye_a": [
+				"lujos"
+			]
+		},
+		{
+			"id": "hz_caucho",
+			"nombre": "Caucho",
+			"descripcion": "Elástico e impermeable: juntas, correas y ruedas.",
+			"categoria": "intermedio",
+			"valor_base": 5.0,
+			"era_minima": "industrial",
+			"almacenable": true,
+			"unidad": "balas"
+		},
+		{
+			"id": "hz_fertilizantes",
+			"nombre": "Fertilizantes",
+			"descripcion": "Devuelven al suelo lo que la cosecha se lleva.",
+			"categoria": "intermedio",
+			"valor_base": 4.0,
+			"era_minima": "industrial",
+			"almacenable": true,
+			"unidad": "sacos"
+		},
+		{
+			"id": "hz_biomateriales",
+			"nombre": "Biomateriales",
+			"descripcion": "Tejidos y fibras cultivados por células, ligeros y resistentes.",
+			"categoria": "intermedio",
+			"valor_base": 30.0,
+			"era_minima": "orbital",
+			"almacenable": true,
+			"unidad": "lotes"
+		},
+		{
+			"id": "hz_superconductores",
+			"nombre": "Superconductores",
+			"descripcion": "Conducen la electricidad sin perder nada por el camino.",
+			"categoria": "intermedio",
+			"valor_base": 60.0,
+			"era_minima": "interplanetaria",
+			"almacenable": true,
+			"unidad": "bobinas"
+		},
+		{
+			"id": "hz_cristales_datos",
+			"nombre": "Cristales de datos",
+			"descripcion": "Memoria grabada en la estructura misma del cristal.",
+			"categoria": "intermedio",
+			"valor_base": 150.0,
+			"era_minima": "interestelar",
+			"almacenable": true,
+			"unidad": "cristales"
+		},
+		{
+			"id": "hz_materia_degenerada",
+			"nombre": "Materia degenerada",
+			"descripcion": "Materia comprimida al límite: la base de las obras más grandes.",
+			"categoria": "exotico",
+			"valor_base": 900.0,
+			"era_minima": "galactica",
+			"almacenable": true,
+			"unidad": "núcleos"
+		}
+	]
+}

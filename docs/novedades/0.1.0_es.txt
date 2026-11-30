@@ -1,0 +1,10 @@
+Primera versión pública de OmniGénesis.
+
+- Un simulador de evolución y civilizaciones en doce eras, de la cosmogénesis a la trascendencia, en una sola partida y sin límite de tiempo.
+- Dos interfaces a elegir: hablada (con voz, sonidos y música propios) y nativa (controles de Windows para tu lector de pantalla y línea braille).
+- Español e inglés completos, con narrador en los dos idiomas.
+- Mods declarativos con editor propio, dos mods de ejemplo y la gran expansión Horizontes (desactivada de serie; se activa en Mods).
+- Componentes descargables por secciones y actualización automática firmada. El juego funciona sin conexión.
+- Manual, lista de teclas y guías dentro del juego con F1.
+
+El motor de voz neuronal (95 MB) se instala desde Componentes, Voces.

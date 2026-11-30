@@ -1,0 +1,73 @@
+{
+	"escenario-pueblos_del_delta": {
+		"entrada": {
+			"file": "escenario-pueblos_del_delta_1.zip",
+			"sha256": "4b63b6b6fcd138ad7f666c0a3e467ca19e749ac87acf78b913f3bcd6300c356e",
+			"size": 2030,
+			"url": "https://github.com/hxebolax/OmniGenesis/releases/download/componentes/escenario-pueblos_del_delta_1.zip"
+		},
+		"huella": "30353831bbbe555ffdc797e8a94c984ed9394c84b7fb151f4868db427338dfb3",
+		"novedades": [
+			{
+				"juego": "0.1.0",
+				"texto": "Primera versión.",
+				"version": 1
+			}
+		],
+		"version": 1
+	},
+	"mod-ejemplo_leyes": {
+		"entrada": {
+			"file": "mod-ejemplo_leyes_1.zip",
+			"sha256": "b418827c5a06cac7695ef3b8453ddab1b59d22e667192c0ddf65f4628fd8ecf2",
+			"size": 2125,
+			"url": "https://github.com/hxebolax/OmniGenesis/releases/download/componentes/mod-ejemplo_leyes_1.zip"
+		},
+		"huella": "99b2c05b6b1db0299da7dfd5a95f460f6728f4b1de091c115232cd6e6a7c6c07",
+		"novedades": [
+			{
+				"juego": "0.1.0",
+				"texto": "Primera versión.",
+				"version": 1
+			}
+		],
+		"version": 1
+	},
+	"mod-horizontes": {
+		"entrada": {
+			"file": "mod-horizontes_1.zip",
+			"sha256": "2e09da1ca3bbf07534a2ee2667322c8a42d75e95b0663c7516027dae81b28cbc",
+			"size": 18481751,
+			"url": "https://github.com/hxebolax/OmniGenesis/releases/download/componentes/mod-horizontes_1.zip"
+		},
+		"huella": "62c2f889735129620e0f47e5bfea299c41e8ed82c46cc51a9b2625d28e6c15bc",
+		"novedades": [
+			{
+				"juego": "0.1.0",
+				"texto": "Primera versión de Horizontes: 770 elementos en las 23 secciones de contenido, con traducción completa al inglés.",
+				"textos": {
+					"en": "First version of Horizons: 770 elements across all 23 content sections, fully translated into English."
+				},
+				"version": 1
+			}
+		],
+		"version": 1
+	},
+	"voces-neuronal": {
+		"entrada": {
+			"file": "voces-neuronal_1.zip",
+			"sha256": "5354d1c8a9de7664372ee9a440a2c8971f048954d614d207824543a488f52322",
+			"size": 85789054,
+			"url": "https://github.com/hxebolax/OmniGenesis/releases/download/componentes/voces-neuronal_1.zip"
+		},
+		"huella": "f7e0033b256fff2816b5a8c13d614c2bec3a0b40d43fdbee013fa6cb734bfa69",
+		"novedades": [
+			{
+				"juego": "0.1.0",
+				"texto": "Primera versión.",
+				"version": 1
+			}
+		],
+		"version": 1
+	}
+}

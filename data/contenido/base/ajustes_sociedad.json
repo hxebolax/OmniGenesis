@@ -1,0 +1,72 @@
+{
+	"formato": 1,
+	"seccion": "ajustes",
+	"elementos": [
+		{
+			"id": "tecnologia",
+			"valores": {
+				"puntos_por_mil_adultos": 12.0,
+				"puntos_minimos": 2.5,
+				"era_exige_basica": "industrial",
+				"fraccion_basica_exigida": 0.3,
+				"eras_de_adelanto": 1,
+				"fondo_basico": 0.5,
+				"prob_avance": 0.05,
+				"prob_callejon": 0.03,
+				"prob_fortuito": 0.04,
+				"ritmo_difusion": 0.03,
+				"ritmo_adopcion": 0.08,
+				"educacion_olvido": 0.12,
+				"estabilidad_olvido": 0.2,
+				"ritmo_olvido": 0.05,
+				"coste_fomento": 0.5,
+				"turnos_fomento": 5,
+				"coste_espionaje": 0.4
+			}
+		},
+		{
+			"id": "politica",
+			"valores": {
+				"capacidad_base": 4.0,
+				"estabilidad_base": 0.35,
+				"corrupcion_base": 0.1,
+				"penalizacion_transicion": 0.15,
+				"turnos_transicion": 4,
+				"coste_cambio_gobierno": 0.15,
+				"legitimidad_minima_legislar": 0.1,
+				"coste_derogar": 0.03,
+				"legitimidad_blindar": 0.55,
+				"reinado_min": 4,
+				"reinado_max": 14,
+				"riesgo_sucesorio": 0.3,
+				"legitimidad_elecciones": 0.06,
+				"umbral_protesta": 0.55,
+				"umbral_revuelta": 0.8,
+				"umbral_golpe": 0.75,
+				"legitimidad_golpe": 0.3,
+				"estabilidad_secesion": 0.3,
+				"estabilidad_guerra_civil": 0.15,
+				"coste_negociar_por_habitante": 0.02
+			}
+		},
+		{
+			"id": "crisis",
+			"valores": {
+				"frecuencia": 1.0,
+				"enfriamiento": 30,
+				"maximo_simultaneas": 2,
+				"preparacion_tesoro": 10.0,
+				"turnos_memoria": 40
+			}
+		},
+		{
+			"id": "eventos",
+			"valores": {
+				"frecuencia": 0.3,
+				"enfriamiento": 12,
+				"plazo_decision": 6,
+				"maximo_pendientes": 2
+			}
+		}
+	]
+}

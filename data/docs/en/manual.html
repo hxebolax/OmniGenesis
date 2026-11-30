@@ -1,0 +1,462 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>OmniGénesis manual</title>
+<style>body{font-family:Segoe UI,Arial,sans-serif;font-size:1.1rem;line-height:1.6;max-width:52rem;margin:1rem auto;padding:0 1rem;color:#111;background:#fff}
+h1,h2,h3,h4{line-height:1.25}a{color:#0b3d91}a:focus{outline:3px solid #b35900}
+table{border-collapse:collapse;margin:1rem 0}th,td{border:1px solid #444;padding:.35rem .6rem;text-align:left;vertical-align:top}
+th{background:#e8e8e8}code{background:#eee;padding:0 .2rem}pre{background:#eee;padding:.6rem;overflow:auto}
+@media (prefers-color-scheme:dark){body{color:#f2f2f2;background:#121212}a{color:#9cc4ff}th{background:#333}code,pre{background:#2a2a2a}th,td{border-color:#aaa}}</style>
+</head>
+<body>
+<main>
+<h1>OmniGénesis manual</h1>
+<nav aria-label="Contents">
+<h2 id="indice">Contents</h2>
+<ul>
+<li><a href="#what-you-will-find">What you will find</a></li>
+<li><a href="#requirements">Requirements</a></li>
+<li><a href="#installing-and-opening-the-game">Installing and opening the game</a></li>
+<li><a href="#the-two-interfaces">The two interfaces</a></li>
+<li><a href="#first-start">First start</a></li>
+<li><a href="#how-to-play">How to play</a></li>
+<li><a href="#tutorial-your-first-turns">Tutorial: your first turns</a></li>
+<li><a href="#the-eras">The eras</a></li>
+<li><a href="#the-game-s-systems">The game's systems</a></li>
+<li><a href="#saving-and-loading">Saving and loading</a></li>
+<li><a href="#options">Options</a></li>
+<li><a href="#sounds-and-music">Sounds and music</a></li>
+<li><a href="#the-narrator-and-your-name">The narrator and your name</a></li>
+<li><a href="#mods-and-components">Mods and components</a></li>
+<li><a href="#updates">Updates</a></li>
+<li><a href="#protected-data">Protected data</a></li>
+<li><a href="#reporting-a-problem">Reporting a problem</a></li>
+<li><a href="#frequently-asked-questions">Frequently asked questions</a></li>
+<li><a href="#licenses-and-credits">Licenses and credits</a></li>
+</ul>
+</nav>
+<p>OmniGénesis is a turn-based strategy and simulation game for Windows. You start with the chemistry of a young world and, if all goes well, end up leading a civilization that crosses galaxies. It was designed from the start to be played without seeing the screen: with a screen reader or the Windows voice, and with the keyboard alone or a gamepad.</p>
+<p>This manual is meant to be browsed by headings. Each chapter stands on its own: you do not need to read it in order.</p>
+<h2 id="what-you-will-find">What you will find</h2>
+<ul>
+<li>One continuous game, with no restart when the era changes. Your species, settlements, history and treaties stay with you from the first era to the last.</li>
+<li>Twelve eras: cosmogenesis, evolution, primitive societies, ancient and medieval civilizations, industrialization, contemporary era, orbital, interplanetary, interstellar, galactic, intergalactic and transcendence.</li>
+<li>No two games are alike: the universe, the names, the events and your rivals come from a random seed.</li>
+<li>No mandatory ending. Victories are goals you choose, and a defeat does not end the game if someone is left to carry on the legacy.</li>
+<li>War is never required to make progress.</li>
+<li>Two interfaces offering exactly the same: a spoken one, like an audio game, and a native one, with Windows controls.</li>
+<li>Spanish and English, with narrator voices in both languages, and ready for more languages to be added.</li>
+<li>Mods, an accessible editor to create them, and downloadable components: languages, voices, sounds, music and mods.</li>
+<li>It works entirely offline.</li>
+</ul>
+<h2 id="requirements">Requirements</h2>
+<ul>
+<li>64-bit Windows 10 or 11.</li>
+<li>A running screen reader (NVDA or JAWS) or, without one, the Windows voice.</li>
+<li>Headphones or speakers. The game can be played with the sound off: everything that sounds is also spoken.</li>
+<li>For the narrator's neural voices, a processor with AVX2. If yours lacks it, your screen reader speaks those lines and you miss nothing of the game.</li>
+</ul>
+<h2 id="installing-and-opening-the-game">Installing and opening the game</h2>
+<p>The game is portable: there is nothing to install.</p>
+<ol>
+<li>Unzip the ZIP file into a folder you can write to, for example inside Documents.</li>
+<li>Open the folder and run <code>OmniGenesis.exe</code>.</li>
+<li>Wait until you hear "OmniGénesis. Main menu".</li>
+</ol>
+<p>Everything that is yours is stored inside the game folder, in <code>data</code>: saved games, options, mods and logs. To take the game to another computer, copy the whole folder.</p>
+<h2 id="the-two-interfaces">The two interfaces</h2>
+<p>The game can present itself in two ways. Both have the same screens, the same actions and the same texts.</p>
+<h3 id="spoken-interface">Spoken interface</h3>
+<p>A window showing, in large letters, the last thing that was said. The game talks through your screen reader, everything has its own sound, and everything is handled through menus: arrows, Enter and Escape. This is the default interface.</p>
+<h3 id="native-interface">Native interface</h3>
+<p>A Windows window with lists, text boxes, buttons and a menu bar. Your screen reader reads what is in the window by itself; the game's voice only says what the reader cannot know, such as the result of an order or the turn's notices.</p>
+<h3 id="switching-interfaces">Switching interfaces</h3>
+<ol>
+<li>In the main menu, open "Options".</li>
+<li>Open "General".</li>
+<li>Change "Game interface".</li>
+<li>Close the game and open it again.</li>
+</ol>
+<p>You can also force an interface when starting the game by adding <code>--hablada</code> (spoken) or <code>--nativa</code> (native) to the command line.</p>
+<h2 id="first-start">First start</h2>
+<p>The first time, the game asks three questions:</p>
+<ol>
+<li>Your name. The narrator will use it to address you. You may leave it empty.</li>
+<li>How you want to be addressed: masculine, feminine or neutral forms.</li>
+<li>Which interface you prefer.</li>
+</ol>
+<p>Everything can be changed later in "Options".</p>
+<h2 id="how-to-play">How to play</h2>
+<h3 id="time-moves-in-turns">Time moves in turns</h3>
+<p>You decide, and time only moves when you end the turn. There is no hurry and there are no time limits. How long a turn lasts depends on the era: millions of years at the beginning and one year in modern eras.</p>
+<h3 id="the-main-menu">The main menu</h3>
+<ul>
+<li>"Continue": resume your latest game.</li>
+<li>"New game".</li>
+<li>"Load game".</li>
+<li>"How to play": quick help, keys and this manual.</li>
+<li>"Learn the sounds".</li>
+<li>"Options".</li>
+<li>"Mods".</li>
+<li>"Components and updates".</li>
+<li>"About".</li>
+<li>"Exit".</li>
+</ul>
+<h3 id="the-command-center">The command center</h3>
+<p>During a game everything starts at the command center. It is a menu whose title tells the turn, the date and the era. It contains:</p>
+<ul>
+<li>"Go to the next turn".</li>
+<li>"Pending decisions", when there are any.</li>
+<li>"Situation", "Notices" and "What to do now".</li>
+<li>The game's sections. When there are many, they are grouped by area: "Settlements and economy", "Life and ecology", "Science and technology", "Government and society", "Diplomacy, defense and automation", "Universe and space" and "History, progress and goals".</li>
+<li>"Advance several turns", "Automatic advance", "Save the game" and "Game menu".</li>
+</ul>
+<p>With automatic advance (F10) time passes by itself, one turn every few seconds. Any key stops it, and it also stops by itself, just like advancing several turns (F9): when something serious begins among your people, when a crisis asks you to decide or when a narration arrives. Something that was already going on (a shortage that continues, for example) does not stop it again, and neither do the misfortunes of other peoples. When it stops it says on which turn and why; if it completes the turns you asked for, it sums up what happened. Under "Options", "Game", "What stops advancing several turns" you choose among five levels: any notice; important things that begin, decisions and critical things; only critical things that begin and crises that ask you to decide (the default); only decisions; or nothing. The speed of automatic advance is changed in the same place.</p>
+<p>Sections appear when they make sense. At first you will only see the ones about life; ships do not appear until your civilization gets close to space.</p>
+<h3 id="tables">Tables</h3>
+<p>Almost every section is a table: one row per thing (a settlement, a technology, a treaty) and several columns. On each row you can:</p>
+<ul>
+<li>Hear the whole row.</li>
+<li>Go through its columns one by one.</li>
+<li>Open the full explanation, which also tells the reason behind each figure.</li>
+<li>Open its actions: what you can do with it.</li>
+</ul>
+<p>Some actions do not depend on a row, such as "Found a settlement". Those are the table's general actions.</p>
+<h3 id="forms">Forms</h3>
+<p>When an order needs data, a form opens: one field per line and, at the end, "Accept". Every field has its help. Many forms offer "Hear what will happen", which tells the expected result before you confirm.</p>
+<p>If an action cannot be done, the game says why and what is missing.</p>
+<h3 id="notices">Notices</h3>
+<p>At the end of each turn the game says the most important things, with a cap so that you are not flooded. Everything stays in the "Notices" section, where you can review it, filter it by importance and mark it as read. Identical notices in the same turn are grouped.</p>
+<h3 id="decisions">Decisions</h3>
+<p>Sometimes the game asks you for a decision: an event, a crisis, a proposal. They are under "Pending decisions". A new decision stops advancing several turns according to the level you chose in the options; one you already knew about does not stop it again. If you do not decide within a deadline, the default option declared by the event is applied. Only two decisions always stop time until you answer: the extinction of your lineage and defeat.</p>
+<h3 id="help-always-at-hand">Help always at hand</h3>
+<ul>
+<li>The help for every option, action and field can be heard with one key. See the keys document.</li>
+<li>"Era progress" tells exactly what is missing for the next era.</li>
+<li>"What to do now" suggests the most useful steps for your situation.</li>
+</ul>
+<h2 id="tutorial-your-first-turns">Tutorial: your first turns</h2>
+<h3 id="creating-the-game">Creating the game</h3>
+<ol>
+<li>In the main menu, choose "New game".</li>
+<li>Leave "Where it starts" on "Full campaign: from the origin of life".</li>
+<li>Under "Homeworld" choose "Temperate ocean world": it is the kindest.</li>
+<li>Leave everything else as it is and go down to "Start the game".</li>
+<li>Listen to the introduction. You can skip it.</li>
+</ol>
+<h3 id="choosing-the-cradle-of-life">Choosing the cradle of life</h3>
+<ol>
+<li>In the command center, open "Habitats".</li>
+<li>Go through the habitats. Each one's explanation tells how much chemical energy, light and heat it offers.</li>
+<li>On one with good energy, open its actions and choose the one that picks the cradle.</li>
+<li>Choose the energy source. If a habitat has hardly any energy of that kind, the game will say so and will not let you.</li>
+<li>End turns until the first replicators appear. The game tells you.</li>
+</ol>
+<h3 id="adopting-traits">Adopting traits</h3>
+<p>Your lineage builds up genetic variation every turn, more the larger its population. That variation is spent on traits.</p>
+<ol>
+<li>Open "Lineage and traits".</li>
+<li>Go through the traits. Each one's explanation tells its cost, what it gives, what it costs to keep and, if it cannot be adopted, what is missing.</li>
+<li>Adopt the basics first: replication, membrane and a metabolism.</li>
+<li>End turns and repeat.</li>
+</ol>
+<p>Every trait has a permanent energy cost. A lineage with many traits it does not use lives worse. You can drop a trait that no longer helps you.</p>
+<h3 id="spreading-to-other-habitats">Spreading to other habitats</h3>
+<ol>
+<li>Under "Habitats", open the explanation of a neighboring habitat: it tells your fitness there, factor by factor.</li>
+<li>If it is good, use the migrate action and choose which share of your population goes.</li>
+</ol>
+<p>Living in several habitats protects you from catastrophes. "Climate and natural threats" warns in advance about impacts, ice ages and eruptions.</p>
+<h3 id="getting-a-mind">Getting a mind</h3>
+<p>For the first clans to be born your lineage needs cognition, sociality, manipulation and communication. There is more than one way: an individual mind or a colonial mind. "Era progress" tells you at any time which levels you still lack.</p>
+<p>If your lineage goes extinct but relatives remain, the game lets you continue with a descendant.</p>
+<h3 id="your-first-clans">Your first clans</h3>
+<p>When your species crosses the threshold, its largest populations become clans. The command center gains new sections.</p>
+<ol>
+<li>Open "Settlements" and open the explanation of your first camp: population, needs and shortages with their cause.</li>
+<li>Open "Build". Every building tells its cost, what it produces and what is missing before you can order it.</li>
+<li>Open "Research" and choose what to study.</li>
+<li>When you have people to spare, found a second settlement from the first: the settlers and their supplies come out of it.</li>
+<li>Open "Government" and "Laws" when "Era progress" asks for it.</li>
+</ol>
+<h2 id="the-eras">The eras</h2>
+<p>Each era declares material, social and technological conditions to enter it, often with several alternative routes. It is never a date or a counter. The exact figures are found under "Era progress", which marks every condition as met or tells how much is missing.</p>
+<p>A civilization can also fall back if it loses what sustains it, and recover later. Each people has its own era: different levels coexist.</p>
+<h3 id="cosmogenesis-and-abiogenesis">Cosmogenesis and abiogenesis</h3>
+<p>You choose the world and the cradle of life, and follow prebiotic chemistry up to the first replicators. Moving on to evolution takes a self-sustaining ecosystem: your lineage with replication, membrane and a metabolism, enough population and at least one other living lineage.</p>
+<h3 id="biological-evolution">Biological evolution</h3>
+<p>Abstract genomes, metabolism, symbiosis, predation, disease, extinctions, multicellularity and cognition. You steer traits with their costs and compete for habitats. Moving on to societies takes a species with enough social and cognitive capacity, by the individual-mind route or the colonial-mind route.</p>
+<h3 id="primitive-societies">Primitive societies</h3>
+<p>Clans, fire, language, tools, migration, farming and domestication. You assign work, explore, store and negotiate. Moving on to the ancient era takes stable settlements, a government and a base of knowledge. There are routes for farming peoples, for herders and sailors, and for a single city.</p>
+<h3 id="ancient-and-medieval-civilizations">Ancient and medieval civilizations</h3>
+<p>Cities, states, laws, religions, writing, money, routes and fortifications. Industrializing takes institutional and productive capacity: by the manufacturing-state route or the trading-power route.</p>
+<h3 id="industrialization">Industrialization</h3>
+<p>Machines, mining, railways, electricity, urbanization, social classes, unions and pollution. Moving on to the contemporary era takes energy, education and population able to sustain advanced technology.</p>
+<h3 id="contemporary-and-digital-era">Contemporary and digital era</h3>
+<p>Computing, communications, medicine, automation, nuclear power and global politics. Moving on to the orbital era takes rockets, a launch pad and successful launches.</p>
+<h3 id="orbital-era">Orbital era</h3>
+<p>Rockets, satellites, stations, life support and orbital debris. Moving on to the interplanetary era takes a permanent presence: inhabited stations with reliable logistics, or a first settlement on another world.</p>
+<h3 id="interplanetary-era">Interplanetary era</h3>
+<p>Colonies, asteroids, habitats, mining, terraforming and space elevators. Moving on to the interstellar era takes populated, autonomous colonies and a mission beyond your system.</p>
+<h3 id="interstellar-era">Interstellar era</h3>
+<p>Probes, generation ships, first contact and borders. Moving on to the galactic era takes a network of several systems with stable routes, or a federation of worlds.</p>
+<h3 id="galactic-era">Galactic era</h3>
+<p>Federations, sectors, major crises and megastructures. Moving on to the intergalactic era takes many systems, a finished megastructure and energy on a large scale.</p>
+<h3 id="intergalactic-era">Intergalactic era</h3>
+<p>Other galaxies, immense journeys, orders that take time to arrive and regions that become autonomous. Moving on to transcendence takes a domain in another galaxy or mastery of the post-biological.</p>
+<h3 id="era-of-transcendence">Era of transcendence</h3>
+<p>Digital minds, machine civilizations and stellar engineering. You choose a path: biological continuity, integration, transformation or expansion. There is no mandatory ending.</p>
+<h2 id="the-game-s-systems">The game's systems</h2>
+<h3 id="life-and-ecology">Life and ecology</h3>
+<p>Each habitat has temperature, light, chemical energy, humidity, nutrients and a carrying capacity. A lineage's fitness in a habitat comes from comparing its traits with those conditions, and the game explains it factor by factor.</p>
+<p>In the social eras the "Ecology" section shows the health of each region: pollution, degradation and biodiversity. Industry pollutes; pollution harms people's health and reduces what the land regenerates. You can restore and protect habitats, and later terraform worlds, slowly and at a risk.</p>
+<h3 id="population">Population</h3>
+<p>Population is counted by age: young, adults and elders. It grows or shrinks depending on food, water, health, well-being and life support. Every shortage has an explained consequence. People migrate between your settlements, and settlements grow from camp to hamlet, town, city and metropolis.</p>
+<h3 id="economy-and-deficits">Economy and deficits</h3>
+<p>Buildings turn inputs into outputs with people's work. Nothing appears out of nowhere: everything comes from a deposit, a recipe or an exchange. Deposits run out; renewable ones regenerate if the habitat is healthy.</p>
+<p>When something is missing, "Economy" shows the deficits at the top and the explain-deficit action tells where it comes from and what tools you have to fix it. In the treasury you set taxes, share out public spending and manage credit and debt. Spending without backing brings inflation.</p>
+<h3 id="infrastructure">Infrastructure</h3>
+<p>Building takes turns, materials and people. Materials are paid as the work advances. Works stop, with a reason, if something is missing. Buildings wear out, are repaired and are dismantled recovering part of them. Unlocking a technology does not create buildings: they have to be built.</p>
+<p>Each settlement has energy, water, communication and transport networks. If energy falls short, buildings yield less and the game tells which one is the bottleneck.</p>
+<p>If you do not know where to start, every settlement has an action "What is worth building here": an adviser proposes the constructions that would cover what is lacking (energy, what people need, housing), with the reason for each, and you can order them from there. Mines and wells say in their explanation which deposit they live on: the one in their own region or, at a lower yield, the one in a free neighboring region.</p>
+<h3 id="routes">Routes</h3>
+<p>Routes carry resources between settlements: by land, sea, air, orbit, between planets and between stars. They have a capacity and a travel time, and goods in transit really exist. A route can be interrupted by a war, a crisis or a broken treaty. A colony that depends on a route suffers when it is cut and recovers when it is restored.</p>
+<h3 id="science-in-four-steps">Science in four steps</h3>
+<p>A technology goes through four visible steps:</p>
+<ol>
+<li>Knowledge: it is researched with the points produced by science buildings and educated people.</li>
+<li>Prototype: it consumes materials and may require a building.</li>
+<li>Industrial production: it requires industry capacity.</li>
+<li>Social adoption: it advances little by little depending on education, laws and inequality.</li>
+</ol>
+<p>The technology tree is a list by eras and branches. Each technology's sheet tells its direct and indirect prerequisites and what it unlocks. There is a text search and an action that tells the route up to a technology. Some technologies exclude one another, and a collapse can cause them to be forgotten.</p>
+<h3 id="politics">Politics</h3>
+<p>You choose a government among many, each with advantages, costs and tensions depending on the context: none is the universal solution. You enact laws, which please some interest groups and upset others. Legitimacy, corruption and stability change with what you do. There are protests, reforms, elections, successions, coups, secessions and civil wars. "Effects on your civilization" tells where every modifier comes from.</p>
+<h3 id="diplomacy">Diplomacy</h3>
+<p>Before negotiating you need contact and, with other species, to learn to understand each other. You propose treaties with a basket of what you offer and what you ask for, and the game tells you honestly what the other side would accept. There are treaties for trade, borders, non-aggression, defense, alliance, federation, vassalage and more. Breaking a treaty leaves a memory: the other side and those who saw it remember. The other civilizations negotiate and fight among themselves without you.</p>
+<h3 id="conflicts-always-optional">Conflicts, always optional</h3>
+<p>You recruit land, sea, air and space forces with real people from your population. Morale, readiness, supplies, terrain and surprise all count. Each battle report explains the result factor by factor. Losing your capital does not eliminate you if you keep something. You can surrender, ask for peace or never go to war.</p>
+<p>The other civilizations can also declare wars, on each other and on you, but never without a reason and never by surprise. The most warlike ones attack those they see as weak, those who dispute a land with them, those who broke a promise or the rival that takes first place from them. First they mass troops, and you get a warning: if you strengthen your defenses or improve the relationship, they back down. Whoever starts a war wants a part of the neighbor, not to erase it: once it has that, it stops advancing and offers peace in exchange for keeping what it took. If you would rather not worry about this, choose "World at peace" under "Wars of the other civilizations" when creating the game: then there is war only if you declare it.</p>
+<p>When giving the order to attack you can mark "Direct the battle myself, round by round". Then, when the army arrives, the battle is not resolved at once: one round is fought each turn and you choose in "Battles you direct" whether to carry on, charge, hold or withdraw. Charging makes the round bloodier for both sides; holding, less so. If you end the turn without choosing, your commander decides. A battle waiting for your decision counts as a pending decision and opens with F4.</p>
+<h3 id="exploration-and-fog">Exploration and fog</h3>
+<p>What your people know is not what there is. The "Universe explorer" only shows what is known, with its uncertainty: estimated values get sharper as you study. It goes by levels: universe, galaxy, system, body, region and settlements. Each place tells its distance and direction in words. No graphic map is ever needed.</p>
+<p>Anomalies and signals can be false positives. Studying them has risk and reward.</p>
+<h3 id="ship-design-and-missions">Ship design and missions</h3>
+<p>You design ships by components: hull, propulsion, power, fuel, sensors, communications, life support, cargo and more. The game validates the design and explains every problem, for example how much power is missing. There are templates so you do not start from scratch.</p>
+<p>A mission is planned before it is launched: the game tells whether it is feasible, how long it takes, what it consumes and, if it is not feasible, why. A ship without enough fuel, power or life support does not leave.</p>
+<p>The physics of travel is chosen when creating the game: simplified, classic (with fuel, launch windows and delays) or science fiction.</p>
+<h3 id="colonization">Colonization</h3>
+<p>Colonizing is not pressing a button. You choose a destination with its explained assessment, send an expedition with real settlers and supplies, and the colony is born depending on what you send it. On hostile worlds it needs life support. A colony can fail; it can be reinforced, evacuated and rescued.</p>
+<p>When founding a colony or sending reinforcements, the "Take the recommended cargo" checkbox spreads the hold of the ships among food, water, components, materials and medicines without emptying the settlement of origin; F1 on the checkbox reads the amounts. Below it there are three manual cargo slots to add other resources or change an amount.</p>
+<h3 id="megastructures">Megastructures</h3>
+<p>Projects in phases with real resources, upkeep and risk: orbital rings, space elevators, Dyson swarms and others. The game marks which are physically plausible and which are speculative.</p>
+<h3 id="domains-and-intergalactic-scale">Domains and intergalactic scale</h3>
+<p>When your civilization is very large, you group distant settlements into domains that are governed as a whole, without losing or duplicating people. You give domains a general policy. With distance, orders take time to arrive and domains diverge: they may ask for autonomy or become independent.</p>
+<h3 id="transcendence">Transcendence</h3>
+<p>In the last era you choose one path among several, each with different requirements, costs and effects. None is a mandatory victory.</p>
+<h3 id="crises">Crises</h3>
+<p>Droughts, epidemics, financial crises, ecological collapses and greater threats. They always give warning. You can prepare by spending resources and, when they arrive, choose among several responses. "Crises and risks" tells what is brewing and why. You choose their frequency when creating the game.</p>
+<h3 id="automation-and-governors">Automation and governors</h3>
+<p>You can delegate settlements, sectors, research, trade, exploration, logistics, fleets and diplomacy. Every automation policy has:</p>
+<ul>
+<li>A per-turn budget it cannot exceed.</li>
+<li>Permissions per action, all off when it is created.</li>
+<li>Priorities and exceptions.</li>
+<li>A preview of what it would do, without doing it.</li>
+<li>A history of what it has done and why.</li>
+</ul>
+<p>What you order by hand prevails: a governor does not undo your decisions.</p>
+<h3 id="goals-and-victories">Goals and victories</h3>
+<p>Victories are optional: scientific, cultural, diplomatic, economic, ecological, military and survival. You choose them when creating the game and can change them. When you achieve one, the game records it and you keep playing.</p>
+<p>Each victory, and the path you choose in the transcendence era, has its closing: a voice tells it and a menu opens with three options. "Read the chronicle of your civilization" sums up on one page the eras you have crossed with their turn, what you achieved and the moments that marked your history. "Keep playing" returns to the game. "Save and return to the main menu" saves it and exits. Nothing ends the game for you.</p>
+<h3 id="defeat-and-continuation">Defeat and continuation</h3>
+<p>If your people lose everything but an heir people exists, of your own species or split off from yours, you can continue with it. The story only ends when nobody is left.</p>
+<h2 id="saving-and-loading">Saving and loading</h2>
+<ul>
+<li>The game saves by itself every few turns, in the "autoguardado" (autosave) slot.</li>
+<li>You save by hand from the command center or from the "Game menu".</li>
+<li>"Save under another name" creates a new slot.</li>
+<li>Each save keeps backup copies of the previous ones. If a file is damaged, the game loads the copy and tells you.</li>
+<li>Saved games record which mods they were saved with. If they differ when loading, the game warns you.</li>
+</ul>
+<h2 id="options">Options</h2>
+<p>Options are opened from the main menu and from the "Game menu". Every change is applied and saved at once.</p>
+<h3 id="general">General</h3>
+<table>
+<thead><tr><th scope="col">Option</th><th scope="col">Default</th></tr></thead>
+<tbody>
+<tr><td>Language</td><td>auto</td></tr>
+<tr><td>Game interface</td><td>Ask at startup</td></tr>
+<tr><td>Check for updates at startup</td><td>yes</td></tr>
+<tr><td>Check for new components at startup</td><td>yes</td></tr>
+<tr><td>Update installed components automatically</td><td>no</td></tr>
+<tr><td>Autosave every how many turns</td><td>5</td></tr>
+<tr><td>Number of autosaves kept</td><td>3</td></tr>
+<tr><td>Your name</td><td>empty</td></tr>
+<tr><td>How you want the game to address you</td><td>Masculine</td></tr>
+</tbody>
+</table>
+<h3 id="voice-and-screen-reader">Voice and screen reader</h3>
+<table>
+<thead><tr><th scope="col">Option</th><th scope="col">Default</th></tr></thead>
+<tbody>
+<tr><td>Who speaks</td><td>The screen reader</td></tr>
+<tr><td>Speed of the Windows voice</td><td>5</td></tr>
+<tr><td>Pitch of the Windows voice</td><td>0</td></tr>
+<tr><td>Windows voice volume</td><td>100</td></tr>
+<tr><td>How much detail is spoken</td><td>Normal</td></tr>
+<tr><td>Keep speaking when the window is not in the foreground</td><td>no</td></tr>
+<tr><td>Send messages to the braille display too</td><td>yes</td></tr>
+<tr><td>Say the position in menus and tables</td><td>yes</td></tr>
+<tr><td>Keep in the history what is said while moving through menus</td><td>no</td></tr>
+<tr><td>Say new notices when each turn ends</td><td>yes</td></tr>
+<tr><td>Maximum notices spoken per turn</td><td>5</td></tr>
+</tbody>
+</table>
+<h3 id="sound-and-music">Sound and music</h3>
+<table>
+<thead><tr><th scope="col">Option</th><th scope="col">Default</th></tr></thead>
+<tbody>
+<tr><td>Sound on</td><td>yes</td></tr>
+<tr><td>Master volume</td><td>0.8</td></tr>
+<tr><td>Interface sound volume</td><td>0.7</td></tr>
+<tr><td>Notice volume</td><td>0.9</td></tr>
+<tr><td>Ambience volume</td><td>0.4</td></tr>
+<tr><td>Music volume</td><td>0.35</td></tr>
+<tr><td>Narration volume</td><td>1.0</td></tr>
+<tr><td>Guide sound volume</td><td>0.9</td></tr>
+<tr><td>Sound pack</td><td>empty</td></tr>
+<tr><td>Mono sound</td><td>no</td></tr>
+<tr><td>Which music plays</td><td>Generated and mine</td></tr>
+<tr><td>Ambient sound for each era</td><td>yes</td></tr>
+<tr><td>Lower music and ambience while the voice speaks</td><td>yes</td></tr>
+</tbody>
+</table>
+<h3 id="narration">Narration</h3>
+<table>
+<thead><tr><th scope="col">Option</th><th scope="col">Default</th></tr></thead>
+<tbody>
+<tr><td>Narration with recorded voices</td><td>yes</td></tr>
+<tr><td>Generate personalized phrases on your computer</td><td>yes</td></tr>
+<tr><td>Narrate the important moments of the story</td><td>yes</td></tr>
+<tr><td>Advisers with a voice</td><td>yes</td></tr>
+<tr><td>How much the voices speak</td><td>Normal</td></tr>
+<tr><td>How your name is pronounced</td><td>empty</td></tr>
+<tr><td>Processor cores used to generate voices</td><td>2</td></tr>
+</tbody>
+</table>
+<h3 id="game">Game</h3>
+<table>
+<thead><tr><th scope="col">Option</th><th scope="col">Default</th></tr></thead>
+<tbody>
+<tr><td>Seconds between turns in auto-advance</td><td>2.0</td></tr>
+<tr><td>What stops advancing several turns</td><td>Only critical things that begin and crises that ask you to decide</td></tr>
+<tr><td>Group repeated notices</td><td>yes</td></tr>
+<tr><td>Large numbers</td><td>In words</td></tr>
+<tr><td>Show the AI's difficulty bonuses</td><td>yes</td></tr>
+<tr><td>Confirm actions that cannot be undone</td><td>yes</td></tr>
+<tr><td>Tutorial on</td><td>yes</td></tr>
+<tr><td>Tips during the game</td><td>yes</td></tr>
+<tr><td>Say a short summary when each turn starts</td><td>yes</td></tr>
+</tbody>
+</table>
+<h3 id="accessibility">Accessibility</h3>
+<table>
+<thead><tr><th scope="col">Option</th><th scope="col">Default</th></tr></thead>
+<tbody>
+<tr><td>High contrast</td><td>no</td></tr>
+<tr><td>Font size</td><td>12</td></tr>
+<tr><td>Say the position in lists</td><td>yes</td></tr>
+<tr><td>What is read from each row of a table</td><td>All columns with their names</td></tr>
+<tr><td>Positioned guide sounds</td><td>yes</td></tr>
+<tr><td>Sound on reaching the start or end of a list</td><td>yes</td></tr>
+</tbody>
+</table>
+<h3 id="updates-and-components">Updates and components</h3>
+<table>
+<thead><tr><th scope="col">Option</th><th scope="col">Default</th></tr></thead>
+<tbody>
+<tr><td>Where the game updates from</td><td>GitHub</td></tr>
+<tr><td>Custom address</td><td>empty</td></tr>
+<tr><td>Channel</td><td>Stable versions</td></tr>
+</tbody>
+</table>
+<h3 id="log-for-reporting-bugs">Log for reporting bugs</h3>
+<table>
+<thead><tr><th scope="col">Option</th><th scope="col">Default</th></tr></thead>
+<tbody>
+<tr><td>Log detail</td><td>Normal</td></tr>
+</tbody>
+</table>
+<p>Every option has an effect. "Large numbers" decides whether you hear "3 million" or the full figure; "Number of autosaves" keeps several consecutive automatic saves (autoguardado, autoguardado_2...); "Lower music and ambience while the voice speaks" can be turned off; and "Log detail" helps to track down a bug.</p>
+<h2 id="sounds-and-music">Sounds and music</h2>
+<h3 id="learning-the-sounds">Learning the sounds</h3>
+<p>In the main menu and in the "Game menu" you will find "Learn the sounds": every sound in the game by group, with its name and what it means.</p>
+<h3 id="sound-packs">Sound packs</h3>
+<p>The game ships with two packs containing exactly the same sounds: the synthesized one and the recorded one. You switch under "Options", "Sound and music", or under "Learn the sounds". Orientation cues sound the same in every pack.</p>
+<h3 id="your-own-music">Your own music</h3>
+<p>Music is organized by moments. Each moment is a folder inside <code>data/musica</code>. Any audio file you put in one of those folders joins the rotation. Under "Which music plays" you choose only the generated one, only yours or both mixed.</p>
+<p>The "Sounds and music" document has the full list of files and folders.</p>
+<h2 id="the-narrator-and-your-name">The narrator and your name</h2>
+<p>The introduction to each era and other lines are spoken by a narrator with a neural voice, in Spanish or English. Lines containing your name or your people's name are generated on your computer the first time and reused afterwards.</p>
+<ul>
+<li>Under "Options", "Narration", you can turn narration off.</li>
+<li>"How your name is pronounced" lets you write it the way it sounds if the voice says it wrong.</li>
+<li>"Test the narrator's voice" generates a test line.</li>
+<li>Besides the introductions, the voices tell the milestones of your history, give advice (the science adviser, the military adviser, the diplomat) and explain each section the first time you open it. At most one plays per turn. They are tuned with "Narrated milestones", "Advisers" and "Narration frequency", and the spoken tutorial with "Tutorial on".</li>
+<li>"How to play" holds "Voices of the game", to hear every line, "Hear the explanations again" and "Tutorials", with step-by-step guides that remember where you were.</li>
+</ul>
+<p>If the voice engine is not installed or your processor does not support it, your screen reader speaks those lines.</p>
+<h2 id="mods-and-components">Mods and components</h2>
+<ul>
+<li>"Mods" lists the installed mods. You can enable and disable them without deleting anything, change the order they load in ("Load earlier" and "Load later"), install from a ZIP file, export, uninstall and open the editor.</li>
+<li>The game ships with a large expansion, "Horizontes", which starts disabled: enable it under "Mods" if you want much more content (technologies, buildings, species, chained events, scenarios).</li>
+<li>"Content warnings" lists the effect keys in mods that no system in the game knows.</li>
+<li>Mods are data only: the game never runs code from a mod.</li>
+<li>A mod with errors is rejected as a whole, with an explanation, and the game goes on without it.</li>
+<li>"Components and updates" downloads, only when you ask, languages, voices, guides, sound packs, music, mods and scenarios. Every component can be installed, updated and uninstalled.</li>
+</ul>
+<p>The "Creating mods" guide explains the format and the editor.</p>
+<h2 id="updates">Updates</h2>
+<p>The game can check at startup whether there is a new version. It never installs anything without asking you.</p>
+<ol>
+<li>In the main menu, open "Components and updates".</li>
+<li>Choose "Check for a new version of the game".</li>
+<li>If there is one, the game tells what is new and asks.</li>
+<li>If you accept, it downloads it, checks its signature and hash, closes, installs it and opens again.</li>
+</ol>
+<p>Your saved games, options, mods and music are not touched. If something fails, everything is left as it was.</p>
+<h2 id="protected-data">Protected data</h2>
+<p>In the compiled game, content, options, mods and saved games are stored in a protected format that detects any change made by hand. To modify content you use the mod editor, which reads and writes that format.</p>
+<h2 id="reporting-a-problem">Reporting a problem</h2>
+<ol>
+<li>When you notice something odd, press F12. It leaves a mark in the log at that moment.</li>
+<li>Open "Options", "Log for reporting bugs".</li>
+<li>Choose "Compress this session's log".</li>
+<li>Send the ZIP file, which is left in <code>data/exportaciones</code>, through the project's issues page, telling what you were doing.</li>
+</ol>
+<p>The log contains no personal data and no paths from your computer.</p>
+<h2 id="frequently-asked-questions">Frequently asked questions</h2>
+<h3 id="the-game-does-not-speak">The game does not speak</h3>
+<p>Check that your screen reader is running. If you do not use one, under "Options", "Voice and screen reader", set "Who speaks" to the Windows voice.</p>
+<h3 id="i-hear-no-sounds">I hear no sounds</h3>
+<p>Under "Options", "Sound and music", check "Sound on" and "Master volume". The game also works without a sound card.</p>
+<h3 id="my-population-does-not-grow">My population does not grow</h3>
+<p>Open the settlement's explanation: it tells which shortage is holding it back and its cause.</p>
+<h3 id="i-do-not-know-what-to-do">I do not know what to do</h3>
+<p>Open "What to do now" and "Era progress".</p>
+<h3 id="i-have-lost-a-game">I have lost a game</h3>
+<p>Load the "autoguardado" slot or let the game recover the backup copy.</p>
+<h2 id="licenses-and-credits">Licenses and credits</h2>
+<ul>
+<li>The game is free software under the MIT license. Author: Héctor J. Benítez Corredera.</li>
+<li>The neural voices use the Phonon engine, under a non-commercial Creative Commons license.</li>
+<li>The recorded sounds are in the public domain (CC0); each pack carries its credits file.</li>
+<li>The default sounds and music are generated by the game itself.</li>
+</ul>
+<p>If you like the game, "About" has "Buy me a coffee".</p>
+</main>
+</body>
+</html>

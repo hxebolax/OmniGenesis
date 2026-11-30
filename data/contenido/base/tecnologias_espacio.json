@@ -1,0 +1,1507 @@
+{
+	"formato": 1,
+	"seccion": "tecnologias",
+	"elementos": [
+		{
+			"id": "coheteria",
+			"nombre": "Cohetería",
+			"descripcion": "Cohetes de combustible químico capaces de alcanzar la órbita. No pone nada en órbita por sí sola: hacen falta plataformas y naves.",
+			"era": "contemporanea",
+			"rama": "espacio",
+			"tipo": "aplicada",
+			"coste": 1400.0,
+			"requiere": [],
+			"efectos": {
+				"capacidad_lanzamiento": 0.1
+			},
+			"prototipo": {
+				"metales": 20,
+				"electronica": 5
+			},
+			"industria": 20
+		},
+		{
+			"id": "guiado_inercial",
+			"nombre": "Guiado inercial",
+			"descripcion": "Giroscopios y computadoras que mantienen el rumbo de un vehículo sin referencias externas.",
+			"era": "contemporanea",
+			"rama": "espacio",
+			"tipo": "aplicada",
+			"coste": 1200.0,
+			"requiere": [
+				"coheteria"
+			],
+			"efectos": {},
+			"prototipo": {
+				"metales": 20,
+				"electronica": 5
+			},
+			"industria": 20
+		},
+		{
+			"id": "materiales_aeroespaciales",
+			"nombre": "Materiales aeroespaciales",
+			"descripcion": "Aleaciones ligeras y compuestos que soportan el lanzamiento y el vacío.",
+			"era": "contemporanea",
+			"rama": "espacio",
+			"tipo": "aplicada",
+			"coste": 1300.0,
+			"requiere": [],
+			"efectos": {
+				"mantenimiento": -0.02
+			},
+			"prototipo": {
+				"metales": 20,
+				"electronica": 5
+			},
+			"industria": 20
+		},
+		{
+			"id": "telemetria",
+			"nombre": "Telemetría",
+			"descripcion": "Seguimiento y control a distancia de vehículos y sondas.",
+			"era": "contemporanea",
+			"rama": "espacio",
+			"tipo": "aplicada",
+			"coste": 1000.0,
+			"requiere": [],
+			"efectos": {
+				"exploracion": 0.05
+			},
+			"prototipo": {
+				"metales": 20,
+				"electronica": 5
+			},
+			"industria": 20
+		},
+		{
+			"id": "astronomia_moderna",
+			"nombre": "Astronomía moderna",
+			"descripcion": "Grandes telescopios y espectroscopía: el cielo deja de ser un mapa de puntos.",
+			"era": "contemporanea",
+			"rama": "espacio",
+			"tipo": "basica",
+			"coste": 1300.0,
+			"requiere": [],
+			"efectos": {
+				"exploracion": 0.1
+			}
+		},
+		{
+			"id": "satelites",
+			"nombre": "Satélites artificiales",
+			"descripcion": "Máquinas en órbita para comunicar, observar y medir.",
+			"era": "orbital",
+			"rama": "espacio",
+			"tipo": "aplicada",
+			"coste": 1400.0,
+			"requiere": [
+				"coheteria",
+				"telemetria"
+			],
+			"efectos": {
+				"comercio_capacidad": 0.05
+			},
+			"prototipo": {
+				"aleaciones": 20,
+				"electronica": 15
+			},
+			"industria": 40
+		},
+		{
+			"id": "vuelo_tripulado",
+			"nombre": "Vuelo espacial tripulado",
+			"descripcion": "Cápsulas capaces de llevar tripulación a la órbita y devolverla con vida.",
+			"era": "orbital",
+			"rama": "espacio",
+			"tipo": "aplicada",
+			"coste": 1700.0,
+			"requiere": [
+				"coheteria",
+				"guiado_inercial"
+			],
+			"efectos": {},
+			"prototipo": {
+				"aleaciones": 20,
+				"electronica": 15
+			},
+			"industria": 40
+		},
+		{
+			"id": "trajes_presurizados",
+			"nombre": "Trajes presurizados",
+			"descripcion": "Trabajo en el vacío fuera de la nave.",
+			"era": "orbital",
+			"rama": "espacio",
+			"tipo": "aplicada",
+			"coste": 1000.0,
+			"requiere": [
+				"vuelo_tripulado"
+			],
+			"efectos": {},
+			"prototipo": {
+				"aleaciones": 20,
+				"electronica": 15
+			},
+			"industria": 40
+		},
+		{
+			"id": "acoplamiento_orbital",
+			"nombre": "Acoplamiento orbital",
+			"descripcion": "Unir naves en órbita: la base de las estaciones y del reabastecimiento.",
+			"era": "orbital",
+			"rama": "espacio",
+			"tipo": "aplicada",
+			"coste": 1400.0,
+			"requiere": [
+				"vuelo_tripulado"
+			],
+			"efectos": {},
+			"prototipo": {
+				"aleaciones": 20,
+				"electronica": 15
+			},
+			"industria": 40
+		},
+		{
+			"id": "estaciones_orbitales",
+			"nombre": "Estaciones orbitales",
+			"descripcion": "Módulos habitados permanentes en órbita.",
+			"era": "orbital",
+			"rama": "espacio",
+			"tipo": "aplicada",
+			"coste": 2000.0,
+			"requiere": [
+				"acoplamiento_orbital",
+				"materiales_aeroespaciales"
+			],
+			"efectos": {},
+			"prototipo": {
+				"aleaciones": 20,
+				"electronica": 15
+			},
+			"industria": 40
+		},
+		{
+			"id": "soporte_vital_cerrado",
+			"nombre": "Soporte vital cerrado",
+			"descripcion": "Reciclaje de aire y agua que reduce la dependencia de los envíos.",
+			"era": "orbital",
+			"rama": "espacio",
+			"tipo": "aplicada",
+			"coste": 2000.0,
+			"requiere": [
+				"estaciones_orbitales",
+				"ecologia_cerrada"
+			],
+			"efectos": {
+				"soporte_vital": 0.1
+			},
+			"prototipo": {
+				"aleaciones": 20,
+				"electronica": 15
+			},
+			"industria": 40
+		},
+		{
+			"id": "medicina_espacial",
+			"nombre": "Medicina espacial",
+			"descripcion": "Efectos de la ingravidez y la radiación sobre el cuerpo y cómo paliarlos.",
+			"era": "orbital",
+			"rama": "espacio",
+			"tipo": "basica",
+			"coste": 1500.0,
+			"requiere": [
+				"vuelo_tripulado"
+			],
+			"efectos": {
+				"salud": 0.02
+			}
+		},
+		{
+			"id": "cohetes_reutilizables",
+			"nombre": "Cohetes reutilizables",
+			"descripcion": "Recuperar las etapas abarata cada lanzamiento.",
+			"era": "orbital",
+			"rama": "espacio",
+			"tipo": "aplicada",
+			"coste": 1900.0,
+			"requiere": [
+				"coheteria",
+				"materiales_aeroespaciales"
+			],
+			"efectos": {
+				"capacidad_lanzamiento": 0.3
+			},
+			"prototipo": {
+				"aleaciones": 20,
+				"electronica": 15
+			},
+			"industria": 40
+		},
+		{
+			"id": "limpieza_orbital",
+			"nombre": "Limpieza orbital",
+			"descripcion": "Remolcadores y redes para retirar la basura que amenaza las órbitas.",
+			"era": "orbital",
+			"rama": "espacio",
+			"tipo": "aplicada",
+			"coste": 1400.0,
+			"requiere": [
+				"satelites"
+			],
+			"efectos": {},
+			"prototipo": {
+				"aleaciones": 20,
+				"electronica": 15
+			},
+			"industria": 40
+		},
+		{
+			"id": "paneles_solares_espaciales",
+			"nombre": "Paneles solares espaciales",
+			"descripcion": "Electricidad continua para satélites y estaciones.",
+			"era": "orbital",
+			"rama": "espacio",
+			"tipo": "aplicada",
+			"coste": 1400.0,
+			"requiere": [
+				"satelites"
+			],
+			"efectos": {
+				"produccion_energia": 0.03
+			},
+			"prototipo": {
+				"aleaciones": 20,
+				"electronica": 15
+			},
+			"industria": 40
+		},
+		{
+			"id": "radiotelescopios",
+			"nombre": "Radiotelescopios",
+			"descripcion": "Escuchar el cielo en radio: púlsares, nubes de gas y, quizá, señales.",
+			"era": "orbital",
+			"rama": "espacio",
+			"tipo": "basica",
+			"coste": 1500.0,
+			"requiere": [
+				"astronomia_moderna"
+			],
+			"efectos": {
+				"exploracion": 0.15
+			}
+		},
+		{
+			"id": "telescopios_espaciales",
+			"nombre": "Telescopios espaciales",
+			"descripcion": "Observar sin atmósfera permite detectar planetas de otras estrellas.",
+			"era": "orbital",
+			"rama": "espacio",
+			"tipo": "basica",
+			"coste": 1900.0,
+			"requiere": [
+				"satelites",
+				"astronomia_moderna"
+			],
+			"efectos": {
+				"exploracion": 0.2
+			}
+		},
+		{
+			"id": "sondas_planetarias",
+			"nombre": "Sondas planetarias",
+			"descripcion": "Vehículos automáticos que visitan otros mundos del sistema.",
+			"era": "orbital",
+			"rama": "espacio",
+			"tipo": "aplicada",
+			"coste": 1700.0,
+			"requiere": [
+				"satelites",
+				"guiado_inercial"
+			],
+			"efectos": {
+				"exploracion": 0.1
+			},
+			"prototipo": {
+				"aleaciones": 20,
+				"electronica": 15
+			},
+			"industria": 40
+		},
+		{
+			"id": "comunicaciones_espacio_profundo",
+			"nombre": "Comunicaciones de espacio profundo",
+			"descripcion": "Antenas enormes para hablar con sondas lejanas.",
+			"era": "orbital",
+			"rama": "espacio",
+			"tipo": "aplicada",
+			"coste": 1500.0,
+			"requiere": [
+				"sondas_planetarias"
+			],
+			"efectos": {},
+			"prototipo": {
+				"aleaciones": 20,
+				"electronica": 15
+			},
+			"industria": 40
+		},
+		{
+			"id": "propulsion_ionica",
+			"nombre": "Propulsión iónica",
+			"descripcion": "Motores de empuje minúsculo y rendimiento enorme para viajes largos.",
+			"era": "orbital",
+			"rama": "espacio",
+			"tipo": "aplicada",
+			"coste": 2000.0,
+			"requiere": [
+				"paneles_solares_espaciales"
+			],
+			"efectos": {},
+			"prototipo": {
+				"aleaciones": 20,
+				"electronica": 15
+			},
+			"industria": 40
+		},
+		{
+			"id": "propulsion_nuclear",
+			"nombre": "Propulsión nuclear térmica",
+			"descripcion": "Un reactor calienta el propelente: viajes interplanetarios en meses.",
+			"era": "interplanetaria",
+			"rama": "espacio",
+			"tipo": "aplicada",
+			"coste": 5700.0,
+			"requiere": [
+				"propulsion_ionica"
+			],
+			"efectos": {
+				"velocidad_naves": 0.1
+			},
+			"prototipo": {
+				"aleaciones": 40,
+				"componentes": 20
+			},
+			"industria": 80
+		},
+		{
+			"id": "reactores_fision_compactos",
+			"nombre": "Reactores de fisión compactos",
+			"descripcion": "Energía constante lejos del sol.",
+			"era": "interplanetaria",
+			"rama": "espacio",
+			"tipo": "aplicada",
+			"coste": 5100.0,
+			"requiere": [],
+			"efectos": {
+				"produccion_energia": 0.03
+			},
+			"prototipo": {
+				"aleaciones": 40,
+				"componentes": 20
+			},
+			"industria": 80
+		},
+		{
+			"id": "blindaje_radiacion",
+			"nombre": "Blindaje contra la radiación",
+			"descripcion": "Protección para tripulaciones y colonos fuera de un campo magnético.",
+			"era": "interplanetaria",
+			"rama": "espacio",
+			"tipo": "aplicada",
+			"coste": 4600.0,
+			"requiere": [
+				"medicina_espacial"
+			],
+			"efectos": {
+				"soporte_vital": 0.05
+			},
+			"prototipo": {
+				"aleaciones": 40,
+				"componentes": 20
+			},
+			"industria": 80
+		},
+		{
+			"id": "agricultura_cerrada",
+			"nombre": "Agricultura en ciclo cerrado",
+			"descripcion": "Cultivos que alimentan una colonia sin suelo ni cielo.",
+			"era": "interplanetaria",
+			"rama": "espacio",
+			"tipo": "aplicada",
+			"coste": 5100.0,
+			"requiere": [
+				"soporte_vital_cerrado"
+			],
+			"efectos": {
+				"soporte_vital": 0.1,
+				"autonomia": 0.05
+			},
+			"prototipo": {
+				"aleaciones": 40,
+				"componentes": 20
+			},
+			"industria": 80
+		},
+		{
+			"id": "ciudades_presurizadas",
+			"nombre": "Ciudades presurizadas",
+			"descripcion": "Cúpulas y túneles habitables en mundos sin aire.",
+			"era": "interplanetaria",
+			"rama": "espacio",
+			"tipo": "aplicada",
+			"coste": 6300.0,
+			"requiere": [
+				"soporte_vital_cerrado",
+				"blindaje_radiacion"
+			],
+			"efectos": {
+				"habitabilidad": 0.05
+			},
+			"prototipo": {
+				"aleaciones": 40,
+				"componentes": 20
+			},
+			"industria": 80
+		},
+		{
+			"id": "habitats_submarinos",
+			"nombre": "Hábitats submarinos",
+			"descripcion": "Ciudades bajo océanos propios o ajenos.",
+			"era": "interplanetaria",
+			"rama": "espacio",
+			"tipo": "aplicada",
+			"coste": 4600.0,
+			"requiere": [
+				"soporte_vital_cerrado"
+			],
+			"efectos": {},
+			"prototipo": {
+				"aleaciones": 40,
+				"componentes": 20
+			},
+			"industria": 80
+		},
+		{
+			"id": "ciudades_flotantes",
+			"nombre": "Ciudades flotantes",
+			"descripcion": "Aerostatos habitados en atmósferas densas.",
+			"era": "interplanetaria",
+			"rama": "espacio",
+			"tipo": "aplicada",
+			"coste": 5100.0,
+			"requiere": [
+				"ciudades_presurizadas"
+			],
+			"efectos": {},
+			"prototipo": {
+				"aleaciones": 40,
+				"componentes": 20
+			},
+			"industria": 80
+		},
+		{
+			"id": "mineria_espacial",
+			"nombre": "Minería espacial",
+			"descripcion": "Extraer metales, hielo y volátiles de asteroides y lunas.",
+			"era": "interplanetaria",
+			"rama": "espacio",
+			"tipo": "aplicada",
+			"coste": 6300.0,
+			"requiere": [
+				"sondas_planetarias"
+			],
+			"efectos": {
+				"produccion_extraccion": 0.05
+			},
+			"prototipo": {
+				"aleaciones": 40,
+				"componentes": 20
+			},
+			"industria": 80
+		},
+		{
+			"id": "remolcadores_asteroides",
+			"nombre": "Remolcadores de asteroides",
+			"descripcion": "Cambiar la órbita de cuerpos pequeños, para aprovecharlos o para desviarlos.",
+			"era": "interplanetaria",
+			"rama": "espacio",
+			"tipo": "aplicada",
+			"coste": 5700.0,
+			"requiere": [
+				"mineria_espacial",
+				"propulsion_nuclear"
+			],
+			"efectos": {},
+			"prototipo": {
+				"aleaciones": 40,
+				"componentes": 20
+			},
+			"industria": 80
+		},
+		{
+			"id": "fabricacion_orbital",
+			"nombre": "Fabricación orbital",
+			"descripcion": "Astilleros y fábricas en ingravidez: las naves ya no tienen que caber en un cohete.",
+			"era": "interplanetaria",
+			"rama": "espacio",
+			"tipo": "aplicada",
+			"coste": 6900.0,
+			"requiere": [
+				"estaciones_orbitales",
+				"mineria_espacial"
+			],
+			"efectos": {
+				"construccion": 0.05
+			},
+			"prototipo": {
+				"aleaciones": 40,
+				"componentes": 20
+			},
+			"industria": 80
+		},
+		{
+			"id": "habitats_rotatorios",
+			"nombre": "Hábitats rotatorios",
+			"descripcion": "Gravedad artificial por rotación para vivir generaciones en el espacio.",
+			"era": "interplanetaria",
+			"rama": "espacio",
+			"tipo": "aplicada",
+			"coste": 7400.0,
+			"requiere": [
+				"fabricacion_orbital"
+			],
+			"efectos": {
+				"bienestar": 0.01
+			},
+			"prototipo": {
+				"aleaciones": 40,
+				"componentes": 20
+			},
+			"industria": 80
+		},
+		{
+			"id": "ecosistemas_artificiales",
+			"nombre": "Ecosistemas artificiales",
+			"descripcion": "Biosferas diseñadas, estables durante siglos.",
+			"era": "interplanetaria",
+			"rama": "espacio",
+			"tipo": "basica",
+			"coste": 6900.0,
+			"requiere": [
+				"agricultura_cerrada"
+			],
+			"efectos": {
+				"restauracion": 0.05
+			}
+		},
+		{
+			"id": "terraformacion",
+			"nombre": "Terraformación",
+			"descripcion": "Cambiar poco a poco la atmósfera, la temperatura y el agua de un mundo, con costes e incertidumbre.",
+			"era": "interplanetaria",
+			"rama": "espacio",
+			"tipo": "aplicada",
+			"coste": 9100.0,
+			"requiere": [
+				"ecosistemas_artificiales",
+				"remolcadores_asteroides"
+			],
+			"efectos": {
+				"terraformacion": 0.2
+			},
+			"prototipo": {
+				"aleaciones": 40,
+				"componentes": 20
+			},
+			"industria": 80
+		},
+		{
+			"id": "ascensor_espacial_tec",
+			"nombre": "Cables orbitales",
+			"descripcion": "Materiales capaces de sostener un cable desde el suelo hasta la órbita.",
+			"era": "interplanetaria",
+			"rama": "espacio",
+			"tipo": "aplicada",
+			"coste": 8600.0,
+			"requiere": [
+				"fabricacion_orbital"
+			],
+			"efectos": {
+				"capacidad_lanzamiento": 0.5
+			},
+			"prototipo": {
+				"aleaciones": 40,
+				"componentes": 20
+			},
+			"industria": 80
+		},
+		{
+			"id": "catapulta_electromagnetica",
+			"nombre": "Catapulta electromagnética",
+			"descripcion": "Lanzar carga desde lunas y asteroides sin gastar propelente.",
+			"era": "interplanetaria",
+			"rama": "espacio",
+			"tipo": "aplicada",
+			"coste": 5700.0,
+			"requiere": [
+				"reactores_fision_compactos"
+			],
+			"efectos": {
+				"capacidad_lanzamiento": 0.3
+			},
+			"prototipo": {
+				"aleaciones": 40,
+				"componentes": 20
+			},
+			"industria": 80
+		},
+		{
+			"id": "vela_solar",
+			"nombre": "Vela solar",
+			"descripcion": "Empuje gratuito de la luz, lento pero inagotable.",
+			"era": "interplanetaria",
+			"rama": "espacio",
+			"tipo": "aplicada",
+			"coste": 4600.0,
+			"requiere": [
+				"materiales_aeroespaciales"
+			],
+			"efectos": {},
+			"prototipo": {
+				"aleaciones": 40,
+				"componentes": 20
+			},
+			"industria": 80
+		},
+		{
+			"id": "robotica_autonoma_espacial",
+			"nombre": "Robótica autónoma espacial",
+			"descripcion": "Máquinas que construyen y reparan sin tripulación.",
+			"era": "interplanetaria",
+			"rama": "espacio",
+			"tipo": "aplicada",
+			"coste": 6300.0,
+			"requiere": [
+				"mineria_espacial"
+			],
+			"efectos": {
+				"mantenimiento": -0.03
+			},
+			"prototipo": {
+				"aleaciones": 40,
+				"componentes": 20
+			},
+			"industria": 80
+		},
+		{
+			"id": "fusion_propulsion",
+			"nombre": "Propulsión de fusión",
+			"descripcion": "Motores de fusión: todo el sistema al alcance y las estrellas, a siglos.",
+			"era": "interplanetaria",
+			"rama": "espacio",
+			"tipo": "aplicada",
+			"coste": 10300.0,
+			"requiere": [
+				"propulsion_nuclear",
+				"reactores_fision_compactos"
+			],
+			"efectos": {
+				"velocidad_naves": 0.2
+			},
+			"prototipo": {
+				"aleaciones": 40,
+				"componentes": 20
+			},
+			"industria": 80
+		},
+		{
+			"id": "cartografia_estelar",
+			"nombre": "Cartografía estelar",
+			"descripcion": "Catálogo preciso de las estrellas vecinas y de sus mundos.",
+			"era": "interestelar",
+			"rama": "espacio",
+			"tipo": "basica",
+			"coste": 7300.0,
+			"requiere": [
+				"telescopios_espaciales"
+			],
+			"efectos": {
+				"exploracion": 0.25
+			}
+		},
+		{
+			"id": "fusion_avanzada",
+			"nombre": "Fusión avanzada",
+			"descripcion": "Reactores compactos de alto rendimiento.",
+			"era": "interestelar",
+			"rama": "espacio",
+			"tipo": "aplicada",
+			"coste": 9200.0,
+			"requiere": [
+				"fusion_propulsion"
+			],
+			"efectos": {
+				"produccion_energia": 0.08
+			},
+			"prototipo": {
+				"componentes": 60,
+				"nanomateriales": 20
+			},
+			"industria": 160
+		},
+		{
+			"id": "vela_laser",
+			"nombre": "Vela impulsada por láser",
+			"descripcion": "Baterías de láseres empujan sondas ligeras a una fracción de la velocidad de la luz.",
+			"era": "interestelar",
+			"rama": "espacio",
+			"tipo": "aplicada",
+			"coste": 9200.0,
+			"requiere": [
+				"vela_solar",
+				"fusion_avanzada"
+			],
+			"efectos": {},
+			"prototipo": {
+				"componentes": 60,
+				"nanomateriales": 20
+			},
+			"industria": 160
+		},
+		{
+			"id": "sondas_autorreplicantes",
+			"nombre": "Sondas autorreplicantes",
+			"descripcion": "Sondas que fabrican copias de sí mismas en cada sistema que visitan.",
+			"era": "interestelar",
+			"rama": "espacio",
+			"tipo": "aplicada",
+			"coste": 11900.0,
+			"requiere": [
+				"robotica_autonoma_espacial",
+				"vela_laser"
+			],
+			"efectos": {
+				"exploracion": 0.3
+			},
+			"prototipo": {
+				"componentes": 60,
+				"nanomateriales": 20
+			},
+			"industria": 160
+		},
+		{
+			"id": "hibernacion",
+			"nombre": "Hibernación",
+			"descripcion": "Tripulaciones dormidas durante décadas de viaje.",
+			"era": "interestelar",
+			"rama": "espacio",
+			"tipo": "aplicada",
+			"coste": 10100.0,
+			"requiere": [
+				"medicina_espacial"
+			],
+			"efectos": {},
+			"prototipo": {
+				"componentes": 60,
+				"nanomateriales": 20
+			},
+			"industria": 160
+		},
+		{
+			"id": "soporte_vital_perpetuo",
+			"nombre": "Soporte vital perpetuo",
+			"descripcion": "Ecosistemas embarcados que no necesitan reposición.",
+			"era": "interestelar",
+			"rama": "espacio",
+			"tipo": "aplicada",
+			"coste": 11000.0,
+			"requiere": [
+				"ecosistemas_artificiales"
+			],
+			"efectos": {
+				"soporte_vital": 0.2
+			},
+			"prototipo": {
+				"componentes": 60,
+				"nanomateriales": 20
+			},
+			"industria": 160
+		},
+		{
+			"id": "naves_generacionales",
+			"nombre": "Naves generacionales",
+			"descripcion": "Mundos móviles donde nacen y mueren generaciones antes de llegar.",
+			"era": "interestelar",
+			"rama": "espacio",
+			"tipo": "aplicada",
+			"coste": 12800.0,
+			"requiere": [
+				"habitats_rotatorios",
+				"soporte_vital_perpetuo"
+			],
+			"efectos": {},
+			"prototipo": {
+				"componentes": 60,
+				"nanomateriales": 20
+			},
+			"industria": 160
+		},
+		{
+			"id": "estatocolector",
+			"nombre": "Estatocolector",
+			"descripcion": "Recoger hidrógeno interestelar como propelente durante el viaje.",
+			"era": "interestelar",
+			"rama": "espacio",
+			"tipo": "aplicada",
+			"coste": 12800.0,
+			"requiere": [
+				"fusion_avanzada"
+			],
+			"efectos": {
+				"alcance_naves": 0.2
+			},
+			"prototipo": {
+				"componentes": 60,
+				"nanomateriales": 20
+			},
+			"industria": 160
+		},
+		{
+			"id": "antimateria_propulsion",
+			"nombre": "Propulsión de antimateria",
+			"descripcion": "La reacción más energética conocida, al servicio del viaje relativista.",
+			"era": "interestelar",
+			"rama": "espacio",
+			"tipo": "aplicada",
+			"coste": 16500.0,
+			"requiere": [
+				"fusion_avanzada"
+			],
+			"efectos": {
+				"velocidad_naves": 0.3
+			},
+			"prototipo": {
+				"componentes": 60,
+				"nanomateriales": 20
+			},
+			"industria": 160
+		},
+		{
+			"id": "escudos_deflectores",
+			"nombre": "Escudos deflectores",
+			"descripcion": "A velocidades relativistas, un grano de polvo es un proyectil.",
+			"era": "interestelar",
+			"rama": "espacio",
+			"tipo": "aplicada",
+			"coste": 11000.0,
+			"requiere": [
+				"blindaje_radiacion",
+				"fusion_avanzada"
+			],
+			"efectos": {},
+			"prototipo": {
+				"componentes": 60,
+				"nanomateriales": 20
+			},
+			"industria": 160
+		},
+		{
+			"id": "xenolinguistica",
+			"nombre": "Xenolingüística",
+			"descripcion": "Métodos para descifrar lenguajes sin nada en común con los propios.",
+			"era": "interestelar",
+			"rama": "espacio",
+			"tipo": "basica",
+			"coste": 8200.0,
+			"requiere": [],
+			"efectos": {
+				"diplomacia": 0.1
+			}
+		},
+		{
+			"id": "astrobiologia_avanzada",
+			"nombre": "Astrobiología avanzada",
+			"descripcion": "Comprender bioquímicas ajenas y sus riesgos.",
+			"era": "interestelar",
+			"rama": "espacio",
+			"tipo": "basica",
+			"coste": 9200.0,
+			"requiere": [],
+			"efectos": {
+				"habitabilidad": 0.05
+			}
+		},
+		{
+			"id": "xenoarqueologia",
+			"nombre": "Xenoarqueología",
+			"descripcion": "Estudiar los restos de quienes estuvieron antes.",
+			"era": "interestelar",
+			"rama": "espacio",
+			"tipo": "basica",
+			"coste": 9200.0,
+			"requiere": [
+				"cartografia_estelar"
+			],
+			"efectos": {
+				"exploracion": 0.1
+			}
+		},
+		{
+			"id": "comunicacion_ansible",
+			"nombre": "Comunicación instantánea",
+			"descripcion": "Especulativa: enlace sin retardo entre puntos lejanos. Elimina el retraso de órdenes y noticias.",
+			"era": "interestelar",
+			"rama": "espacio",
+			"tipo": "basica",
+			"coste": 18300.0,
+			"requiere": [
+				"fusion_avanzada"
+			],
+			"efectos": {
+				"capacidad_administrativa": 0.2
+			},
+			"especulativa": true
+		},
+		{
+			"id": "motor_curvatura",
+			"nombre": "Motor de curvatura",
+			"descripcion": "Especulativa: deformar el espacio para viajar más rápido que la luz. Solo existe en partidas con viaje superlumínico.",
+			"era": "interestelar",
+			"rama": "espacio",
+			"tipo": "aplicada",
+			"coste": 22900.0,
+			"requiere": [
+				"antimateria_propulsion"
+			],
+			"efectos": {
+				"velocidad_naves": 0.5
+			},
+			"prototipo": {
+				"componentes": 60,
+				"nanomateriales": 20
+			},
+			"industria": 160,
+			"especulativa": true
+		},
+		{
+			"id": "administracion_sectorial",
+			"nombre": "Administración sectorial",
+			"descripcion": "Gobernar cientos de sistemas agrupándolos en sectores con autonomía.",
+			"era": "galactica",
+			"rama": "espacio",
+			"tipo": "basica",
+			"coste": 14700.0,
+			"requiere": [],
+			"efectos": {
+				"capacidad_administrativa": 0.4
+			}
+		},
+		{
+			"id": "astilleros_automatizados",
+			"nombre": "Astilleros automatizados",
+			"descripcion": "Flotas enteras fabricadas sin intervención.",
+			"era": "galactica",
+			"rama": "espacio",
+			"tipo": "aplicada",
+			"coste": 16500.0,
+			"requiere": [
+				"sondas_autorreplicantes"
+			],
+			"efectos": {
+				"construccion": 0.15
+			},
+			"prototipo": {
+				"nanomateriales": 80,
+				"componentes": 120
+			},
+			"industria": 400
+		},
+		{
+			"id": "megaingenieria",
+			"nombre": "Megaingeniería",
+			"descripcion": "Proyectos cuya escala se mide en planetas.",
+			"era": "galactica",
+			"rama": "espacio",
+			"tipo": "aplicada",
+			"coste": 18300.0,
+			"requiere": [
+				"fabricacion_orbital",
+				"fusion_avanzada"
+			],
+			"efectos": {
+				"construccion": 0.1
+			},
+			"prototipo": {
+				"nanomateriales": 80,
+				"componentes": 120
+			},
+			"industria": 400
+		},
+		{
+			"id": "enjambres_dyson",
+			"nombre": "Enjambres de Dyson",
+			"descripcion": "Miles de colectores en órbita de una estrella. Físicamente plausible.",
+			"era": "galactica",
+			"rama": "espacio",
+			"tipo": "aplicada",
+			"coste": 22000.0,
+			"requiere": [
+				"megaingenieria"
+			],
+			"efectos": {
+				"produccion_energia": 0.1
+			},
+			"prototipo": {
+				"nanomateriales": 80,
+				"componentes": 120
+			},
+			"industria": 400
+		},
+		{
+			"id": "levantamiento_estelar",
+			"nombre": "Levantamiento estelar",
+			"descripcion": "Extraer materia de una estrella para alargar su vida y usar sus elementos.",
+			"era": "galactica",
+			"rama": "espacio",
+			"tipo": "aplicada",
+			"coste": 27500.0,
+			"requiere": [
+				"enjambres_dyson"
+			],
+			"efectos": {
+				"produccion_extraccion": 0.2
+			},
+			"prototipo": {
+				"nanomateriales": 80,
+				"componentes": 120
+			},
+			"industria": 400
+		},
+		{
+			"id": "ingenieria_estelar",
+			"nombre": "Ingeniería estelar",
+			"descripcion": "Modificar, mover y gestionar estrellas.",
+			"era": "galactica",
+			"rama": "espacio",
+			"tipo": "aplicada",
+			"coste": 29300.0,
+			"requiere": [
+				"levantamiento_estelar"
+			],
+			"efectos": {},
+			"prototipo": {
+				"nanomateriales": 80,
+				"componentes": 120
+			},
+			"industria": 400
+		},
+		{
+			"id": "motores_estelares",
+			"nombre": "Motores estelares",
+			"descripcion": "Usar la radiación de una estrella para desplazar todo su sistema.",
+			"era": "galactica",
+			"rama": "espacio",
+			"tipo": "aplicada",
+			"coste": 29300.0,
+			"requiere": [
+				"ingenieria_estelar"
+			],
+			"efectos": {},
+			"prototipo": {
+				"nanomateriales": 80,
+				"componentes": 120
+			},
+			"industria": 400
+		},
+		{
+			"id": "computacion_estelar",
+			"nombre": "Computación estelar",
+			"descripcion": "Capas de computación alimentadas por una estrella entera.",
+			"era": "galactica",
+			"rama": "espacio",
+			"tipo": "aplicada",
+			"coste": 27500.0,
+			"requiere": [
+				"enjambres_dyson"
+			],
+			"efectos": {
+				"investigacion": 0.25
+			},
+			"prototipo": {
+				"nanomateriales": 80,
+				"componentes": 120
+			},
+			"industria": 400
+		},
+		{
+			"id": "telescopios_gravitacionales",
+			"nombre": "Telescopios de lente gravitacional",
+			"descripcion": "Usar la gravedad de una estrella como lente para ver otras galaxias en detalle.",
+			"era": "galactica",
+			"rama": "espacio",
+			"tipo": "basica",
+			"coste": 18300.0,
+			"requiere": [
+				"cartografia_estelar"
+			],
+			"efectos": {
+				"exploracion": 0.5
+			}
+		},
+		{
+			"id": "materia_exotica_aplicada",
+			"nombre": "Materia exótica aplicada",
+			"descripcion": "Especulativa: materia de energía negativa, requisito de portales y motores imposibles.",
+			"era": "galactica",
+			"rama": "espacio",
+			"tipo": "basica",
+			"coste": 33000.0,
+			"requiere": [
+				"ingenieria_estelar"
+			],
+			"efectos": {},
+			"especulativa": true
+		},
+		{
+			"id": "redes_portales",
+			"nombre": "Redes de portales",
+			"descripcion": "Especulativa: atajos permanentes entre sistemas.",
+			"era": "galactica",
+			"rama": "espacio",
+			"tipo": "aplicada",
+			"coste": 36700.0,
+			"requiere": [
+				"materia_exotica_aplicada"
+			],
+			"efectos": {
+				"logistica": 0.5,
+				"comercio_capacidad": 0.4
+			},
+			"prototipo": {
+				"nanomateriales": 80,
+				"componentes": 120
+			},
+			"industria": 400,
+			"especulativa": true
+		},
+		{
+			"id": "ingenieria_agujeros_negros",
+			"nombre": "Ingeniería de agujeros negros",
+			"descripcion": "Especulativa: extraer energía de la rotación de un agujero negro.",
+			"era": "galactica",
+			"rama": "espacio",
+			"tipo": "aplicada",
+			"coste": 36700.0,
+			"requiere": [
+				"ingenieria_estelar"
+			],
+			"efectos": {
+				"produccion_energia": 0.2
+			},
+			"prototipo": {
+				"nanomateriales": 80,
+				"componentes": 120
+			},
+			"industria": 400,
+			"especulativa": true
+		},
+		{
+			"id": "propulsion_intergalactica",
+			"nombre": "Propulsión intergaláctica",
+			"descripcion": "Motores y reservas para travesías de millones de años luz.",
+			"era": "intergalactica",
+			"rama": "espacio",
+			"tipo": "aplicada",
+			"coste": 52700.0,
+			"requiere": [
+				"motores_estelares",
+				"antimateria_propulsion"
+			],
+			"efectos": {
+				"alcance_naves": 0.5
+			},
+			"prototipo": {
+				"nanomateriales": 200,
+				"computronio": 40
+			},
+			"industria": 900
+		},
+		{
+			"id": "arcas_intergalacticas",
+			"nombre": "Arcas intergalácticas",
+			"descripcion": "Civilizaciones enteras embarcadas hacia otra galaxia.",
+			"era": "intergalactica",
+			"rama": "espacio",
+			"tipo": "aplicada",
+			"coste": 58000.0,
+			"requiere": [
+				"propulsion_intergalactica",
+				"naves_generacionales"
+			],
+			"efectos": {},
+			"prototipo": {
+				"nanomateriales": 200,
+				"computronio": 40
+			},
+			"industria": 900
+		},
+		{
+			"id": "autonomia_regional_avanzada",
+			"nombre": "Autonomía regional avanzada",
+			"descripcion": "Instituciones que mantienen unido lo que tarda milenios en comunicarse.",
+			"era": "intergalactica",
+			"rama": "espacio",
+			"tipo": "basica",
+			"coste": 47500.0,
+			"requiere": [
+				"administracion_sectorial"
+			],
+			"efectos": {
+				"capacidad_administrativa": 0.5,
+				"autonomia": 0.1
+			}
+		},
+		{
+			"id": "archivos_civilizatorios",
+			"nombre": "Archivos civilizatorios",
+			"descripcion": "Memoria completa de una civilización, replicable en destino.",
+			"era": "intergalactica",
+			"rama": "espacio",
+			"tipo": "basica",
+			"coste": 47500.0,
+			"requiere": [],
+			"efectos": {
+				"investigacion": 0.1
+			}
+		},
+		{
+			"id": "balizas_cosmologicas",
+			"nombre": "Balizas cosmológicas",
+			"descripcion": "Señales y referencias visibles entre galaxias.",
+			"era": "intergalactica",
+			"rama": "espacio",
+			"tipo": "aplicada",
+			"coste": 63300.0,
+			"requiere": [
+				"telescopios_gravitacionales"
+			],
+			"efectos": {
+				"exploracion": 0.5
+			},
+			"prototipo": {
+				"nanomateriales": 200,
+				"computronio": 40
+			},
+			"industria": 900
+		},
+		{
+			"id": "cosecha_intergalactica",
+			"nombre": "Cosecha intergaláctica",
+			"descripcion": "Aprovechar gas intergaláctico y estrellas errantes.",
+			"era": "intergalactica",
+			"rama": "espacio",
+			"tipo": "aplicada",
+			"coste": 68500.0,
+			"requiere": [
+				"levantamiento_estelar"
+			],
+			"efectos": {
+				"produccion_extraccion": 0.3
+			},
+			"prototipo": {
+				"nanomateriales": 200,
+				"computronio": 40
+			},
+			"industria": 900
+		},
+		{
+			"id": "hipercurvatura",
+			"nombre": "Hipercurvatura",
+			"descripcion": "Especulativa: curvatura a escala intergaláctica.",
+			"era": "intergalactica",
+			"rama": "espacio",
+			"tipo": "aplicada",
+			"coste": 105500.0,
+			"requiere": [
+				"motor_curvatura",
+				"materia_exotica_aplicada"
+			],
+			"efectos": {
+				"velocidad_naves": 1.0
+			},
+			"prototipo": {
+				"nanomateriales": 200,
+				"computronio": 40
+			},
+			"industria": 900,
+			"especulativa": true
+		},
+		{
+			"id": "integracion_neuronal",
+			"nombre": "Integración neuronal",
+			"descripcion": "Interfaz directa entre mente y máquina.",
+			"era": "trascendencia",
+			"rama": "espacio",
+			"tipo": "aplicada",
+			"coste": 80000.0,
+			"requiere": [],
+			"efectos": {
+				"educacion": 0.1,
+				"investigacion": 0.1
+			},
+			"prototipo": {
+				"computronio": 150,
+				"materia_exotica": 30
+			},
+			"industria": 2000
+		},
+		{
+			"id": "cuerpos_sinteticos",
+			"nombre": "Cuerpos sintéticos",
+			"descripcion": "Soportes artificiales para una mente biológica.",
+			"era": "trascendencia",
+			"rama": "espacio",
+			"tipo": "aplicada",
+			"coste": 90000.0,
+			"requiere": [
+				"integracion_neuronal"
+			],
+			"efectos": {
+				"longevidad": 0.5,
+				"habitabilidad": 0.2
+			},
+			"prototipo": {
+				"computronio": 150,
+				"materia_exotica": 30
+			},
+			"industria": 2000
+		},
+		{
+			"id": "mentes_digitales",
+			"nombre": "Mentes digitales",
+			"descripcion": "Personas que viven íntegramente en sustrato computacional.",
+			"era": "trascendencia",
+			"rama": "espacio",
+			"tipo": "aplicada",
+			"coste": 120000.0,
+			"requiere": [
+				"integracion_neuronal",
+				"computacion_estelar"
+			],
+			"efectos": {
+				"investigacion": 0.4
+			},
+			"prototipo": {
+				"computronio": 150,
+				"materia_exotica": 30
+			},
+			"industria": 2000
+		},
+		{
+			"id": "civilizacion_maquinas_tec",
+			"nombre": "Sociedades de máquinas",
+			"descripcion": "Mentes nacidas artificiales, con sus propios fines e instituciones.",
+			"era": "trascendencia",
+			"rama": "espacio",
+			"tipo": "basica",
+			"coste": 120000.0,
+			"requiere": [
+				"mentes_digitales"
+			],
+			"efectos": {
+				"produccion_industria": 0.3
+			}
+		},
+		{
+			"id": "bioingenieria_perpetua",
+			"nombre": "Bioingeniería perpetua",
+			"descripcion": "Continuidad biológica: cuerpos que no envejecen y se adaptan a casi todo.",
+			"era": "trascendencia",
+			"rama": "espacio",
+			"tipo": "aplicada",
+			"coste": 100000.0,
+			"requiere": [],
+			"efectos": {
+				"longevidad": 0.6,
+				"salud": 0.2
+			},
+			"prototipo": {
+				"computronio": 150,
+				"materia_exotica": 30
+			},
+			"industria": 2000
+		},
+		{
+			"id": "computacion_extrema",
+			"nombre": "Computación extrema",
+			"descripcion": "Computación al límite de lo que la física permite.",
+			"era": "trascendencia",
+			"rama": "espacio",
+			"tipo": "aplicada",
+			"coste": 150000.0,
+			"requiere": [
+				"mentes_digitales"
+			],
+			"efectos": {
+				"investigacion": 0.6
+			},
+			"prototipo": {
+				"computronio": 150,
+				"materia_exotica": 30
+			},
+			"industria": 2000
+		},
+		{
+			"id": "manipulacion_espaciotiempo",
+			"nombre": "Manipulación del espacio-tiempo",
+			"descripcion": "Especulativa: ingeniería de la geometría del universo.",
+			"era": "trascendencia",
+			"rama": "espacio",
+			"tipo": "basica",
+			"coste": 200000.0,
+			"requiere": [
+				"computacion_extrema",
+				"materia_exotica_aplicada"
+			],
+			"efectos": {},
+			"especulativa": true
+		},
+		{
+			"id": "universos_de_bolsillo",
+			"nombre": "Universos de bolsillo",
+			"descripcion": "Especulativa: regiones de espacio-tiempo creadas a medida.",
+			"era": "trascendencia",
+			"rama": "espacio",
+			"tipo": "aplicada",
+			"coste": 250000.0,
+			"requiere": [
+				"manipulacion_espaciotiempo"
+			],
+			"efectos": {},
+			"prototipo": {
+				"computronio": 150,
+				"materia_exotica": 30
+			},
+			"industria": 2000,
+			"especulativa": true
+		},
+		{
+			"id": "ingenieria_del_vacio",
+			"nombre": "Ingeniería del vacío",
+			"descripcion": "Especulativa: extraer trabajo de la energía del vacío.",
+			"era": "trascendencia",
+			"rama": "espacio",
+			"tipo": "basica",
+			"coste": 220000.0,
+			"requiere": [
+				"manipulacion_espaciotiempo"
+			],
+			"efectos": {
+				"produccion_energia": 0.5
+			},
+			"especulativa": true
+		}
+	]
+}

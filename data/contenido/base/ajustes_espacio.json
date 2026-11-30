@@ -1,0 +1,12 @@
+{
+	"formato": 1,
+	"seccion": "ajustes",
+	"elementos": [
+		{"id": "ingenieria", "valores": {"capacidad_por_edificio_espacial": 20, "toneladas_por_capacidad_astillero": 200, "factor_coste_prototipo": 1.5, "factor_tiempo_prototipo": 2.0, "probabilidad_defecto_prototipo": 0.25, "recuperacion_desguace": 0.5, "recuperacion_restos": 0.6, "sobrecoste_reconversion": 0.2, "mantenimiento_fraccion": 0.02, "probabilidad_ingenieria_inversa": 0.35}},
+		{"id": "misiones", "valores": {"toneladas_por_capacidad_lanzamiento": 150, "dv_orbita": 0.5, "dv_base_sistema": 3.0, "dv_factor_sistema": 30.0, "dv_aterrizaje": 2.0, "factor_dv_simplificado": 0.7, "combustible_por_masa": 0.05, "combustible_lanzamiento_por_masa": 0.3, "viveres_por_persona_turno": 0.02, "basura_por_lanzamiento": 0.01, "basura_por_colision": 0.08, "riesgo_base_averia": 0.01, "turnos_sin_suministros_fatal": 3, "turnos_por_mal_subluz": 40, "limpieza_por_unidad": 0.02, "crecimiento_generacional": 0.01, "factor_mineria": 1.0}},
+		{"id": "exploracion", "valores": {"coste_alimento_expedicion": 20, "personas_expedicion": 10, "riesgo_expedicion": 0.08, "turnos_expedicion": 2, "densidad_civilizaciones": 0.06, "rivales_extra": 2, "probabilidad_anomalia_region": 0.25, "probabilidad_anomalia_cuerpo": 0.12, "probabilidad_anomalia_sistema": 0.2, "margen_nivel_1": 0.5, "margen_nivel_2": 0.2, "puntos_por_sistema": 30, "radio_base_al": 15}},
+		{"id": "colonizacion", "valores": {"colonos_minimos": 5, "poblacion_minima_origen": 50, "viveres_iniciales_por_colono": 0.5, "subida_autonomia": 0.03, "deriva_descontento": 0.01, "recuperacion_abandono": 0.3}},
+		{"id": "megaestructuras", "valores": {"factor_riesgo": 1.0, "deterioro_sin_mantenimiento": 0.02, "recuperacion_condicion": 0.01, "recuperacion_desmantelar": 0.3, "condicion_minima_servicio": 0.2}},
+		{"id": "dominios", "valores": {"era_minima_agregar": "interestelar", "retardo_por_mal": 3.0, "retardo_por_100_al": 1.0, "retardo_maximo": 40, "crecimiento": 0.02, "capacidad_por_sistema": 5000000, "tributo": 0.002, "ciencia_compartida": 0.05, "deriva_divergencia": 0.004, "deriva_autonomia": 0.003, "lealtad_umbral": 0.25, "turnos_para_independencia": 6}}
+	]
+}

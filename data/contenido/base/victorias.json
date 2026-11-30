@@ -1,0 +1,20 @@
+{
+	"formato": 1,
+	"seccion": "victorias",
+	"elementos": [
+		{"id": "cientifica", "nombre": "Victoria científica", "descripcion": "Dominar el saber de la era intergaláctica y levantar una megaestructura de cómputo o de energía.",
+			"condiciones": [{"tipo": "tecs_era_fraccion_min", "era": "intergalactica", "valor": 0.8}, {"tipo": "megaestructura", "valor": 1, "texto": "Una megaestructura terminada"}]},
+		{"id": "cultural", "nombre": "Victoria cultural", "descripcion": "Una civilización culta, estable y satisfecha que se extiende por varios sistemas.",
+			"condiciones": [{"tipo": "educacion_min", "valor": 0.85}, {"tipo": "estabilidad_min", "valor": 0.8}, {"tipo": "sistemas_min", "valor": 5}, {"tipo": "atributo_faccion_min", "atributo": "legitimidad", "valor": 0.8, "texto": "Legitimidad muy alta"}]},
+		{"id": "diplomatica", "nombre": "Victoria diplomática", "descripcion": "Encabezar una federación y mantener la paz.",
+			"condiciones": [{"tipo": "tratados_min", "tipos": ["federacion"], "valor": 1, "texto": "Una federación en vigor"}, {"tipo": "tratados_min", "tipos": ["alianza", "pacto_defensivo", "comercio"], "valor": 3, "texto": "Tres tratados de alianza, defensa o comercio"}, {"tipo": "en_paz"}, {"tipo": "atributo_faccion_min", "atributo": "reputacion", "valor": 0.5, "texto": "Buena reputación"}]},
+		{"id": "economica", "nombre": "Victoria económica", "descripcion": "Una economía enorme, sin deudas y con una red de rutas interestelares.",
+			"condiciones": [{"tipo": "tesoro_min", "valor": 1000000}, {"tipo": "atributo_faccion_max", "atributo": "deuda", "valor": 0, "texto": "Sin deuda"}, {"tipo": "rutas_min", "tipos": ["interplanetaria", "interestelar"], "valor": 6, "texto": "Seis rutas espaciales activas"}]},
+		{"id": "ecologica", "nombre": "Victoria ecológica", "descripcion": "Llegar a las estrellas con el mundo natal limpio y vivo.",
+			"condiciones": [{"tipo": "era_min", "era": "interestelar"}, {"tipo": "contaminacion_max", "valor": 0.1}, {"tipo": "biodiversidad_min", "valor": 0.5}]},
+		{"id": "militar", "nombre": "Victoria militar", "descripcion": "Ser la potencia sin rival de tu región del espacio. Nunca es necesaria para progresar.",
+			"condiciones": [{"tipo": "sistemas_min", "valor": 10}, {"tipo": "naves_min", "valor": 40}, {"tipo": "en_paz"}]},
+		{"id": "supervivencia", "nombre": "Victoria de supervivencia", "descripcion": "Seguir en pie en la era de trascendencia, pase lo que pase por el camino.",
+			"condiciones": [{"tipo": "era_min", "era": "trascendencia"}, {"tipo": "poblacion_min", "valor": 1000}]}
+	]
+}

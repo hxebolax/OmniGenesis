@@ -1,0 +1,167 @@
+{
+	"momentos": {
+		"hz_mundo_herido": {
+			"bpm": 56,
+			"escala": "menor",
+			"raiz": 45,
+			"progresion": [
+				0,
+				5,
+				3,
+				4
+			],
+			"capas": {
+				"zumbido": 0.5,
+				"colchon": 0.9,
+				"melodia": 0.45,
+				"campanas": 0.25
+			},
+			"percusion": "latido",
+			"timbre_melodia": "caramillo",
+			"timbre_arpegio": "laud",
+			"segundos": 84,
+			"densidad": 0.4,
+			"eco": 0.5,
+			"pistas": 1
+		},
+		"hz_mares": {
+			"bpm": 70,
+			"escala": "pentatonica",
+			"raiz": 50,
+			"progresion": [
+				0,
+				3,
+				2,
+				1
+			],
+			"capas": {
+				"colchon": 0.8,
+				"arpegio": 0.5,
+				"melodia": 0.45,
+				"bajo": 0.4,
+				"campanas": 0.3
+			},
+			"percusion": "ligera",
+			"timbre_melodia": "flauta",
+			"timbre_arpegio": "marimba",
+			"segundos": 82,
+			"pistas": 1
+		},
+		"hz_cielos": {
+			"bpm": 64,
+			"escala": "lidia",
+			"raiz": 55,
+			"progresion": [
+				0,
+				1,
+				4,
+				3
+			],
+			"capas": {
+				"colchon": 1.0,
+				"arpegio": 0.4,
+				"melodia": 0.4,
+				"campanas": 0.45
+			},
+			"percusion": "ninguna",
+			"timbre_melodia": "flauta",
+			"timbre_arpegio": "campana",
+			"segundos": 86,
+			"densidad": 0.45,
+			"eco": 0.5,
+			"pistas": 1
+		},
+		"hz_profundidades": {
+			"bpm": 78,
+			"escala": "frigia",
+			"raiz": 41,
+			"progresion": [
+				0,
+				1,
+				3,
+				0
+			],
+			"capas": {
+				"zumbido": 0.7,
+				"colchon": 0.6,
+				"arpegio": 0.45,
+				"bajo": 0.7,
+				"melodia": 0.35
+			},
+			"percusion": "maquinas",
+			"timbre_melodia": "metal",
+			"timbre_arpegio": "pulso",
+			"segundos": 80,
+			"pistas": 1
+		},
+		"hz_caminos": {
+			"bpm": 84,
+			"escala": "dorica",
+			"raiz": 48,
+			"progresion": [
+				0,
+				3,
+				6,
+				4
+			],
+			"capas": {
+				"colchon": 0.5,
+				"arpegio": 0.55,
+				"melodia": 0.6,
+				"bajo": 0.55
+			},
+			"percusion": "tribal",
+			"timbre_melodia": "caramillo",
+			"timbre_arpegio": "laud",
+			"segundos": 82,
+			"pistas": 1
+		},
+		"hz_concordia": {
+			"bpm": 72,
+			"escala": "mixolidia",
+			"raiz": 50,
+			"progresion": [
+				0,
+				6,
+				3,
+				4
+			],
+			"capas": {
+				"colchon": 0.9,
+				"arpegio": 0.45,
+				"melodia": 0.5,
+				"bajo": 0.55,
+				"campanas": 0.3
+			},
+			"percusion": "solemne",
+			"timbre_melodia": "metal",
+			"timbre_arpegio": "campana",
+			"segundos": 88,
+			"pistas": 1
+		},
+		"hz_fin_de_era": {
+			"bpm": 96,
+			"escala": "armonica",
+			"raiz": 41,
+			"progresion": [
+				0,
+				1,
+				5,
+				0
+			],
+			"capas": {
+				"zumbido": 0.8,
+				"colchon": 0.5,
+				"arpegio": 0.55,
+				"bajo": 0.8,
+				"melodia": 0.35
+			},
+			"percusion": "tension",
+			"timbre_melodia": "metal",
+			"timbre_arpegio": "pulso",
+			"segundos": 76,
+			"densidad": 0.45,
+			"pistas": 2
+		}
+	}
+}

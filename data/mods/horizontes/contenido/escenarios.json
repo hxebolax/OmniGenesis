@@ -1,0 +1,318 @@
+{
+	"formato": 1,
+	"seccion": "escenarios",
+	"elementos": [
+		{
+			"id": "hz_mundo_moribundo",
+			"nombre": "Mundo moribundo",
+			"descripcion": "Tu mundo se seca y se calienta. Tienes que salvarlo o aprender a irte antes de que sea tarde.",
+			"era": "contemporanea",
+			"ajustes": {
+				"crisis": "muchas",
+				"num_rivales": 2,
+				"victorias": [
+					"ecologica",
+					"hz_meta_mundo_moribundo"
+				]
+			},
+			"inicio": {
+				"cuerpo": "cue:0:0:1"
+			},
+			"objetivos": [
+				"ecologica",
+				"hz_meta_mundo_moribundo"
+			],
+			"musica": "hz_mundo_herido",
+			"sonido": "hz_escenario",
+			"narracion": "hz_intro_mundo_moribundo"
+		},
+		{
+			"id": "hz_fuera_del_oceano",
+			"nombre": "Fuera del océano",
+			"descripcion": "Un pueblo del arrecife que nunca ha visto el fuego. ¿Cómo se forja el metal bajo el agua?",
+			"era": "primitiva",
+			"ajustes": {
+				"num_rivales": 2,
+				"victorias": [
+					"hz_meta_fuera_del_oceano"
+				]
+			},
+			"inicio": {
+				"especie": "hz_nadadores_de_arrecife",
+				"cuerpo": "cue:0:0:2"
+			},
+			"objetivos": [
+				"hz_meta_fuera_del_oceano"
+			],
+			"musica": "hz_mares",
+			"sonido": "hz_escenario",
+			"narracion": "hz_intro_fuera_del_oceano"
+		},
+		{
+			"id": "hz_la_federacion_pacifica",
+			"nombre": "La federación pacífica",
+			"descripcion": "Varias civilizaciones al alcance unas de otras. Demuestra que se puede llegar lejos sin disparar.",
+			"era": "interestelar",
+			"ajustes": {
+				"num_rivales": 4,
+				"victorias": [
+					"hz_concordia",
+					"diplomatica",
+					"hz_meta_la_federacion_pacifica"
+				]
+			},
+			"inicio": {},
+			"objetivos": [
+				"hz_concordia",
+				"diplomatica",
+				"hz_meta_la_federacion_pacifica"
+			],
+			"musica": "hz_concordia",
+			"sonido": "hz_escenario",
+			"narracion": "hz_intro_la_federacion_pacifica"
+		},
+		{
+			"id": "hz_imperio_en_decadencia",
+			"nombre": "Imperio en decadencia",
+			"descripcion": "Heredas un imperio enorme, corrupto y cansado. Recupéralo o repártelo bien.",
+			"era": "galactica",
+			"ajustes": {
+				"crisis": "muchas",
+				"num_rivales": 3,
+				"dificultad": "dificil",
+				"victorias": [
+					"hz_meta_imperio_en_decadencia"
+				]
+			},
+			"inicio": {},
+			"objetivos": [
+				"hz_meta_imperio_en_decadencia"
+			],
+			"musica": "hz_concordia",
+			"sonido": "hz_escenario",
+			"narracion": "hz_intro_imperio_en_decadencia"
+		},
+		{
+			"id": "hz_la_colonia_olvidada_de_horizontes",
+			"nombre": "Los que se quedaron atrás",
+			"descripcion": "Una colonia sin nadie cerca a quien pedir ayuda. Sin rivales, sin excusas.",
+			"era": "interplanetaria",
+			"ajustes": {
+				"num_rivales": 0,
+				"crisis": "normal",
+				"victorias": [
+					"hz_meta_la_colonia_olvidada_de_horizontes"
+				]
+			},
+			"inicio": {
+				"especie": "hz_tejedores_de_manglar"
+			},
+			"objetivos": [
+				"hz_meta_la_colonia_olvidada_de_horizontes"
+			],
+			"musica": "hz_caminos",
+			"sonido": "hz_escenario",
+			"narracion": "hz_intro_la_colonia_olvidada_de_horizontes"
+		},
+		{
+			"id": "hz_sin_atajos",
+			"nombre": "Sin atajos",
+			"descripcion": "Física clásica y ningún viaje más rápido que la luz. Las estrellas están lejos de verdad.",
+			"era": "orbital",
+			"ajustes": {
+				"ftl": false,
+				"modo_fisica": "clasica",
+				"num_rivales": 2,
+				"victorias": [
+					"supervivencia",
+					"hz_meta_sin_atajos"
+				]
+			},
+			"inicio": {},
+			"objetivos": [
+				"supervivencia",
+				"hz_meta_sin_atajos"
+			],
+			"musica": "hz_caminos",
+			"sonido": "hz_escenario",
+			"narracion": "hz_intro_sin_atajos"
+		},
+		{
+			"id": "hz_el_arrecife_que_piensa",
+			"nombre": "El arrecife que piensa",
+			"descripcion": "Una sola mente hecha de millones de pólipos. Lenta, paciente y difícil de engañar.",
+			"era": "antigua",
+			"ajustes": {
+				"num_rivales": 3,
+				"victorias": [
+					"hz_meta_el_arrecife_que_piensa"
+				]
+			},
+			"inicio": {
+				"especie": "hz_coral_pensante",
+				"cuerpo": "cue:0:0:2"
+			},
+			"objetivos": [
+				"hz_meta_el_arrecife_que_piensa"
+			],
+			"musica": "hz_mares",
+			"sonido": "hz_escenario",
+			"narracion": "hz_intro_el_arrecife_que_piensa"
+		},
+		{
+			"id": "hz_hijos_de_las_nubes",
+			"nombre": "Hijos de las nubes",
+			"descripcion": "Seres flotantes que nunca tocan el suelo. Todo lo que construyan tendrá que volar.",
+			"era": "primitiva",
+			"ajustes": {
+				"num_rivales": 2,
+				"victorias": [
+					"hz_meta_hijos_de_las_nubes"
+				]
+			},
+			"inicio": {
+				"especie": "hz_cantores_de_las_nubes",
+				"cuerpo": "cue:0:0:4"
+			},
+			"objetivos": [
+				"hz_meta_hijos_de_las_nubes"
+			],
+			"musica": "hz_cielos",
+			"sonido": "hz_escenario",
+			"narracion": "hz_intro_hijos_de_las_nubes"
+		},
+		{
+			"id": "hz_herederos_de_metal",
+			"nombre": "Herederos de metal",
+			"descripcion": "Las máquinas que quedaron cuando sus creadores se fueron. No comen ni duermen: se desgastan.",
+			"era": "industrial",
+			"ajustes": {
+				"num_rivales": 4,
+				"victorias": [
+					"hz_meta_herederos_de_metal"
+				]
+			},
+			"inicio": {
+				"especie": "hz_automatas_herederos"
+			},
+			"objetivos": [
+				"hz_meta_herederos_de_metal"
+			],
+			"musica": "hz_profundidades",
+			"sonido": "hz_escenario",
+			"narracion": "hz_intro_herederos_de_metal"
+		},
+		{
+			"id": "hz_bajo_la_roca",
+			"nombre": "Bajo la roca",
+			"descripcion": "Un pueblo ciego de las galerías, en un mundo helado. La superficie es para ellos el espacio exterior.",
+			"era": "antigua",
+			"ajustes": {
+				"num_rivales": 2,
+				"crisis": "pocas",
+				"victorias": [
+					"hz_meta_bajo_la_roca"
+				]
+			},
+			"inicio": {
+				"especie": "hz_excavadores_ciegos",
+				"cuerpo": "cue:0:0:5"
+			},
+			"objetivos": [
+				"hz_meta_bajo_la_roca"
+			],
+			"musica": "hz_profundidades",
+			"sonido": "hz_escenario",
+			"narracion": "hz_intro_bajo_la_roca"
+		},
+		{
+			"id": "hz_la_ruta_de_la_sal",
+			"nombre": "La ruta de la sal",
+			"descripcion": "Muchos vecinos y una sola riqueza: el comercio. Hazte imprescindible para todos.",
+			"era": "antigua",
+			"ajustes": {
+				"num_rivales": 5,
+				"dificultad": "relajada",
+				"victorias": [
+					"economica",
+					"hz_meta_la_ruta_de_la_sal"
+				]
+			},
+			"inicio": {
+				"tesoro": 200
+			},
+			"objetivos": [
+				"economica",
+				"hz_meta_la_ruta_de_la_sal"
+			],
+			"musica": "hz_caminos",
+			"sonido": "hz_escenario",
+			"narracion": "hz_intro_la_ruta_de_la_sal"
+		},
+		{
+			"id": "hz_el_ultimo_invierno",
+			"nombre": "El último invierno",
+			"descripcion": "Las crisis de fin de era llegan antes y más fuertes. Sobrevive y sigue aquí para contarlo.",
+			"era": "galactica",
+			"ajustes": {
+				"crisis": "muchas",
+				"num_rivales": 3,
+				"victorias": [
+					"hz_los_que_quedan",
+					"hz_meta_el_ultimo_invierno"
+				]
+			},
+			"inicio": {},
+			"objetivos": [
+				"hz_los_que_quedan",
+				"hz_meta_el_ultimo_invierno"
+			],
+			"musica": "hz_mundo_herido",
+			"sonido": "hz_escenario",
+			"narracion": "hz_intro_el_ultimo_invierno"
+		},
+		{
+			"id": "hz_jardineros_de_mundos",
+			"nombre": "Jardineros de mundos",
+			"descripcion": "Una especie que vive de la luz y no entiende la prisa. Puebla otros mundos sin estropear ninguno.",
+			"era": "contemporanea",
+			"ajustes": {
+				"num_rivales": 2,
+				"victorias": [
+					"hz_jardin_de_mundos",
+					"hz_meta_jardineros_de_mundos"
+				]
+			},
+			"inicio": {
+				"especie": "hz_jardineros_del_sol"
+			},
+			"objetivos": [
+				"hz_jardin_de_mundos",
+				"hz_meta_jardineros_de_mundos"
+			],
+			"musica": "hz_cielos",
+			"sonido": "hz_escenario",
+			"narracion": "hz_intro_jardineros_de_mundos"
+		},
+		{
+			"id": "hz_prueba_horizontes",
+			"nombre": "Prueba de Horizontes",
+			"descripcion": "Escenario mínimo para comprobar que el mod crea partidas.",
+			"era": "antigua",
+			"ajustes": {
+				"num_rivales": 1,
+				"crisis": "ninguna",
+				"victorias": [
+					"hz_meta_prueba_horizontes"
+				]
+			},
+			"inicio": {
+				"especie": "hz_tejedores_de_manglar"
+			},
+			"objetivos": [
+				"hz_meta_prueba_horizontes"
+			],
+			"prueba": true
+		}
+	]
+}

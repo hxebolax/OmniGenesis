@@ -1,0 +1,107 @@
+{
+	"formato": 1,
+	"seccion": "nombres",
+	"elementos": [
+		{
+			"id": "hz_marinos",
+			"silabas": [
+				"ma",
+				"re",
+				"ol",
+				"na",
+				"vi",
+				"os",
+				"thal",
+				"pel",
+				"ar",
+				"ion"
+			],
+			"patrones": [
+				"SS",
+				"SSS",
+				"SS-S"
+			],
+			"lista": [
+				"Pelagia",
+				"Thalmar",
+				"Olvina",
+				"Marenos"
+			]
+		},
+		{
+			"id": "hz_montaneses",
+			"silabas": [
+				"kar",
+				"dun",
+				"orr",
+				"bek",
+				"tor",
+				"grim",
+				"ald",
+				"ur",
+				"hal",
+				"ven"
+			],
+			"patrones": [
+				"SS",
+				"SSS"
+			],
+			"lista": [
+				"Karhal",
+				"Dunorr",
+				"Bektor",
+				"Aldven"
+			]
+		},
+		{
+			"id": "hz_orbitales",
+			"silabas": [
+				"ze",
+				"ny",
+				"ax",
+				"io",
+				"ka",
+				"lu",
+				"ri",
+				"vo",
+				"te",
+				"sy"
+			],
+			"patrones": [
+				"SS",
+				"SS-S",
+				"S-SS"
+			],
+			"lista": [
+				"Zenyo",
+				"Axiol",
+				"Kaluri",
+				"Votesy"
+			]
+		},
+		{
+			"id": "hz_cantores",
+			"silabas": [
+				"uu",
+				"lae",
+				"sho",
+				"mii",
+				"ae",
+				"rhu",
+				"oo",
+				"nai",
+				"lii",
+				"ha"
+			],
+			"patrones": [
+				"SSS",
+				"SSSS"
+			],
+			"lista": [
+				"Laeshomii",
+				"Uunaiha",
+				"Rhuaelii"
+			]
+		}
+	]
+}

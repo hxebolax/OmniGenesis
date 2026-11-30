@@ -1,0 +1,13 @@
+{
+	"id": "horizontes",
+	"nombre": "Horizontes: la gran expansión",
+	"version": "1.0",
+	"autor": "Héctor J. Benítez Corredera",
+	"descripcion": "Una gran expansión para todas las eras: más de cien tecnologías y edificios, recursos y cadenas productivas nuevas, especies, gobiernos, leyes, crisis, megaestructuras, escenarios y doce historias largas que cruzan las eras. También es el mod de referencia para aprender a hacer mods.",
+	"requiere_juego": "0.1.0",
+	"dependencias": [],
+	"conflictos": [],
+	"cargar_despues_de": [
+		"ejemplo_leyes"
+	]
+}

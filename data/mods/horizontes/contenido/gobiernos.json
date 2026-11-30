@@ -1,0 +1,259 @@
+{
+	"formato": 1,
+	"seccion": "gobiernos",
+	"elementos": [
+		{
+			"id": "hz_matriarcado_de_clanes",
+			"nombre": "Matriarcado de clanes",
+			"descripcion": "Las abuelas reparten la comida y deciden las alianzas. Estable y poco dado a la guerra.",
+			"era_minima": "primitiva",
+			"sucesion": "herencia",
+			"efectos": {
+				"estabilidad": 0.05,
+				"bienestar": 0.03,
+				"militar_moral": -0.04,
+				"capacidad_administrativa": -0.5
+			},
+			"tensiones": {
+				"tamano": 0.25,
+				"guerra": 0.15
+			},
+			"afinidad": {
+				"ancianos": 0.1,
+				"guerreros": -0.06
+			},
+			"requiere_tec": []
+		},
+		{
+			"id": "hz_liga_de_ciudades",
+			"nombre": "Liga de ciudades",
+			"descripcion": "Ciudades libres unidas por juramento. Cada una manda en su casa y todas discuten cada decisión.",
+			"era_minima": "antigua",
+			"sucesion": "consejo",
+			"efectos": {
+				"produccion_comercio": 0.08,
+				"autonomia": 0.08,
+				"capacidad_administrativa": 2.0,
+				"militar_fuerza": -0.04
+			},
+			"tensiones": {
+				"autonomia": 0.25,
+				"guerra": 0.15
+			},
+			"afinidad": {
+				"mercaderes": 0.1,
+				"nobleza": -0.05,
+				"hz_navegantes": 0.08
+			},
+			"requiere_tec": [
+				"ciudadania"
+			]
+		},
+		{
+			"id": "hz_talasocracia",
+			"nombre": "Talasocracia",
+			"descripcion": "El poder está en los barcos, no en la tierra. Rica en comercio, pobre en campos.",
+			"era_minima": "antigua",
+			"sucesion": "consejo",
+			"efectos": {
+				"comercio_capacidad": 0.12,
+				"exploracion": 0.1,
+				"produccion_agricultura": -0.05,
+				"impuestos_eficiencia": 0.03
+			},
+			"tensiones": {
+				"tamano": 0.15,
+				"desigualdad": 0.2
+			},
+			"afinidad": {
+				"hz_navegantes": 0.15,
+				"mercaderes": 0.08,
+				"campesinos": -0.06
+			},
+			"requiere_tec": [
+				"navegacion"
+			]
+		},
+		{
+			"id": "hz_republica_gremial",
+			"nombre": "República gremial",
+			"descripcion": "Gobiernan los maestros de los oficios. Buenas manufacturas y poca paciencia con lo nuevo.",
+			"era_minima": "antigua",
+			"sucesion": "eleccion",
+			"efectos": {
+				"produccion_industria": 0.1,
+				"adopcion": -0.06,
+				"corrupcion": -0.02,
+				"desigualdad": 0.03
+			},
+			"tensiones": {
+				"desigualdad": 0.2,
+				"educacion": 0.1
+			},
+			"afinidad": {
+				"artesanos": 0.15,
+				"campesinos": -0.05,
+				"nobleza": -0.06
+			},
+			"requiere_tec": [
+				"hz_gremios"
+			],
+			"periodo_electoral": 8
+		},
+		{
+			"id": "hz_estado_cooperativo",
+			"nombre": "Estado cooperativo",
+			"descripcion": "Las fábricas son de quienes trabajan en ellas y el Estado es su federación.",
+			"era_minima": "industrial",
+			"sucesion": "eleccion",
+			"efectos": {
+				"desigualdad": -0.08,
+				"bienestar": 0.05,
+				"produccion_industria": 0.03,
+				"investigacion": -0.03,
+				"impuestos_eficiencia": -0.03
+			},
+			"tensiones": {
+				"tamano": 0.15,
+				"corrupcion": 0.15
+			},
+			"afinidad": {
+				"hz_cooperativistas": 0.2,
+				"trabajadores": 0.1,
+				"industriales": -0.15
+			},
+			"requiere_tec": [
+				"hz_cooperativismo"
+			],
+			"periodo_electoral": 6
+		},
+		{
+			"id": "hz_meritocracia_examinada",
+			"nombre": "Meritocracia examinada",
+			"descripcion": "Los cargos se ganan por oposición. Administra bien y escucha poco.",
+			"era_minima": "contemporanea",
+			"sucesion": "consejo",
+			"efectos": {
+				"capacidad_administrativa": 5.0,
+				"corrupcion": -0.05,
+				"educacion": 0.04,
+				"legitimidad": -0.03
+			},
+			"tensiones": {
+				"descontento": 0.2,
+				"desigualdad": 0.15
+			},
+			"afinidad": {
+				"burocratas": 0.15,
+				"intelectuales": 0.08,
+				"trabajadores": -0.05
+			},
+			"requiere_tec": [
+				"educacion_universal",
+				"estadistica"
+			]
+		},
+		{
+			"id": "hz_comuna_orbital",
+			"nombre": "Comuna orbital",
+			"descripcion": "Donde el aire es de todos, todo se decide entre todos. Solo funciona en pequeño.",
+			"era_minima": "orbital",
+			"sucesion": "consenso",
+			"efectos": {
+				"soporte_vital": 0.08,
+				"estabilidad": 0.06,
+				"desigualdad": -0.06,
+				"capacidad_administrativa": -3.0
+			},
+			"tensiones": {
+				"tamano": 0.4
+			},
+			"afinidad": {
+				"hz_orbitales": 0.2,
+				"colonos": 0.08,
+				"burocratas": -0.08
+			},
+			"requiere_tec": [
+				"hz_vida_en_tripulacion"
+			]
+		},
+		{
+			"id": "hz_asamblea_liquida",
+			"nombre": "Asamblea líquida",
+			"descripcion": "Cada ciudadano vota o delega, ley a ley. Muy legítima y a veces muy lenta.",
+			"era_minima": "interplanetaria",
+			"sucesion": "eleccion",
+			"efectos": {
+				"legitimidad": 0.08,
+				"corrupcion": -0.05,
+				"construccion": -0.04,
+				"adopcion": 0.04
+			},
+			"tensiones": {
+				"educacion": 0.2,
+				"guerra": 0.2
+			},
+			"afinidad": {
+				"tecnologos": 0.1,
+				"intelectuales": 0.08,
+				"militares": -0.08
+			},
+			"requiere_tec": [
+				"hz_democracia_liquida"
+			],
+			"periodo_electoral": 4
+		},
+		{
+			"id": "hz_concordato_de_especies",
+			"nombre": "Concordato de especies",
+			"descripcion": "Varias especies gobiernan juntas, cada una con su voz. Nada une más ni tarda más.",
+			"era_minima": "interestelar",
+			"sucesion": "consejo",
+			"efectos": {
+				"diplomacia": 0.12,
+				"estabilidad": 0.04,
+				"habitabilidad": 0.05,
+				"militar_fuerza": -0.05,
+				"capacidad_administrativa": 4.0
+			},
+			"tensiones": {
+				"tamano": 0.1,
+				"guerra": 0.25
+			},
+			"afinidad": {
+				"hz_xenofilos": 0.2,
+				"militares": -0.08
+			},
+			"requiere_tec": [
+				"hz_diplomacia_entre_especies"
+			]
+		},
+		{
+			"id": "hz_senado_estelar",
+			"nombre": "Senado estelar",
+			"descripcion": "Miles de mundos representados. Lo abarca todo y casi nunca se pone de acuerdo.",
+			"era_minima": "galactica",
+			"sucesion": "eleccion",
+			"efectos": {
+				"capacidad_administrativa": 12.0,
+				"legitimidad": 0.05,
+				"autonomia": 0.05,
+				"corrupcion": 0.04,
+				"construccion": -0.03
+			},
+			"tensiones": {
+				"corrupcion": 0.25,
+				"autonomia": 0.15
+			},
+			"afinidad": {
+				"hz_custodios": 0.1,
+				"burocratas": 0.1,
+				"colonos": 0.05
+			},
+			"requiere_tec": [
+				"hz_senado_de_las_estrellas"
+			],
+			"periodo_electoral": 10
+		}
+	]
+}

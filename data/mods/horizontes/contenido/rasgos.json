@@ -1,0 +1,586 @@
+{
+	"formato": 1,
+	"seccion": "rasgos",
+	"elementos": [
+		{
+			"id": "hz_catalisis_mineral",
+			"nombre": "Catálisis mineral",
+			"descripcion": "Usar la superficie de los minerales como taller químico. Rinde donde hay roca reactiva.",
+			"grupo": "metabolismo",
+			"etapa": 0,
+			"nivel_max": 2,
+			"coste_variacion": 4,
+			"coste_energia": 0.03,
+			"efectos": {
+				"energia_quimica": 0.15,
+				"eficiencia": 0.05
+			},
+			"requiere": {
+				"membrana": 1.0
+			}
+		},
+		{
+			"id": "hz_hipertermofilia",
+			"nombre": "Hipertermofilia",
+			"descripcion": "Proteínas que no se deshacen ni en agua hirviendo. A cambio, el frío paraliza.",
+			"grupo": "tolerancia",
+			"etapa": 0,
+			"nivel_max": 2,
+			"coste_variacion": 6,
+			"coste_energia": 0.05,
+			"efectos": {
+				"tol_calor": 0.3,
+				"energia_calor": 0.1,
+				"tol_frio": -0.1
+			},
+			"requiere": {
+				"termofilia": 1.0
+			},
+			"incompatible": [
+				"psicrofilia"
+			]
+		},
+		{
+			"id": "hz_anticongelantes",
+			"nombre": "Anticongelantes",
+			"descripcion": "Moléculas que impiden que el hielo rompa la célula.",
+			"grupo": "tolerancia",
+			"etapa": 0,
+			"nivel_max": 2,
+			"coste_variacion": 6,
+			"coste_energia": 0.05,
+			"efectos": {
+				"tol_frio": 0.3
+			},
+			"requiere": {
+				"psicrofilia": 1.0
+			},
+			"incompatible": [
+				"termofilia"
+			]
+		},
+		{
+			"id": "hz_capsula",
+			"nombre": "Cápsula protectora",
+			"descripcion": "Una capa viscosa que retiene agua y despista a los depredadores.",
+			"grupo": "defensa",
+			"etapa": 1,
+			"nivel_max": 2,
+			"coste_variacion": 6,
+			"coste_energia": 0.04,
+			"efectos": {
+				"defensa": 0.2,
+				"tol_sequia": 0.1
+			},
+			"requiere": {
+				"pared_celular": 1.0
+			}
+		},
+		{
+			"id": "hz_percepcion_de_quorum",
+			"nombre": "Percepción de quórum",
+			"descripcion": "Contar cuántos somos antes de actuar todos a una.",
+			"grupo": "social",
+			"etapa": 1,
+			"nivel_max": 2,
+			"coste_variacion": 7,
+			"coste_energia": 0.03,
+			"efectos": {
+				"socialidad": 0.1,
+				"comunicacion": 0.1
+			},
+			"requiere": {
+				"biopelicula": 1.0
+			}
+		},
+		{
+			"id": "hz_magnetotaxis",
+			"nombre": "Magnetotaxis",
+			"descripcion": "Una brújula interna para no perder la profundidad adecuada.",
+			"grupo": "sentidos",
+			"etapa": 1,
+			"nivel_max": 1,
+			"coste_variacion": 6,
+			"coste_energia": 0.02,
+			"efectos": {
+				"sentidos": 0.15,
+				"dispersion": 0.1
+			},
+			"requiere": {
+				"flagelo": 1.0
+			}
+		},
+		{
+			"id": "hz_halofilia",
+			"nombre": "Halofilia",
+			"descripcion": "Prosperar en salmuera donde casi nada vive.",
+			"grupo": "tolerancia",
+			"etapa": 1,
+			"nivel_max": 2,
+			"coste_variacion": 6,
+			"coste_energia": 0.04,
+			"efectos": {
+				"tol_sequia": 0.2,
+				"tol_toxinas": 0.1
+			},
+			"requiere": {
+				"osmorregulacion": 1.0
+			}
+		},
+		{
+			"id": "hz_reparacion_del_adn",
+			"nombre": "Reparación del material genético",
+			"descripcion": "Corregir los daños cuesta energía, pero permite vivir bajo la radiación.",
+			"grupo": "genetica",
+			"etapa": 1,
+			"nivel_max": 2,
+			"coste_variacion": 8,
+			"coste_energia": 0.05,
+			"efectos": {
+				"fidelidad": 0.2,
+				"tol_radiacion": 0.2,
+				"mutacion": -0.03
+			},
+			"requiere": {
+				"fidelidad_copia": 1.0
+			}
+		},
+		{
+			"id": "hz_simbiosis_obligada",
+			"nombre": "Simbiosis obligada",
+			"descripcion": "Dos vidas que ya no saben vivir separadas: más eficientes y más frágiles.",
+			"grupo": "metabolismo",
+			"etapa": 2,
+			"nivel_max": 2,
+			"coste_variacion": 10,
+			"coste_energia": 0.03,
+			"efectos": {
+				"simbiosis": 0.3,
+				"eficiencia": 0.1,
+				"dispersion": -0.05
+			},
+			"requiere": {
+				"endosimbiosis": 1.0
+			}
+		},
+		{
+			"id": "hz_ciclo_alternante",
+			"nombre": "Ciclo de vida alternante",
+			"descripcion": "Una generación se queda y la siguiente viaja.",
+			"grupo": "genetica",
+			"etapa": 2,
+			"nivel_max": 1,
+			"coste_variacion": 9,
+			"coste_energia": 0.04,
+			"efectos": {
+				"replicacion": 0.1,
+				"dispersion": 0.15
+			},
+			"requiere": {
+				"reproduccion_sexual": 1.0
+			}
+		},
+		{
+			"id": "hz_bolsas_de_gas",
+			"nombre": "Bolsas de gas",
+			"descripcion": "Flotar en el aire como otros flotan en el agua. Imposible con un cuerpo pesado.",
+			"grupo": "movimiento",
+			"etapa": 3,
+			"nivel_max": 3,
+			"coste_variacion": 10,
+			"coste_energia": 0.05,
+			"efectos": {
+				"medio_aereo": 0.4,
+				"movilidad": 0.1,
+				"defensa": -0.1
+			},
+			"requiere": {
+				"vejiga_flotacion": 1.0
+			},
+			"incompatible": [
+				"armadura",
+				"gigantismo"
+			]
+		},
+		{
+			"id": "hz_piel_fotosintetica",
+			"nombre": "Piel fotosintética",
+			"descripcion": "Alimentarse del sol a través de la piel. Obliga a una vida tranquila.",
+			"grupo": "metabolismo",
+			"etapa": 3,
+			"nivel_max": 2,
+			"coste_variacion": 10,
+			"coste_energia": 0.02,
+			"efectos": {
+				"energia_luz": 0.2,
+				"nutrientes_propios": 0.1,
+				"movilidad": -0.1
+			},
+			"requiere": {
+				"tejidos": 1.0,
+				"fotosintesis": 1.0
+			},
+			"incompatible": [
+				"carnivoria"
+			]
+		},
+		{
+			"id": "hz_excavacion",
+			"nombre": "Excavación",
+			"descripcion": "Garras y músculos para hacer de la roca un refugio.",
+			"grupo": "movimiento",
+			"etapa": 3,
+			"nivel_max": 2,
+			"coste_variacion": 8,
+			"coste_energia": 0.05,
+			"efectos": {
+				"medio_subterraneo": 0.4,
+				"defensa": 0.1
+			},
+			"requiere": {
+				"musculatura": 1.0
+			}
+		},
+		{
+			"id": "hz_organos_electricos",
+			"nombre": "Órganos eléctricos",
+			"descripcion": "Una descarga que aturde a la presa y al enemigo. Gasta mucho.",
+			"grupo": "defensa",
+			"etapa": 3,
+			"nivel_max": 2,
+			"coste_variacion": 9,
+			"coste_energia": 0.07,
+			"efectos": {
+				"defensa": 0.2,
+				"depredacion": 0.2
+			},
+			"requiere": {
+				"electrorrecepcion": 1.0
+			}
+		},
+		{
+			"id": "hz_vision_termica",
+			"nombre": "Visión térmica",
+			"descripcion": "Ver el calor de los cuerpos en la oscuridad total.",
+			"grupo": "sentidos",
+			"etapa": 3,
+			"nivel_max": 2,
+			"coste_variacion": 8,
+			"coste_energia": 0.04,
+			"efectos": {
+				"sentidos": 0.3,
+				"depredacion": 0.1
+			},
+			"requiere": {
+				"vision": 1.0
+			}
+		},
+		{
+			"id": "hz_propulsion_a_chorro",
+			"nombre": "Propulsión a chorro",
+			"descripcion": "Expulsar agua con fuerza para huir o atacar.",
+			"grupo": "movimiento",
+			"etapa": 3,
+			"nivel_max": 2,
+			"coste_variacion": 8,
+			"coste_energia": 0.06,
+			"efectos": {
+				"movilidad": 0.3,
+				"medio_acuatico": 0.2
+			},
+			"requiere": {
+				"tentaculos": 1.0
+			}
+		},
+		{
+			"id": "hz_caparazon_mineral",
+			"nombre": "Caparazón mineral",
+			"descripcion": "Una concha gruesa que aguanta la presión y los dientes. Pesa.",
+			"grupo": "defensa",
+			"etapa": 3,
+			"nivel_max": 2,
+			"coste_variacion": 10,
+			"coste_energia": 0.04,
+			"efectos": {
+				"defensa": 0.4,
+				"tol_presion": 0.2,
+				"movilidad": -0.1
+			},
+			"requiere": {
+				"exoesqueleto": 1.0
+			}
+		},
+		{
+			"id": "hz_planeo",
+			"nombre": "Planeo",
+			"descripcion": "Membranas para saltar de rama en rama o de risco en risco.",
+			"grupo": "movimiento",
+			"etapa": 3,
+			"nivel_max": 2,
+			"coste_variacion": 8,
+			"coste_energia": 0.03,
+			"efectos": {
+				"dispersion": 0.25,
+				"medio_aereo": 0.2
+			},
+			"requiere": {
+				"patas": 1.0
+			},
+			"incompatible": [
+				"gigantismo"
+			]
+		},
+		{
+			"id": "hz_omnivoria",
+			"nombre": "Omnivoría",
+			"descripcion": "Comer de todo: nunca lo mejor, pero siempre algo.",
+			"grupo": "metabolismo",
+			"etapa": 3,
+			"nivel_max": 2,
+			"coste_variacion": 8,
+			"coste_energia": 0.03,
+			"efectos": {
+				"heterotrofia": 0.15,
+				"herbivoria": 0.1,
+				"eficiencia": 0.05
+			},
+			"requiere": {
+				"sistema_digestivo": 1.0
+			}
+		},
+		{
+			"id": "hz_crianza_comunal",
+			"nombre": "Crianza comunal",
+			"descripcion": "Las crías son de todo el grupo.",
+			"grupo": "social",
+			"etapa": 3,
+			"nivel_max": 2,
+			"coste_variacion": 9,
+			"coste_energia": 0.04,
+			"efectos": {
+				"socialidad": 0.15,
+				"longevidad": 0.05
+			},
+			"requiere": {
+				"cuidado_parental": 1.0
+			}
+		},
+		{
+			"id": "hz_cromatoforos",
+			"nombre": "Cromatóforos",
+			"descripcion": "Piel que cambia de color para esconderse o para hablar.",
+			"grupo": "defensa",
+			"etapa": 3,
+			"nivel_max": 2,
+			"coste_variacion": 9,
+			"coste_energia": 0.04,
+			"efectos": {
+				"defensa": 0.2,
+				"comunicacion": 0.15
+			},
+			"requiere": {
+				"camuflaje": 1.0
+			}
+		},
+		{
+			"id": "hz_canto_complejo",
+			"nombre": "Canto complejo",
+			"descripcion": "Frases largas que viajan lejos y se aprenden, no se heredan.",
+			"grupo": "social",
+			"etapa": 4,
+			"nivel_max": 2,
+			"coste_variacion": 10,
+			"coste_energia": 0.04,
+			"efectos": {
+				"comunicacion": 0.2
+			},
+			"requiere": {
+				"comunicacion": 1.0
+			}
+		},
+		{
+			"id": "hz_memoria_espacial",
+			"nombre": "Memoria espacial",
+			"descripcion": "Recordar mil escondites y el camino a cada uno.",
+			"grupo": "mente",
+			"etapa": 4,
+			"nivel_max": 2,
+			"coste_variacion": 10,
+			"coste_energia": 0.05,
+			"efectos": {
+				"cognicion": 0.1,
+				"sentidos": 0.1,
+				"dispersion": 0.1
+			},
+			"requiere": {
+				"cerebro": 1.0
+			}
+		},
+		{
+			"id": "hz_juego",
+			"nombre": "Juego",
+			"descripcion": "Ensayar la vida sin riesgo: la escuela más antigua.",
+			"grupo": "mente",
+			"etapa": 4,
+			"nivel_max": 2,
+			"coste_variacion": 9,
+			"coste_energia": 0.04,
+			"efectos": {
+				"cognicion": 0.1,
+				"socialidad": 0.1
+			},
+			"requiere": {
+				"aprendizaje": 1.0
+			}
+		},
+		{
+			"id": "hz_castas_especializadas",
+			"nombre": "Castas especializadas",
+			"descripcion": "Cuerpos distintos para trabajos distintos dentro de la misma colonia.",
+			"grupo": "social",
+			"etapa": 4,
+			"nivel_max": 2,
+			"coste_variacion": 12,
+			"coste_energia": 0.05,
+			"efectos": {
+				"eficiencia": 0.15,
+				"soc_produccion_industria": 0.03,
+				"soc_desigualdad": 0.02
+			},
+			"requiere": {
+				"eusocialidad": 1.0
+			}
+		},
+		{
+			"id": "hz_enjambre_coordinado",
+			"nombre": "Enjambre coordinado",
+			"descripcion": "Miles moviéndose como uno, sin jefe.",
+			"grupo": "social",
+			"etapa": 4,
+			"nivel_max": 2,
+			"coste_variacion": 11,
+			"coste_energia": 0.05,
+			"efectos": {
+				"movilidad": 0.1,
+				"defensa": 0.2,
+				"comunicacion": 0.1
+			},
+			"requiere": {
+				"socialidad": 2.0
+			},
+			"requiere_alguna": {
+				"alas": 1,
+				"aletas": 1
+			}
+		},
+		{
+			"id": "hz_manos_multiples",
+			"nombre": "Manos múltiples",
+			"descripcion": "Más de dos apéndices hábiles: construir es más fácil.",
+			"grupo": "mente",
+			"etapa": 5,
+			"nivel_max": 2,
+			"coste_variacion": 12,
+			"coste_energia": 0.05,
+			"efectos": {
+				"manipulacion": 0.2,
+				"soc_construccion": 0.03
+			},
+			"requiere": {
+				"manipulacion": 1.0
+			}
+		},
+		{
+			"id": "hz_lenguaje_gestual",
+			"nombre": "Lenguaje gestual",
+			"descripcion": "Hablar con el cuerpo: silencioso, preciso y fácil de enseñar.",
+			"grupo": "mente",
+			"etapa": 5,
+			"nivel_max": 2,
+			"coste_variacion": 11,
+			"coste_energia": 0.04,
+			"efectos": {
+				"comunicacion": 0.15,
+				"soc_educacion": 0.02
+			},
+			"requiere": {
+				"comunicacion": 2.0,
+				"manipulacion": 1.0
+			}
+		},
+		{
+			"id": "hz_mente_distribuida",
+			"nombre": "Mente distribuida",
+			"descripcion": "Pensamientos que ningún individuo tiene entero.",
+			"grupo": "mente",
+			"etapa": 5,
+			"nivel_max": 2,
+			"coste_variacion": 14,
+			"coste_energia": 0.07,
+			"efectos": {
+				"cognicion": 0.15,
+				"soc_investigacion": 0.03,
+				"soc_estabilidad": 0.02
+			},
+			"requiere": {
+				"mente_colonial": 2.0
+			}
+		},
+		{
+			"id": "hz_empatia",
+			"nombre": "Empatía",
+			"descripcion": "Sentir lo que siente el otro, aunque no sea de los tuyos.",
+			"grupo": "mente",
+			"etapa": 5,
+			"nivel_max": 2,
+			"coste_variacion": 12,
+			"coste_energia": 0.05,
+			"efectos": {
+				"socialidad": 0.1,
+				"soc_diplomacia": 0.04,
+				"soc_bienestar": 0.02
+			},
+			"requiere": {
+				"cognicion": 2.0,
+				"socialidad": 2.0
+			}
+		},
+		{
+			"id": "hz_curiosidad",
+			"nombre": "Curiosidad",
+			"descripcion": "Tocar lo que no se debe. A veces mata; a menudo enseña.",
+			"grupo": "mente",
+			"etapa": 5,
+			"nivel_max": 2,
+			"coste_variacion": 12,
+			"coste_energia": 0.06,
+			"efectos": {
+				"cognicion": 0.1,
+				"soc_investigacion": 0.03,
+				"soc_adopcion": 0.03
+			},
+			"requiere": {
+				"aprendizaje": 1.0,
+				"cognicion": 1.0
+			}
+		},
+		{
+			"id": "hz_paciencia_longeva",
+			"nombre": "Paciencia longeva",
+			"descripcion": "Planear a cien años vista como quien planea la cena.",
+			"grupo": "mente",
+			"etapa": 5,
+			"nivel_max": 2,
+			"coste_variacion": 12,
+			"coste_energia": 0.04,
+			"efectos": {
+				"soc_estabilidad": 0.03,
+				"soc_longevidad": 0.03
+			},
+			"requiere": {
+				"longevidad": 1.0,
+				"cognicion": 1.0
+			}
+		}
+	]
+}

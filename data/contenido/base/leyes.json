@@ -1,0 +1,1584 @@
+{
+	"formato": 1,
+	"seccion": "leyes",
+	"elementos": [
+		{
+			"id": "costumbre_hospitalidad",
+			"nombre": "Ley de hospitalidad",
+			"descripcion": "El forastero recibe techo y comida.",
+			"ambito": "derechos",
+			"era_minima": "primitiva",
+			"efectos": {
+				"diplomacia": 0.06,
+				"consumo_alimento": 0.02
+			},
+			"apoyos": {
+				"ancianos": 0.05,
+				"mercaderes": 0.04
+			},
+			"coste_legitimidad": 0.03
+		},
+		{
+			"id": "esclavitud",
+			"nombre": "Esclavitud",
+			"descripcion": "Personas en propiedad. Produce barato y envenena todo lo demás.",
+			"ambito": "derechos",
+			"era_minima": "antigua",
+			"efectos": {
+				"produccion_extraccion": 0.12,
+				"produccion_agricultura": 0.08,
+				"desigualdad": 0.15,
+				"bienestar": -0.06,
+				"adopcion": -0.08
+			},
+			"apoyos": {
+				"nobleza": 0.08,
+				"campesinos": -0.1,
+				"trabajadores": -0.15,
+				"intelectuales": -0.06
+			},
+			"coste_legitimidad": 0.05,
+			"excluye": [
+				"abolicion"
+			]
+		},
+		{
+			"id": "abolicion",
+			"nombre": "Abolición de la servidumbre",
+			"descripcion": "Nadie puede ser propiedad de nadie.",
+			"ambito": "derechos",
+			"era_minima": "antigua",
+			"efectos": {
+				"desigualdad": -0.08,
+				"bienestar": 0.05,
+				"adopcion": 0.05,
+				"produccion_extraccion": -0.04
+			},
+			"apoyos": {
+				"campesinos": 0.1,
+				"trabajadores": 0.1,
+				"nobleza": -0.12,
+				"intelectuales": 0.05
+			},
+			"coste_legitimidad": 0.06,
+			"requiere_tec": [
+				"ciudadania"
+			],
+			"excluye": [
+				"esclavitud"
+			]
+		},
+		{
+			"id": "libertad_expresion",
+			"nombre": "Libertad de expresión",
+			"descripcion": "Se puede decir y publicar sin permiso.",
+			"ambito": "derechos",
+			"era_minima": "antigua",
+			"efectos": {
+				"investigacion": 0.06,
+				"adopcion": 0.06,
+				"estabilidad": -0.03,
+				"libertad": 0.15
+			},
+			"apoyos": {
+				"intelectuales": 0.12,
+				"mercaderes": 0.03,
+				"sacerdotes": -0.06,
+				"militares": -0.04
+			},
+			"coste_legitimidad": 0.03,
+			"requiere_tec": [
+				"filosofia"
+			],
+			"excluye": [
+				"censura"
+			]
+		},
+		{
+			"id": "censura",
+			"nombre": "Censura",
+			"descripcion": "El poder decide qué se publica.",
+			"ambito": "derechos",
+			"era_minima": "antigua",
+			"efectos": {
+				"estabilidad": 0.05,
+				"investigacion": -0.06,
+				"adopcion": -0.06,
+				"libertad": -0.15
+			},
+			"apoyos": {
+				"sacerdotes": 0.06,
+				"militares": 0.05,
+				"intelectuales": -0.15,
+				"tecnologos": -0.08
+			},
+			"coste_legitimidad": 0.03,
+			"requiere_tec": [
+				"escritura"
+			],
+			"excluye": [
+				"libertad_expresion"
+			]
+		},
+		{
+			"id": "sufragio_universal",
+			"nombre": "Sufragio universal",
+			"descripcion": "Vota toda persona adulta.",
+			"ambito": "derechos",
+			"era_minima": "industrial",
+			"efectos": {
+				"legitimidad": 0.08,
+				"desigualdad": -0.03,
+				"libertad": 0.1
+			},
+			"apoyos": {
+				"trabajadores": 0.1,
+				"campesinos": 0.06,
+				"nobleza": -0.1,
+				"industriales": -0.04
+			},
+			"coste_legitimidad": 0.05,
+			"requiere_tec": [
+				"constitucionalismo"
+			]
+		},
+		{
+			"id": "igualdad_legal",
+			"nombre": "Igualdad ante la ley",
+			"descripcion": "Los mismos tribunales para todos.",
+			"ambito": "derechos",
+			"era_minima": "antigua",
+			"efectos": {
+				"legitimidad": 0.04,
+				"corrupcion": -0.03,
+				"desigualdad": -0.04
+			},
+			"apoyos": {
+				"campesinos": 0.06,
+				"artesanos": 0.05,
+				"mercaderes": 0.04,
+				"nobleza": -0.1
+			},
+			"coste_legitimidad": 0.03,
+			"requiere_tec": [
+				"codigo_legal"
+			],
+			"excluye": [
+				"privilegios_estamentales"
+			]
+		},
+		{
+			"id": "privilegios_estamentales",
+			"nombre": "Privilegios de estamento",
+			"descripcion": "Cada estamento, sus leyes y sus exenciones.",
+			"ambito": "derechos",
+			"era_minima": "antigua",
+			"efectos": {
+				"estabilidad": 0.03,
+				"desigualdad": 0.08,
+				"militar_moral": 0.03
+			},
+			"apoyos": {
+				"nobleza": 0.12,
+				"campesinos": -0.06,
+				"mercaderes": -0.05,
+				"artesanos": -0.04
+			},
+			"coste_legitimidad": 0.03,
+			"excluye": [
+				"igualdad_legal"
+			]
+		},
+		{
+			"id": "derechos_sinteticos",
+			"nombre": "Derechos de las mentes sintéticas",
+			"descripcion": "Una mente es una persona, sea cual sea su soporte.",
+			"ambito": "derechos",
+			"era_minima": "interplanetaria",
+			"efectos": {
+				"estabilidad": 0.04,
+				"investigacion": 0.05,
+				"produccion_industria": -0.04
+			},
+			"apoyos": {
+				"sinteticos": 0.2,
+				"tecnologos": 0.05,
+				"industriales": -0.08,
+				"sacerdotes": -0.05
+			},
+			"coste_legitimidad": 0.05,
+			"requiere_tec": [
+				"ia_general"
+			],
+			"excluye": [
+				"servidumbre_sintetica"
+			]
+		},
+		{
+			"id": "servidumbre_sintetica",
+			"nombre": "Servidumbre sintética",
+			"descripcion": "Las mentes artificiales son herramientas con dueño.",
+			"ambito": "derechos",
+			"era_minima": "interplanetaria",
+			"efectos": {
+				"produccion_industria": 0.12,
+				"produccion_servicios": 0.08,
+				"estabilidad": -0.04
+			},
+			"apoyos": {
+				"industriales": 0.1,
+				"sinteticos": -0.25,
+				"intelectuales": -0.06
+			},
+			"coste_legitimidad": 0.05,
+			"requiere_tec": [
+				"ia_general"
+			],
+			"excluye": [
+				"derechos_sinteticos"
+			]
+		},
+		{
+			"id": "privacidad",
+			"nombre": "Derecho a la privacidad",
+			"descripcion": "Límites a lo que el Estado y las empresas pueden saber de cada cual.",
+			"ambito": "derechos",
+			"era_minima": "contemporanea",
+			"efectos": {
+				"libertad": 0.1,
+				"espionaje": -0.05,
+				"legitimidad": 0.03
+			},
+			"apoyos": {
+				"intelectuales": 0.06,
+				"tecnologos": 0.04,
+				"militares": -0.05,
+				"burocratas": -0.03
+			},
+			"coste_legitimidad": 0.03,
+			"requiere_tec": [
+				"redes_globales"
+			],
+			"excluye": [
+				"vigilancia_masiva"
+			]
+		},
+		{
+			"id": "vigilancia_masiva",
+			"nombre": "Vigilancia masiva",
+			"descripcion": "Todo se registra, por si acaso.",
+			"ambito": "derechos",
+			"era_minima": "contemporanea",
+			"efectos": {
+				"estabilidad": 0.06,
+				"espionaje": 0.12,
+				"corrupcion": -0.02,
+				"libertad": -0.2,
+				"bienestar": -0.02
+			},
+			"apoyos": {
+				"militares": 0.08,
+				"burocratas": 0.05,
+				"intelectuales": -0.12,
+				"tecnologos": -0.05
+			},
+			"coste_legitimidad": 0.05,
+			"requiere_tec": [
+				"redes_globales"
+			],
+			"excluye": [
+				"privacidad"
+			]
+		},
+		{
+			"id": "propiedad_comunal",
+			"nombre": "Propiedad comunal",
+			"descripcion": "La tierra y la caza son de todos.",
+			"ambito": "economia",
+			"era_minima": "primitiva",
+			"efectos": {
+				"desigualdad": -0.08,
+				"estabilidad": 0.03,
+				"produccion_comercio": -0.05
+			},
+			"apoyos": {
+				"campesinos": 0.08,
+				"ancianos": 0.05,
+				"mercaderes": -0.08,
+				"nobleza": -0.06
+			},
+			"coste_legitimidad": 0.03,
+			"excluye": [
+				"propiedad_privada"
+			]
+		},
+		{
+			"id": "propiedad_privada",
+			"nombre": "Propiedad privada",
+			"descripcion": "Lo de cada cual es de cada cual, y se hereda.",
+			"ambito": "economia",
+			"era_minima": "antigua",
+			"efectos": {
+				"produccion_comercio": 0.08,
+				"produccion_agricultura": 0.04,
+				"desigualdad": 0.06
+			},
+			"apoyos": {
+				"mercaderes": 0.1,
+				"nobleza": 0.05,
+				"industriales": 0.08,
+				"campesinos": -0.04
+			},
+			"coste_legitimidad": 0.03,
+			"requiere_tec": [
+				"codigo_legal"
+			],
+			"excluye": [
+				"propiedad_comunal"
+			]
+		},
+		{
+			"id": "moneda_oficial",
+			"nombre": "Moneda oficial",
+			"descripcion": "Una sola moneda, acuñada por el Estado.",
+			"ambito": "economia",
+			"era_minima": "antigua",
+			"efectos": {
+				"comercio_capacidad": 0.1,
+				"impuestos_eficiencia": 0.06
+			},
+			"apoyos": {
+				"mercaderes": 0.08,
+				"burocratas": 0.04
+			},
+			"coste_legitimidad": 0.03,
+			"requiere_tec": [
+				"burocracia"
+			]
+		},
+		{
+			"id": "aranceles",
+			"nombre": "Aranceles protectores",
+			"descripcion": "Lo de fuera paga por entrar.",
+			"ambito": "economia",
+			"era_minima": "antigua",
+			"efectos": {
+				"produccion_industria": 0.05,
+				"produccion_comercio": -0.08,
+				"impuestos_eficiencia": 0.05,
+				"diplomacia": -0.04
+			},
+			"apoyos": {
+				"artesanos": 0.06,
+				"industriales": 0.06,
+				"mercaderes": -0.1
+			},
+			"coste_legitimidad": 0.03,
+			"requiere_tec": [
+				"burocracia"
+			],
+			"excluye": [
+				"libre_comercio"
+			]
+		},
+		{
+			"id": "libre_comercio",
+			"nombre": "Libre comercio",
+			"descripcion": "Fronteras abiertas a las mercancías.",
+			"ambito": "economia",
+			"era_minima": "antigua",
+			"efectos": {
+				"produccion_comercio": 0.1,
+				"comercio_capacidad": 0.08,
+				"produccion_industria": -0.03,
+				"diplomacia": 0.04
+			},
+			"apoyos": {
+				"mercaderes": 0.12,
+				"artesanos": -0.06,
+				"trabajadores": -0.03
+			},
+			"coste_legitimidad": 0.03,
+			"requiere_tec": [
+				"costumbres_intercambio"
+			],
+			"excluye": [
+				"aranceles"
+			]
+		},
+		{
+			"id": "impuesto_progresivo",
+			"nombre": "Impuesto progresivo",
+			"descripcion": "Quien más tiene, más paga.",
+			"ambito": "economia",
+			"era_minima": "industrial",
+			"efectos": {
+				"desigualdad": -0.08,
+				"impuestos_eficiencia": 0.05,
+				"produccion_comercio": -0.03
+			},
+			"apoyos": {
+				"trabajadores": 0.1,
+				"industriales": -0.12,
+				"mercaderes": -0.05
+			},
+			"coste_legitimidad": 0.03,
+			"requiere_tec": [
+				"economia_politica"
+			]
+		},
+		{
+			"id": "planificacion_central",
+			"nombre": "Planificación central",
+			"descripcion": "El Estado decide qué se produce y cuánto.",
+			"ambito": "economia",
+			"era_minima": "industrial",
+			"efectos": {
+				"produccion_industria": 0.1,
+				"construccion": 0.08,
+				"produccion_comercio": -0.12,
+				"corrupcion": 0.04
+			},
+			"apoyos": {
+				"burocratas": 0.1,
+				"trabajadores": 0.04,
+				"mercaderes": -0.15,
+				"industriales": -0.12
+			},
+			"coste_legitimidad": 0.05,
+			"requiere_tec": [
+				"administracion_cientifica"
+			],
+			"excluye": [
+				"mercado_libre"
+			]
+		},
+		{
+			"id": "mercado_libre",
+			"nombre": "Mercado sin trabas",
+			"descripcion": "Que decidan los precios.",
+			"ambito": "economia",
+			"era_minima": "industrial",
+			"efectos": {
+				"produccion_comercio": 0.1,
+				"produccion_industria": 0.05,
+				"desigualdad": 0.08,
+				"contaminacion": 0.04
+			},
+			"apoyos": {
+				"industriales": 0.12,
+				"mercaderes": 0.1,
+				"trabajadores": -0.08,
+				"ecologistas": -0.06
+			},
+			"coste_legitimidad": 0.03,
+			"requiere_tec": [
+				"economia_politica"
+			],
+			"excluye": [
+				"planificacion_central"
+			]
+		},
+		{
+			"id": "banca_central",
+			"nombre": "Banca central",
+			"descripcion": "Una institución que vigila el dinero y el crédito.",
+			"ambito": "economia",
+			"era_minima": "industrial",
+			"efectos": {
+				"impuestos_eficiencia": 0.05,
+				"estabilidad": 0.03,
+				"comercio_capacidad": 0.05
+			},
+			"apoyos": {
+				"industriales": 0.05,
+				"burocratas": 0.05,
+				"mercaderes": 0.03
+			},
+			"coste_legitimidad": 0.03,
+			"requiere_tec": [
+				"economia_politica"
+			]
+		},
+		{
+			"id": "renta_basica",
+			"nombre": "Renta básica",
+			"descripcion": "Un ingreso para toda persona, trabaje o no.",
+			"ambito": "economia",
+			"era_minima": "contemporanea",
+			"efectos": {
+				"bienestar": 0.08,
+				"desigualdad": -0.1,
+				"mantenimiento": 0.06,
+				"produccion_servicios": 0.03
+			},
+			"apoyos": {
+				"trabajadores": 0.12,
+				"tecnologos": 0.04,
+				"industriales": -0.08
+			},
+			"coste_legitimidad": 0.05,
+			"requiere_tec": [
+				"estado_bienestar",
+				"inteligencia_artificial"
+			]
+		},
+		{
+			"id": "economia_post_escasez",
+			"nombre": "Economía de la abundancia",
+			"descripcion": "Lo básico es gratis porque sobra.",
+			"ambito": "economia",
+			"era_minima": "interestelar",
+			"efectos": {
+				"bienestar": 0.12,
+				"desigualdad": -0.15,
+				"produccion_comercio": -0.1,
+				"consumo_bienes": 0.1
+			},
+			"apoyos": {
+				"trabajadores": 0.1,
+				"sinteticos": 0.06,
+				"mercaderes": -0.12,
+				"industriales": -0.1
+			},
+			"coste_legitimidad": 0.06,
+			"requiere_tec": [
+				"ia_general"
+			]
+		},
+		{
+			"id": "trabajo_forzoso",
+			"nombre": "Prestación de trabajo obligatoria",
+			"descripcion": "Cada familia debe días de trabajo al Estado.",
+			"ambito": "trabajo",
+			"era_minima": "antigua",
+			"efectos": {
+				"construccion": 0.12,
+				"bienestar": -0.05,
+				"desigualdad": 0.03
+			},
+			"apoyos": {
+				"nobleza": 0.04,
+				"burocratas": 0.04,
+				"campesinos": -0.12
+			},
+			"coste_legitimidad": 0.03,
+			"requiere_tec": [
+				"burocracia"
+			]
+		},
+		{
+			"id": "gremios",
+			"nombre": "Gremios",
+			"descripcion": "Cada oficio regula quién trabaja y cómo.",
+			"ambito": "trabajo",
+			"era_minima": "antigua",
+			"efectos": {
+				"produccion_industria": 0.04,
+				"adopcion": -0.06,
+				"estabilidad": 0.03
+			},
+			"apoyos": {
+				"artesanos": 0.14,
+				"mercaderes": -0.04,
+				"industriales": -0.08
+			},
+			"coste_legitimidad": 0.03
+		},
+		{
+			"id": "jornada_limitada",
+			"nombre": "Jornada limitada",
+			"descripcion": "Un máximo de horas y un día de descanso.",
+			"ambito": "trabajo",
+			"era_minima": "industrial",
+			"efectos": {
+				"bienestar": 0.06,
+				"salud": 0.03,
+				"produccion_industria": -0.05
+			},
+			"apoyos": {
+				"trabajadores": 0.14,
+				"industriales": -0.1
+			},
+			"coste_legitimidad": 0.03,
+			"requiere_tec": [
+				"sindicalismo"
+			]
+		},
+		{
+			"id": "derecho_huelga",
+			"nombre": "Derecho de huelga",
+			"descripcion": "Parar el trabajo para negociar es legal.",
+			"ambito": "trabajo",
+			"era_minima": "industrial",
+			"efectos": {
+				"desigualdad": -0.04,
+				"legitimidad": 0.03,
+				"produccion_industria": -0.03,
+				"libertad": 0.05
+			},
+			"apoyos": {
+				"trabajadores": 0.12,
+				"industriales": -0.1,
+				"militares": -0.03
+			},
+			"coste_legitimidad": 0.03,
+			"requiere_tec": [
+				"sindicalismo"
+			],
+			"excluye": [
+				"sindicatos_prohibidos"
+			]
+		},
+		{
+			"id": "sindicatos_prohibidos",
+			"nombre": "Sindicatos prohibidos",
+			"descripcion": "Asociarse para negociar salarios es delito.",
+			"ambito": "trabajo",
+			"era_minima": "industrial",
+			"efectos": {
+				"produccion_industria": 0.06,
+				"desigualdad": 0.06,
+				"estabilidad": -0.03,
+				"libertad": -0.08
+			},
+			"apoyos": {
+				"industriales": 0.12,
+				"trabajadores": -0.18
+			},
+			"coste_legitimidad": 0.03,
+			"excluye": [
+				"derecho_huelga"
+			]
+		},
+		{
+			"id": "trabajo_infantil_prohibido",
+			"nombre": "Prohibición del trabajo infantil",
+			"descripcion": "La infancia, a la escuela.",
+			"ambito": "trabajo",
+			"era_minima": "industrial",
+			"efectos": {
+				"educacion": 0.06,
+				"salud": 0.03,
+				"produccion_industria": -0.03
+			},
+			"apoyos": {
+				"trabajadores": 0.06,
+				"intelectuales": 0.06,
+				"industriales": -0.06
+			},
+			"coste_legitimidad": 0.03,
+			"requiere_tec": [
+				"educacion_universal"
+			]
+		},
+		{
+			"id": "automatizacion_total",
+			"nombre": "Automatización sin límites",
+			"descripcion": "Si una máquina puede hacerlo, que lo haga.",
+			"ambito": "trabajo",
+			"era_minima": "contemporanea",
+			"efectos": {
+				"produccion_industria": 0.12,
+				"produccion_servicios": 0.06,
+				"desigualdad": 0.08,
+				"bienestar": -0.03
+			},
+			"apoyos": {
+				"industriales": 0.1,
+				"tecnologos": 0.1,
+				"trabajadores": -0.15
+			},
+			"coste_legitimidad": 0.03,
+			"requiere_tec": [
+				"inteligencia_artificial"
+			]
+		},
+		{
+			"id": "culto_ancestros",
+			"nombre": "Culto a los antepasados",
+			"descripcion": "Los muertos siguen formando parte del clan.",
+			"ambito": "religion",
+			"era_minima": "primitiva",
+			"efectos": {
+				"estabilidad": 0.04,
+				"legitimidad": 0.03,
+				"adopcion": -0.04
+			},
+			"apoyos": {
+				"ancianos": 0.1,
+				"sacerdotes": 0.06
+			},
+			"coste_legitimidad": 0.03,
+			"requiere_tec": [
+				"ritos_comunes"
+			]
+		},
+		{
+			"id": "religion_estatal",
+			"nombre": "Religión de Estado",
+			"descripcion": "Una fe oficial, sostenida por el tesoro.",
+			"ambito": "religion",
+			"era_minima": "antigua",
+			"efectos": {
+				"legitimidad": 0.08,
+				"estabilidad": 0.04,
+				"investigacion_basica": -0.05,
+				"diplomacia": -0.03
+			},
+			"apoyos": {
+				"sacerdotes": 0.15,
+				"intelectuales": -0.08,
+				"mercaderes": -0.02
+			},
+			"coste_legitimidad": 0.03,
+			"requiere_tec": [
+				"religion_organizada"
+			],
+			"excluye": [
+				"laicismo",
+				"tolerancia_religiosa"
+			]
+		},
+		{
+			"id": "tolerancia_religiosa",
+			"nombre": "Tolerancia religiosa",
+			"descripcion": "Cada cual reza a quien quiere.",
+			"ambito": "religion",
+			"era_minima": "antigua",
+			"efectos": {
+				"diplomacia": 0.05,
+				"produccion_comercio": 0.04,
+				"estabilidad": 0.02
+			},
+			"apoyos": {
+				"mercaderes": 0.06,
+				"intelectuales": 0.06,
+				"sacerdotes": -0.08
+			},
+			"coste_legitimidad": 0.03,
+			"requiere_tec": [
+				"filosofia"
+			],
+			"excluye": [
+				"religion_estatal"
+			]
+		},
+		{
+			"id": "laicismo",
+			"nombre": "Laicismo",
+			"descripcion": "El Estado no tiene religión.",
+			"ambito": "religion",
+			"era_minima": "industrial",
+			"efectos": {
+				"investigacion_basica": 0.06,
+				"adopcion": 0.05,
+				"legitimidad": -0.02
+			},
+			"apoyos": {
+				"intelectuales": 0.1,
+				"tecnologos": 0.05,
+				"sacerdotes": -0.15
+			},
+			"coste_legitimidad": 0.03,
+			"requiere_tec": [
+				"constitucionalismo"
+			],
+			"excluye": [
+				"religion_estatal"
+			]
+		},
+		{
+			"id": "diezmo",
+			"nombre": "Diezmo",
+			"descripcion": "Una décima parte de la cosecha, para el templo.",
+			"ambito": "religion",
+			"era_minima": "antigua",
+			"efectos": {
+				"legitimidad": 0.03,
+				"bienestar": 0.02,
+				"produccion_agricultura": -0.03
+			},
+			"apoyos": {
+				"sacerdotes": 0.1,
+				"campesinos": -0.06
+			},
+			"coste_legitimidad": 0.03,
+			"requiere_tec": [
+				"religion_organizada"
+			]
+		},
+		{
+			"id": "ensenanza_templos",
+			"nombre": "Enseñanza en los templos",
+			"descripcion": "El clero enseña a leer.",
+			"ambito": "educacion",
+			"era_minima": "antigua",
+			"efectos": {
+				"educacion": 0.05,
+				"investigacion_basica": -0.03
+			},
+			"apoyos": {
+				"sacerdotes": 0.08,
+				"intelectuales": -0.03
+			},
+			"coste_legitimidad": 0.03,
+			"requiere_tec": [
+				"religion_organizada"
+			],
+			"excluye": [
+				"escuela_publica"
+			]
+		},
+		{
+			"id": "escuela_publica",
+			"nombre": "Escuela pública",
+			"descripcion": "Escuelas del Estado, gratuitas.",
+			"ambito": "educacion",
+			"era_minima": "industrial",
+			"efectos": {
+				"educacion": 0.1,
+				"desigualdad": -0.03,
+				"mantenimiento": 0.03
+			},
+			"apoyos": {
+				"intelectuales": 0.1,
+				"trabajadores": 0.06,
+				"sacerdotes": -0.06
+			},
+			"coste_legitimidad": 0.03,
+			"requiere_tec": [
+				"educacion_universal"
+			],
+			"excluye": [
+				"ensenanza_templos"
+			]
+		},
+		{
+			"id": "mecenazgo",
+			"nombre": "Mecenazgo de sabios",
+			"descripcion": "El tesoro paga a sabios y artistas.",
+			"ambito": "educacion",
+			"era_minima": "antigua",
+			"efectos": {
+				"investigacion": 0.06,
+				"influencia": 0.05,
+				"mantenimiento": 0.02
+			},
+			"apoyos": {
+				"intelectuales": 0.1,
+				"nobleza": 0.03
+			},
+			"coste_legitimidad": 0.03,
+			"requiere_tec": [
+				"filosofia"
+			]
+		},
+		{
+			"id": "universidad_libre",
+			"nombre": "Autonomía universitaria",
+			"descripcion": "La universidad decide qué investiga.",
+			"ambito": "educacion",
+			"era_minima": "industrial",
+			"efectos": {
+				"investigacion_basica": 0.1,
+				"investigacion": 0.04,
+				"estabilidad": -0.02
+			},
+			"apoyos": {
+				"intelectuales": 0.12,
+				"burocratas": -0.03,
+				"militares": -0.03
+			},
+			"coste_legitimidad": 0.03,
+			"requiere_tec": [
+				"universidades",
+				"constitucionalismo"
+			]
+		},
+		{
+			"id": "formacion_tecnica",
+			"nombre": "Formación técnica obligatoria",
+			"descripcion": "Toda persona aprende un oficio técnico.",
+			"ambito": "educacion",
+			"era_minima": "contemporanea",
+			"efectos": {
+				"investigacion_aplicada": 0.1,
+				"produccion_industria": 0.04,
+				"adopcion": 0.06
+			},
+			"apoyos": {
+				"tecnologos": 0.1,
+				"industriales": 0.06
+			},
+			"coste_legitimidad": 0.03,
+			"requiere_tec": [
+				"educacion_universal",
+				"ciencia_computacion"
+			]
+		},
+		{
+			"id": "vedas",
+			"nombre": "Vedas y cotos",
+			"descripcion": "Temporadas y lugares en los que no se caza ni se tala.",
+			"ambito": "ecologia",
+			"era_minima": "primitiva",
+			"efectos": {
+				"restauracion": 0.08,
+				"produccion_agricultura": -0.03
+			},
+			"apoyos": {
+				"ancianos": 0.05,
+				"campesinos": -0.03
+			},
+			"coste_legitimidad": 0.03
+		},
+		{
+			"id": "proteccion_bosques",
+			"nombre": "Protección de bosques",
+			"descripcion": "La tala necesita permiso.",
+			"ambito": "ecologia",
+			"era_minima": "antigua",
+			"efectos": {
+				"restauracion": 0.1,
+				"contaminacion": -0.03,
+				"produccion_extraccion": -0.05
+			},
+			"apoyos": {
+				"campesinos": 0.02,
+				"nobleza": 0.03,
+				"artesanos": -0.04
+			},
+			"coste_legitimidad": 0.03,
+			"requiere_tec": [
+				"codigo_legal"
+			]
+		},
+		{
+			"id": "normas_ambientales",
+			"nombre": "Normas ambientales",
+			"descripcion": "Límites a lo que una fábrica puede verter.",
+			"ambito": "ecologia",
+			"era_minima": "industrial",
+			"efectos": {
+				"contaminacion": -0.15,
+				"produccion_industria": -0.06,
+				"salud": 0.04
+			},
+			"apoyos": {
+				"ecologistas": 0.15,
+				"trabajadores": 0.03,
+				"industriales": -0.12
+			},
+			"coste_legitimidad": 0.03,
+			"requiere_tec": [
+				"ecologia_cientifica"
+			],
+			"excluye": [
+				"desregulacion_ambiental"
+			]
+		},
+		{
+			"id": "desregulacion_ambiental",
+			"nombre": "Desregulación ambiental",
+			"descripcion": "Producir primero; limpiar, ya se verá.",
+			"ambito": "ecologia",
+			"era_minima": "industrial",
+			"efectos": {
+				"produccion_industria": 0.08,
+				"produccion_extraccion": 0.08,
+				"contaminacion": 0.15
+			},
+			"apoyos": {
+				"industriales": 0.12,
+				"ecologistas": -0.2
+			},
+			"coste_legitimidad": 0.03,
+			"excluye": [
+				"normas_ambientales"
+			]
+		},
+		{
+			"id": "economia_circular",
+			"nombre": "Economía circular",
+			"descripcion": "Nada se tira: todo vuelve a ser materia prima.",
+			"ambito": "ecologia",
+			"era_minima": "contemporanea",
+			"efectos": {
+				"contaminacion": -0.12,
+				"mantenimiento": -0.05,
+				"produccion_extraccion": -0.04,
+				"restauracion": 0.08
+			},
+			"apoyos": {
+				"ecologistas": 0.14,
+				"tecnologos": 0.05,
+				"industriales": -0.05
+			},
+			"coste_legitimidad": 0.03,
+			"requiere_tec": [
+				"ciencias_planetarias"
+			]
+		},
+		{
+			"id": "reservas_planetarias",
+			"nombre": "Reservas de la biosfera",
+			"descripcion": "Grandes regiones donde no se explota nada.",
+			"ambito": "ecologia",
+			"era_minima": "contemporanea",
+			"efectos": {
+				"restauracion": 0.15,
+				"habitabilidad": 0.02,
+				"produccion_agricultura": -0.05,
+				"produccion_extraccion": -0.06
+			},
+			"apoyos": {
+				"ecologistas": 0.15,
+				"colonos": -0.04,
+				"industriales": -0.08
+			},
+			"coste_legitimidad": 0.03,
+			"requiere_tec": [
+				"ciencias_planetarias"
+			]
+		},
+		{
+			"id": "proteccion_mundos_vivos",
+			"nombre": "Protección de mundos con vida",
+			"descripcion": "Donde ya hay vida, no se terraforma.",
+			"ambito": "ecologia",
+			"era_minima": "interplanetaria",
+			"efectos": {
+				"diplomacia": 0.06,
+				"terraformacion": -0.15,
+				"influencia": 0.05
+			},
+			"apoyos": {
+				"ecologistas": 0.15,
+				"intelectuales": 0.05,
+				"colonos": -0.12
+			},
+			"coste_legitimidad": 0.04,
+			"requiere_tec": [
+				"planetologia_comparada"
+			]
+		},
+		{
+			"id": "milicia",
+			"nombre": "Milicia popular",
+			"descripcion": "Todo adulto defiende su hogar; no hay guerreros de oficio.",
+			"ambito": "ejercito",
+			"era_minima": "primitiva",
+			"efectos": {
+				"militar_moral": 0.06,
+				"militar_fuerza": -0.03,
+				"mantenimiento": -0.03
+			},
+			"apoyos": {
+				"campesinos": 0.03,
+				"guerreros": -0.06,
+				"militares": -0.08
+			},
+			"coste_legitimidad": 0.03,
+			"excluye": [
+				"casta_guerrera",
+				"ejercito_profesional"
+			]
+		},
+		{
+			"id": "casta_guerrera",
+			"nombre": "Casta guerrera",
+			"descripcion": "Las armas son privilegio de un grupo.",
+			"ambito": "ejercito",
+			"era_minima": "primitiva",
+			"efectos": {
+				"militar_fuerza": 0.1,
+				"desigualdad": 0.05,
+				"militar_moral": 0.04
+			},
+			"apoyos": {
+				"guerreros": 0.15,
+				"nobleza": 0.06,
+				"campesinos": -0.06
+			},
+			"coste_legitimidad": 0.03,
+			"excluye": [
+				"milicia"
+			]
+		},
+		{
+			"id": "servicio_militar",
+			"nombre": "Servicio militar obligatorio",
+			"descripcion": "Toda persona joven pasa por filas.",
+			"ambito": "ejercito",
+			"era_minima": "antigua",
+			"efectos": {
+				"militar_fuerza": 0.08,
+				"militar_suministro": -0.04,
+				"produccion_agricultura": -0.03,
+				"bienestar": -0.03
+			},
+			"apoyos": {
+				"militares": 0.1,
+				"guerreros": 0.05,
+				"campesinos": -0.08,
+				"trabajadores": -0.06
+			},
+			"coste_legitimidad": 0.03,
+			"requiere_tec": [
+				"burocracia"
+			]
+		},
+		{
+			"id": "ejercito_profesional",
+			"nombre": "Ejército profesional",
+			"descripcion": "Soldados a sueldo, bien entrenados.",
+			"ambito": "ejercito",
+			"era_minima": "antigua",
+			"efectos": {
+				"militar_fuerza": 0.1,
+				"militar_moral": 0.06,
+				"mantenimiento": 0.06
+			},
+			"apoyos": {
+				"militares": 0.12,
+				"mercaderes": -0.03
+			},
+			"coste_legitimidad": 0.03,
+			"requiere_tec": [
+				"burocracia"
+			],
+			"excluye": [
+				"milicia"
+			]
+		},
+		{
+			"id": "control_civil",
+			"nombre": "Control civil del ejército",
+			"descripcion": "Las armas obedecen a las urnas.",
+			"ambito": "ejercito",
+			"era_minima": "industrial",
+			"efectos": {
+				"legitimidad": 0.04,
+				"estabilidad": 0.03,
+				"militar_fuerza": -0.03
+			},
+			"apoyos": {
+				"intelectuales": 0.05,
+				"militares": -0.1
+			},
+			"coste_legitimidad": 0.03,
+			"requiere_tec": [
+				"constitucionalismo"
+			]
+		},
+		{
+			"id": "pacifismo_constitucional",
+			"nombre": "Renuncia a la guerra",
+			"descripcion": "El país solo mantiene fuerzas de defensa.",
+			"ambito": "ejercito",
+			"era_minima": "contemporanea",
+			"efectos": {
+				"diplomacia": 0.12,
+				"bienestar": 0.03,
+				"militar_fuerza": -0.2,
+				"mantenimiento": -0.05
+			},
+			"apoyos": {
+				"ecologistas": 0.06,
+				"intelectuales": 0.06,
+				"militares": -0.2
+			},
+			"coste_legitimidad": 0.05,
+			"requiere_tec": [
+				"derechos_universales"
+			]
+		},
+		{
+			"id": "ley_talion",
+			"nombre": "Ley del talión",
+			"descripcion": "Ojo por ojo.",
+			"ambito": "justicia",
+			"era_minima": "primitiva",
+			"efectos": {
+				"estabilidad": 0.03,
+				"bienestar": -0.02
+			},
+			"apoyos": {
+				"guerreros": 0.05,
+				"ancianos": 0.03
+			},
+			"coste_legitimidad": 0.03,
+			"excluye": [
+				"tribunales_independientes"
+			]
+		},
+		{
+			"id": "tribunales_independientes",
+			"nombre": "Tribunales independientes",
+			"descripcion": "Jueces a los que el poder no puede quitar.",
+			"ambito": "justicia",
+			"era_minima": "antigua",
+			"efectos": {
+				"corrupcion": -0.08,
+				"legitimidad": 0.04,
+				"estabilidad": 0.02
+			},
+			"apoyos": {
+				"mercaderes": 0.06,
+				"intelectuales": 0.06,
+				"nobleza": -0.05,
+				"burocratas": -0.03
+			},
+			"coste_legitimidad": 0.03,
+			"requiere_tec": [
+				"codigo_legal"
+			],
+			"excluye": [
+				"ley_talion"
+			]
+		},
+		{
+			"id": "pena_capital",
+			"nombre": "Pena capital",
+			"descripcion": "El Estado puede matar a quien condena.",
+			"ambito": "justicia",
+			"era_minima": "antigua",
+			"efectos": {
+				"estabilidad": 0.03,
+				"legitimidad": -0.02
+			},
+			"apoyos": {
+				"militares": 0.04,
+				"guerreros": 0.04,
+				"intelectuales": -0.06
+			},
+			"coste_legitimidad": 0.03,
+			"requiere_tec": [
+				"codigo_legal"
+			]
+		},
+		{
+			"id": "lucha_anticorrupcion",
+			"nombre": "Oficina anticorrupción",
+			"descripcion": "Un cuerpo que investiga a los propios gobernantes.",
+			"ambito": "justicia",
+			"era_minima": "industrial",
+			"efectos": {
+				"corrupcion": -0.1,
+				"mantenimiento": 0.02,
+				"legitimidad": 0.03
+			},
+			"apoyos": {
+				"intelectuales": 0.05,
+				"trabajadores": 0.04,
+				"burocratas": -0.08,
+				"industriales": -0.04
+			},
+			"coste_legitimidad": 0.03,
+			"requiere_tec": [
+				"estadistica"
+			]
+		},
+		{
+			"id": "justicia_restaurativa",
+			"nombre": "Justicia restaurativa",
+			"descripcion": "Reparar el daño antes que castigar.",
+			"ambito": "justicia",
+			"era_minima": "contemporanea",
+			"efectos": {
+				"bienestar": 0.04,
+				"estabilidad": 0.03,
+				"desigualdad": -0.02
+			},
+			"apoyos": {
+				"intelectuales": 0.06,
+				"trabajadores": 0.03,
+				"militares": -0.04
+			},
+			"coste_legitimidad": 0.03,
+			"requiere_tec": [
+				"psicologia",
+				"derechos_universales"
+			]
+		},
+		{
+			"id": "fronteras_cerradas",
+			"nombre": "Fronteras cerradas",
+			"descripcion": "Nadie entra ni sale sin permiso.",
+			"ambito": "migracion",
+			"era_minima": "antigua",
+			"efectos": {
+				"estabilidad": 0.03,
+				"migracion": -0.3,
+				"crecimiento": -0.02,
+				"diplomacia": -0.04
+			},
+			"apoyos": {
+				"ancianos": 0.04,
+				"trabajadores": 0.03,
+				"mercaderes": -0.08
+			},
+			"coste_legitimidad": 0.03,
+			"requiere_tec": [
+				"burocracia"
+			],
+			"excluye": [
+				"fronteras_abiertas"
+			]
+		},
+		{
+			"id": "fronteras_abiertas",
+			"nombre": "Fronteras abiertas",
+			"descripcion": "Quien quiera venir, que venga.",
+			"ambito": "migracion",
+			"era_minima": "antigua",
+			"efectos": {
+				"migracion": 0.3,
+				"crecimiento": 0.03,
+				"produccion_comercio": 0.04,
+				"estabilidad": -0.03
+			},
+			"apoyos": {
+				"mercaderes": 0.08,
+				"industriales": 0.05,
+				"ancianos": -0.05,
+				"trabajadores": -0.04
+			},
+			"coste_legitimidad": 0.03,
+			"excluye": [
+				"fronteras_cerradas"
+			]
+		},
+		{
+			"id": "colonizacion_incentivada",
+			"nombre": "Colonización incentivada",
+			"descripcion": "Tierra y exenciones a quien se asiente en la frontera.",
+			"ambito": "migracion",
+			"era_minima": "antigua",
+			"efectos": {
+				"migracion": 0.15,
+				"exploracion": 0.08,
+				"mantenimiento": 0.03
+			},
+			"apoyos": {
+				"colonos": 0.12,
+				"campesinos": 0.04,
+				"nobleza": -0.03
+			},
+			"coste_legitimidad": 0.03,
+			"requiere_tec": [
+				"burocracia"
+			]
+		},
+		{
+			"id": "secreto_ciencia",
+			"nombre": "Ciencia bajo secreto",
+			"descripcion": "Lo que se descubre no sale del país.",
+			"ambito": "ciencia",
+			"era_minima": "industrial",
+			"efectos": {
+				"espionaje": 0.1,
+				"investigacion_aplicada": 0.04,
+				"investigacion_basica": -0.08,
+				"diplomacia": -0.03
+			},
+			"apoyos": {
+				"militares": 0.08,
+				"intelectuales": -0.1
+			},
+			"coste_legitimidad": 0.03,
+			"requiere_tec": [
+				"metodo_cientifico"
+			],
+			"excluye": [
+				"ciencia_abierta"
+			]
+		},
+		{
+			"id": "ciencia_abierta",
+			"nombre": "Ciencia abierta",
+			"descripcion": "Todo resultado se publica.",
+			"ambito": "ciencia",
+			"era_minima": "industrial",
+			"efectos": {
+				"investigacion_basica": 0.1,
+				"diplomacia": 0.05,
+				"espionaje": -0.06
+			},
+			"apoyos": {
+				"intelectuales": 0.12,
+				"tecnologos": 0.06,
+				"militares": -0.06
+			},
+			"coste_legitimidad": 0.03,
+			"requiere_tec": [
+				"metodo_cientifico"
+			],
+			"excluye": [
+				"secreto_ciencia"
+			]
+		},
+		{
+			"id": "patentes",
+			"nombre": "Patentes",
+			"descripcion": "Quien inventa tiene unos años de monopolio.",
+			"ambito": "ciencia",
+			"era_minima": "industrial",
+			"efectos": {
+				"investigacion_aplicada": 0.1,
+				"adopcion": -0.06,
+				"desigualdad": 0.03
+			},
+			"apoyos": {
+				"industriales": 0.1,
+				"tecnologos": 0.05,
+				"trabajadores": -0.02
+			},
+			"coste_legitimidad": 0.03,
+			"requiere_tec": [
+				"economia_politica"
+			]
+		},
+		{
+			"id": "moratoria_ia",
+			"nombre": "Moratoria de la inteligencia artificial",
+			"descripcion": "Límites estrictos a lo que una máquina puede decidir.",
+			"ambito": "ciencia",
+			"era_minima": "contemporanea",
+			"efectos": {
+				"estabilidad": 0.05,
+				"investigacion": -0.08,
+				"produccion_servicios": -0.04
+			},
+			"apoyos": {
+				"trabajadores": 0.06,
+				"sacerdotes": 0.05,
+				"tecnologos": -0.18,
+				"industriales": -0.06
+			},
+			"coste_legitimidad": 0.03,
+			"requiere_tec": [
+				"inteligencia_artificial"
+			]
+		},
+		{
+			"id": "mejora_humana_libre",
+			"nombre": "Mejora del cuerpo sin restricciones",
+			"descripcion": "Cada cual hace con su cuerpo y su genoma lo que quiera.",
+			"ambito": "ciencia",
+			"era_minima": "interplanetaria",
+			"efectos": {
+				"salud": 0.06,
+				"longevidad": 0.08,
+				"desigualdad": 0.08,
+				"adopcion": 0.08
+			},
+			"apoyos": {
+				"tecnologos": 0.12,
+				"sacerdotes": -0.12,
+				"trabajadores": -0.04
+			},
+			"coste_legitimidad": 0.03,
+			"requiere_tec": [
+				"ingenieria_genetica"
+			]
+		},
+		{
+			"id": "centralismo",
+			"nombre": "Centralismo",
+			"descripcion": "Todo se decide en la capital.",
+			"ambito": "autonomia",
+			"era_minima": "antigua",
+			"efectos": {
+				"impuestos_eficiencia": 0.08,
+				"autonomia": -0.15,
+				"capacidad_administrativa": -1.0,
+				"estabilidad": 0.02
+			},
+			"apoyos": {
+				"burocratas": 0.12,
+				"nobleza": -0.08,
+				"colonos": -0.15
+			},
+			"coste_legitimidad": 0.03,
+			"requiere_tec": [
+				"burocracia"
+			],
+			"excluye": [
+				"fueros_regionales",
+				"autogobierno_colonial"
+			]
+		},
+		{
+			"id": "fueros_regionales",
+			"nombre": "Fueros regionales",
+			"descripcion": "Cada región conserva sus leyes y sus cuentas.",
+			"ambito": "autonomia",
+			"era_minima": "antigua",
+			"efectos": {
+				"autonomia": 0.12,
+				"capacidad_administrativa": 2.0,
+				"impuestos_eficiencia": -0.06
+			},
+			"apoyos": {
+				"nobleza": 0.08,
+				"colonos": 0.08,
+				"burocratas": -0.08
+			},
+			"coste_legitimidad": 0.03,
+			"requiere_tec": [
+				"codigo_legal"
+			],
+			"excluye": [
+				"centralismo"
+			]
+		},
+		{
+			"id": "autogobierno_colonial",
+			"nombre": "Autogobierno colonial",
+			"descripcion": "Las colonias eligen su propio gobierno.",
+			"ambito": "autonomia",
+			"era_minima": "orbital",
+			"efectos": {
+				"autonomia": 0.2,
+				"capacidad_administrativa": 4.0,
+				"impuestos_eficiencia": -0.08,
+				"exploracion": 0.05
+			},
+			"apoyos": {
+				"colonos": 0.2,
+				"burocratas": -0.08,
+				"militares": -0.04
+			},
+			"coste_legitimidad": 0.04,
+			"requiere_tec": [
+				"derecho_espacial"
+			],
+			"excluye": [
+				"centralismo"
+			]
+		},
+		{
+			"id": "carta_sectores",
+			"nombre": "Carta de los sectores",
+			"descripcion": "Qué decide cada sector estelar y qué queda para el conjunto.",
+			"ambito": "autonomia",
+			"era_minima": "galactica",
+			"efectos": {
+				"capacidad_administrativa": 10.0,
+				"autonomia": 0.15,
+				"estabilidad": 0.04
+			},
+			"apoyos": {
+				"colonos": 0.12,
+				"sinteticos": 0.04,
+				"burocratas": -0.04
+			},
+			"coste_legitimidad": 0.05,
+			"requiere_tec": [
+				"administracion_sectorial"
+			]
+		}
+	]
+}

@@ -1,0 +1,2813 @@
+{
+	"formato": 1,
+	"seccion": "narracion",
+	"elementos": [
+		{
+			"id": "saludo_menu",
+			"texto": "Hola, {jugador}. El universo te estaba esperando.",
+			"voz": "narrador",
+			"grupo": "saludo",
+			"prioridad": 9,
+			"una_vez": false,
+			"hito": {
+				"momento": "menu"
+			}
+		},
+		{
+			"id": "saludo_continuar",
+			"texto": "Bienvenid[o|a|e] de nuevo, {jugador}. {pueblo} sigue adelante, y su historia continúa donde la dejaste.",
+			"voz": "narrador",
+			"grupo": "saludo",
+			"prioridad": 9,
+			"una_vez": false,
+			"hito": {
+				"momento": "continuar"
+			}
+		},
+		{
+			"id": "despedida",
+			"texto": "Hasta pronto, {jugador}. La historia quedará aquí, esperando a que vuelvas.",
+			"voz": "narrador",
+			"grupo": "saludo",
+			"prioridad": 9,
+			"una_vez": false,
+			"hito": {
+				"momento": "salir"
+			}
+		},
+		{
+			"id": "tut_cuna",
+			"texto": "Lo primero es elegir la cuna de la vida. Entra en Hábitats, escoge uno con buena energía química o con mucha luz, y elige con qué energía empieza todo.",
+			"voz": "tutorial",
+			"grupo": "tutorial",
+			"prioridad": 9,
+			"una_vez": true,
+			"hito": {
+				"condicion": [
+					{
+						"tipo": "linajes_vivos_min",
+						"valor": 1,
+						"no": true
+					},
+					{
+						"tipo": "turno_min",
+						"valor": 1
+					}
+				],
+				"fase": "biologica"
+			}
+		},
+		{
+			"id": "tut_prebiotica",
+			"texto": "La química ya está en marcha. Pasa turnos y verás cómo las moléculas se complican hasta que algo aprenda a copiarse a sí mismo.",
+			"voz": "tutorial",
+			"grupo": "tutorial",
+			"prioridad": 7,
+			"una_vez": true,
+			"hito": {
+				"condicion": [
+					{
+						"tipo": "etapa_prebiotica_min",
+						"valor": 0.3
+					},
+					{
+						"tipo": "linajes_vivos_min",
+						"valor": 1,
+						"no": true
+					}
+				],
+				"fase": "biologica"
+			}
+		},
+		{
+			"id": "tut_vida",
+			"texto": "Ha nacido la vida, y este linaje es el tuyo. Cada turno acumula variación genética. Entra en Linaje y rasgos y gástala en adoptar un rasgo nuevo.",
+			"voz": "tutorial",
+			"grupo": "tutorial",
+			"prioridad": 9,
+			"una_vez": true,
+			"hito": {
+				"condicion": [
+					{
+						"tipo": "poblacion_linaje_min",
+						"valor": 1
+					}
+				],
+				"fase": "biologica"
+			}
+		},
+		{
+			"id": "tut_variacion",
+			"texto": "Cada rasgo tiene un precio. Cuesta variación al adoptarlo y energía para mantenerlo, así que un linaje con demasiados rasgos pasa hambre. Elige los que encajen con el lugar donde vives.",
+			"voz": "tutorial",
+			"grupo": "tutorial",
+			"prioridad": 7,
+			"una_vez": true,
+			"hito": {
+				"orden": "adoptar_rasgo"
+			}
+		},
+		{
+			"id": "tut_habitats",
+			"texto": "Tu linaje crece. En Hábitats puedes ver lo bien que se adapta a cada lugar, factor por factor, y enviarlo a colonizar los hábitats vecinos.",
+			"voz": "tutorial",
+			"grupo": "tutorial",
+			"prioridad": 6,
+			"una_vez": true,
+			"hito": {
+				"condicion": [
+					{
+						"tipo": "poblacion_linaje_min",
+						"valor": 120
+					}
+				],
+				"fase": "biologica"
+			}
+		},
+		{
+			"id": "tut_migrar",
+			"texto": "Vivir en varios hábitats es un seguro. Si una catástrofe arrasa uno, los demás mantienen vivo el linaje.",
+			"voz": "tutorial",
+			"grupo": "tutorial",
+			"prioridad": 5,
+			"una_vez": true,
+			"hito": {
+				"orden": "migrar"
+			}
+		},
+		{
+			"id": "tut_amenaza",
+			"texto": "Se acerca una catástrofe natural. Siempre avisan con tiempo. Prepárate adoptando rasgos que la resistan o repartiendo a tu linaje por más hábitats.",
+			"voz": "tutorial",
+			"grupo": "tutorial",
+			"prioridad": 8,
+			"una_vez": true,
+			"hito": {
+				"amenaza_natural": true,
+				"fase": "biologica"
+			}
+		},
+		{
+			"id": "tut_otros_linajes",
+			"texto": "Ya no estás a solas. Otros linajes compiten contigo por la comida, y algunos querrán comerte. En Ecosistema puedes conocerlos y hasta aliarte con uno en simbiosis.",
+			"voz": "tutorial",
+			"grupo": "tutorial",
+			"prioridad": 5,
+			"una_vez": true,
+			"hito": {
+				"condicion": [
+					{
+						"tipo": "linajes_vivos_min",
+						"valor": 4
+					}
+				],
+				"fase": "biologica"
+			}
+		},
+		{
+			"id": "tut_evolucion",
+			"texto": "Tu ecosistema se sostiene solo. Ahora empieza la evolución de verdad. Pulsa efe siete cuando quieras saber qué le falta a tu linaje para dar el siguiente gran paso.",
+			"voz": "tutorial",
+			"grupo": "tutorial",
+			"prioridad": 8,
+			"una_vez": true,
+			"hito": {
+				"condicion": [
+					{
+						"tipo": "era_min",
+						"era": "evolucion"
+					}
+				],
+				"fase": "biologica"
+			}
+		},
+		{
+			"id": "tut_multicelular",
+			"texto": "Tu linaje ya está hecho de muchas células que trabajan juntas. Se abren rasgos nuevos: tejidos, órganos, sentidos y formas de moverse.",
+			"voz": "tutorial",
+			"grupo": "tutorial",
+			"prioridad": 7,
+			"una_vez": true,
+			"hito": {
+				"condicion": [
+					{
+						"tipo": "rasgo_min",
+						"rasgo": "multicelularidad",
+						"valor": 1
+					}
+				],
+				"fase": "biologica"
+			}
+		},
+		{
+			"id": "tut_nervioso",
+			"texto": "Con un sistema nervioso, tu linaje empieza a sentir y a reaccionar. Es el primer paso hacia una mente.",
+			"voz": "tutorial",
+			"grupo": "tutorial",
+			"prioridad": 7,
+			"una_vez": true,
+			"hito": {
+				"condicion": [
+					{
+						"tipo": "rasgo_min",
+						"rasgo": "sistema_nervioso",
+						"valor": 1
+					}
+				],
+				"fase": "biologica"
+			}
+		},
+		{
+			"id": "tut_mente",
+			"texto": "Hay alguien ahí dentro. Para fundar una sociedad harán falta cuatro cosas: pensar, cooperar, manipular el mundo y comunicarse. Sube esos cuatro rasgos.",
+			"voz": "tutorial",
+			"grupo": "tutorial",
+			"prioridad": 8,
+			"una_vez": true,
+			"hito": {
+				"condicion": [
+					{
+						"tipo": "rasgo_min",
+						"rasgo": "cognicion",
+						"valor": 1
+					}
+				],
+				"fase": "biologica"
+			}
+		},
+		{
+			"id": "tut_clanes",
+			"texto": "Tu especie ya es un pueblo. El centro de mando tiene ahora secciones nuevas, agrupadas por temas. Empieza por Asentamientos y economía.",
+			"voz": "tutorial",
+			"grupo": "tutorial",
+			"prioridad": 10,
+			"una_vez": true,
+			"hito": {
+				"condicion": [
+					{
+						"tipo": "asentamientos_min",
+						"valor": 1
+					},
+					{
+						"tipo": "era_min",
+						"era": "primitiva"
+					}
+				],
+				"fase": "social"
+			}
+		},
+		{
+			"id": "tut_primer_turno_social",
+			"texto": "Cada turno tu gente come, trabaja y crece sola. Tu papel es decidir a qué se dedica. Mira primero qué le falta a tu asentamiento.",
+			"voz": "tutorial",
+			"grupo": "tutorial",
+			"prioridad": 8,
+			"una_vez": true,
+			"hito": {
+				"condicion": [
+					{
+						"tipo": "turno_min",
+						"valor": 1
+					},
+					{
+						"tipo": "asentamientos_min",
+						"valor": 1
+					}
+				],
+				"fase": "social"
+			}
+		},
+		{
+			"id": "tut_prioridades",
+			"texto": "Las prioridades deciden qué trabajos se cubren antes cuando no hay manos para todo. Sube la comida si hay hambre, y baja lo que pueda esperar.",
+			"voz": "tutorial",
+			"grupo": "tutorial",
+			"prioridad": 6,
+			"una_vez": true,
+			"hito": {
+				"orden": "fijar_prioridad"
+			}
+		},
+		{
+			"id": "tut_primera_obra",
+			"texto": "Has encargado tu primera obra. Los materiales se van pagando mientras avanza, y si falta alguno la obra se detiene y te dice cuál.",
+			"voz": "tutorial",
+			"grupo": "tutorial",
+			"prioridad": 7,
+			"una_vez": true,
+			"hito": {
+				"orden": "construir"
+			}
+		},
+		{
+			"id": "tut_cola_obras",
+			"texto": "Tienes varias obras a la vez. En la cola de obras puedes cambiar el orden o cancelar una, y recuperarás parte de lo gastado.",
+			"voz": "tutorial",
+			"grupo": "tutorial",
+			"prioridad": 5,
+			"una_vez": true,
+			"hito": {
+				"cuenta": "obras",
+				"valor": 2
+			}
+		},
+		{
+			"id": "tut_deficit",
+			"texto": "Hay escasez grave de algo. En Economía, elige ese recurso y pide que te expliquen el déficit: te dirá de dónde viene y qué puedes hacer para corregirlo.",
+			"voz": "tutorial",
+			"grupo": "tutorial",
+			"prioridad": 8,
+			"una_vez": true,
+			"hito": {
+				"hecho": "carencia"
+			}
+		},
+		{
+			"id": "tut_primera_tec",
+			"texto": "Una tecnología pasa por cuatro pasos. Primero se investiga, luego se construye un prototipo, después se fabrica en serie y, por último, la sociedad la adopta poco a poco.",
+			"voz": "tutorial",
+			"grupo": "tutorial",
+			"prioridad": 8,
+			"una_vez": true,
+			"hito": {
+				"orden": "investigar"
+			}
+		},
+		{
+			"id": "tut_prototipo",
+			"texto": "Ya conoces tu primera tecnología, pero saber no es tener. Algunas piden un prototipo y capacidad industrial antes de servir para algo. Míralo en Ciencia.",
+			"voz": "tutorial",
+			"grupo": "tutorial",
+			"prioridad": 6,
+			"una_vez": true,
+			"hito": {
+				"tec_estado": "conocida",
+				"valor": 1
+			}
+		},
+		{
+			"id": "tut_segundo_asentamiento",
+			"texto": "Has fundado otro asentamiento. Los colonos y las provisiones han salido del primero, no de la nada. Une los dos con una ruta para que se ayuden.",
+			"voz": "tutorial",
+			"grupo": "tutorial",
+			"prioridad": 7,
+			"una_vez": true,
+			"hito": {
+				"orden": "fundar_asentamiento"
+			}
+		},
+		{
+			"id": "tut_ruta",
+			"texto": "Una ruta lleva lo que sobra en un sitio a donde falta. Si se interrumpe, el destino lo notará, y el juego te dirá por qué.",
+			"voz": "tutorial",
+			"grupo": "tutorial",
+			"prioridad": 6,
+			"una_vez": true,
+			"hito": {
+				"orden": "crear_ruta"
+			}
+		},
+		{
+			"id": "tut_gobierno",
+			"texto": "Cada forma de gobierno tiene ventajas, costes y tensiones propias. Ninguna es la mejor en todas las situaciones.",
+			"voz": "tutorial",
+			"grupo": "tutorial",
+			"prioridad": 6,
+			"una_vez": true,
+			"hito": {
+				"orden": "adoptar_gobierno"
+			}
+		},
+		{
+			"id": "tut_ley",
+			"texto": "Toda ley contenta a unos grupos y molesta a otros. Antes de promulgar la siguiente, mira en Grupos de interés quién te apoya.",
+			"voz": "tutorial",
+			"grupo": "tutorial",
+			"prioridad": 6,
+			"una_vez": true,
+			"hito": {
+				"orden": "promulgar_ley"
+			}
+		},
+		{
+			"id": "tut_contacto",
+			"texto": "Has conocido a otro pueblo. En Diplomacia puedes ver qué piensan de ti y por qué, y proponerles tratados. No hace falta pelear para prosperar.",
+			"voz": "tutorial",
+			"grupo": "tutorial",
+			"prioridad": 7,
+			"una_vez": true,
+			"hito": {
+				"hecho": "contacto"
+			}
+		},
+		{
+			"id": "tut_crisis",
+			"texto": "Se anuncia una crisis. Tienes tiempo. En Crisis puedes prepararte gastando recursos y, cuando estalle, elegir entre varias respuestas, cada una con su precio.",
+			"voz": "tutorial",
+			"grupo": "tutorial",
+			"prioridad": 9,
+			"una_vez": true,
+			"hito": {
+				"hecho": "crisis_aviso"
+			}
+		},
+		{
+			"id": "tut_gobernador",
+			"texto": "Has creado una automatización. Solo hará lo que le permitas y nunca gastará más de su presupuesto. Puedes ver por adelantado lo que haría, y lo que tú ordenes a mano siempre manda.",
+			"voz": "tutorial",
+			"grupo": "tutorial",
+			"prioridad": 6,
+			"una_vez": true,
+			"hito": {
+				"orden": "crear_politica"
+			}
+		},
+		{
+			"id": "tut_muchos_asentamientos",
+			"texto": "Tu territorio crece. Cuando no quieras ocuparte de cada lugar, asigna gobernadores automáticos en la sección de automatización.",
+			"voz": "tutorial",
+			"grupo": "tutorial",
+			"prioridad": 5,
+			"una_vez": true,
+			"hito": {
+				"condicion": [
+					{
+						"tipo": "asentamientos_min",
+						"valor": 4
+					}
+				],
+				"fase": "social"
+			}
+		},
+		{
+			"id": "tut_diseno",
+			"texto": "Has diseñado tu primera nave. El juego comprueba masa, potencia, combustible y soporte vital, y te explica cada problema. Las plantillas te dan diseños que ya funcionan.",
+			"voz": "tutorial",
+			"grupo": "tutorial",
+			"prioridad": 7,
+			"una_vez": true,
+			"hito": {
+				"orden": "crear_diseno"
+			}
+		},
+		{
+			"id": "tut_lanzamiento",
+			"texto": "Misión en marcha. Antes de lanzar, el plan te dice cuánto tardará y si la nave puede completarla. Si algo no llega, sabrás exactamente qué falta.",
+			"voz": "tutorial",
+			"grupo": "tutorial",
+			"prioridad": 7,
+			"una_vez": true,
+			"hito": {
+				"orden": "lanzar_mision"
+			}
+		},
+		{
+			"id": "tut_colonia",
+			"texto": "Una colonia no se sostiene sola. Al principio depende de los suministros que le lleguen. Vigila cuántos turnos aguantaría sin ellos y hazla cada vez más autónoma.",
+			"voz": "tutorial",
+			"grupo": "tutorial",
+			"prioridad": 7,
+			"una_vez": true,
+			"hito": {
+				"orden": "fundar_colonia"
+			}
+		},
+		{
+			"id": "tut_megaproyecto",
+			"texto": "Un megaproyecto se construye por fases y tarda generaciones. Cada fase pide materiales reales y tiene sus riesgos. Si falta algo, se detiene, pero no se pierde.",
+			"voz": "tutorial",
+			"grupo": "tutorial",
+			"prioridad": 6,
+			"una_vez": true,
+			"hito": {
+				"orden": "iniciar_megaproyecto"
+			}
+		},
+		{
+			"id": "tut_dominio",
+			"texto": "Has creado un dominio. Ya no lo gobiernas ciudad por ciudad: le das una política general, y las órdenes tardan en llegar tanto más cuanto más lejos esté.",
+			"voz": "tutorial",
+			"grupo": "tutorial",
+			"prioridad": 6,
+			"una_vez": true,
+			"hito": {
+				"cuenta": "dominios",
+				"valor": 1
+			}
+		},
+		{
+			"id": "tut_guardar",
+			"texto": "Partida guardada. El juego también guarda solo cada pocos turnos, y conserva copias de seguridad por si algo se estropea.",
+			"voz": "tutorial",
+			"grupo": "tutorial",
+			"prioridad": 4,
+			"una_vez": true,
+			"hito": {
+				"momento": "guardar"
+			}
+		},
+		{
+			"id": "tut_progreso",
+			"texto": "Recuerda dos teclas. Efe siete te dice qué falta para la era siguiente, condición por condición. Efe ocho te aconseja qué hacer ahora.",
+			"voz": "tutorial",
+			"grupo": "tutorial",
+			"prioridad": 5,
+			"una_vez": true,
+			"hito": {
+				"condicion": [
+					{
+						"tipo": "turno_min",
+						"valor": 12
+					}
+				]
+			}
+		},
+		{
+			"id": "tut_avisos",
+			"texto": "Tras cada turno oirás solo lo más importante. Todo lo demás queda en la bandeja de avisos, que se abre con efe tres. Y con Re Pág repasas lo último que se ha dicho.",
+			"voz": "tutorial",
+			"grupo": "tutorial",
+			"prioridad": 5,
+			"una_vez": true,
+			"hito": {
+				"condicion": [
+					{
+						"tipo": "turno_min",
+						"valor": 5
+					}
+				]
+			}
+		},
+		{
+			"id": "tut_decision",
+			"texto": "Algo espera tu decisión. Pulsa efe cuatro para ver las opciones y lo que traerá cada una. Si no decides, al cabo de unos turnos se tomará la opción más prudente.",
+			"voz": "tutorial",
+			"grupo": "tutorial",
+			"prioridad": 8,
+			"una_vez": true,
+			"hito": {
+				"decision": "evento"
+			}
+		},
+		{
+			"id": "tut_retroceso",
+			"texto": "Tu civilización está perdiendo lo que la mantiene en esta era. Aún puedes evitarlo. Efe siete te dirá qué es lo que falla.",
+			"voz": "tutorial",
+			"grupo": "tutorial",
+			"prioridad": 7,
+			"una_vez": true,
+			"hito": {
+				"aviso": "era",
+				"contiene": "perdiendo"
+			}
+		},
+		{
+			"id": "sec_situacion",
+			"texto": "Aquí tienes el resumen de todo: en qué momento estás, qué es lo más importante y qué pide tu atención.",
+			"voz": "tutorial",
+			"grupo": "seccion",
+			"prioridad": 6,
+			"una_vez": true,
+			"hito": {
+				"seccion": "situacion"
+			}
+		},
+		{
+			"id": "sec_avisos",
+			"texto": "Esta es la bandeja de avisos. Aquí queda todo lo que ha pasado, con su importancia. Puedes filtrarlos y marcarlos como leídos.",
+			"voz": "tutorial",
+			"grupo": "seccion",
+			"prioridad": 6,
+			"una_vez": true,
+			"hito": {
+				"seccion": "avisos"
+			}
+		},
+		{
+			"id": "sec_guia",
+			"texto": "Aquí encontrarás consejos según el momento de tu partida: los tres pasos que más te convienen ahora.",
+			"voz": "tutorial",
+			"grupo": "seccion",
+			"prioridad": 6,
+			"una_vez": true,
+			"hito": {
+				"seccion": "guia"
+			}
+		},
+		{
+			"id": "sec_rasgos",
+			"texto": "Aquí decides cómo es tu linaje. Cada rasgo dice lo que cuesta y lo que hace falta para adoptarlo. Con Tabulador oyes la explicación completa.",
+			"voz": "tutorial",
+			"grupo": "seccion",
+			"prioridad": 6,
+			"una_vez": true,
+			"hito": {
+				"seccion": "rasgos"
+			}
+		},
+		{
+			"id": "sec_habitats",
+			"texto": "Estos son los lugares de tu mundo. De cada uno sabrás si tu linaje puede vivir allí y por qué, y desde aquí lo envías a colonizarlos.",
+			"voz": "tutorial",
+			"grupo": "seccion",
+			"prioridad": 6,
+			"una_vez": true,
+			"hito": {
+				"seccion": "habitats"
+			}
+		},
+		{
+			"id": "sec_ecosistema",
+			"texto": "Aquí están todos los seres vivos de tu mundo: quién compite contigo, quién te come y con quién podrías cooperar.",
+			"voz": "tutorial",
+			"grupo": "seccion",
+			"prioridad": 6,
+			"una_vez": true,
+			"hito": {
+				"seccion": "ecosistema"
+			}
+		},
+		{
+			"id": "sec_clima",
+			"texto": "Aquí se cuenta el estado del clima y las catástrofes naturales que se acercan, con el tiempo que falta.",
+			"voz": "tutorial",
+			"grupo": "seccion",
+			"prioridad": 6,
+			"una_vez": true,
+			"hito": {
+				"seccion": "clima"
+			}
+		},
+		{
+			"id": "sec_ecologia",
+			"texto": "Aquí ves la salud de cada región: contaminación, degradación y vida. Puedes restaurar y proteger regiones, y más adelante transformar mundos enteros.",
+			"voz": "tutorial",
+			"grupo": "seccion",
+			"prioridad": 6,
+			"una_vez": true,
+			"hito": {
+				"seccion": "ecologia"
+			}
+		},
+		{
+			"id": "sec_asentamientos",
+			"texto": "Estos son tus asentamientos. Entra en uno para construir, repartir el trabajo, ver sus carencias o fundar otro desde él.",
+			"voz": "tutorial",
+			"grupo": "seccion",
+			"prioridad": 6,
+			"una_vez": true,
+			"hito": {
+				"seccion": "asentamientos"
+			}
+		},
+		{
+			"id": "sec_economia",
+			"texto": "Aquí está tu economía, recurso por recurso, con los que faltan arriba del todo. También los impuestos, el gasto y la deuda.",
+			"voz": "tutorial",
+			"grupo": "seccion",
+			"prioridad": 6,
+			"una_vez": true,
+			"hito": {
+				"seccion": "economia"
+			}
+		},
+		{
+			"id": "sec_rutas",
+			"texto": "Aquí gestionas las rutas que llevan mercancías de un lugar a otro. Puedes crearlas, fijar qué llevan y ver por qué se interrumpen.",
+			"voz": "tutorial",
+			"grupo": "seccion",
+			"prioridad": 6,
+			"una_vez": true,
+			"hito": {
+				"seccion": "rutas"
+			}
+		},
+		{
+			"id": "sec_ciencia",
+			"texto": "Aquí diriges la investigación: lo que estudias ahora, lo que espera un prototipo y lo que puedes empezar.",
+			"voz": "tutorial",
+			"grupo": "seccion",
+			"prioridad": 6,
+			"una_vez": true,
+			"hito": {
+				"seccion": "ciencia"
+			}
+		},
+		{
+			"id": "sec_ciencia_arbol",
+			"texto": "Este es el árbol de tecnologías, era por era. De cada una sabrás qué requiere, qué desbloquea y el camino para llegar a ella.",
+			"voz": "tutorial",
+			"grupo": "seccion",
+			"prioridad": 6,
+			"una_vez": true,
+			"hito": {
+				"seccion": "ciencia_arbol"
+			}
+		},
+		{
+			"id": "sec_ciencia_panorama",
+			"texto": "Aquí se explica cuánta ciencia produces, de dónde sale y cómo se reparte entre la ciencia básica y la aplicada.",
+			"voz": "tutorial",
+			"grupo": "seccion",
+			"prioridad": 6,
+			"una_vez": true,
+			"hito": {
+				"seccion": "ciencia_panorama"
+			}
+		},
+		{
+			"id": "sec_decisiones",
+			"texto": "Aquí están las decisiones que esperan respuesta. Cada opción explica sus consecuencias antes de elegirla.",
+			"voz": "tutorial",
+			"grupo": "seccion",
+			"prioridad": 6,
+			"una_vez": true,
+			"hito": {
+				"seccion": "decisiones"
+			}
+		},
+		{
+			"id": "sec_crisis",
+			"texto": "Aquí se siguen las crisis: las que se anuncian, las que ya han estallado y los riesgos que se están gestando.",
+			"voz": "tutorial",
+			"grupo": "seccion",
+			"prioridad": 6,
+			"una_vez": true,
+			"hito": {
+				"seccion": "crisis"
+			}
+		},
+		{
+			"id": "sec_gobierno",
+			"texto": "Aquí ves cómo se gobierna tu pueblo y qué otras formas de gobierno podrías adoptar, con sus ventajas y sus costes.",
+			"voz": "tutorial",
+			"grupo": "seccion",
+			"prioridad": 6,
+			"una_vez": true,
+			"hito": {
+				"seccion": "gobierno"
+			}
+		},
+		{
+			"id": "sec_leyes",
+			"texto": "Estas son las leyes, por ámbitos. De cada una sabrás a quién contenta, a quién molesta y qué cambia.",
+			"voz": "tutorial",
+			"grupo": "seccion",
+			"prioridad": 6,
+			"una_vez": true,
+			"hito": {
+				"seccion": "leyes"
+			}
+		},
+		{
+			"id": "sec_grupos",
+			"texto": "Estos son los grupos de interés de tu sociedad: cuánto pesan, si están satisfechos y qué reclaman.",
+			"voz": "tutorial",
+			"grupo": "seccion",
+			"prioridad": 6,
+			"una_vez": true,
+			"hito": {
+				"seccion": "grupos"
+			}
+		},
+		{
+			"id": "sec_territorio",
+			"texto": "Aquí decides cuánta autonomía tiene cada asentamiento y cómo respondes al descontento.",
+			"voz": "tutorial",
+			"grupo": "seccion",
+			"prioridad": 6,
+			"una_vez": true,
+			"hito": {
+				"seccion": "territorio"
+			}
+		},
+		{
+			"id": "sec_modificadores",
+			"texto": "Aquí se suman todos los efectos que actúan sobre tu civilización, cada uno con su origen: gobierno, leyes, tecnologías y especie.",
+			"voz": "tutorial",
+			"grupo": "seccion",
+			"prioridad": 6,
+			"una_vez": true,
+			"hito": {
+				"seccion": "modificadores"
+			}
+		},
+		{
+			"id": "sec_diplomacia",
+			"texto": "Estos son los pueblos que conoces. De cada uno sabrás qué opina de ti y por qué, y qué aceptaría si se lo propones.",
+			"voz": "tutorial",
+			"grupo": "seccion",
+			"prioridad": 6,
+			"una_vez": true,
+			"hito": {
+				"seccion": "diplomacia"
+			}
+		},
+		{
+			"id": "sec_propuestas",
+			"texto": "Aquí llegan las propuestas de otros pueblos. Puedes aceptarlas, rechazarlas o hacer una contraoferta.",
+			"voz": "tutorial",
+			"grupo": "seccion",
+			"prioridad": 6,
+			"una_vez": true,
+			"hito": {
+				"seccion": "propuestas"
+			}
+		},
+		{
+			"id": "sec_tratados",
+			"texto": "Estos son tus tratados en vigor. Romper uno se puede, pero todos lo recordarán.",
+			"voz": "tutorial",
+			"grupo": "seccion",
+			"prioridad": 6,
+			"una_vez": true,
+			"hito": {
+				"seccion": "tratados"
+			}
+		},
+		{
+			"id": "sec_militar",
+			"texto": "Aquí están tus fuerzas. Puedes reclutar, mover y fortificar. Recuerda que la gente que recluta deja de trabajar, y que la guerra nunca es obligatoria.",
+			"voz": "tutorial",
+			"grupo": "seccion",
+			"prioridad": 6,
+			"una_vez": true,
+			"hito": {
+				"seccion": "militar"
+			}
+		},
+		{
+			"id": "sec_batallas",
+			"texto": "Aquí están las batallas que has pedido dirigir en persona. Cada turno se combate una ronda: eliges si sigues, cargas, resistes o te retiras. Si no eliges, decide tu comandante.",
+			"voz": "tutorial",
+			"grupo": "seccion",
+			"prioridad": 6,
+			"una_vez": true,
+			"hito": {
+				"seccion": "batallas"
+			}
+		},
+		{
+			"id": "sec_guerras",
+			"texto": "Aquí se siguen las guerras en curso. Cada batalla tiene un informe que explica por qué se ganó o se perdió.",
+			"voz": "tutorial",
+			"grupo": "seccion",
+			"prioridad": 6,
+			"una_vez": true,
+			"hito": {
+				"seccion": "guerras"
+			}
+		},
+		{
+			"id": "sec_automatizacion",
+			"texto": "Aquí delegas. Cada automatización tiene permisos, presupuesto y prioridades, y guarda un historial de todo lo que decide.",
+			"voz": "tutorial",
+			"grupo": "seccion",
+			"prioridad": 6,
+			"una_vez": true,
+			"hito": {
+				"seccion": "automatizacion"
+			}
+		},
+		{
+			"id": "sec_explorador",
+			"texto": "Este es el explorador del universo. Baja nivel a nivel, de la galaxia a cada región, y verás solo lo que tu pueblo ha descubierto, con distancias y direcciones.",
+			"voz": "tutorial",
+			"grupo": "seccion",
+			"prioridad": 6,
+			"una_vez": true,
+			"hito": {
+				"seccion": "explorador"
+			}
+		},
+		{
+			"id": "sec_hallazgos",
+			"texto": "Aquí están las señales y anomalías encontradas. No todas son lo que parecen: estudiarlas despeja la duda.",
+			"voz": "tutorial",
+			"grupo": "seccion",
+			"prioridad": 6,
+			"una_vez": true,
+			"hito": {
+				"seccion": "hallazgos"
+			}
+		},
+		{
+			"id": "sec_candidatos_colonizacion",
+			"texto": "Aquí se comparan los mundos donde podrías fundar una colonia, con lo habitables que son y por qué.",
+			"voz": "tutorial",
+			"grupo": "seccion",
+			"prioridad": 6,
+			"una_vez": true,
+			"hito": {
+				"seccion": "candidatos_colonizacion"
+			}
+		},
+		{
+			"id": "sec_disenos",
+			"texto": "Aquí diseñas naves pieza a pieza. El juego valida cada diseño y te explica cualquier problema.",
+			"voz": "tutorial",
+			"grupo": "seccion",
+			"prioridad": 6,
+			"una_vez": true,
+			"hito": {
+				"seccion": "disenos"
+			}
+		},
+		{
+			"id": "sec_naves",
+			"texto": "Estas son tus naves y tus astilleros: lo que está en servicio, lo que se construye y los restos que se pueden recuperar.",
+			"voz": "tutorial",
+			"grupo": "seccion",
+			"prioridad": 6,
+			"una_vez": true,
+			"hito": {
+				"seccion": "naves"
+			}
+		},
+		{
+			"id": "sec_misiones",
+			"texto": "Aquí planificas y sigues las misiones. Cada una termina con un informe que explica lo que pasó.",
+			"voz": "tutorial",
+			"grupo": "seccion",
+			"prioridad": 6,
+			"una_vez": true,
+			"hito": {
+				"seccion": "misiones"
+			}
+		},
+		{
+			"id": "sec_colonias",
+			"texto": "Estas son tus colonias. De cada una sabrás de qué depende y cuántos turnos aguantaría sin suministros.",
+			"voz": "tutorial",
+			"grupo": "seccion",
+			"prioridad": 6,
+			"una_vez": true,
+			"hito": {
+				"seccion": "colonias"
+			}
+		},
+		{
+			"id": "sec_megaproyectos",
+			"texto": "Aquí están las grandes obras. Las que son físicamente posibles y las especulativas van marcadas con claridad.",
+			"voz": "tutorial",
+			"grupo": "seccion",
+			"prioridad": 6,
+			"una_vez": true,
+			"hito": {
+				"seccion": "megaproyectos"
+			}
+		},
+		{
+			"id": "sec_dominios",
+			"texto": "Aquí gobiernas las regiones lejanas como un todo. Cada dominio tiene su lealtad, su autonomía y su retraso en recibir órdenes.",
+			"voz": "tutorial",
+			"grupo": "seccion",
+			"prioridad": 6,
+			"una_vez": true,
+			"hito": {
+				"seccion": "dominios"
+			}
+		},
+		{
+			"id": "sec_ascension",
+			"texto": "Aquí se abren los caminos de la trascendencia. Ninguno es obligatorio, y cada uno cambia para siempre lo que es tu pueblo.",
+			"voz": "tutorial",
+			"grupo": "seccion",
+			"prioridad": 6,
+			"una_vez": true,
+			"hito": {
+				"seccion": "ascension"
+			}
+		},
+		{
+			"id": "sec_cronologia",
+			"texto": "Esta es la crónica de tu historia, desde el primer día. Puedes filtrarla y exportarla a un documento.",
+			"voz": "tutorial",
+			"grupo": "seccion",
+			"prioridad": 6,
+			"una_vez": true,
+			"hito": {
+				"seccion": "cronologia"
+			}
+		},
+		{
+			"id": "sec_progreso_era",
+			"texto": "Aquí se explica qué falta para la era siguiente, por cada camino posible y condición por condición.",
+			"voz": "tutorial",
+			"grupo": "seccion",
+			"prioridad": 6,
+			"una_vez": true,
+			"hito": {
+				"seccion": "progreso_era"
+			}
+		},
+		{
+			"id": "sec_objetivos",
+			"texto": "Aquí están tus objetivos de victoria. Son opcionales, y lograr uno no termina la partida.",
+			"voz": "tutorial",
+			"grupo": "seccion",
+			"prioridad": 6,
+			"una_vez": true,
+			"hito": {
+				"seccion": "objetivos"
+			}
+		},
+		{
+			"id": "sec_estadisticas",
+			"texto": "Aquí se cuenta en palabras cómo has cambiado con el tiempo y cómo te comparas con los pueblos que conoces.",
+			"voz": "tutorial",
+			"grupo": "seccion",
+			"prioridad": 6,
+			"una_vez": true,
+			"hito": {
+				"seccion": "estadisticas"
+			}
+		},
+		{
+			"id": "sec_pueblos",
+			"texto": "Estas son las civilizaciones conocidas, con lo que sabes de cada una.",
+			"voz": "tutorial",
+			"grupo": "seccion",
+			"prioridad": 6,
+			"una_vez": true,
+			"hito": {
+				"seccion": "pueblos"
+			}
+		},
+		{
+			"id": "cro_primer_asentamiento",
+			"texto": "Así lo recordarán las crónicas: {pueblo} encendió su primer fuego y decidió quedarse. Todo lo demás empieza aquí.",
+			"voz": "cronista",
+			"grupo": "historia",
+			"prioridad": 8,
+			"una_vez": true,
+			"hito": {
+				"hecho": "fundacion"
+			}
+		},
+		{
+			"id": "cro_segundo_asentamiento",
+			"texto": "Donde había un solo hogar, ahora hay dos. Con ellos nacen los caminos, y con los caminos, las noticias.",
+			"voz": "cronista",
+			"grupo": "historia",
+			"prioridad": 5,
+			"una_vez": true,
+			"hito": {
+				"condicion": [
+					{
+						"tipo": "asentamientos_min",
+						"valor": 2
+					}
+				],
+				"fase": "social"
+			}
+		},
+		{
+			"id": "cro_primera_ciudad",
+			"texto": "Queda escrito que {pueblo} levantó su primera ciudad. Miles de vidas bajo los mismos tejados, y nadie conoce ya a todos sus vecinos.",
+			"voz": "cronista",
+			"grupo": "historia",
+			"prioridad": 8,
+			"una_vez": true,
+			"hito": {
+				"asentamiento_tipo": [
+					"ciudad",
+					"metropolis"
+				]
+			}
+		},
+		{
+			"id": "cro_primera_ley",
+			"texto": "Por primera vez, la costumbre se convierte en ley. Lo que antes dependía de la memoria de los ancianos, ahora obliga a todos por igual.",
+			"voz": "cronista",
+			"grupo": "historia",
+			"prioridad": 7,
+			"una_vez": true,
+			"hito": {
+				"condicion": [
+					{
+						"tipo": "leyes_min",
+						"valor": 1
+					}
+				],
+				"fase": "social"
+			}
+		},
+		{
+			"id": "cro_primer_gobierno",
+			"texto": "Tu pueblo se ha dado un gobierno. A partir de hoy, alguien responde de las decisiones.",
+			"voz": "cronista",
+			"grupo": "historia",
+			"prioridad": 7,
+			"una_vez": true,
+			"hito": {
+				"hecho": "gobierno",
+				"contiene": "primer gobierno"
+			}
+		},
+		{
+			"id": "cro_cambio_gobierno",
+			"texto": "Cambia el régimen. Los viejos símbolos se guardan, y durante un tiempo nadie sabrá del todo a quién obedecer.",
+			"voz": "cronista",
+			"grupo": "historia",
+			"prioridad": 7,
+			"una_vez": true,
+			"hito": {
+				"hecho": "gobierno",
+				"contiene": "cambia de régimen"
+			}
+		},
+		{
+			"id": "cro_sucesion",
+			"texto": "Un gobernante se va y otro llega. Las crónicas anotan el relevo, y esperan a ver qué hace con el poder.",
+			"voz": "cronista",
+			"grupo": "historia",
+			"prioridad": 5,
+			"una_vez": true,
+			"hito": {
+				"hecho": "sucesion"
+			}
+		},
+		{
+			"id": "cro_sucesion_disputada",
+			"texto": "La herencia se ha disputado entre intrigas. El trono tiene dueño, pero la legitimidad tardará en volver.",
+			"voz": "cronista",
+			"grupo": "historia",
+			"prioridad": 6,
+			"una_vez": true,
+			"hito": {
+				"hecho": "sucesion",
+				"contiene": "se disputa"
+			}
+		},
+		{
+			"id": "cro_eleccion",
+			"texto": "El pueblo ha votado. Unos celebran y otros protestan, pero el recuento se respeta.",
+			"voz": "cronista",
+			"grupo": "historia",
+			"prioridad": 5,
+			"una_vez": true,
+			"hito": {
+				"hecho": "eleccion"
+			}
+		},
+		{
+			"id": "cro_secesion",
+			"texto": "Una parte de {pueblo} ha decidido seguir su propio camino. Se llevan sus casas, su gente y una parte de la historia común.",
+			"voz": "cronista",
+			"grupo": "historia",
+			"prioridad": 9,
+			"una_vez": true,
+			"hito": {
+				"hecho": "secesion"
+			}
+		},
+		{
+			"id": "cro_reunificacion",
+			"texto": "Lo que se había separado vuelve a unirse. Las crónicas de dos pueblos se cosen de nuevo en una sola.",
+			"voz": "cronista",
+			"grupo": "historia",
+			"prioridad": 8,
+			"una_vez": true,
+			"hito": {
+				"condicion": [
+					{
+						"tipo": "tratados_min",
+						"tipos": [
+							"reunificacion",
+							"unificacion"
+						],
+						"valor": 1
+					}
+				],
+				"fase": "social"
+			}
+		},
+		{
+			"id": "cro_retroceso",
+			"texto": "Queda anotado un tiempo oscuro. {pueblo} ha perdido saberes que creía suyos. Lo construido sigue en pie, y lo aprendido se puede recuperar.",
+			"voz": "cronista",
+			"grupo": "historia",
+			"prioridad": 9,
+			"una_vez": true,
+			"hito": {
+				"hecho": "era",
+				"contiene": "retrocede"
+			}
+		},
+		{
+			"id": "cro_recuperacion",
+			"texto": "{pueblo} vuelve a levantarse. Lo que se había olvidado se aprende otra vez, y esta vez nadie lo dará por seguro.",
+			"voz": "cronista",
+			"grupo": "historia",
+			"prioridad": 8,
+			"una_vez": true,
+			"hito": {
+				"hecho": "era",
+				"contiene": "recupera"
+			}
+		},
+		{
+			"id": "cro_caida_rival",
+			"texto": "Un pueblo vecino desaparece de la historia. Quedarán sus ruinas, y lo que otros quieran recordar de él.",
+			"voz": "cronista",
+			"grupo": "historia",
+			"prioridad": 6,
+			"una_vez": true,
+			"hito": {
+				"hecho": "caida",
+				"de": "otros"
+			}
+		},
+		{
+			"id": "cro_extincion_linaje",
+			"texto": "Un linaje se ha extinguido. Tardó millones de años en llegar hasta aquí, y ya no volverá.",
+			"voz": "cronista",
+			"grupo": "historia",
+			"prioridad": 6,
+			"una_vez": true,
+			"hito": {
+				"hecho": "extincion",
+				"de": "otros"
+			}
+		},
+		{
+			"id": "cro_exilio",
+			"texto": "{pueblo} ha perdido su último hogar. Pero mientras queden supervivientes, queda pueblo. Empieza el exilio.",
+			"voz": "cronista",
+			"grupo": "historia",
+			"prioridad": 9,
+			"una_vez": true,
+			"hito": {
+				"hecho": "exilio"
+			}
+		},
+		{
+			"id": "cro_derrota",
+			"texto": "{pueblo} lo ha perdido todo. Pero su gente no ha desaparecido: hay pueblos herederos que pueden recoger el legado. La historia no termina si tú no quieres.",
+			"voz": "cronista",
+			"grupo": "historia",
+			"prioridad": 10,
+			"una_vez": true,
+			"hito": {
+				"decision": "derrota"
+			}
+		},
+		{
+			"id": "cro_legado",
+			"texto": "La crónica cambia de manos, pero no se interrumpe. Los herederos continúan lo que otros empezaron.",
+			"voz": "cronista",
+			"grupo": "historia",
+			"prioridad": 9,
+			"una_vez": true,
+			"hito": {
+				"hecho": "legado"
+			}
+		},
+		{
+			"id": "cro_final",
+			"texto": "Aquí termina esta crónica. Fue una historia entre millones, y mereció ser contada.",
+			"voz": "cronista",
+			"grupo": "historia",
+			"prioridad": 10,
+			"una_vez": true,
+			"hito": {
+				"hecho": "final"
+			}
+		},
+		{
+			"id": "cro_revuelta",
+			"texto": "El descontento ha salido a la calle. Las revueltas no nacen de un día para otro: alguien llevaba tiempo sin ser escuchado.",
+			"voz": "cronista",
+			"grupo": "historia",
+			"prioridad": 7,
+			"una_vez": true,
+			"hito": {
+				"hecho": "revuelta"
+			}
+		},
+		{
+			"id": "cro_golpe",
+			"texto": "El poder ha cambiado de manos por la fuerza. Las crónicas lo anotan sin aplaudir.",
+			"voz": "cronista",
+			"grupo": "historia",
+			"prioridad": 8,
+			"una_vez": true,
+			"hito": {
+				"hecho": "golpe"
+			}
+		},
+		{
+			"id": "cro_constitucion",
+			"texto": "Una ley queda blindada. Los que vengan después tendrán que respetarla, les guste o no.",
+			"voz": "cronista",
+			"grupo": "historia",
+			"prioridad": 6,
+			"una_vez": true,
+			"hito": {
+				"hecho": "constitucion"
+			}
+		},
+		{
+			"id": "cro_epidemia",
+			"texto": "La enfermedad recorre los caminos. Las crónicas de estos años hablan poco de reyes y mucho de quienes cuidaron a los enfermos.",
+			"voz": "cronista",
+			"grupo": "historia",
+			"prioridad": 6,
+			"una_vez": true,
+			"hito": {
+				"hecho": "epidemia"
+			}
+		},
+		{
+			"id": "cro_migracion",
+			"texto": "La gente se mueve. Unos buscan pan y otros buscan paz, y los lugares que los reciben ya no serán los mismos.",
+			"voz": "cronista",
+			"grupo": "historia",
+			"prioridad": 4,
+			"una_vez": true,
+			"hito": {
+				"hecho": "poblacion"
+			}
+		},
+		{
+			"id": "cro_primera_colonia",
+			"texto": "Por primera vez, hay gente de {pueblo} que nacerá, vivirá y morirá bajo otro cielo.",
+			"voz": "cronista",
+			"grupo": "historia",
+			"prioridad": 8,
+			"una_vez": true,
+			"hito": {
+				"hecho": "colonizacion"
+			}
+		},
+		{
+			"id": "cro_dominio_independiente",
+			"texto": "La distancia ha hecho su trabajo. Quienes se fueron tan lejos ya no se sienten parte de lo mismo, y se gobiernan solos.",
+			"voz": "cronista",
+			"grupo": "historia",
+			"prioridad": 8,
+			"una_vez": true,
+			"hito": {
+				"hecho": "dominio",
+				"contiene": "independencia"
+			}
+		},
+		{
+			"id": "cro_mil_turnos",
+			"texto": "La crónica ya es larga. Si la repasas desde el principio, verás que casi nada salió como estaba previsto.",
+			"voz": "cronista",
+			"grupo": "historia",
+			"prioridad": 3,
+			"una_vez": true,
+			"hito": {
+				"condicion": [
+					{
+						"tipo": "turno_min",
+						"valor": 400
+					}
+				]
+			}
+		},
+		{
+			"id": "cie_primera_tec",
+			"texto": "Lo hemos entendido. Es nuestro primer descubrimiento, y cambiará nuestra forma de vivir. Ahora hay que ponerlo en práctica.",
+			"voz": "cientifico",
+			"grupo": "consejero",
+			"prioridad": 7,
+			"una_vez": true,
+			"hito": {
+				"tec_estado": "conocida",
+				"valor": 1
+			}
+		},
+		{
+			"id": "cie_primer_prototipo",
+			"texto": "El prototipo funciona. No es bonito ni barato, pero demuestra que se puede hacer.",
+			"voz": "cientifico",
+			"grupo": "consejero",
+			"prioridad": 6,
+			"una_vez": true,
+			"hito": {
+				"hecho": "ciencia",
+				"contiene": "primer prototipo"
+			}
+		},
+		{
+			"id": "cie_primera_industria",
+			"texto": "Ya lo fabricamos en serie. Lo que era una curiosidad de taller se convierte en algo corriente.",
+			"voz": "cientifico",
+			"grupo": "consejero",
+			"prioridad": 6,
+			"una_vez": true,
+			"hito": {
+				"hecho": "ciencia",
+				"contiene": "en serie"
+			}
+		},
+		{
+			"id": "cie_adopcion",
+			"texto": "La gente ya lo usa sin pensar en ello. Así es como se sabe que una invención ha triunfado.",
+			"voz": "cientifico",
+			"grupo": "consejero",
+			"prioridad": 4,
+			"una_vez": true,
+			"hito": {
+				"hecho": "ciencia",
+				"contiene": "vida corriente"
+			}
+		},
+		{
+			"id": "cie_fortuito",
+			"texto": "A veces la suerte ayuda. Un experimento ha salido mejor de lo esperado y nos ahorra años de trabajo.",
+			"voz": "cientifico",
+			"grupo": "consejero",
+			"prioridad": 5,
+			"una_vez": true,
+			"hito": {
+				"hecho": "ciencia",
+				"contiene": "afortunado"
+			}
+		},
+		{
+			"id": "cie_olvido",
+			"texto": "Estamos olvidando cosas que sabíamos hacer. Sin escuelas ni talleres, el saber se queda en los archivos y nadie lo entiende.",
+			"voz": "cientifico",
+			"grupo": "consejero",
+			"prioridad": 8,
+			"una_vez": true,
+			"hito": {
+				"hecho": "ciencia",
+				"contiene": "ya no sabe"
+			}
+		},
+		{
+			"id": "cie_diez_tecs",
+			"texto": "Ya dominamos diez tecnologías. Cada una abre puertas a otras, y el árbol se ramifica más deprisa de lo que podemos recorrerlo.",
+			"voz": "cientifico",
+			"grupo": "consejero",
+			"prioridad": 4,
+			"una_vez": true,
+			"hito": {
+				"tec_estado": "conocida",
+				"valor": 10
+			}
+		},
+		{
+			"id": "cie_ciencia_basica",
+			"texto": "La ciencia básica no da frutos inmediatos, pero abarata todo lo que viene después. La aplicada resuelve los problemas de hoy. Hace falta de las dos.",
+			"voz": "cientifico",
+			"grupo": "consejero",
+			"prioridad": 5,
+			"una_vez": true,
+			"hito": {
+				"orden": "fijar_reparto_ciencia"
+			}
+		},
+		{
+			"id": "cie_escritura",
+			"texto": "Con la escritura, lo que aprendemos ya no muere con quien lo aprendió.",
+			"voz": "cientifico",
+			"grupo": "consejero",
+			"prioridad": 5,
+			"una_vez": true,
+			"hito": {
+				"condicion": [
+					{
+						"tipo": "tec",
+						"tec": "escritura",
+						"estado": "conocida"
+					}
+				],
+				"fase": "social"
+			}
+		},
+		{
+			"id": "cie_electricidad",
+			"texto": "La electricidad lo cambia todo. A partir de ahora, la energía que tengamos decidirá hasta dónde llegamos.",
+			"voz": "cientifico",
+			"grupo": "consejero",
+			"prioridad": 5,
+			"una_vez": true,
+			"hito": {
+				"condicion": [
+					{
+						"tipo": "tec",
+						"tec": "electricidad",
+						"estado": "produccion"
+					}
+				],
+				"fase": "social"
+			}
+		},
+		{
+			"id": "cie_contaminacion",
+			"texto": "La contaminación empieza a hacer daño. Baja las cosechas, enferma a la gente y calienta el clima. Todavía se puede corregir.",
+			"voz": "cientifico",
+			"grupo": "consejero",
+			"prioridad": 7,
+			"una_vez": true,
+			"hito": {
+				"condicion": [
+					{
+						"tipo": "contaminacion_max",
+						"valor": 0.3,
+						"no": true
+					}
+				],
+				"fase": "social"
+			}
+		},
+		{
+			"id": "cie_primer_satelite",
+			"texto": "Tenemos un satélite en órbita. Por primera vez, algo hecho por nosotros da vueltas a nuestro mundo sin caer.",
+			"voz": "cientifico",
+			"grupo": "consejero",
+			"prioridad": 8,
+			"una_vez": true,
+			"hito": {
+				"condicion": [
+					{
+						"tipo": "misiones_min",
+						"tipos": [
+							"lanzamiento_satelite"
+						],
+						"valor": 1
+					}
+				],
+				"fase": "social"
+			}
+		},
+		{
+			"id": "cie_primera_estacion",
+			"texto": "Ya hay gente viviendo en órbita. Cada bocanada de aire que respiran allí arriba la hemos subido nosotros.",
+			"voz": "cientifico",
+			"grupo": "consejero",
+			"prioridad": 8,
+			"una_vez": true,
+			"hito": {
+				"condicion": [
+					{
+						"tipo": "asentamientos_fuera_min",
+						"ambito": "orbita",
+						"valor": 1
+					}
+				],
+				"fase": "social"
+			}
+		},
+		{
+			"id": "cie_basura_orbital",
+			"texto": "La órbita se está llenando de restos. Cada lanzamiento añade riesgo al siguiente. Conviene limpiar antes de que sea tarde.",
+			"voz": "cientifico",
+			"grupo": "consejero",
+			"prioridad": 6,
+			"una_vez": true,
+			"hito": {
+				"basura": 0.3
+			}
+		},
+		{
+			"id": "cie_otro_mundo",
+			"texto": "Hemos puesto el pie en otro mundo. Allí nada nos lo va a regalar: ni el aire, ni el agua, ni el suelo.",
+			"voz": "cientifico",
+			"grupo": "consejero",
+			"prioridad": 8,
+			"una_vez": true,
+			"hito": {
+				"condicion": [
+					{
+						"tipo": "asentamientos_fuera_min",
+						"ambito": "cuerpo",
+						"valor": 1
+					}
+				],
+				"fase": "social"
+			}
+		},
+		{
+			"id": "cie_sonda_interestelar",
+			"texto": "Nuestra primera misión ha cruzado el vacío entre las estrellas. Lo que encuentre tardará en llegarnos, pero ya nunca estaremos encerrados en un solo sol.",
+			"voz": "cientifico",
+			"grupo": "consejero",
+			"prioridad": 8,
+			"una_vez": true,
+			"hito": {
+				"condicion": [
+					{
+						"tipo": "bandera",
+						"clave": "viaje_interestelar"
+					}
+				],
+				"fase": "social"
+			}
+		},
+		{
+			"id": "cie_terraformacion",
+			"texto": "Empezamos a transformar un mundo entero. Tardará generaciones, costará mucho, y el planeta no siempre responderá como esperamos.",
+			"voz": "cientifico",
+			"grupo": "consejero",
+			"prioridad": 7,
+			"una_vez": true,
+			"hito": {
+				"orden": "terraformar"
+			}
+		},
+		{
+			"id": "cie_primera_mega",
+			"texto": "La gran obra está terminada. Generaciones enteras trabajaron en algo que no llegaron a ver acabado.",
+			"voz": "cientifico",
+			"grupo": "consejero",
+			"prioridad": 9,
+			"una_vez": true,
+			"hito": {
+				"condicion": [
+					{
+						"tipo": "megaestructura",
+						"valor": 1
+					}
+				],
+				"fase": "social"
+			}
+		},
+		{
+			"id": "cie_hallazgo",
+			"texto": "Hemos encontrado algo que no sabemos explicar. Puede ser un tesoro o un error de los instrumentos. Solo estudiándolo saldremos de dudas.",
+			"voz": "cientifico",
+			"grupo": "consejero",
+			"prioridad": 5,
+			"una_vez": true,
+			"hito": {
+				"hecho": "hallazgo"
+			}
+		},
+		{
+			"id": "cie_falso_positivo",
+			"texto": "Era una falsa alarma. No pasa nada: descartar lo que no es también es ciencia.",
+			"voz": "cientifico",
+			"grupo": "consejero",
+			"prioridad": 4,
+			"una_vez": true,
+			"hito": {
+				"hecho": "exploracion",
+				"contiene": "falso positivo"
+			}
+		},
+		{
+			"id": "cie_fisica_clasica",
+			"texto": "Antes de lanzar, hago las cuentas. Si la nave no puede completar el viaje, te diré exactamente qué le falta.",
+			"voz": "cientifico",
+			"grupo": "consejero",
+			"prioridad": 5,
+			"una_vez": true,
+			"hito": {
+				"orden": "planificar_mision"
+			}
+		},
+		{
+			"id": "asc_continuidad_biologica",
+			"texto": "Hemos elegido seguir siendo lo que somos. Mejoraremos el cuerpo, pero no lo dejaremos atrás.",
+			"voz": "cientifico",
+			"grupo": "consejero",
+			"prioridad": 9,
+			"una_vez": true,
+			"hito": {
+				"ascension": "continuidad_biologica"
+			}
+		},
+		{
+			"id": "asc_integracion_ciborg",
+			"texto": "Hemos elegido unir carne y máquina. Dentro de poco será difícil decir dónde termina una y empieza la otra.",
+			"voz": "cientifico",
+			"grupo": "consejero",
+			"prioridad": 9,
+			"una_vez": true,
+			"hito": {
+				"ascension": "integracion_ciborg"
+			}
+		},
+		{
+			"id": "asc_mentes_digitales",
+			"texto": "Hemos elegido vivir como pensamiento puro. Nuestras mentes ya no necesitan un cuerpo, solo energía y un lugar donde correr.",
+			"voz": "cientifico",
+			"grupo": "consejero",
+			"prioridad": 9,
+			"una_vez": true,
+			"hito": {
+				"ascension": "mentes_digitales"
+			}
+		},
+		{
+			"id": "asc_civilizacion_maquinas",
+			"texto": "Hemos elegido ceder el testigo. Las máquinas que construimos continuarán la historia en nuestro nombre.",
+			"voz": "cientifico",
+			"grupo": "consejero",
+			"prioridad": 9,
+			"una_vez": true,
+			"hito": {
+				"ascension": "civilizacion_maquinas"
+			}
+		},
+		{
+			"id": "asc_expansion",
+			"texto": "Hemos elegido no cambiar, sino crecer. Habrá gente nuestra en cada rincón que se pueda alcanzar.",
+			"voz": "cientifico",
+			"grupo": "consejero",
+			"prioridad": 9,
+			"una_vez": true,
+			"hito": {
+				"ascension": "expansion"
+			}
+		},
+		{
+			"id": "asc_arquitectos_del_cosmos",
+			"texto": "Hemos elegido el camino más incierto: rehacer las reglas mismas del universo. Nadie sabe si es posible. Lo averiguaremos.",
+			"voz": "cientifico",
+			"grupo": "consejero",
+			"prioridad": 9,
+			"una_vez": true,
+			"hito": {
+				"ascension": "arquitectos_del_cosmos"
+			}
+		},
+		{
+			"id": "mil_primer_ejercito",
+			"texto": "A sus órdenes. Tenga presente que cada soldado es un par de manos menos en el campo, y que un ejército sin suministros se deshace solo.",
+			"voz": "militar",
+			"grupo": "consejero",
+			"prioridad": 6,
+			"una_vez": true,
+			"hito": {
+				"orden": "reclutar"
+			}
+		},
+		{
+			"id": "mil_fortificar",
+			"texto": "Buenas murallas evitan más guerras de las que ganan. Quien nos vea preparados se lo pensará dos veces.",
+			"voz": "militar",
+			"grupo": "consejero",
+			"prioridad": 5,
+			"una_vez": true,
+			"hito": {
+				"orden": "fortificar"
+			}
+		},
+		{
+			"id": "mil_guerra_declarada",
+			"texto": "La guerra está declarada. Fije un objetivo claro, cuide los suministros y recuerde que cuanto más dure, más cansado estará el pueblo.",
+			"voz": "militar",
+			"grupo": "consejero",
+			"prioridad": 10,
+			"una_vez": true,
+			"hito": {
+				"guerra": "declarada"
+			}
+		},
+		{
+			"id": "mil_guerra_sufrida",
+			"texto": "Nos han declarado la guerra. No la hemos buscado. Defendamos lo nuestro y busquemos una paz en cuanto sea posible.",
+			"voz": "militar",
+			"grupo": "consejero",
+			"prioridad": 10,
+			"una_vez": true,
+			"hito": {
+				"guerra": "sufrida"
+			}
+		},
+		{
+			"id": "mil_batalla_ganada",
+			"texto": "Hemos vencido. Lea el informe de la batalla: explica qué decidió el resultado, y la próxima vez puede no repetirse.",
+			"voz": "militar",
+			"grupo": "consejero",
+			"prioridad": 7,
+			"una_vez": true,
+			"hito": {
+				"batalla": "ganada"
+			}
+		},
+		{
+			"id": "mil_batalla_perdida",
+			"texto": "Hemos perdido esta batalla. No es el fin. El informe dice por qué, y de las derrotas se aprende más que de las victorias.",
+			"voz": "militar",
+			"grupo": "consejero",
+			"prioridad": 8,
+			"una_vez": true,
+			"hito": {
+				"batalla": "perdida"
+			}
+		},
+		{
+			"id": "mil_asedio",
+			"texto": "Empieza un asedio. Aquí no gana el más fuerte, sino el que aguanta más tiempo con la despensa llena.",
+			"voz": "militar",
+			"grupo": "consejero",
+			"prioridad": 6,
+			"una_vez": true,
+			"hito": {
+				"aviso": "guerra",
+				"contiene": "asedia"
+			}
+		},
+		{
+			"id": "mil_ocupacion",
+			"texto": "Una plaza ha cambiado de manos. Ocupar es más fácil que gobernar: quienes viven allí no olvidarán de quién eran.",
+			"voz": "militar",
+			"grupo": "consejero",
+			"prioridad": 8,
+			"una_vez": true,
+			"hito": {
+				"hecho": "ocupacion"
+			}
+		},
+		{
+			"id": "mil_plaza_perdida",
+			"texto": "Hemos perdido un asentamiento. Mientras conservemos algo, podemos recuperarnos. Perder una plaza no es perder la historia.",
+			"voz": "militar",
+			"grupo": "consejero",
+			"prioridad": 9,
+			"una_vez": true,
+			"hito": {
+				"plaza_perdida": true
+			}
+		},
+		{
+			"id": "mil_cansancio",
+			"texto": "El pueblo está agotado de guerra. Si esto sigue, el peligro vendrá de dentro y no del enemigo. Le aconsejo negociar.",
+			"voz": "militar",
+			"grupo": "consejero",
+			"prioridad": 8,
+			"una_vez": true,
+			"hito": {
+				"cansancio": 0.6
+			}
+		},
+		{
+			"id": "mil_paz",
+			"texto": "Se ha firmado la paz. Es la mejor noticia que puede dar un soldado. Ahora toca reconstruir.",
+			"voz": "militar",
+			"grupo": "consejero",
+			"prioridad": 9,
+			"una_vez": true,
+			"hito": {
+				"guerra": "terminada"
+			}
+		},
+		{
+			"id": "mil_guerra_civil",
+			"texto": "Esto es lo peor que puede pasar: los nuestros contra los nuestros. Gane quien gane, habrá que volver a convivir.",
+			"voz": "militar",
+			"grupo": "consejero",
+			"prioridad": 9,
+			"una_vez": true,
+			"hito": {
+				"guerra": "civil"
+			}
+		},
+		{
+			"id": "mil_sin_suministro",
+			"texto": "Las tropas se están quedando sin suministros. Un ejército hambriento no combate: se retira o se rinde.",
+			"voz": "militar",
+			"grupo": "consejero",
+			"prioridad": 6,
+			"una_vez": true,
+			"hito": {
+				"sin_suministro": 0.4
+			}
+		},
+		{
+			"id": "mil_batalla_dirigida",
+			"texto": "Ha dado su primera orden en mitad de una batalla. Cargar acorta el combate y lo hace más sangriento; resistir lo alarga y guarda fuerzas. Y retirarse a tiempo también es mandar.",
+			"voz": "militar",
+			"grupo": "consejero",
+			"prioridad": 7,
+			"una_vez": true,
+			"hito": {
+				"orden": "decidir_ronda"
+			}
+		},
+		{
+			"id": "mil_opcional",
+			"texto": "Le recuerdo una cosa. Ningún progreso de este pueblo exige una guerra. Mi trabajo es que no nos la impongan.",
+			"voz": "militar",
+			"grupo": "consejero",
+			"prioridad": 5,
+			"una_vez": true,
+			"hito": {
+				"seccion": "militar",
+				"veces": 3
+			}
+		},
+		{
+			"id": "mil_defensa_orbital",
+			"texto": "Ya podemos defender la órbita. Desde ahí arriba se protege todo lo demás.",
+			"voz": "militar",
+			"grupo": "consejero",
+			"prioridad": 5,
+			"una_vez": true,
+			"hito": {
+				"condicion": [
+					{
+						"tipo": "tec",
+						"tec": "defensa_orbital",
+						"estado": "produccion"
+					}
+				],
+				"fase": "social"
+			}
+		},
+		{
+			"id": "mil_rendicion",
+			"texto": "Rendirse a tiempo salva vidas. Hemos perdido esta guerra, pero no el futuro.",
+			"voz": "militar",
+			"grupo": "consejero",
+			"prioridad": 7,
+			"una_vez": true,
+			"hito": {
+				"orden": "rendirse"
+			}
+		},
+		{
+			"id": "mil_retirada",
+			"texto": "Retirada ordenada. Un ejército que se retira entero puede volver a combatir.",
+			"voz": "militar",
+			"grupo": "consejero",
+			"prioridad": 5,
+			"una_vez": true,
+			"hito": {
+				"orden": "retirarse"
+			}
+		},
+		{
+			"id": "mil_amenaza",
+			"texto": "Uno de nuestros vecinos se está armando y nos mira mal. No digo que haya que atacar. Digo que conviene estar preparados y hablar con ellos.",
+			"voz": "militar",
+			"grupo": "consejero",
+			"prioridad": 6,
+			"una_vez": true,
+			"hito": {
+				"amenaza": 0.6
+			}
+		},
+		{
+			"id": "dip_primer_contacto",
+			"texto": "No estamos solos en este mundo. Hemos encontrado a otro pueblo. Todavía no entendemos su lengua, pero un gesto amable se entiende en todas.",
+			"voz": "diplomatico",
+			"grupo": "consejero",
+			"prioridad": 9,
+			"una_vez": true,
+			"hito": {
+				"contacto": "mundo"
+			}
+		},
+		{
+			"id": "dip_contacto_estrellas",
+			"texto": "Hemos encontrado a alguien entre las estrellas. No se parecen a nada que conozcamos. Tendremos que aprender a entendernos desde cero, y con paciencia.",
+			"voz": "diplomatico",
+			"grupo": "consejero",
+			"prioridad": 10,
+			"una_vez": true,
+			"hito": {
+				"contacto": "estrellas"
+			}
+		},
+		{
+			"id": "dip_traduccion",
+			"texto": "Ya nos entendemos lo bastante como para negociar de verdad. Hasta ahora solo podíamos intercambiar gestos.",
+			"voz": "diplomatico",
+			"grupo": "consejero",
+			"prioridad": 5,
+			"una_vez": true,
+			"hito": {
+				"traduccion": 0.6
+			}
+		},
+		{
+			"id": "dip_primer_tratado",
+			"texto": "Tenemos nuestro primer tratado. Cumplirlo nos dará reputación, y la reputación abre más puertas que cualquier ejército.",
+			"voz": "diplomatico",
+			"grupo": "consejero",
+			"prioridad": 8,
+			"una_vez": true,
+			"hito": {
+				"condicion": [
+					{
+						"tipo": "tratados_min",
+						"valor": 1
+					}
+				],
+				"fase": "social"
+			}
+		},
+		{
+			"id": "dip_comercio",
+			"texto": "El acuerdo de comercio está en vigor. Ya puedes abrir rutas hacia sus ciudades, y los dos saldremos ganando.",
+			"voz": "diplomatico",
+			"grupo": "consejero",
+			"prioridad": 6,
+			"una_vez": true,
+			"hito": {
+				"condicion": [
+					{
+						"tipo": "tratados_min",
+						"tipos": [
+							"comercio"
+						],
+						"valor": 1
+					}
+				],
+				"fase": "social"
+			}
+		},
+		{
+			"id": "dip_alianza",
+			"texto": "Tenemos aliados. Recuerda lo que eso significa: si los atacan, iremos, y si nos atacan, vendrán.",
+			"voz": "diplomatico",
+			"grupo": "consejero",
+			"prioridad": 7,
+			"una_vez": true,
+			"hito": {
+				"condicion": [
+					{
+						"tipo": "tratados_min",
+						"tipos": [
+							"alianza",
+							"pacto_defensivo"
+						],
+						"valor": 1
+					}
+				],
+				"fase": "social"
+			}
+		},
+		{
+			"id": "dip_tratado_roto_propio",
+			"texto": "Hemos roto nuestra palabra. Puede que hubiera razones, pero todos los pueblos que nos conocen lo han anotado.",
+			"voz": "diplomatico",
+			"grupo": "consejero",
+			"prioridad": 9,
+			"una_vez": true,
+			"hito": {
+				"tratado_roto": "propio"
+			}
+		},
+		{
+			"id": "dip_tratado_roto_ajeno",
+			"texto": "Han roto el tratado que teníamos. No lo olvidaremos, y los demás pueblos tampoco. Su palabra vale ahora menos.",
+			"voz": "diplomatico",
+			"grupo": "consejero",
+			"prioridad": 9,
+			"una_vez": true,
+			"hito": {
+				"tratado_roto": "ajeno"
+			}
+		},
+		{
+			"id": "dip_federacion",
+			"texto": "Somos parte de una federación. Muchos pueblos y una sola mesa. Costará ponerse de acuerdo, pero nadie se sentará solo.",
+			"voz": "diplomatico",
+			"grupo": "consejero",
+			"prioridad": 9,
+			"una_vez": true,
+			"hito": {
+				"condicion": [
+					{
+						"tipo": "tratados_min",
+						"tipos": [
+							"federacion"
+						],
+						"valor": 1
+					}
+				],
+				"fase": "social"
+			}
+		},
+		{
+			"id": "dip_sanciones",
+			"texto": "Hay sanciones en vigor. Cierran rutas y enfrían relaciones. Son una forma de presionar sin disparar, pero también tienen un precio.",
+			"voz": "diplomatico",
+			"grupo": "consejero",
+			"prioridad": 7,
+			"una_vez": true,
+			"hito": {
+				"condicion": [
+					{
+						"tipo": "tratados_min",
+						"tipos": [
+							"sanciones"
+						],
+						"valor": 1
+					}
+				],
+				"fase": "social"
+			}
+		},
+		{
+			"id": "dip_propuesta",
+			"texto": "Nos ha llegado una propuesta. Antes de responder, mira lo que piden y lo que ofrecen. Siempre puedes hacer una contraoferta.",
+			"voz": "diplomatico",
+			"grupo": "consejero",
+			"prioridad": 7,
+			"una_vez": true,
+			"hito": {
+				"propuesta": true
+			}
+		},
+		{
+			"id": "dip_rechazo",
+			"texto": "Han dicho que no. No lo tomes a mal: pregunta qué aceptarían, y sabrás qué ofrecer la próxima vez.",
+			"voz": "diplomatico",
+			"grupo": "consejero",
+			"prioridad": 4,
+			"una_vez": true,
+			"hito": {
+				"propuesta_rechazada": true
+			}
+		},
+		{
+			"id": "dip_vasallo",
+			"texto": "Hay un pueblo ligado a otro por tributo. Esos lazos duran mientras el fuerte sea justo y el débil no tenga alternativa.",
+			"voz": "diplomatico",
+			"grupo": "consejero",
+			"prioridad": 6,
+			"una_vez": true,
+			"hito": {
+				"condicion": [
+					{
+						"tipo": "tratados_min",
+						"tipos": [
+							"vasallaje",
+							"tributo"
+						],
+						"valor": 1
+					}
+				],
+				"fase": "social"
+			}
+		},
+		{
+			"id": "dip_ayuda",
+			"texto": "Hemos enviado ayuda. Los pueblos tienen buena memoria para quien les tendió la mano cuando hacía falta.",
+			"voz": "diplomatico",
+			"grupo": "consejero",
+			"prioridad": 5,
+			"una_vez": true,
+			"hito": {
+				"orden": "enviar_ayuda"
+			}
+		},
+		{
+			"id": "dip_mapas",
+			"texto": "Hemos compartido nuestros mapas. Es un gesto de confianza, y la confianza se devuelve.",
+			"voz": "diplomatico",
+			"grupo": "consejero",
+			"prioridad": 4,
+			"una_vez": true,
+			"hito": {
+				"orden": "compartir_mapas"
+			}
+		},
+		{
+			"id": "dip_mejorar",
+			"texto": "Las embajadas y los regalos cuestan dinero, pero una buena relación cuesta mucho menos que una mala.",
+			"voz": "diplomatico",
+			"grupo": "consejero",
+			"prioridad": 4,
+			"una_vez": true,
+			"hito": {
+				"orden": "mejorar_relaciones"
+			}
+		},
+		{
+			"id": "dip_guerra_evitable",
+			"texto": "La tensión con un vecino es muy alta. Todavía hay margen: un tratado de no agresión o un acuerdo de fronteras podría calmar las cosas.",
+			"voz": "diplomatico",
+			"grupo": "consejero",
+			"prioridad": 6,
+			"una_vez": true,
+			"hito": {
+				"amenaza": 0.75
+			}
+		},
+		{
+			"id": "dip_primera_guerra_ajena",
+			"texto": "Dos pueblos que conocemos han entrado en guerra. No es la nuestra. Podemos mediar, ayudar a uno, o mantenernos al margen.",
+			"voz": "diplomatico",
+			"grupo": "consejero",
+			"prioridad": 5,
+			"una_vez": true,
+			"hito": {
+				"guerra": "ajena"
+			}
+		},
+		{
+			"id": "dip_reputacion_alta",
+			"texto": "Nuestra palabra tiene peso. Los demás pueblos nos escuchan, porque hasta ahora hemos cumplido.",
+			"voz": "diplomatico",
+			"grupo": "consejero",
+			"prioridad": 5,
+			"una_vez": true,
+			"hito": {
+				"condicion": [
+					{
+						"tipo": "atributo_faccion_min",
+						"atributo": "reputacion",
+						"valor": 0.5
+					}
+				],
+				"fase": "social"
+			}
+		},
+		{
+			"id": "crisis_natural",
+			"texto": "La naturaleza avisa. No se puede detener lo que viene, pero sí decidir cómo nos encuentra.",
+			"voz": "narrador",
+			"grupo": "crisis",
+			"prioridad": 9,
+			"una_vez": true,
+			"hito": {
+				"crisis": [
+					"sequia",
+					"inundacion",
+					"terremoto",
+					"erupcion",
+					"incendio_urbano"
+				]
+			}
+		},
+		{
+			"id": "crisis_sanitaria",
+			"texto": "Algo se extiende de un lugar a otro, sin hacer ruido. Las próximas semanas dependerán de lo que se haga ahora.",
+			"voz": "narrador",
+			"grupo": "crisis",
+			"prioridad": 9,
+			"una_vez": true,
+			"hito": {
+				"crisis": [
+					"epidemia",
+					"pandemia",
+					"plaga_cosechas"
+				]
+			}
+		},
+		{
+			"id": "crisis_economica",
+			"texto": "Las cuentas no salen. Lo que parecía sólido empieza a temblar, y la confianza se pierde más deprisa de lo que se gana.",
+			"voz": "narrador",
+			"grupo": "crisis",
+			"prioridad": 9,
+			"una_vez": true,
+			"hito": {
+				"crisis": [
+					"hambruna",
+					"crisis_financiera",
+					"hiperinflacion",
+					"fallo_logistico",
+					"agotamiento_minas",
+					"agotamiento_suelos",
+					"apagon_general"
+				]
+			}
+		},
+		{
+			"id": "crisis_social",
+			"texto": "Algo se está rompiendo por dentro. Ningún enemigo de fuera hace tanto daño como un pueblo que deja de creer en sí mismo.",
+			"voz": "narrador",
+			"grupo": "crisis",
+			"prioridad": 9,
+			"una_vez": true,
+			"hito": {
+				"crisis": [
+					"guerra_civil_latente",
+					"secesion_sectorial",
+					"decadencia_cultural",
+					"aislamiento_colonial",
+					"deriva_intergalactica"
+				]
+			}
+		},
+		{
+			"id": "crisis_ecologica",
+			"texto": "El mundo que nos sostiene da señales de agotamiento. Lo que se le ha hecho durante generaciones, ahora lo devuelve.",
+			"voz": "narrador",
+			"grupo": "crisis",
+			"prioridad": 9,
+			"una_vez": true,
+			"hito": {
+				"crisis": [
+					"colapso_ecologico",
+					"cambio_climatico",
+					"accidente_industrial",
+					"accidente_nuclear",
+					"invierno_nuclear"
+				]
+			}
+		},
+		{
+			"id": "crisis_orbital",
+			"texto": "Allí arriba, un fallo pequeño se convierte en una catástrofe en minutos. Las alarmas ya están sonando.",
+			"voz": "narrador",
+			"grupo": "crisis",
+			"prioridad": 9,
+			"una_vez": true,
+			"hito": {
+				"crisis": [
+					"basura_orbital",
+					"tormenta_solar",
+					"fallo_soporte_vital",
+					"ia_desalineada"
+				]
+			}
+		},
+		{
+			"id": "crisis_cosmica",
+			"texto": "Hay amenazas que no entienden de fronteras ni de pueblos. Esta viene de muy lejos, y pone a prueba a todos por igual.",
+			"voz": "narrador",
+			"grupo": "crisis",
+			"prioridad": 9,
+			"una_vez": true,
+			"hito": {
+				"crisis": [
+					"impacto_asteroide",
+					"estallido_gamma",
+					"plaga_replicadores",
+					"primer_contacto_hostil",
+					"anomalia_agujero_negro",
+					"invasion_extragalactica",
+					"colapso_vacio"
+				]
+			}
+		},
+		{
+			"id": "crisis_estalla",
+			"texto": "La crisis ha estallado. Ya no es momento de prevenir, sino de responder. Cada respuesta tiene su precio, y no hacer nada también.",
+			"voz": "narrador",
+			"grupo": "crisis",
+			"prioridad": 8,
+			"una_vez": true,
+			"hito": {
+				"hecho": "crisis"
+			}
+		},
+		{
+			"id": "crisis_superada",
+			"texto": "Lo peor ha pasado. Queda reconstruir, y recordar lo aprendido para la próxima vez.",
+			"voz": "narrador",
+			"grupo": "crisis",
+			"prioridad": 8,
+			"una_vez": true,
+			"hito": {
+				"hecho": "crisis_fin"
+			}
+		},
+		{
+			"id": "crisis_preparada",
+			"texto": "Prepararse cuesta, y puede que parezca un gasto inútil. Hasta el día en que deja de serlo.",
+			"voz": "narrador",
+			"grupo": "crisis",
+			"prioridad": 5,
+			"una_vez": true,
+			"hito": {
+				"orden": "preparar_crisis"
+			}
+		},
+		{
+			"id": "crisis_respuesta",
+			"texto": "La decisión está tomada. Ahora toca sostenerla hasta que pase la tormenta.",
+			"voz": "narrador",
+			"grupo": "crisis",
+			"prioridad": 5,
+			"una_vez": true,
+			"hito": {
+				"orden": "responder_crisis"
+			}
+		},
+		{
+			"id": "victoria_cientifica",
+			"texto": "Lo habéis comprendido casi todo. Vuestro saber abarca galaxias. Y aun así, cada respuesta os ha dejado una pregunta nueva.",
+			"voz": "narrador",
+			"grupo": "victoria",
+			"prioridad": 10,
+			"una_vez": true,
+			"hito": {
+				"victoria": "cientifica"
+			}
+		},
+		{
+			"id": "victoria_cultural",
+			"texto": "Un pueblo culto, estable y en paz consigo mismo, extendido entre las estrellas. Otros querrán parecerse a vosotros.",
+			"voz": "narrador",
+			"grupo": "victoria",
+			"prioridad": 10,
+			"una_vez": true,
+			"hito": {
+				"victoria": "cultural"
+			}
+		},
+		{
+			"id": "victoria_diplomatica",
+			"texto": "Muchos pueblos y una sola mesa, y vosotros la presidís. Habéis demostrado que se puede llegar lejos sin dejar a nadie atrás.",
+			"voz": "narrador",
+			"grupo": "victoria",
+			"prioridad": 10,
+			"una_vez": true,
+			"hito": {
+				"victoria": "diplomatica"
+			}
+		},
+		{
+			"id": "victoria_economica",
+			"texto": "Vuestras rutas cruzan el vacío y vuestras arcas están llenas. La prosperidad, bien repartida, es otra forma de grandeza.",
+			"voz": "narrador",
+			"grupo": "victoria",
+			"prioridad": 10,
+			"una_vez": true,
+			"hito": {
+				"victoria": "economica"
+			}
+		},
+		{
+			"id": "victoria_ecologica",
+			"texto": "Habéis llegado a las estrellas sin destruir el mundo que os vio nacer. Pocos pueblos pueden decir lo mismo.",
+			"voz": "narrador",
+			"grupo": "victoria",
+			"prioridad": 10,
+			"una_vez": true,
+			"hito": {
+				"victoria": "ecologica"
+			}
+		},
+		{
+			"id": "victoria_militar",
+			"texto": "Nadie os disputa ya este rincón del espacio. Que tanta fuerza sirva, a partir de hoy, para que no haga falta usarla.",
+			"voz": "narrador",
+			"grupo": "victoria",
+			"prioridad": 10,
+			"una_vez": true,
+			"hito": {
+				"victoria": "militar"
+			}
+		},
+		{
+			"id": "victoria_supervivencia",
+			"texto": "Pasó de todo, y seguís aquí. Sobrevivir a la propia historia es la más difícil de las victorias.",
+			"voz": "narrador",
+			"grupo": "victoria",
+			"prioridad": 10,
+			"una_vez": true,
+			"hito": {
+				"victoria": "supervivencia"
+			}
+		},
+		{
+			"id": "victoria_sigue",
+			"texto": "Has alcanzado tu objetivo, {jugador}. Pero la historia no se detiene por una victoria. Puedes seguir jugando cuanto quieras.",
+			"voz": "narrador",
+			"grupo": "victoria",
+			"prioridad": 9,
+			"una_vez": true,
+			"hito": {
+				"victoria_cualquiera": true
+			}
+		},
+		{
+			"id": "nar_primera_extincion_masiva",
+			"texto": "El mundo cambia de golpe. Muchos linajes no lo resistirán. Los que queden heredarán un planeta vacío y lleno de oportunidades.",
+			"voz": "narrador",
+			"grupo": "historia",
+			"prioridad": 7,
+			"una_vez": true,
+			"hito": {
+				"hecho": "catastrofe"
+			}
+		},
+		{
+			"id": "nar_especiacion",
+			"texto": "La vida no deja de probar formas nuevas. De un mismo tronco salen ramas que ya no se reconocen entre sí.",
+			"voz": "narrador",
+			"grupo": "historia",
+			"prioridad": 4,
+			"una_vez": true,
+			"hito": {
+				"hecho": "especiacion",
+				"veces": 3
+			}
+		},
+		{
+			"id": "nar_simbiosis",
+			"texto": "Dos linajes han aprendido a vivir juntos. Lo que ninguno podía hacer solo, lo hacen entre los dos.",
+			"voz": "narrador",
+			"grupo": "historia",
+			"prioridad": 6,
+			"una_vez": true,
+			"hito": {
+				"hecho": "simbiosis"
+			}
+		},
+		{
+			"id": "nar_oxigeno",
+			"texto": "El aire está cambiando. Un gas nuevo lo llena todo: veneno para unos, y para otros la promesa de una vida más intensa.",
+			"voz": "narrador",
+			"grupo": "historia",
+			"prioridad": 6,
+			"una_vez": true,
+			"hito": {
+				"condicion": [
+					{
+						"tipo": "oxigeno_min",
+						"valor": 0.1
+					}
+				],
+				"fase": "biologica"
+			}
+		},
+		{
+			"id": "nar_extincion_propia",
+			"texto": "Tu linaje se ha extinguido. Pero dejó descendientes. Elige uno, y la historia seguirá por otra rama.",
+			"voz": "narrador",
+			"grupo": "historia",
+			"prioridad": 10,
+			"una_vez": true,
+			"hito": {
+				"decision": "extincion"
+			}
+		},
+		{
+			"id": "nar_mundo_poblado",
+			"texto": "Tu linaje vive ya en muchos lugares de {mundo}. Ninguna catástrofe podría alcanzarlos a todos a la vez.",
+			"voz": "narrador",
+			"grupo": "historia",
+			"prioridad": 5,
+			"una_vez": true,
+			"hito": {
+				"condicion": [
+					{
+						"tipo": "habitats_ocupados_min",
+						"valor": 4
+					}
+				],
+				"fase": "biologica"
+			}
+		},
+		{
+			"id": "nar_poblacion_mil",
+			"texto": "Mil vidas. Ya no os conocéis todos por el nombre, y hacen falta normas donde antes bastaba la palabra.",
+			"voz": "narrador",
+			"grupo": "historia",
+			"prioridad": 4,
+			"una_vez": true,
+			"hito": {
+				"condicion": [
+					{
+						"tipo": "poblacion_min",
+						"valor": 1000
+					}
+				],
+				"fase": "social"
+			}
+		},
+		{
+			"id": "nar_poblacion_cien_mil",
+			"texto": "Cien mil vidas dependen ya de vuestras decisiones. La mayoría nunca sabrá que alguien las tomó.",
+			"voz": "narrador",
+			"grupo": "historia",
+			"prioridad": 4,
+			"una_vez": true,
+			"hito": {
+				"condicion": [
+					{
+						"tipo": "poblacion_min",
+						"valor": 100000
+					}
+				],
+				"fase": "social"
+			}
+		},
+		{
+			"id": "nar_poblacion_millones",
+			"texto": "Sois millones. Lo que empezó junto a un fuego llena ahora un mundo entero.",
+			"voz": "narrador",
+			"grupo": "historia",
+			"prioridad": 4,
+			"una_vez": true,
+			"hito": {
+				"condicion": [
+					{
+						"tipo": "poblacion_min",
+						"valor": 10000000
+					}
+				],
+				"fase": "social"
+			}
+		},
+		{
+			"id": "nar_varios_sistemas",
+			"texto": "Vuestra gente vive bajo tres soles distintos. Las noticias tardan años en ir de uno a otro, y cada mundo empieza a tener su propio acento.",
+			"voz": "narrador",
+			"grupo": "historia",
+			"prioridad": 6,
+			"una_vez": true,
+			"hito": {
+				"condicion": [
+					{
+						"tipo": "sistemas_min",
+						"valor": 3
+					}
+				],
+				"fase": "social"
+			}
+		},
+		{
+			"id": "nar_megaproyecto_iniciado",
+			"texto": "Empieza una obra que durará más que quienes la han soñado. Así se mide la confianza de un pueblo en su futuro.",
+			"voz": "narrador",
+			"grupo": "historia",
+			"prioridad": 6,
+			"una_vez": true,
+			"hito": {
+				"hecho": "megaestructura"
+			}
+		},
+		{
+			"id": "nar_otra_galaxia",
+			"texto": "Hay un trozo de {pueblo} en otra galaxia. Está tan lejos que, cuando os llegue su primera noticia, quienes la enviaron llevarán siglos muertos.",
+			"voz": "narrador",
+			"grupo": "historia",
+			"prioridad": 9,
+			"una_vez": true,
+			"hito": {
+				"condicion": [
+					{
+						"tipo": "dominios_min",
+						"valor": 1
+					}
+				],
+				"fase": "social"
+			}
+		},
+		{
+			"id": "nar_ruina",
+			"texto": "Un lugar habitado queda vacío. Las casas siguen en pie un tiempo. Después, solo los cimientos.",
+			"voz": "narrador",
+			"grupo": "historia",
+			"prioridad": 5,
+			"una_vez": true,
+			"hito": {
+				"hecho": "ruina"
+			}
+		},
+		{
+			"id": "nar_reconstruccion",
+			"texto": "Donde hubo ruinas vuelve a haber obras. Reconstruir es una forma de decir que se piensa seguir aquí.",
+			"voz": "narrador",
+			"grupo": "historia",
+			"prioridad": 5,
+			"una_vez": true,
+			"hito": {
+				"hecho": "reconstruccion"
+			}
+		},
+		{
+			"id": "intro_escenario_inicio_cosmogenesis",
+			"texto": "La campaña completa: un mundo recién formado, sin vida. Todo está por ocurrir.",
+			"voz": "narrador",
+			"grupo": "escenario",
+			"prioridad": 9,
+			"una_vez": true,
+			"hito": {
+				"escenario": "inicio_cosmogenesis"
+			}
+		},
+		{
+			"id": "intro_escenario_inicio_evolucion",
+			"texto": "Empiezas con un linaje multicelular ya establecido. Queda el largo camino hasta la mente.",
+			"voz": "narrador",
+			"grupo": "escenario",
+			"prioridad": 9,
+			"una_vez": true,
+			"hito": {
+				"escenario": "inicio_evolucion"
+			}
+		},
+		{
+			"id": "intro_escenario_inicio_primitiva",
+			"texto": "Tu especie acaba de descubrir el fuego y la palabra. Unos cientos de personas y un mundo entero por conocer.",
+			"voz": "narrador",
+			"grupo": "escenario",
+			"prioridad": 9,
+			"una_vez": true,
+			"hito": {
+				"escenario": "inicio_primitiva"
+			}
+		},
+		{
+			"id": "intro_escenario_inicio_antigua",
+			"texto": "Empiezas con un pequeño estado agrícola, con sus leyes, sus graneros y sus vecinos.",
+			"voz": "narrador",
+			"grupo": "escenario",
+			"prioridad": 9,
+			"una_vez": true,
+			"hito": {
+				"escenario": "inicio_antigua"
+			}
+		},
+		{
+			"id": "intro_escenario_inicio_industrial",
+			"texto": "Máquinas, carbón y ciudades que crecen deprisa. La contaminación y las clases sociales llegan con ellas.",
+			"voz": "narrador",
+			"grupo": "escenario",
+			"prioridad": 9,
+			"una_vez": true,
+			"hito": {
+				"escenario": "inicio_industrial"
+			}
+		},
+		{
+			"id": "intro_escenario_inicio_contemporanea",
+			"texto": "Electricidad, computación y política global. El espacio está al alcance de quien se organice.",
+			"voz": "narrador",
+			"grupo": "escenario",
+			"prioridad": 9,
+			"una_vez": true,
+			"hito": {
+				"escenario": "inicio_contemporanea"
+			}
+		},
+		{
+			"id": "intro_escenario_inicio_orbital",
+			"texto": "Tienes plataformas de lanzamiento y satélites. Falta aprender a vivir ahí arriba.",
+			"voz": "narrador",
+			"grupo": "escenario",
+			"prioridad": 9,
+			"una_vez": true,
+			"hito": {
+				"escenario": "inicio_orbital"
+			}
+		},
+		{
+			"id": "intro_escenario_inicio_interplanetaria",
+			"texto": "Una civilización con su primera colonia en otro mundo del sistema y todo por colonizar.",
+			"voz": "narrador",
+			"grupo": "escenario",
+			"prioridad": 9,
+			"una_vez": true,
+			"hito": {
+				"escenario": "inicio_interplanetaria"
+			}
+		},
+		{
+			"id": "intro_escenario_inicio_interestelar",
+			"texto": "Colonias asentadas en el sistema natal y la tecnología para mirar más lejos.",
+			"voz": "narrador",
+			"grupo": "escenario",
+			"prioridad": 9,
+			"una_vez": true,
+			"hito": {
+				"escenario": "inicio_interestelar"
+			}
+		},
+		{
+			"id": "intro_escenario_inicio_galactica",
+			"texto": "Empiezas como potencia interestelar. Sectores, federaciones y proyectos colosales te esperan.",
+			"voz": "narrador",
+			"grupo": "escenario",
+			"prioridad": 9,
+			"una_vez": true,
+			"hito": {
+				"escenario": "inicio_galactica"
+			}
+		},
+		{
+			"id": "intro_escenario_mundo_helado",
+			"texto": "Tu pueblo nace bajo el hielo, en un mundo sin sol ni bosques, con un océano oscuro bajo la corteza. Sobrevivir ya es una hazaña; llegar a las estrellas, una leyenda.",
+			"voz": "narrador",
+			"grupo": "escenario",
+			"prioridad": 9,
+			"una_vez": true,
+			"hito": {
+				"escenario": "mundo_helado"
+			}
+		},
+		{
+			"id": "intro_escenario_dos_especies",
+			"texto": "En tu mundo natal han despertado varios pueblos a la vez. Compartís el planeta: podéis comerciar, federaros o disputároslo. Ninguna de esas salidas es obligatoria.",
+			"voz": "narrador",
+			"grupo": "escenario",
+			"prioridad": 9,
+			"una_vez": true,
+			"hito": {
+				"escenario": "dos_especies"
+			}
+		},
+		{
+			"id": "intro_escenario_colonia_olvidada",
+			"texto": "Una civilización interplanetaria con colonias que dependen de los suministros del mundo natal. Las crisis son frecuentes y las rutas, frágiles: mantén viva a tu gente y hazla autónoma.",
+			"voz": "narrador",
+			"grupo": "escenario",
+			"prioridad": 9,
+			"una_vez": true,
+			"hito": {
+				"escenario": "colonia_olvidada"
+			}
+		}
+	]
+}

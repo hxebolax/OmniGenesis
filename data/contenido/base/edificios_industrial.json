@@ -1,0 +1,836 @@
+{
+	"formato": 1,
+	"seccion": "edificios",
+	"elementos": [
+		{
+			"id": "mina_carbon",
+			"nombre": "Mina de carbón",
+			"descripcion": "Pozos profundos de hulla.",
+			"categoria": "extraccion",
+			"era_minima": "industrial",
+			"coste": {
+				"materiales": 60,
+				"metales": 30,
+				"herramientas": 20
+			},
+			"turnos": 6,
+			"trabajadores": 100,
+			"requiere_tec": [
+				"maquina_vapor"
+			],
+			"entradas": {
+				"herramientas": 2
+			},
+			"salidas": {
+				"carbon": 320
+			},
+			"requiere_yacimiento": "carbon",
+			"contaminacion": 1
+		},
+		{
+			"id": "mina_profunda",
+			"nombre": "Mina profunda",
+			"descripcion": "Mina con bombas y montacargas de vapor.",
+			"categoria": "extraccion",
+			"era_minima": "industrial",
+			"coste": {
+				"materiales": 80,
+				"metales": 40,
+				"herramientas": 20
+			},
+			"turnos": 6,
+			"trabajadores": 100,
+			"requiere_tec": [
+				"maquina_vapor"
+			],
+			"entradas": {
+				"herramientas": 2,
+				"carbon": 5
+			},
+			"salidas": {
+				"mineral": 320
+			},
+			"requiere_yacimiento": "mineral",
+			"contaminacion": 1,
+			"obsoleto_por": "mina_robotizada"
+		},
+		{
+			"id": "alto_horno",
+			"nombre": "Alto horno",
+			"descripcion": "Funde mena con coque en grandes cantidades.",
+			"categoria": "industria",
+			"era_minima": "industrial",
+			"coste": {
+				"materiales": 120,
+				"metales": 40,
+				"herramientas": 20
+			},
+			"turnos": 6,
+			"trabajadores": 80,
+			"requiere_tec": [
+				"siderurgia"
+			],
+			"entradas": {
+				"mineral": 120,
+				"carbon": 60
+			},
+			"salidas": {
+				"metales": 110
+			},
+			"contaminacion": 4
+		},
+		{
+			"id": "aceria",
+			"nombre": "Acería",
+			"descripcion": "Convierte hierro en acero y otras aleaciones.",
+			"categoria": "industria",
+			"era_minima": "industrial",
+			"coste": {
+				"materiales": 120,
+				"metales": 60,
+				"herramientas": 20
+			},
+			"turnos": 6,
+			"trabajadores": 80,
+			"requiere_tec": [
+				"siderurgia"
+			],
+			"entradas": {
+				"metales": 50,
+				"carbon": 30
+			},
+			"salidas": {
+				"aleaciones": 40
+			},
+			"contaminacion": 3
+		},
+		{
+			"id": "fabrica_herramientas",
+			"nombre": "Fábrica de herramientas",
+			"descripcion": "Herramientas en serie.",
+			"categoria": "industria",
+			"era_minima": "industrial",
+			"coste": {
+				"materiales": 72.0,
+				"metales": 36.0,
+				"herramientas": 12.0,
+				"maquinaria": 1.8
+			},
+			"turnos": 6,
+			"trabajadores": 60,
+			"requiere_tec": [
+				"produccion_en_cadena"
+			],
+			"entradas": {
+				"metales": 20
+			},
+			"salidas": {
+				"herramientas": 65
+			}
+		},
+		{
+			"id": "fabrica_maquinaria",
+			"nombre": "Fábrica de maquinaria",
+			"descripcion": "Construye máquinas, motores y calderas.",
+			"categoria": "industria",
+			"era_minima": "industrial",
+			"coste": {
+				"materiales": 150,
+				"aleaciones": 40,
+				"herramientas": 30
+			},
+			"turnos": 6,
+			"trabajadores": 100,
+			"requiere_tec": [
+				"maquina_vapor",
+				"siderurgia"
+			],
+			"entradas": {
+				"aleaciones": 20,
+				"metales": 10,
+				"carbon": 10
+			},
+			"salidas": {
+				"maquinaria": 12
+			},
+			"obsoleto_por": "fabrica_maquinaria_pesada"
+		},
+		{
+			"id": "fabrica_textil",
+			"nombre": "Fábrica textil",
+			"descripcion": "Telares mecánicos.",
+			"categoria": "industria",
+			"era_minima": "industrial",
+			"coste": {
+				"materiales": 120.0,
+				"metales": 60.0,
+				"herramientas": 20.0,
+				"maquinaria": 3.0
+			},
+			"turnos": 6,
+			"trabajadores": 100,
+			"requiere_tec": [
+				"maquina_vapor"
+			],
+			"entradas": {
+				"fibras": 150,
+				"carbon": 5
+			},
+			"salidas": {
+				"ropa": 145
+			},
+			"contaminacion": 1
+		},
+		{
+			"id": "fabrica_bienes",
+			"nombre": "Fábrica de bienes",
+			"descripcion": "Producción en cadena de artículos de consumo.",
+			"categoria": "industria",
+			"era_minima": "industrial",
+			"coste": {
+				"materiales": 120.0,
+				"metales": 60.0,
+				"herramientas": 20.0,
+				"maquinaria": 3.0
+			},
+			"turnos": 6,
+			"trabajadores": 100,
+			"requiere_tec": [
+				"produccion_en_cadena"
+			],
+			"entradas": {
+				"metales": 20,
+				"madera": 20
+			},
+			"salidas": {
+				"bienes": 125
+			},
+			"energia": 20,
+			"contaminacion": 1,
+			"obsoleto_por": "fabrica_automatizada"
+		},
+		{
+			"id": "cementera",
+			"nombre": "Cementera",
+			"descripcion": "Cemento y hormigón.",
+			"categoria": "industria",
+			"era_minima": "industrial",
+			"coste": {
+				"materiales": 80,
+				"metales": 40,
+				"herramientas": 15
+			},
+			"turnos": 6,
+			"trabajadores": 60,
+			"requiere_tec": [
+				"cemento"
+			],
+			"entradas": {
+				"piedra": 80,
+				"carbon": 15
+			},
+			"salidas": {
+				"materiales": 125
+			},
+			"contaminacion": 3
+		},
+		{
+			"id": "planta_quimica",
+			"nombre": "Planta química",
+			"descripcion": "Ácidos, abonos y tintes.",
+			"categoria": "industria",
+			"era_minima": "industrial",
+			"coste": {
+				"materiales": 120.0,
+				"metales": 60.0,
+				"herramientas": 20.0,
+				"maquinaria": 3.0
+			},
+			"turnos": 6,
+			"trabajadores": 60,
+			"requiere_tec": [
+				"quimica_industrial"
+			],
+			"entradas": {
+				"carbon": 30,
+				"agua": 30
+			},
+			"salidas": {
+				"quimicos": 42
+			},
+			"contaminacion": 4,
+			"obsoleto_por": "biorreactor"
+		},
+		{
+			"id": "pozo_petroleo",
+			"nombre": "Pozo de petróleo",
+			"descripcion": "Perfora y bombea crudo.",
+			"categoria": "extraccion",
+			"era_minima": "industrial",
+			"coste": {
+				"materiales": 72.0,
+				"metales": 36.0,
+				"herramientas": 12.0,
+				"maquinaria": 1.8
+			},
+			"turnos": 6,
+			"trabajadores": 40,
+			"requiere_tec": [
+				"perforacion_petrolifera"
+			],
+			"salidas": {
+				"petroleo": 85
+			},
+			"requiere_yacimiento": "petroleo",
+			"contaminacion": 2
+		},
+		{
+			"id": "refineria",
+			"nombre": "Refinería",
+			"descripcion": "Destila el crudo en combustibles.",
+			"categoria": "industria",
+			"era_minima": "industrial",
+			"coste": {
+				"materiales": 120.0,
+				"metales": 60.0,
+				"herramientas": 20.0,
+				"maquinaria": 3.0
+			},
+			"turnos": 6,
+			"trabajadores": 50,
+			"requiere_tec": [
+				"motor_combustion"
+			],
+			"entradas": {
+				"petroleo": 60
+			},
+			"salidas": {
+				"combustible": 52
+			},
+			"contaminacion": 4,
+			"obsoleto_por": "sintetizador_combustible"
+		},
+		{
+			"id": "central_carbon",
+			"nombre": "Central térmica de carbón",
+			"descripcion": "Quema carbón para generar electricidad.",
+			"categoria": "energia",
+			"era_minima": "industrial",
+			"coste": {
+				"materiales": 120.0,
+				"metales": 60.0,
+				"herramientas": 20.0,
+				"maquinaria": 3.0
+			},
+			"turnos": 6,
+			"trabajadores": 40,
+			"requiere_tec": [
+				"electricidad"
+			],
+			"entradas": {
+				"carbon": 40
+			},
+			"salidas": {
+				"energia": 320
+			},
+			"contaminacion": 6
+		},
+		{
+			"id": "central_hidroelectrica",
+			"nombre": "Central hidroeléctrica",
+			"descripcion": "Presa y turbinas. Limpia, pero necesita agua abundante.",
+			"categoria": "energia",
+			"era_minima": "industrial",
+			"coste": {
+				"materiales": 300,
+				"metales": 80,
+				"maquinaria": 8
+			},
+			"turnos": 10,
+			"trabajadores": 20,
+			"requiere_tec": [
+				"electricidad"
+			],
+			"salidas": {
+				"energia": 260
+			},
+			"requiere_yacimiento": "agua"
+		},
+		{
+			"id": "granja_mecanizada",
+			"nombre": "Granja mecanizada",
+			"descripcion": "Tractores y cosechadoras.",
+			"categoria": "agricultura",
+			"era_minima": "industrial",
+			"coste": {
+				"materiales": 60,
+				"maquinaria": 6,
+				"herramientas": 20
+			},
+			"turnos": 6,
+			"trabajadores": 60,
+			"requiere_tec": [
+				"mecanizacion_agricola"
+			],
+			"entradas": {
+				"combustible": 4
+			},
+			"salidas": {
+				"alimento": 610
+			},
+			"mantenimiento": {
+				"maquinaria": 0.15
+			},
+			"obsoleto_por": "agroindustria"
+		},
+		{
+			"id": "plantacion_industrial",
+			"nombre": "Plantación industrial de fibras",
+			"descripcion": "Algodón y otras fibras cultivadas con máquinas.",
+			"categoria": "agricultura",
+			"era_minima": "industrial",
+			"coste": {
+				"materiales": 50,
+				"maquinaria": 4,
+				"herramientas": 15
+			},
+			"turnos": 6,
+			"trabajadores": 60,
+			"requiere_tec": [
+				"mecanizacion_agricola"
+			],
+			"entradas": {
+				"combustible": 2
+			},
+			"salidas": {
+				"fibras": 520
+			}
+		},
+		{
+			"id": "estacion_ferrocarril",
+			"nombre": "Estación de ferrocarril",
+			"descripcion": "Une el asentamiento a la red ferroviaria.",
+			"categoria": "transporte",
+			"era_minima": "industrial",
+			"coste": {
+				"materiales": 150,
+				"metales": 100,
+				"maquinaria": 5
+			},
+			"turnos": 6,
+			"trabajadores": 30,
+			"requiere_tec": [
+				"ferrocarril"
+			],
+			"entradas": {
+				"carbon": 5
+			},
+			"efectos": {
+				"transporte_terrestre": 3000
+			},
+			"unico": true
+		},
+		{
+			"id": "puerto_vapor",
+			"nombre": "Puerto de vapores",
+			"descripcion": "Dársenas y grúas para barcos de vapor.",
+			"categoria": "transporte",
+			"era_minima": "industrial",
+			"coste": {
+				"materiales": 120.0,
+				"metales": 60.0,
+				"herramientas": 20.0,
+				"maquinaria": 3.0
+			},
+			"turnos": 6,
+			"trabajadores": 40,
+			"requiere_tec": [
+				"maquina_vapor",
+				"navegacion"
+			],
+			"entradas": {
+				"carbon": 5
+			},
+			"efectos": {
+				"transporte_maritima": 5000,
+				"ingresos": 60
+			},
+			"medio": "acuatico",
+			"unico": true,
+			"obsoleto_por": "puerto_contenedores"
+		},
+		{
+			"id": "oficina_telegrafos",
+			"nombre": "Oficina de telégrafos",
+			"descripcion": "Mensajes al instante por cable.",
+			"categoria": "servicios",
+			"era_minima": "industrial",
+			"coste": {
+				"materiales": 36.0,
+				"metales": 18.0,
+				"herramientas": 6.0,
+				"maquinaria": 0.9
+			},
+			"turnos": 6,
+			"trabajadores": 10,
+			"requiere_tec": [
+				"telegrafo"
+			],
+			"salidas": {
+				"servicios": 15
+			},
+			"efectos": {
+				"comunicaciones": 5000
+			},
+			"unico": true,
+			"obsoleto_por": "red_telecomunicaciones"
+		},
+		{
+			"id": "red_saneamiento",
+			"nombre": "Red de saneamiento",
+			"descripcion": "Agua corriente y alcantarillado.",
+			"categoria": "soporte",
+			"era_minima": "industrial",
+			"coste": {
+				"materiales": 120.0,
+				"metales": 60.0,
+				"herramientas": 20.0,
+				"maquinaria": 3.0
+			},
+			"turnos": 6,
+			"trabajadores": 20,
+			"requiere_tec": [
+				"saneamiento"
+			],
+			"salidas": {
+				"agua": 450
+			},
+			"efectos": {
+				"salud": 800
+			},
+			"requiere_yacimiento": "agua",
+			"obsoleto_por": "planta_potabilizadora"
+		},
+		{
+			"id": "hospital",
+			"nombre": "Hospital",
+			"descripcion": "Médicos, quirófanos y camas.",
+			"categoria": "servicios",
+			"era_minima": "industrial",
+			"coste": {
+				"materiales": 120.0,
+				"metales": 60.0,
+				"herramientas": 20.0,
+				"maquinaria": 3.0
+			},
+			"turnos": 6,
+			"trabajadores": 40,
+			"requiere_tec": [
+				"medicina_cientifica"
+			],
+			"entradas": {
+				"medicinas": 3
+			},
+			"salidas": {
+				"servicios": 40
+			},
+			"efectos": {
+				"salud": 2000
+			},
+			"obsoleto_por": "hospital_moderno"
+		},
+		{
+			"id": "laboratorio_farmaceutico",
+			"nombre": "Laboratorio farmacéutico",
+			"descripcion": "Vacunas y fármacos.",
+			"categoria": "industria",
+			"era_minima": "industrial",
+			"coste": {
+				"materiales": 60.0,
+				"metales": 30.0,
+				"herramientas": 10.0,
+				"maquinaria": 1.5
+			},
+			"turnos": 6,
+			"trabajadores": 30,
+			"requiere_tec": [
+				"medicina_cientifica",
+				"quimica_industrial"
+			],
+			"entradas": {
+				"quimicos": 10
+			},
+			"salidas": {
+				"medicinas": 26
+			},
+			"obsoleto_por": "farmaceutica"
+		},
+		{
+			"id": "escuela_publica",
+			"nombre": "Escuela pública",
+			"descripcion": "Enseñanza para todos.",
+			"categoria": "servicios",
+			"era_minima": "industrial",
+			"coste": {
+				"materiales": 80,
+				"madera": 30
+			},
+			"turnos": 6,
+			"trabajadores": 30,
+			"salidas": {
+				"servicios": 30
+			},
+			"efectos": {
+				"educacion": 3000
+			},
+			"obsoleto_por": "escuela_tecnica"
+		},
+		{
+			"id": "universidad",
+			"nombre": "Universidad",
+			"descripcion": "Cátedras, laboratorios y estudiantes.",
+			"categoria": "ciencia",
+			"era_minima": "industrial",
+			"coste": {
+				"materiales": 300,
+				"madera": 60
+			},
+			"turnos": 10,
+			"trabajadores": 60,
+			"salidas": {
+				"conocimiento": 70
+			},
+			"efectos": {
+				"educacion": 1500
+			}
+		},
+		{
+			"id": "laboratorio_industrial",
+			"nombre": "Laboratorio industrial",
+			"descripcion": "Investigación aplicada al servicio de las fábricas.",
+			"categoria": "ciencia",
+			"era_minima": "industrial",
+			"coste": {
+				"materiales": 120.0,
+				"metales": 60.0,
+				"herramientas": 20.0,
+				"maquinaria": 3.0
+			},
+			"turnos": 6,
+			"trabajadores": 40,
+			"requiere_tec": [
+				"electricidad"
+			],
+			"salidas": {
+				"conocimiento": 65
+			},
+			"energia": 20
+		},
+		{
+			"id": "bloque_viviendas",
+			"nombre": "Bloque de viviendas",
+			"descripcion": "Pisos para la población obrera.",
+			"categoria": "vivienda",
+			"era_minima": "industrial",
+			"coste": {
+				"materiales": 150,
+				"metales": 20
+			},
+			"turnos": 6,
+			"trabajadores": 0,
+			"requiere_tec": [
+				"cemento"
+			],
+			"efectos": {
+				"vivienda": 1200
+			}
+		},
+		{
+			"id": "banco",
+			"nombre": "Banco",
+			"descripcion": "Depósitos, préstamos y letras de cambio.",
+			"categoria": "comercio",
+			"era_minima": "industrial",
+			"coste": {
+				"materiales": 100,
+				"metales": 20
+			},
+			"turnos": 6,
+			"trabajadores": 20,
+			"requiere_tec": [
+				"moneda"
+			],
+			"salidas": {
+				"servicios": 20
+			},
+			"efectos": {
+				"ingresos": 120
+			}
+		},
+		{
+			"id": "grandes_almacenes",
+			"nombre": "Grandes almacenes",
+			"descripcion": "Comercio a gran escala.",
+			"categoria": "comercio",
+			"era_minima": "industrial",
+			"coste": {
+				"materiales": 120,
+				"metales": 30
+			},
+			"turnos": 6,
+			"trabajadores": 50,
+			"requiere_tec": [
+				"produccion_en_cadena"
+			],
+			"salidas": {
+				"servicios": 60
+			},
+			"efectos": {
+				"ingresos": 80
+			},
+			"obsoleto_por": "centro_comercial"
+		},
+		{
+			"id": "teatro",
+			"nombre": "Teatro",
+			"descripcion": "Ocio y cultura.",
+			"categoria": "servicios",
+			"era_minima": "industrial",
+			"coste": {
+				"materiales": 100,
+				"madera": 40
+			},
+			"turnos": 6,
+			"trabajadores": 15,
+			"salidas": {
+				"servicios": 15
+			},
+			"efectos": {
+				"bienestar": 600
+			}
+		},
+		{
+			"id": "arsenal",
+			"nombre": "Arsenal",
+			"descripcion": "Fabrica y guarda armamento.",
+			"categoria": "militar",
+			"era_minima": "industrial",
+			"coste": {
+				"materiales": 120.0,
+				"metales": 60.0,
+				"herramientas": 20.0,
+				"maquinaria": 3.0
+			},
+			"turnos": 6,
+			"trabajadores": 50,
+			"requiere_tec": [
+				"siderurgia"
+			],
+			"efectos": {
+				"capacidad_militar": 800
+			}
+		},
+		{
+			"id": "ministerio",
+			"nombre": "Ministerios",
+			"descripcion": "Burocracia de un estado moderno.",
+			"categoria": "gobierno",
+			"era_minima": "industrial",
+			"coste": {
+				"materiales": 250,
+				"metales": 40
+			},
+			"turnos": 6,
+			"trabajadores": 60,
+			"efectos": {
+				"capacidad_administrativa": 10
+			},
+			"unico": true
+		},
+		{
+			"id": "almacen_industrial",
+			"nombre": "Almacén industrial",
+			"descripcion": "Naves de almacenaje.",
+			"categoria": "comercio",
+			"era_minima": "industrial",
+			"coste": {
+				"materiales": 100,
+				"metales": 30
+			},
+			"turnos": 6,
+			"trabajadores": 10,
+			"efectos": {
+				"almacenamiento": 60000
+			}
+		},
+		{
+			"id": "observatorio_astronomico",
+			"nombre": "Observatorio astronómico",
+			"descripcion": "Grandes telescopios y placas fotográficas. Cartografía el sistema propio y las estrellas cercanas.",
+			"categoria": "ciencia",
+			"era_minima": "industrial",
+			"coste": {
+				"materiales": 150,
+				"metales": 40,
+				"herramientas": 10
+			},
+			"turnos": 10,
+			"trabajadores": 20,
+			"requiere_tec": [
+				"fisica_clasica"
+			],
+			"salidas": {
+				"conocimiento": 30
+			},
+			"efectos": {
+				"capacidad_observacion": 6
+			},
+			"obsoleto_por": "telescopio_espacial"
+		},
+		{
+			"id": "destileria_biocombustible",
+			"nombre": "Destilería de biocombustible",
+			"descripcion": "Fermenta y destila cosechas para obtener combustible. Rinde menos que una refinería y consume alimento, pero no necesita petróleo: es la salida de los mundos sin yacimientos fósiles.",
+			"categoria": "industria",
+			"era_minima": "industrial",
+			"coste": {
+				"materiales": 120.0,
+				"metales": 60.0,
+				"herramientas": 20.0,
+				"maquinaria": 3.0
+			},
+			"turnos": 6,
+			"trabajadores": 50,
+			"requiere_tec": [
+				"motor_combustion"
+			],
+			"entradas": {
+				"alimento": 70
+			},
+			"salidas": {
+				"combustible": 35
+			},
+			"contaminacion": 4
+		},
+		{
+			"id": "plantacion_forestal",
+			"nombre": "Plantación forestal",
+			"descripcion": "Bosque plantado y talado por turnos. Da madera de forma sostenida aunque los bosques naturales de la región estén agotados.",
+			"categoria": "extraccion",
+			"era_minima": "industrial",
+			"coste": {
+				"materiales": 60,
+				"herramientas": 20
+			},
+			"turnos": 4,
+			"trabajadores": 40,
+			"requiere_tec": [
+				"mecanizacion_agricola"
+			],
+			"salidas": {
+				"madera": 140
+			},
+			"medio": "superficie"
+		}
+	]
+}

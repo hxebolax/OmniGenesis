@@ -1,0 +1,32 @@
+{
+	"formato": 1,
+	"seccion": "nombres",
+	"elementos": [
+		{
+			"id": "ejemplo_escenario.nombres_del_delta",
+			"silabas": [
+				"na",
+				"ru",
+				"mel",
+				"tho",
+				"si",
+				"ka",
+				"vel",
+				"o",
+				"dan",
+				"ye"
+			],
+			"patrones": [
+				"SS",
+				"SSS",
+				"{s}{s} del Delta"
+			],
+			"lista": [
+				"Melthosi",
+				"Karuvel",
+				"Nadanye",
+				"Thovelka"
+			]
+		}
+	]
+}

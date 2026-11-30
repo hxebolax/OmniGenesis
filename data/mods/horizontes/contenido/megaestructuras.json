@@ -1,0 +1,1042 @@
+{
+	"formato": 1,
+	"seccion": "megaestructuras",
+	"elementos": [
+		{
+			"id": "hz_tunel_bajo_el_mar",
+			"nombre": "Túnel bajo el mar",
+			"descripcion": "Unir por tierra dos orillas que siempre se miraron de lejos.",
+			"era_minima": "industrial",
+			"requiere_tec": [
+				"hz_aceros_aleados",
+				"ferrocarril"
+			],
+			"fases": [
+				{
+					"nombre": "Galería de servicio",
+					"turnos": 8,
+					"personal": 2000,
+					"riesgo": 0.08,
+					"coste": {
+						"materiales": 1500,
+						"metales": 750
+					}
+				},
+				{
+					"nombre": "Túneles principales",
+					"turnos": 12,
+					"personal": 4000,
+					"riesgo": 0.1,
+					"coste": {
+						"materiales": 3000,
+						"aleaciones": 900,
+						"maquinaria": 150
+					}
+				}
+			],
+			"mantenimiento": {
+				"materiales": 6.0,
+				"maquinaria": 0.75
+			},
+			"efectos": {
+				"comercio_capacidad": 0.15,
+				"logistica": 0.08
+			},
+			"riesgo": 0.08,
+			"especulativa": false,
+			"ambito": "cuerpo",
+			"sonido": "hz_mega_planetaria"
+		},
+		{
+			"id": "hz_barrera_de_mareas",
+			"nombre": "Gran barrera de mareas",
+			"descripcion": "Protege la costa de las crecidas y saca energía de cada marea.",
+			"era_minima": "contemporanea",
+			"requiere_tec": [
+				"energias_renovables",
+				"hz_ciudades_conectadas"
+			],
+			"fases": [
+				{
+					"nombre": "Diques",
+					"turnos": 8,
+					"personal": 5000,
+					"riesgo": 0.06,
+					"coste": {
+						"materiales": 6000,
+						"aleaciones": 1200
+					}
+				},
+				{
+					"nombre": "Turbinas y esclusas",
+					"turnos": 8,
+					"personal": 3000,
+					"riesgo": 0.06,
+					"coste": {
+						"maquinaria": 900,
+						"electronica": 300,
+						"aleaciones": 1500
+					}
+				}
+			],
+			"mantenimiento": {
+				"materiales": 15.0,
+				"maquinaria": 3.0
+			},
+			"efectos": {
+				"produccion_energia": 0.1,
+				"estabilidad": 0.03,
+				"restauracion": 0.05
+			},
+			"riesgo": 0.06,
+			"especulativa": false,
+			"ambito": "cuerpo",
+			"sonido": "hz_mega_planetaria"
+		},
+		{
+			"id": "hz_anillo_de_observatorios",
+			"nombre": "Anillo de observatorios",
+			"descripcion": "Telescopios en órbita que trabajan como un solo ojo del tamaño del planeta.",
+			"era_minima": "orbital",
+			"requiere_tec": [
+				"telescopios_espaciales",
+				"hz_simulacion_cuantica"
+			],
+			"fases": [
+				{
+					"nombre": "Primeros telescopios",
+					"turnos": 6,
+					"personal": 300,
+					"riesgo": 0.05,
+					"coste": {
+						"aleaciones": 300,
+						"electronica": 120,
+						"hz_vidrio": 180
+					}
+				},
+				{
+					"nombre": "Red completa",
+					"turnos": 8,
+					"personal": 500,
+					"riesgo": 0.05,
+					"coste": {
+						"aleaciones": 450,
+						"componentes": 90.0,
+						"hz_vidrio": 300
+					}
+				}
+			],
+			"mantenimiento": {
+				"electronica": 3.0,
+				"hz_vidrio": 1.5
+			},
+			"efectos": {
+				"exploracion": 0.3,
+				"investigacion_basica": 0.15
+			},
+			"riesgo": 0.05,
+			"especulativa": false,
+			"ambito": "cuerpo",
+			"sonido": "hz_mega_planetaria"
+		},
+		{
+			"id": "hz_gran_muelle_orbital",
+			"nombre": "Gran muelle orbital",
+			"descripcion": "Un puerto en órbita donde la carga cambia de nave sin bajar al suelo.",
+			"era_minima": "orbital",
+			"requiere_tec": [
+				"hz_remolcadores_orbitales",
+				"estaciones_orbitales"
+			],
+			"fases": [
+				{
+					"nombre": "Estructura",
+					"turnos": 7,
+					"personal": 400,
+					"riesgo": 0.06,
+					"coste": {
+						"aleaciones": 600,
+						"componentes": 60.0
+					}
+				},
+				{
+					"nombre": "Grúas y depósitos",
+					"turnos": 7,
+					"personal": 600,
+					"riesgo": 0.06,
+					"coste": {
+						"aleaciones": 450,
+						"maquinaria": 120,
+						"electronica": 90.0
+					}
+				}
+			],
+			"mantenimiento": {
+				"aleaciones": 4.5,
+				"combustible": 6.0
+			},
+			"efectos": {
+				"capacidad_lanzamiento": 0.4,
+				"comercio_capacidad": 0.1
+			},
+			"riesgo": 0.06,
+			"especulativa": false,
+			"ambito": "cuerpo",
+			"sonido": "hz_mega_planetaria"
+		},
+		{
+			"id": "hz_escudo_magnetico",
+			"nombre": "Escudo magnético planetario",
+			"descripcion": "Un imán en el punto justo protege a un mundo entero del viento de su estrella.",
+			"era_minima": "interplanetaria",
+			"requiere_tec": [
+				"hz_superconductores_a_medida",
+				"terraformacion"
+			],
+			"fases": [
+				{
+					"nombre": "Estación del punto de equilibrio",
+					"turnos": 10,
+					"personal": 1000,
+					"riesgo": 0.08,
+					"coste": {
+						"aleaciones": 1000,
+						"componentes": 400
+					}
+				},
+				{
+					"nombre": "Bobinas",
+					"turnos": 14,
+					"personal": 1500,
+					"riesgo": 0.1,
+					"coste": {
+						"hz_superconductores": 150,
+						"aleaciones": 1000
+					}
+				},
+				{
+					"nombre": "Puesta en marcha",
+					"turnos": 6,
+					"personal": 500,
+					"riesgo": 0.06,
+					"coste": {
+						"componentes": 300
+					}
+				}
+			],
+			"mantenimiento": {
+				"hz_superconductores": 0.5,
+				"componentes": 2.0
+			},
+			"efectos": {
+				"habitabilidad": 0.12,
+				"terraformacion": 0.15,
+				"soporte_vital": 0.08
+			},
+			"riesgo": 0.08,
+			"especulativa": false,
+			"ambito": "cuerpo",
+			"sonido": "hz_mega_planetaria"
+		},
+		{
+			"id": "hz_ciudad_de_las_nubes",
+			"nombre": "Ciudad de las nubes",
+			"descripcion": "Hábitats flotantes en la alta atmósfera de un mundo de suelo imposible.",
+			"era_minima": "interplanetaria",
+			"requiere_tec": [
+				"ciudades_flotantes",
+				"hz_jardines_bajo_cupula"
+			],
+			"fases": [
+				{
+					"nombre": "Plataformas",
+					"turnos": 10,
+					"personal": 2000,
+					"riesgo": 0.1,
+					"coste": {
+						"aleaciones": 1500,
+						"plasticos": 800
+					}
+				},
+				{
+					"nombre": "Barrios y jardines",
+					"turnos": 12,
+					"personal": 3000,
+					"riesgo": 0.08,
+					"coste": {
+						"aleaciones": 1000,
+						"hz_vidrio": 600,
+						"componentes": 300
+					}
+				}
+			],
+			"mantenimiento": {
+				"aleaciones": 10.0,
+				"plasticos": 5.0
+			},
+			"efectos": {
+				"crecimiento": 0.05,
+				"bienestar": 0.04,
+				"habitabilidad": 0.05
+			},
+			"riesgo": 0.1,
+			"especulativa": false,
+			"ambito": "cuerpo",
+			"sonido": "hz_mega_planetaria"
+		},
+		{
+			"id": "hz_red_de_catapultas",
+			"nombre": "Red de catapultas",
+			"descripcion": "Lanzadores electromagnéticos en lunas y asteroides: la carga viaja sin combustible.",
+			"era_minima": "interplanetaria",
+			"requiere_tec": [
+				"catapulta_electromagnetica",
+				"hz_comercio_interplanetario"
+			],
+			"fases": [
+				{
+					"nombre": "Catapulta principal",
+					"turnos": 10,
+					"personal": 1500,
+					"riesgo": 0.08,
+					"coste": {
+						"aleaciones": 2000,
+						"hz_superconductores": 50.0
+					}
+				},
+				{
+					"nombre": "Estaciones receptoras",
+					"turnos": 12,
+					"personal": 2000,
+					"riesgo": 0.08,
+					"coste": {
+						"aleaciones": 2000,
+						"componentes": 500
+					}
+				}
+			],
+			"mantenimiento": {
+				"hz_superconductores": 0.3,
+				"componentes": 3.0
+			},
+			"efectos": {
+				"comercio_capacidad": 0.25,
+				"capacidad_lanzamiento": 0.3,
+				"logistica": 0.1
+			},
+			"riesgo": 0.08,
+			"especulativa": false,
+			"ambito": "sistema",
+			"sonido": "hz_mega_planetaria"
+		},
+		{
+			"id": "hz_arca_de_la_vida",
+			"nombre": "Arca de la vida",
+			"descripcion": "Una bóveda con muestras de todo lo que vive, por si un día hace falta devolverlo.",
+			"era_minima": "interplanetaria",
+			"requiere_tec": [
+				"ecosistemas_artificiales",
+				"hz_jardineria_planetaria"
+			],
+			"fases": [
+				{
+					"nombre": "Bóveda",
+					"turnos": 8,
+					"personal": 800,
+					"riesgo": 0.04,
+					"coste": {
+						"aleaciones": 1000,
+						"componentes": 200
+					}
+				},
+				{
+					"nombre": "Recolección",
+					"turnos": 16,
+					"personal": 3000,
+					"riesgo": 0.04,
+					"coste": {
+						"hz_biomateriales": 50.0,
+						"componentes": 200
+					}
+				}
+			],
+			"mantenimiento": {
+				"componentes": 1.0
+			},
+			"efectos": {
+				"restauracion": 0.3,
+				"estabilidad": 0.03,
+				"influencia": 0.05
+			},
+			"riesgo": 0.04,
+			"especulativa": false,
+			"ambito": "cuerpo",
+			"sonido": "hz_mega_planetaria"
+		},
+		{
+			"id": "hz_faro_interestelar",
+			"nombre": "Faro interestelar",
+			"descripcion": "Una señal que cualquiera puede ver desde cien años luz: aquí hay alguien.",
+			"era_minima": "interestelar",
+			"requiere_tec": [
+				"hz_red_de_balizas",
+				"fusion_avanzada"
+			],
+			"fases": [
+				{
+					"nombre": "Emisor",
+					"turnos": 15,
+					"personal": 3000,
+					"riesgo": 0.06,
+					"coste": {
+						"aleaciones": 4000,
+						"componentes": 1600
+					}
+				},
+				{
+					"nombre": "Espejos de enfoque",
+					"turnos": 15,
+					"personal": 3000,
+					"riesgo": 0.06,
+					"coste": {
+						"nanomateriales": 600,
+						"hz_vidrio": 2000
+					}
+				}
+			],
+			"mantenimiento": {
+				"componentes": 8.0
+			},
+			"efectos": {
+				"influencia": 0.2,
+				"exploracion": 0.15,
+				"diplomacia": 0.08
+			},
+			"riesgo": 0.06,
+			"especulativa": false,
+			"ambito": "sistema",
+			"sonido": "hz_mega_estelar"
+		},
+		{
+			"id": "hz_puerto_de_las_estrellas",
+			"nombre": "Puerto de las estrellas",
+			"descripcion": "El gran nudo donde las rutas interestelares se cruzan.",
+			"era_minima": "interestelar",
+			"requiere_tec": [
+				"construccion_interestelar",
+				"hz_economia_del_tiempo_lento"
+			],
+			"fases": [
+				{
+					"nombre": "Dársenas",
+					"turnos": 18,
+					"personal": 5000,
+					"riesgo": 0.08,
+					"coste": {
+						"aleaciones": 6000,
+						"componentes": 1600
+					}
+				},
+				{
+					"nombre": "Almacenes y lonjas",
+					"turnos": 14,
+					"personal": 4000,
+					"riesgo": 0.06,
+					"coste": {
+						"aleaciones": 4000,
+						"nanomateriales": 400
+					}
+				},
+				{
+					"nombre": "Ciudad portuaria",
+					"turnos": 10,
+					"personal": 3000,
+					"riesgo": 0.04,
+					"coste": {
+						"bienes": 1600,
+						"alimento": 2400
+					}
+				}
+			],
+			"mantenimiento": {
+				"aleaciones": 16.0,
+				"componentes": 8.0
+			},
+			"efectos": {
+				"comercio_capacidad": 0.3,
+				"velocidad_naves": 0.08,
+				"produccion_comercio": 0.15
+			},
+			"riesgo": 0.08,
+			"especulativa": false,
+			"ambito": "sistema",
+			"sonido": "hz_mega_estelar"
+		},
+		{
+			"id": "hz_mundo_biblioteca",
+			"nombre": "Mundo biblioteca",
+			"descripcion": "Un mundo pequeño dedicado entero a guardar y enseñar lo que se sabe.",
+			"era_minima": "interestelar",
+			"requiere_tec": [
+				"hz_memoria_cristalina",
+				"hz_arqueologia_estelar"
+			],
+			"fases": [
+				{
+					"nombre": "Archivos",
+					"turnos": 16,
+					"personal": 4000,
+					"riesgo": 0.04,
+					"coste": {
+						"hz_cristales_datos": 40.0,
+						"aleaciones": 4000
+					}
+				},
+				{
+					"nombre": "Escuelas",
+					"turnos": 14,
+					"personal": 6000,
+					"riesgo": 0.04,
+					"coste": {
+						"componentes": 1600,
+						"bienes": 1200
+					}
+				}
+			],
+			"mantenimiento": {
+				"hz_cristales_datos": 0.2,
+				"componentes": 4.0
+			},
+			"efectos": {
+				"educacion": 0.15,
+				"investigacion": 0.15,
+				"adopcion": 0.1
+			},
+			"riesgo": 0.04,
+			"especulativa": false,
+			"ambito": "cuerpo",
+			"sonido": "hz_mega_estelar"
+		},
+		{
+			"id": "hz_cinturon_de_habitats",
+			"nombre": "Cinturón de hábitats",
+			"descripcion": "Miles de hábitats girando donde antes había un cinturón de rocas.",
+			"era_minima": "interestelar",
+			"requiere_tec": [
+				"megaingenieria",
+				"habitats_rotatorios"
+			],
+			"fases": [
+				{
+					"nombre": "Primeros cien",
+					"turnos": 20,
+					"personal": 8000,
+					"riesgo": 0.08,
+					"coste": {
+						"aleaciones": 8000,
+						"componentes": 2000
+					}
+				},
+				{
+					"nombre": "Mil más",
+					"turnos": 25,
+					"personal": 12000,
+					"riesgo": 0.08,
+					"coste": {
+						"aleaciones": 12000,
+						"nanomateriales": 800
+					}
+				},
+				{
+					"nombre": "Poblamiento",
+					"turnos": 12,
+					"personal": 5000,
+					"riesgo": 0.04,
+					"coste": {
+						"alimento": 3200,
+						"bienes": 1600
+					}
+				}
+			],
+			"mantenimiento": {
+				"aleaciones": 24.0,
+				"componentes": 12.0
+			},
+			"efectos": {
+				"crecimiento": 0.1,
+				"produccion_industria": 0.1,
+				"autonomia": 0.05
+			},
+			"riesgo": 0.08,
+			"especulativa": false,
+			"ambito": "sistema",
+			"sonido": "hz_mega_estelar"
+		},
+		{
+			"id": "hz_telar_de_gravedad",
+			"nombre": "Telar de gravedad",
+			"descripcion": "Masas colosales colocadas para que las naves caigan cuesta abajo de estrella en estrella. Especulativo.",
+			"era_minima": "galactica",
+			"requiere_tec": [
+				"ingenieria_agujeros_negros",
+				"hz_forja_de_materia_degenerada"
+			],
+			"fases": [
+				{
+					"nombre": "Primeros hilos",
+					"turnos": 40,
+					"personal": 20000,
+					"riesgo": 0.15,
+					"coste": {
+						"hz_materia_degenerada": 14.0,
+						"nanomateriales": 35000
+					}
+				},
+				{
+					"nombre": "Trama",
+					"turnos": 50,
+					"personal": 30000,
+					"riesgo": 0.15,
+					"coste": {
+						"hz_materia_degenerada": 28.0,
+						"componentes": 70000
+					}
+				}
+			],
+			"mantenimiento": {
+				"hz_materia_degenerada": 0.14,
+				"componentes": 70.0
+			},
+			"efectos": {
+				"velocidad_naves": 0.3,
+				"comercio_capacidad": 0.2
+			},
+			"riesgo": 0.15,
+			"especulativa": true,
+			"ambito": "galaxia",
+			"sonido": "hz_mega_estelar"
+		},
+		{
+			"id": "hz_jardin_de_soles",
+			"nombre": "Jardín de soles",
+			"descripcion": "Un cúmulo de estrellas ordenadas a mano para que cada una dé lo mejor.",
+			"era_minima": "galactica",
+			"requiere_tec": [
+				"ingenieria_estelar",
+				"hz_ecologia_de_sistemas_estelares"
+			],
+			"fases": [
+				{
+					"nombre": "Estudio",
+					"turnos": 20,
+					"personal": 10000,
+					"riesgo": 0.05,
+					"coste": {
+						"computronio": 700,
+						"componentes": 35000
+					}
+				},
+				{
+					"nombre": "Recolocación",
+					"turnos": 60,
+					"personal": 40000,
+					"riesgo": 0.12,
+					"coste": {
+						"aleaciones": 140000,
+						"nanomateriales": 42000
+					}
+				},
+				{
+					"nombre": "Colectores",
+					"turnos": 30,
+					"personal": 20000,
+					"riesgo": 0.08,
+					"coste": {
+						"componentes": 70000,
+						"nanomateriales": 21000
+					}
+				}
+			],
+			"mantenimiento": {
+				"componentes": 140
+			},
+			"efectos": {
+				"produccion_energia": 0.4,
+				"habitabilidad": 0.08,
+				"restauracion": 0.1
+			},
+			"riesgo": 0.1,
+			"especulativa": false,
+			"ambito": "galaxia",
+			"sonido": "hz_mega_estelar"
+		},
+		{
+			"id": "hz_arca_de_la_memoria",
+			"nombre": "Arca de la memoria",
+			"descripcion": "Una copia de todo, puesta donde ninguna catástrofe pueda alcanzarla.",
+			"era_minima": "galactica",
+			"requiere_tec": [
+				"archivo_universal",
+				"hz_bibliotecas_vivas"
+			],
+			"fases": [
+				{
+					"nombre": "Casco",
+					"turnos": 25,
+					"personal": 8000,
+					"riesgo": 0.05,
+					"coste": {
+						"aleaciones": 105000,
+						"nanomateriales": 21000
+					}
+				},
+				{
+					"nombre": "Memoria",
+					"turnos": 35,
+					"personal": 12000,
+					"riesgo": 0.05,
+					"coste": {
+						"hz_cristales_datos": 280,
+						"computronio": 700
+					}
+				}
+			],
+			"mantenimiento": {
+				"hz_cristales_datos": 1.4
+			},
+			"efectos": {
+				"estabilidad": 0.08,
+				"educacion": 0.1,
+				"adopcion": 0.1
+			},
+			"riesgo": 0.05,
+			"especulativa": false,
+			"ambito": "galaxia",
+			"sonido": "hz_mega_estelar"
+		},
+		{
+			"id": "hz_fragua_de_mundos",
+			"nombre": "Fragua de mundos",
+			"descripcion": "Fabrica planetas habitables a partir de escombros.",
+			"era_minima": "galactica",
+			"requiere_tec": [
+				"hz_forjas_de_planetas",
+				"megaingenieria"
+			],
+			"fases": [
+				{
+					"nombre": "Hornos",
+					"turnos": 40,
+					"personal": 30000,
+					"riesgo": 0.12,
+					"coste": {
+						"aleaciones": 210000,
+						"nanomateriales": 35000
+					}
+				},
+				{
+					"nombre": "Moldes",
+					"turnos": 40,
+					"personal": 30000,
+					"riesgo": 0.12,
+					"coste": {
+						"componentes": 105000,
+						"hz_materia_degenerada": 7.0
+					}
+				},
+				{
+					"nombre": "Primer mundo",
+					"turnos": 30,
+					"personal": 20000,
+					"riesgo": 0.08,
+					"coste": {
+						"alimento": 70000,
+						"nanomateriales": 21000
+					}
+				}
+			],
+			"mantenimiento": {
+				"componentes": 210,
+				"nanomateriales": 70.0
+			},
+			"efectos": {
+				"construccion": 0.2,
+				"crecimiento": 0.1,
+				"terraformacion": 0.3
+			},
+			"riesgo": 0.12,
+			"especulativa": false,
+			"ambito": "galaxia",
+			"sonido": "hz_mega_estelar"
+		},
+		{
+			"id": "hz_puente_entre_galaxias",
+			"nombre": "Puente entre galaxias",
+			"descripcion": "Un paso estable entre dos galaxias. En el límite de lo imaginable. Especulativo.",
+			"era_minima": "intergalactica",
+			"requiere_tec": [
+				"hz_puentes_del_vacio"
+			],
+			"fases": [
+				{
+					"nombre": "Anclaje cercano",
+					"turnos": 60,
+					"personal": 50000,
+					"riesgo": 0.2,
+					"coste": {
+						"hz_materia_degenerada": 87.5,
+						"computronio": 8750
+					}
+				},
+				{
+					"nombre": "Travesía del anclaje lejano",
+					"turnos": 120,
+					"personal": 50000,
+					"riesgo": 0.25,
+					"coste": {
+						"nanomateriales": 175000,
+						"computronio": 8750
+					}
+				},
+				{
+					"nombre": "Apertura",
+					"turnos": 40,
+					"personal": 30000,
+					"riesgo": 0.2,
+					"coste": {
+						"materia_exotica": 175,
+						"computronio": 8750
+					}
+				}
+			],
+			"mantenimiento": {
+				"materia_exotica": 1.75,
+				"computronio": 87.5
+			},
+			"efectos": {
+				"velocidad_naves": 0.5,
+				"alcance_naves": 0.5,
+				"comercio_capacidad": 0.3
+			},
+			"riesgo": 0.2,
+			"especulativa": true,
+			"ambito": "universo",
+			"sonido": "hz_mega_cosmica"
+		},
+		{
+			"id": "hz_linterna_de_cuasar",
+			"nombre": "Linterna de cuásar",
+			"descripcion": "Un agujero negro alimentado a propósito: energía y una luz que se ve desde todo el universo.",
+			"era_minima": "intergalactica",
+			"requiere_tec": [
+				"hz_faros_de_cuasar"
+			],
+			"fases": [
+				{
+					"nombre": "Anillo de alimentación",
+					"turnos": 80,
+					"personal": 60000,
+					"riesgo": 0.12,
+					"coste": {
+						"aleaciones": 525000,
+						"hz_materia_degenerada": 70.0
+					}
+				},
+				{
+					"nombre": "Colectores de chorro",
+					"turnos": 80,
+					"personal": 60000,
+					"riesgo": 0.12,
+					"coste": {
+						"nanomateriales": 175000,
+						"computronio": 8750
+					}
+				}
+			],
+			"mantenimiento": {
+				"hz_materia_degenerada": 0.7
+			},
+			"efectos": {
+				"produccion_energia": 0.6,
+				"influencia": 0.3
+			},
+			"riesgo": 0.12,
+			"especulativa": false,
+			"ambito": "universo",
+			"sonido": "hz_mega_cosmica"
+		},
+		{
+			"id": "hz_biblioteca_del_cumulo",
+			"nombre": "Biblioteca del cúmulo",
+			"descripcion": "Donde las galaxias que apenas pueden hablarse dejan escrito lo que son.",
+			"era_minima": "intergalactica",
+			"requiere_tec": [
+				"hz_cronicas_del_cumulo",
+				"archivos_civilizatorios"
+			],
+			"fases": [
+				{
+					"nombre": "Sedes",
+					"turnos": 60,
+					"personal": 30000,
+					"riesgo": 0.05,
+					"coste": {
+						"aleaciones": 350000,
+						"hz_cristales_datos": 875
+					}
+				},
+				{
+					"nombre": "Correos de eones",
+					"turnos": 100,
+					"personal": 20000,
+					"riesgo": 0.08,
+					"coste": {
+						"nanomateriales": 105000,
+						"computronio": 5250
+					}
+				}
+			],
+			"mantenimiento": {
+				"hz_cristales_datos": 3.5
+			},
+			"efectos": {
+				"estabilidad": 0.1,
+				"diplomacia": 0.15,
+				"educacion": 0.1
+			},
+			"riesgo": 0.05,
+			"especulativa": false,
+			"ambito": "universo",
+			"sonido": "hz_mega_cosmica"
+		},
+		{
+			"id": "hz_cuna_de_universos",
+			"nombre": "Cuna de universos",
+			"descripcion": "Un lugar donde nacen universos nuevos, pequeños y a salvo. Especulación pura.",
+			"era_minima": "trascendencia",
+			"requiere_tec": [
+				"universos_de_bolsillo",
+				"hz_jardines_de_realidad"
+			],
+			"fases": [
+				{
+					"nombre": "Cámara",
+					"turnos": 80,
+					"personal": 40000,
+					"riesgo": 0.25,
+					"coste": {
+						"computronio": 10000,
+						"materia_exotica": 200
+					}
+				},
+				{
+					"nombre": "Primer brote",
+					"turnos": 80,
+					"personal": 40000,
+					"riesgo": 0.3,
+					"coste": {
+						"computronio": 10000,
+						"hz_materia_degenerada": 100
+					}
+				}
+			],
+			"mantenimiento": {
+				"materia_exotica": 2.0
+			},
+			"efectos": {
+				"investigacion": 0.4,
+				"influencia": 0.2
+			},
+			"riesgo": 0.25,
+			"especulativa": true,
+			"ambito": "universo",
+			"sonido": "hz_mega_cosmica"
+		},
+		{
+			"id": "hz_reloj_de_la_eternidad",
+			"nombre": "Reloj de la eternidad",
+			"descripcion": "Una máquina para que el universo tarde más en acabarse. Especulación pura.",
+			"era_minima": "trascendencia",
+			"requiere_tec": [
+				"hz_ingenieria_de_la_entropia"
+			],
+			"fases": [
+				{
+					"nombre": "Péndulo",
+					"turnos": 100,
+					"personal": 60000,
+					"riesgo": 0.2,
+					"coste": {
+						"hz_materia_degenerada": 200,
+						"computronio": 10000
+					}
+				},
+				{
+					"nombre": "Cuerda",
+					"turnos": 100,
+					"personal": 60000,
+					"riesgo": 0.2,
+					"coste": {
+						"materia_exotica": 300,
+						"computronio": 10000
+					}
+				}
+			],
+			"mantenimiento": {
+				"materia_exotica": 2.0
+			},
+			"efectos": {
+				"produccion_energia": 0.5,
+				"mantenimiento": -0.2,
+				"longevidad": 0.2
+			},
+			"riesgo": 0.2,
+			"especulativa": true,
+			"ambito": "universo",
+			"sonido": "hz_mega_cosmica"
+		},
+		{
+			"id": "hz_memorial_de_los_que_fueron",
+			"nombre": "Memorial de los que fueron",
+			"descripcion": "Un nombre por cada ser que vivió, desde la primera célula.",
+			"era_minima": "trascendencia",
+			"requiere_tec": [
+				"hz_archivo_eterno",
+				"filosofia_posbiologica"
+			],
+			"fases": [
+				{
+					"nombre": "Recuento",
+					"turnos": 60,
+					"personal": 20000,
+					"riesgo": 0.03,
+					"coste": {
+						"computronio": 10000
+					}
+				},
+				{
+					"nombre": "Memorial",
+					"turnos": 60,
+					"personal": 20000,
+					"riesgo": 0.03,
+					"coste": {
+						"hz_cristales_datos": 1000,
+						"nanomateriales": 50000
+					}
+				}
+			],
+			"mantenimiento": {
+				"hz_cristales_datos": 2.0
+			},
+			"efectos": {
+				"legitimidad": 0.1,
+				"estabilidad": 0.1,
+				"bienestar": 0.08
+			},
+			"riesgo": 0.03,
+			"especulativa": false,
+			"ambito": "universo",
+			"sonido": "hz_mega_cosmica"
+		}
+	]
+}

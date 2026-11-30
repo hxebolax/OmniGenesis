@@ -1,0 +1,487 @@
+{
+	"formato": 1,
+	"seccion": "edificios",
+	"elementos": [
+		{
+			"id": "domo_habitat",
+			"nombre": "Domo habitable",
+			"descripcion": "Cúpula presurizada en la superficie de otro mundo.",
+			"categoria": "vivienda",
+			"era_minima": "interplanetaria",
+			"coste": {
+				"aleaciones": 200,
+				"componentes": 40,
+				"materiales": 100
+			},
+			"turnos": 8,
+			"trabajadores": 0,
+			"requiere_tec": [
+				"ciudades_presurizadas"
+			],
+			"energia": 100,
+			"efectos": {
+				"vivienda": 500,
+				"capacidad_soporte": 500
+			},
+			"medio": "superficie"
+		},
+		{
+			"id": "extractor_hielo",
+			"nombre": "Extractor de hielo",
+			"descripcion": "Corta y recoge hielo.",
+			"categoria": "extraccion",
+			"era_minima": "interplanetaria",
+			"coste": {
+				"aleaciones": 80.0,
+				"componentes": 20.0,
+				"nanomateriales": 3.0
+			},
+			"turnos": 8,
+			"trabajadores": 20,
+			"requiere_tec": [
+				"mineria_espacial"
+			],
+			"salidas": {
+				"hielo": 85
+			},
+			"energia": 40,
+			"requiere_yacimiento": "hielo"
+		},
+		{
+			"id": "fundidor_hielo",
+			"nombre": "Fundidor de hielo",
+			"descripcion": "Funde y purifica hielo para obtener agua.",
+			"categoria": "industria",
+			"era_minima": "interplanetaria",
+			"coste": {
+				"aleaciones": 60.0,
+				"componentes": 15.0
+			},
+			"turnos": 8,
+			"trabajadores": 5,
+			"requiere_tec": [
+				"mineria_espacial"
+			],
+			"entradas": {
+				"hielo": 60
+			},
+			"salidas": {
+				"agua": 55
+			},
+			"energia": 30
+		},
+		{
+			"id": "mina_asteroides",
+			"nombre": "Mina de asteroides",
+			"descripcion": "Tritura roca en baja gravedad.",
+			"categoria": "extraccion",
+			"era_minima": "interplanetaria",
+			"coste": {
+				"aleaciones": 160.0,
+				"componentes": 40.0
+			},
+			"turnos": 8,
+			"trabajadores": 30,
+			"requiere_tec": [
+				"mineria_espacial"
+			],
+			"entradas": {
+				"combustible": 2
+			},
+			"salidas": {
+				"mineral": 420
+			},
+			"energia": 80,
+			"requiere_yacimiento": "mineral"
+		},
+		{
+			"id": "mina_silicatos",
+			"nombre": "Mina de regolito",
+			"descripcion": "Recoge y criba regolito.",
+			"categoria": "extraccion",
+			"era_minima": "interplanetaria",
+			"coste": {
+				"aleaciones": 120.0,
+				"componentes": 30.0
+			},
+			"turnos": 8,
+			"trabajadores": 30,
+			"requiere_tec": [
+				"mineria_espacial"
+			],
+			"salidas": {
+				"silicatos": 320
+			},
+			"energia": 60,
+			"requiere_yacimiento": "silicatos"
+		},
+		{
+			"id": "extractor_volatiles",
+			"nombre": "Extractor de volátiles",
+			"descripcion": "Capta hidrógeno, helio y otros gases ligeros.",
+			"categoria": "extraccion",
+			"era_minima": "interplanetaria",
+			"coste": {
+				"aleaciones": 160.0,
+				"componentes": 40.0,
+				"nanomateriales": 6.0
+			},
+			"turnos": 8,
+			"trabajadores": 30,
+			"requiere_tec": [
+				"mineria_espacial"
+			],
+			"salidas": {
+				"volatiles": 42
+			},
+			"energia": 80,
+			"requiere_yacimiento": "volatiles"
+		},
+		{
+			"id": "mina_robotizada",
+			"nombre": "Mina robotizada",
+			"descripcion": "Máquinas autónomas que excavan sin descanso.",
+			"categoria": "extraccion",
+			"era_minima": "interplanetaria",
+			"coste": {
+				"aleaciones": 400.0,
+				"componentes": 100.0,
+				"nanomateriales": 15.0
+			},
+			"turnos": 8,
+			"trabajadores": 100,
+			"requiere_tec": [
+				"robotica",
+				"nanofabricacion"
+			],
+			"salidas": {
+				"mineral": 2600
+			},
+			"energia": 500,
+			"requiere_yacimiento": "mineral",
+			"contaminacion": 2
+		},
+		{
+			"id": "central_fusion",
+			"nombre": "Central de fusión",
+			"descripcion": "Fusión de núcleos ligeros: energía abundante y limpia.",
+			"categoria": "energia",
+			"era_minima": "interplanetaria",
+			"coste": {
+				"aleaciones": 400.0,
+				"componentes": 100.0,
+				"nanomateriales": 15.0
+			},
+			"turnos": 12,
+			"trabajadores": 80,
+			"requiere_tec": [
+				"fusion_nuclear"
+			],
+			"entradas": {
+				"volatiles": 3
+			},
+			"salidas": {
+				"energia": 16000
+			},
+			"mantenimiento": {
+				"componentes": 1
+			}
+		},
+		{
+			"id": "nanofabrica",
+			"nombre": "Nanofábrica",
+			"descripcion": "Ensambla materiales átomo a átomo.",
+			"categoria": "industria",
+			"era_minima": "interplanetaria",
+			"coste": {
+				"aleaciones": 400,
+				"componentes": 120,
+				"electronica": 80
+			},
+			"turnos": 8,
+			"trabajadores": 150,
+			"requiere_tec": [
+				"nanofabricacion"
+			],
+			"entradas": {
+				"silicatos": 60,
+				"quimicos": 30
+			},
+			"salidas": {
+				"nanomateriales": 22
+			},
+			"energia": 1500
+		},
+		{
+			"id": "fundicion_orbital",
+			"nombre": "Fundición orbital",
+			"descripcion": "Funde mena de asteroide en el vacío.",
+			"categoria": "industria",
+			"era_minima": "interplanetaria",
+			"coste": {
+				"aleaciones": 240.0,
+				"componentes": 60.0
+			},
+			"turnos": 8,
+			"trabajadores": 60,
+			"requiere_tec": [
+				"fabricacion_orbital"
+			],
+			"entradas": {
+				"mineral": 300
+			},
+			"salidas": {
+				"aleaciones": 125
+			},
+			"energia": 600,
+			"medio": "orbital"
+		},
+		{
+			"id": "fabrica_avanzada",
+			"nombre": "Fábrica avanzada",
+			"descripcion": "Componentes de altas prestaciones.",
+			"categoria": "industria",
+			"era_minima": "interplanetaria",
+			"coste": {
+				"aleaciones": 400.0,
+				"componentes": 100.0,
+				"nanomateriales": 15.0
+			},
+			"turnos": 8,
+			"trabajadores": 200,
+			"requiere_tec": [
+				"nanofabricacion"
+			],
+			"entradas": {
+				"nanomateriales": 5,
+				"electronica": 40,
+				"aleaciones": 60
+			},
+			"salidas": {
+				"componentes": 155
+			},
+			"energia": 1500,
+			"obsoleto_por": "replicador_industrial"
+		},
+		{
+			"id": "sintetizador_combustible",
+			"nombre": "Sintetizador de combustible",
+			"descripcion": "Combustible a partir de agua y volátiles.",
+			"categoria": "industria",
+			"era_minima": "interplanetaria",
+			"coste": {
+				"aleaciones": 160.0,
+				"componentes": 40.0,
+				"nanomateriales": 6.0
+			},
+			"turnos": 8,
+			"trabajadores": 40,
+			"requiere_tec": [
+				"fusion_nuclear"
+			],
+			"entradas": {
+				"volatiles": 10,
+				"agua": 20
+			},
+			"salidas": {
+				"combustible": 320
+			},
+			"energia": 400
+		},
+		{
+			"id": "puerto_espacial",
+			"nombre": "Puerto espacial",
+			"descripcion": "Terminal de cargueros interplanetarios.",
+			"categoria": "transporte",
+			"era_minima": "interplanetaria",
+			"coste": {
+				"aleaciones": 400.0,
+				"componentes": 100.0,
+				"nanomateriales": 15.0
+			},
+			"turnos": 8,
+			"trabajadores": 200,
+			"requiere_tec": [
+				"puertos_espaciales"
+			],
+			"entradas": {
+				"combustible": 30
+			},
+			"energia": 300,
+			"efectos": {
+				"transporte_interplanetaria": 600,
+				"transporte_orbital": 1500,
+				"capacidad_lanzamiento": 3
+			},
+			"unico": true
+		},
+		{
+			"id": "ascensor_espacial",
+			"nombre": "Ascensor espacial",
+			"descripcion": "Cable hasta la órbita: subir carga cuesta casi nada.",
+			"categoria": "transporte",
+			"era_minima": "interplanetaria",
+			"coste": {
+				"nanomateriales": 800,
+				"aleaciones": 1500,
+				"componentes": 300
+			},
+			"turnos": 40,
+			"trabajadores": 200,
+			"requiere_tec": [
+				"ascensor_espacial_tec"
+			],
+			"mantenimiento": {
+				"nanomateriales": 0.5
+			},
+			"energia": 2000,
+			"efectos": {
+				"transporte_orbital": 30000,
+				"capacidad_lanzamiento": 10
+			},
+			"medio": "superficie",
+			"unico": true
+		},
+		{
+			"id": "terraformador",
+			"nombre": "Planta de terraformación",
+			"descripcion": "Procesa la atmósfera y el suelo de un mundo, poco a poco.",
+			"categoria": "soporte",
+			"era_minima": "interplanetaria",
+			"coste": {
+				"aleaciones": 800,
+				"componentes": 200,
+				"nanomateriales": 30
+			},
+			"turnos": 8,
+			"trabajadores": 100,
+			"requiere_tec": [
+				"terraformacion"
+			],
+			"entradas": {
+				"quimicos": 50
+			},
+			"energia": 5000,
+			"efectos": {
+				"terraformacion": 1
+			}
+		},
+		{
+			"id": "instituto_planetario",
+			"nombre": "Instituto planetario",
+			"descripcion": "Ciencia de mundos, materiales y energía.",
+			"categoria": "ciencia",
+			"era_minima": "interplanetaria",
+			"coste": {
+				"aleaciones": 400.0,
+				"componentes": 100.0,
+				"nanomateriales": 15.0
+			},
+			"turnos": 8,
+			"trabajadores": 300,
+			"requiere_tec": [
+				"fusion_nuclear"
+			],
+			"salidas": {
+				"conocimiento": 800
+			},
+			"energia": 500
+		},
+		{
+			"id": "arcologia",
+			"nombre": "Arcología",
+			"descripcion": "Ciudad entera bajo un solo techo, con su propio ciclo de aire y agua.",
+			"categoria": "vivienda",
+			"era_minima": "interplanetaria",
+			"coste": {
+				"nanomateriales": 100,
+				"aleaciones": 600,
+				"componentes": 100
+			},
+			"turnos": 12,
+			"trabajadores": 0,
+			"requiere_tec": [
+				"nanofabricacion"
+			],
+			"energia": 1500,
+			"efectos": {
+				"vivienda": 30000,
+				"capacidad_soporte": 30000
+			}
+		},
+		{
+			"id": "reciclador_cerrado",
+			"nombre": "Reciclador de ciclo cerrado",
+			"descripcion": "Soporte vital que casi no necesita reposición.",
+			"categoria": "soporte",
+			"era_minima": "interplanetaria",
+			"coste": {
+				"aleaciones": 100,
+				"componentes": 60,
+				"nanomateriales": 5
+			},
+			"turnos": 8,
+			"trabajadores": 10,
+			"requiere_tec": [
+				"soporte_vital_cerrado",
+				"nanofabricacion"
+			],
+			"energia": 200,
+			"efectos": {
+				"capacidad_soporte": 4000
+			}
+		},
+		{
+			"id": "clinica_genetica",
+			"nombre": "Clínica genética",
+			"descripcion": "Medicina personalizada y terapias génicas.",
+			"categoria": "servicios",
+			"era_minima": "interplanetaria",
+			"coste": {
+				"aleaciones": 200.0,
+				"componentes": 50.0,
+				"nanomateriales": 7.5
+			},
+			"turnos": 8,
+			"trabajadores": 100,
+			"requiere_tec": [
+				"biotecnologia",
+				"nanofabricacion"
+			],
+			"entradas": {
+				"medicinas": 20
+			},
+			"salidas": {
+				"servicios": 420
+			},
+			"energia": 200,
+			"efectos": {
+				"salud": 80000
+			}
+		},
+		{
+			"id": "planta_silicatos",
+			"nombre": "Planta de molienda de silicatos",
+			"descripcion": "Tritura y refina roca corriente hasta obtener silicatos puros. Rinde menos que una mina sobre un buen yacimiento, pero funciona en cualquier mundo con piedra.",
+			"categoria": "industria",
+			"era_minima": "interplanetaria",
+			"requiere_tec": [
+				"mineria_espacial"
+			],
+			"coste": {
+				"aleaciones": 120.0,
+				"componentes": 30.0
+			},
+			"turnos": 8,
+			"trabajadores": 60,
+			"entradas": {
+				"piedra": 150
+			},
+			"salidas": {
+				"silicatos": 110
+			},
+			"energia": 60.0,
+			"contaminacion": 0.002
+		}
+	]
+}

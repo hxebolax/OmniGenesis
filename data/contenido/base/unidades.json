@@ -1,0 +1,1108 @@
+{
+	"formato": 1,
+	"seccion": "unidades",
+	"elementos": [
+		{
+			"id": "guerreros_lanza",
+			"nombre": "Guerreros con lanza",
+			"descripcion": "Miembros del clan armados con lanzas endurecidas al fuego.",
+			"dominio": "tierra",
+			"era_minima": "primitiva",
+			"requiere_tec": [],
+			"coste": {
+				"madera": 2
+			},
+			"fuerza": 1.0,
+			"defensa": 1.0,
+			"suministro": {
+				"alimento": 0.5
+			},
+			"personal": 10,
+			"turnos": 1
+		},
+		{
+			"id": "honderos",
+			"nombre": "Honderos",
+			"descripcion": "Hostigan a distancia con piedras; frágiles en el cuerpo a cuerpo.",
+			"dominio": "tierra",
+			"era_minima": "primitiva",
+			"requiere_tec": [
+				"armas_de_caza"
+			],
+			"coste": {
+				"fibras": 2
+			},
+			"fuerza": 0.9,
+			"defensa": 0.6,
+			"suministro": {
+				"alimento": 0.5
+			},
+			"personal": 10,
+			"turnos": 1
+		},
+		{
+			"id": "cazadores_arqueros",
+			"nombre": "Cazadores arqueros",
+			"descripcion": "Cazadores que vuelven sus arcos contra otros clanes.",
+			"dominio": "tierra",
+			"era_minima": "primitiva",
+			"requiere_tec": [
+				"armas_de_caza"
+			],
+			"coste": {
+				"madera": 2,
+				"fibras": 1
+			},
+			"fuerza": 1.2,
+			"defensa": 0.7,
+			"suministro": {
+				"alimento": 0.5
+			},
+			"personal": 10,
+			"turnos": 1
+		},
+		{
+			"id": "canoas_de_guerra",
+			"nombre": "Canoas de guerra",
+			"descripcion": "Embarcaciones ligeras para incursiones por ríos y costas.",
+			"dominio": "mar",
+			"era_minima": "primitiva",
+			"requiere_tec": [
+				"tacticas_de_clan"
+			],
+			"coste": {
+				"madera": 6
+			},
+			"fuerza": 1.1,
+			"defensa": 0.8,
+			"suministro": {
+				"alimento": 0.6
+			},
+			"personal": 12,
+			"turnos": 2
+		},
+		{
+			"id": "milicia",
+			"nombre": "Milicia",
+			"descripcion": "Vecinos armados que defienden su tierra mejor de lo que atacan.",
+			"dominio": "tierra",
+			"era_minima": "antigua",
+			"requiere_tec": [],
+			"coste": {
+				"herramientas": 1
+			},
+			"fuerza": 1.4,
+			"defensa": 1.6,
+			"suministro": {
+				"alimento": 0.5
+			},
+			"personal": 10,
+			"turnos": 1
+		},
+		{
+			"id": "lanceros",
+			"nombre": "Lanceros",
+			"descripcion": "Formaciones cerradas con escudo y lanza.",
+			"dominio": "tierra",
+			"era_minima": "antigua",
+			"requiere_tec": [
+				"forja_de_armas"
+			],
+			"coste": {
+				"metales": 2,
+				"madera": 1
+			},
+			"fuerza": 2.0,
+			"defensa": 2.4,
+			"suministro": {
+				"alimento": 0.6
+			},
+			"personal": 10,
+			"turnos": 2
+		},
+		{
+			"id": "arqueros",
+			"nombre": "Arqueros",
+			"descripcion": "Tiradores entrenados que desgastan al enemigo antes del choque.",
+			"dominio": "tierra",
+			"era_minima": "antigua",
+			"requiere_tec": [
+				"forja_de_armas"
+			],
+			"coste": {
+				"madera": 2,
+				"metales": 1
+			},
+			"fuerza": 2.3,
+			"defensa": 1.3,
+			"suministro": {
+				"alimento": 0.6
+			},
+			"personal": 10,
+			"turnos": 2
+		},
+		{
+			"id": "infanteria_pesada",
+			"nombre": "Infantería pesada",
+			"descripcion": "Soldados acorazados, caros y difíciles de reemplazar.",
+			"dominio": "tierra",
+			"era_minima": "antigua",
+			"requiere_tec": [
+				"forja_de_armas"
+			],
+			"coste": {
+				"metales": 4
+			},
+			"fuerza": 2.8,
+			"defensa": 3.0,
+			"suministro": {
+				"alimento": 0.7
+			},
+			"personal": 10,
+			"turnos": 3
+		},
+		{
+			"id": "caballeria",
+			"nombre": "Caballería",
+			"descripcion": "Fuerza de choque rápida, exigente en forraje.",
+			"dominio": "tierra",
+			"era_minima": "antigua",
+			"requiere_tec": [
+				"monta_de_guerra"
+			],
+			"coste": {
+				"metales": 2,
+				"alimento": 4
+			},
+			"fuerza": 3.2,
+			"defensa": 2.0,
+			"suministro": {
+				"alimento": 1.2
+			},
+			"personal": 10,
+			"turnos": 3
+		},
+		{
+			"id": "carros_de_guerra",
+			"nombre": "Carros de guerra",
+			"descripcion": "Plataformas móviles temibles en llano y torpes en terreno quebrado.",
+			"dominio": "tierra",
+			"era_minima": "antigua",
+			"requiere_tec": [
+				"monta_de_guerra"
+			],
+			"coste": {
+				"madera": 4,
+				"metales": 2
+			},
+			"fuerza": 3.0,
+			"defensa": 1.6,
+			"suministro": {
+				"alimento": 1.0
+			},
+			"personal": 10,
+			"turnos": 3
+		},
+		{
+			"id": "ballesteros",
+			"nombre": "Ballesteros",
+			"descripcion": "Tiradores que perforan armaduras, ideales tras un muro.",
+			"dominio": "tierra",
+			"era_minima": "antigua",
+			"requiere_tec": [
+				"fortificaciones"
+			],
+			"coste": {
+				"madera": 2,
+				"metales": 2
+			},
+			"fuerza": 2.6,
+			"defensa": 1.8,
+			"suministro": {
+				"alimento": 0.6
+			},
+			"personal": 10,
+			"turnos": 2
+		},
+		{
+			"id": "maquinas_de_asedio",
+			"nombre": "Máquinas de asedio",
+			"descripcion": "Arietes y catapultas. Su valor está en derribar fortificaciones.",
+			"dominio": "tierra",
+			"era_minima": "antigua",
+			"requiere_tec": [
+				"ingenieria_de_asedio"
+			],
+			"coste": {
+				"madera": 10,
+				"metales": 3
+			},
+			"fuerza": 1.5,
+			"defensa": 0.8,
+			"suministro": {
+				"alimento": 0.8
+			},
+			"personal": 15,
+			"turnos": 4
+		},
+		{
+			"id": "galeras",
+			"nombre": "Galeras",
+			"descripcion": "Naves de remo con espolón.",
+			"dominio": "mar",
+			"era_minima": "antigua",
+			"requiere_tec": [
+				"navegacion_de_guerra"
+			],
+			"coste": {
+				"madera": 12,
+				"fibras": 3
+			},
+			"fuerza": 2.8,
+			"defensa": 2.2,
+			"suministro": {
+				"alimento": 1.0
+			},
+			"personal": 25,
+			"turnos": 4
+		},
+		{
+			"id": "naves_de_vela",
+			"nombre": "Naves de vela armadas",
+			"descripcion": "Veleros con bandas de cañones.",
+			"dominio": "mar",
+			"era_minima": "antigua",
+			"requiere_tec": [
+				"navegacion_de_guerra",
+				"polvora"
+			],
+			"coste": {
+				"madera": 16,
+				"fibras": 5,
+				"metales": 4
+			},
+			"fuerza": 4.2,
+			"defensa": 3.4,
+			"suministro": {
+				"alimento": 1.0
+			},
+			"personal": 25,
+			"turnos": 5
+		},
+		{
+			"id": "arcabuceros",
+			"nombre": "Arcabuceros",
+			"descripcion": "Las primeras armas de fuego portátiles.",
+			"dominio": "tierra",
+			"era_minima": "antigua",
+			"requiere_tec": [
+				"polvora"
+			],
+			"coste": {
+				"metales": 3,
+				"quimicos": 1
+			},
+			"fuerza": 3.4,
+			"defensa": 2.0,
+			"suministro": {
+				"alimento": 0.6,
+				"quimicos": 0.1
+			},
+			"personal": 10,
+			"turnos": 3
+		},
+		{
+			"id": "fusileros",
+			"nombre": "Fusileros",
+			"descripcion": "Infantería de leva con fusil de serie.",
+			"dominio": "tierra",
+			"era_minima": "industrial",
+			"requiere_tec": [
+				"fusileria"
+			],
+			"coste": {
+				"metales": 3,
+				"herramientas": 1
+			},
+			"fuerza": 5.0,
+			"defensa": 4.5,
+			"suministro": {
+				"alimento": 0.6,
+				"quimicos": 0.1
+			},
+			"personal": 10,
+			"turnos": 2
+		},
+		{
+			"id": "artilleria_de_campana",
+			"nombre": "Artillería de campaña",
+			"descripcion": "Cañones que deciden batallas y asedios.",
+			"dominio": "tierra",
+			"era_minima": "industrial",
+			"requiere_tec": [
+				"artilleria_moderna"
+			],
+			"coste": {
+				"metales": 8,
+				"maquinaria": 1
+			},
+			"fuerza": 7.5,
+			"defensa": 3.0,
+			"suministro": {
+				"alimento": 0.7,
+				"quimicos": 0.3
+			},
+			"personal": 12,
+			"turnos": 4
+		},
+		{
+			"id": "ametralladoras",
+			"nombre": "Secciones de ametralladoras",
+			"descripcion": "Fuego sostenido que hace carísimo cualquier asalto.",
+			"dominio": "tierra",
+			"era_minima": "industrial",
+			"requiere_tec": [
+				"artilleria_moderna"
+			],
+			"coste": {
+				"metales": 5,
+				"maquinaria": 1
+			},
+			"fuerza": 5.5,
+			"defensa": 7.5,
+			"suministro": {
+				"alimento": 0.6,
+				"quimicos": 0.3
+			},
+			"personal": 10,
+			"turnos": 3
+		},
+		{
+			"id": "ingenieros",
+			"nombre": "Ingenieros militares",
+			"descripcion": "Abren caminos, levantan defensas y las derriban.",
+			"dominio": "tierra",
+			"era_minima": "industrial",
+			"requiere_tec": [
+				"estado_mayor"
+			],
+			"coste": {
+				"herramientas": 3,
+				"materiales": 2
+			},
+			"fuerza": 3.0,
+			"defensa": 5.0,
+			"suministro": {
+				"alimento": 0.6
+			},
+			"personal": 10,
+			"turnos": 3
+		},
+		{
+			"id": "fragatas_de_vapor",
+			"nombre": "Fragatas de vapor",
+			"descripcion": "Buques que ya no dependen del viento.",
+			"dominio": "mar",
+			"era_minima": "industrial",
+			"requiere_tec": [
+				"blindaje_naval"
+			],
+			"coste": {
+				"metales": 18,
+				"maquinaria": 3,
+				"carbon": 6
+			},
+			"fuerza": 8.0,
+			"defensa": 7.0,
+			"suministro": {
+				"alimento": 1.0,
+				"carbon": 0.8
+			},
+			"personal": 30,
+			"turnos": 5
+		},
+		{
+			"id": "acorazados",
+			"nombre": "Acorazados",
+			"descripcion": "Fortalezas flotantes, símbolo y sumidero de recursos.",
+			"dominio": "mar",
+			"era_minima": "industrial",
+			"requiere_tec": [
+				"blindaje_naval",
+				"artilleria_moderna"
+			],
+			"coste": {
+				"aleaciones": 30,
+				"maquinaria": 6,
+				"carbon": 10
+			},
+			"fuerza": 13.0,
+			"defensa": 13.0,
+			"suministro": {
+				"alimento": 1.2,
+				"carbon": 1.5
+			},
+			"personal": 60,
+			"turnos": 8
+		},
+		{
+			"id": "submarinos",
+			"nombre": "Submarinos",
+			"descripcion": "Cazadores ocultos de rutas y convoyes.",
+			"dominio": "mar",
+			"era_minima": "industrial",
+			"requiere_tec": [
+				"blindaje_naval",
+				"estado_mayor"
+			],
+			"coste": {
+				"aleaciones": 14,
+				"maquinaria": 4
+			},
+			"fuerza": 9.0,
+			"defensa": 5.0,
+			"suministro": {
+				"alimento": 1.0,
+				"combustible": 0.6
+			},
+			"personal": 25,
+			"turnos": 6
+		},
+		{
+			"id": "globos_de_observacion",
+			"nombre": "Globos de observación",
+			"descripcion": "No combaten: ven venir al enemigo.",
+			"dominio": "aire",
+			"era_minima": "industrial",
+			"requiere_tec": [
+				"vuelo_militar"
+			],
+			"coste": {
+				"fibras": 6,
+				"gas": 2
+			},
+			"fuerza": 0.8,
+			"defensa": 0.6,
+			"suministro": {
+				"alimento": 0.5
+			},
+			"personal": 8,
+			"turnos": 2
+		},
+		{
+			"id": "biplanos",
+			"nombre": "Biplanos",
+			"descripcion": "Los primeros aviones armados.",
+			"dominio": "aire",
+			"era_minima": "industrial",
+			"requiere_tec": [
+				"vuelo_militar"
+			],
+			"coste": {
+				"madera": 4,
+				"maquinaria": 2,
+				"fibras": 3
+			},
+			"fuerza": 5.0,
+			"defensa": 3.0,
+			"suministro": {
+				"alimento": 0.6,
+				"combustible": 0.4
+			},
+			"personal": 8,
+			"turnos": 3
+		},
+		{
+			"id": "infanteria_mecanizada",
+			"nombre": "Infantería mecanizada",
+			"descripcion": "Soldados que llegan al combate dentro de un blindado.",
+			"dominio": "tierra",
+			"era_minima": "contemporanea",
+			"requiere_tec": [
+				"guerra_mecanizada"
+			],
+			"coste": {
+				"aleaciones": 5,
+				"maquinaria": 3
+			},
+			"fuerza": 11.0,
+			"defensa": 10.0,
+			"suministro": {
+				"alimento": 0.6,
+				"combustible": 0.6
+			},
+			"personal": 10,
+			"turnos": 3
+		},
+		{
+			"id": "carros_de_combate",
+			"nombre": "Carros de combate",
+			"descripcion": "Potencia, protección y movilidad en una sola máquina.",
+			"dominio": "tierra",
+			"era_minima": "contemporanea",
+			"requiere_tec": [
+				"guerra_mecanizada"
+			],
+			"coste": {
+				"aleaciones": 12,
+				"maquinaria": 5,
+				"electronica": 1
+			},
+			"fuerza": 17.0,
+			"defensa": 14.0,
+			"suministro": {
+				"alimento": 0.5,
+				"combustible": 1.2
+			},
+			"personal": 8,
+			"turnos": 4
+		},
+		{
+			"id": "artilleria_de_cohetes",
+			"nombre": "Artillería de cohetes",
+			"descripcion": "Saturación a gran distancia.",
+			"dominio": "tierra",
+			"era_minima": "contemporanea",
+			"requiere_tec": [
+				"misiles_guiados"
+			],
+			"coste": {
+				"aleaciones": 8,
+				"quimicos": 5,
+				"electronica": 2
+			},
+			"fuerza": 18.0,
+			"defensa": 6.0,
+			"suministro": {
+				"alimento": 0.5,
+				"quimicos": 0.8
+			},
+			"personal": 8,
+			"turnos": 4
+		},
+		{
+			"id": "defensa_antiaerea",
+			"nombre": "Defensa antiaérea",
+			"descripcion": "Niega el cielo a la aviación enemiga.",
+			"dominio": "tierra",
+			"era_minima": "contemporanea",
+			"requiere_tec": [
+				"misiles_guiados"
+			],
+			"coste": {
+				"aleaciones": 6,
+				"electronica": 4
+			},
+			"fuerza": 6.0,
+			"defensa": 16.0,
+			"suministro": {
+				"alimento": 0.5,
+				"electronica": 0.1
+			},
+			"personal": 8,
+			"turnos": 4
+		},
+		{
+			"id": "fuerzas_especiales",
+			"nombre": "Fuerzas especiales",
+			"descripcion": "Pocos, caros y decisivos en la sorpresa.",
+			"dominio": "tierra",
+			"era_minima": "contemporanea",
+			"requiere_tec": [
+				"guerra_electronica"
+			],
+			"coste": {
+				"electronica": 3,
+				"herramientas": 2
+			},
+			"fuerza": 12.0,
+			"defensa": 8.0,
+			"suministro": {
+				"alimento": 0.7
+			},
+			"personal": 5,
+			"turnos": 5
+		},
+		{
+			"id": "cazas",
+			"nombre": "Cazas a reacción",
+			"descripcion": "Superioridad aérea.",
+			"dominio": "aire",
+			"era_minima": "contemporanea",
+			"requiere_tec": [
+				"aviacion_de_combate"
+			],
+			"coste": {
+				"aleaciones": 10,
+				"electronica": 5,
+				"maquinaria": 4
+			},
+			"fuerza": 20.0,
+			"defensa": 13.0,
+			"suministro": {
+				"alimento": 0.5,
+				"combustible": 1.5
+			},
+			"personal": 6,
+			"turnos": 5
+		},
+		{
+			"id": "bombarderos",
+			"nombre": "Bombarderos",
+			"descripcion": "Castigan la industria y las defensas.",
+			"dominio": "aire",
+			"era_minima": "contemporanea",
+			"requiere_tec": [
+				"aviacion_de_combate"
+			],
+			"coste": {
+				"aleaciones": 14,
+				"electronica": 4,
+				"maquinaria": 5
+			},
+			"fuerza": 24.0,
+			"defensa": 8.0,
+			"suministro": {
+				"alimento": 0.5,
+				"combustible": 2.0
+			},
+			"personal": 8,
+			"turnos": 5
+		},
+		{
+			"id": "helicopteros",
+			"nombre": "Helicópteros de ataque",
+			"descripcion": "Apoyo cercano y movilidad sobre cualquier terreno.",
+			"dominio": "aire",
+			"era_minima": "contemporanea",
+			"requiere_tec": [
+				"aviacion_de_combate",
+				"guerra_mecanizada"
+			],
+			"coste": {
+				"aleaciones": 8,
+				"electronica": 4,
+				"maquinaria": 4
+			},
+			"fuerza": 15.0,
+			"defensa": 9.0,
+			"suministro": {
+				"alimento": 0.5,
+				"combustible": 1.2
+			},
+			"personal": 6,
+			"turnos": 4
+		},
+		{
+			"id": "destructores",
+			"nombre": "Destructores",
+			"descripcion": "Escoltas polivalentes.",
+			"dominio": "mar",
+			"era_minima": "contemporanea",
+			"requiere_tec": [
+				"misiles_guiados"
+			],
+			"coste": {
+				"aleaciones": 24,
+				"electronica": 8,
+				"maquinaria": 8
+			},
+			"fuerza": 20.0,
+			"defensa": 18.0,
+			"suministro": {
+				"alimento": 1.0,
+				"combustible": 1.5
+			},
+			"personal": 40,
+			"turnos": 6
+		},
+		{
+			"id": "portaaviones",
+			"nombre": "Portaaviones",
+			"descripcion": "Una base aérea que navega.",
+			"dominio": "mar",
+			"era_minima": "contemporanea",
+			"requiere_tec": [
+				"aviacion_de_combate",
+				"blindaje_naval"
+			],
+			"coste": {
+				"aleaciones": 60,
+				"electronica": 15,
+				"maquinaria": 20
+			},
+			"fuerza": 34.0,
+			"defensa": 22.0,
+			"suministro": {
+				"alimento": 2.0,
+				"combustible": 3.0
+			},
+			"personal": 120,
+			"turnos": 10
+		},
+		{
+			"id": "submarinos_nucleares",
+			"nombre": "Submarinos nucleares",
+			"descripcion": "Meses bajo el agua sin repostar.",
+			"dominio": "mar",
+			"era_minima": "contemporanea",
+			"requiere_tec": [
+				"misiles_guiados",
+				"blindaje_naval"
+			],
+			"coste": {
+				"aleaciones": 30,
+				"electronica": 10,
+				"uranio": 2
+			},
+			"fuerza": 28.0,
+			"defensa": 16.0,
+			"suministro": {
+				"alimento": 1.0,
+				"uranio": 0.05
+			},
+			"personal": 30,
+			"turnos": 8
+		},
+		{
+			"id": "drones_de_combate",
+			"nombre": "Drones de combate",
+			"descripcion": "Vigilancia y ataque sin tripulación.",
+			"dominio": "aire",
+			"era_minima": "contemporanea",
+			"requiere_tec": [
+				"sistemas_no_tripulados"
+			],
+			"coste": {
+				"electronica": 6,
+				"plasticos": 3
+			},
+			"fuerza": 14.0,
+			"defensa": 6.0,
+			"suministro": {
+				"electronica": 0.2,
+				"combustible": 0.4
+			},
+			"personal": 2,
+			"turnos": 2
+		},
+		{
+			"id": "satelites_militares",
+			"nombre": "Satélites militares",
+			"descripcion": "Ojos y oídos en órbita: su fuerza es la detección.",
+			"dominio": "espacio",
+			"era_minima": "orbital",
+			"requiere_tec": [
+				"defensa_orbital"
+			],
+			"coste": {
+				"componentes": 6,
+				"electronica": 8
+			},
+			"fuerza": 4.0,
+			"defensa": 3.0,
+			"suministro": {
+				"electronica": 0.2
+			},
+			"personal": 1,
+			"turnos": 5
+		},
+		{
+			"id": "interceptores_orbitales",
+			"nombre": "Interceptores orbitales",
+			"descripcion": "Defienden la órbita baja.",
+			"dominio": "espacio",
+			"era_minima": "orbital",
+			"requiere_tec": [
+				"defensa_orbital"
+			],
+			"coste": {
+				"componentes": 10,
+				"aleaciones": 10,
+				"combustible": 8
+			},
+			"fuerza": 26.0,
+			"defensa": 20.0,
+			"suministro": {
+				"combustible": 1.5,
+				"componentes": 0.2
+			},
+			"personal": 4,
+			"turnos": 6
+		},
+		{
+			"id": "infanteria_con_exoesqueleto",
+			"nombre": "Infantería con exoesqueleto",
+			"descripcion": "Soldados asistidos para cualquier ambiente.",
+			"dominio": "tierra",
+			"era_minima": "orbital",
+			"requiere_tec": [
+				"exoesqueletos"
+			],
+			"coste": {
+				"componentes": 5,
+				"aleaciones": 5,
+				"electronica": 4
+			},
+			"fuerza": 24.0,
+			"defensa": 22.0,
+			"suministro": {
+				"alimento": 0.6,
+				"electronica": 0.1
+			},
+			"personal": 8,
+			"turnos": 4
+		},
+		{
+			"id": "infanteria_de_vacio",
+			"nombre": "Infantería de vacío",
+			"descripcion": "Tropas para hábitats, lunas y cascos de nave.",
+			"dominio": "tierra",
+			"era_minima": "interplanetaria",
+			"requiere_tec": [
+				"doctrina_de_vacio"
+			],
+			"coste": {
+				"componentes": 8,
+				"aleaciones": 6,
+				"electronica": 5
+			},
+			"fuerza": 30.0,
+			"defensa": 30.0,
+			"suministro": {
+				"alimento": 0.8,
+				"componentes": 0.2
+			},
+			"personal": 8,
+			"turnos": 5
+		},
+		{
+			"id": "plataformas_de_defensa",
+			"nombre": "Plataformas de defensa",
+			"descripcion": "Fortalezas orbitales fijas.",
+			"dominio": "espacio",
+			"era_minima": "interplanetaria",
+			"requiere_tec": [
+				"patrulla_interplanetaria"
+			],
+			"coste": {
+				"aleaciones": 30,
+				"componentes": 15,
+				"electronica": 10
+			},
+			"fuerza": 30.0,
+			"defensa": 55.0,
+			"suministro": {
+				"componentes": 0.4
+			},
+			"personal": 6,
+			"turnos": 8
+		},
+		{
+			"id": "corbetas_de_patrulla",
+			"nombre": "Corbetas de patrulla",
+			"descripcion": "Escoltan rutas entre mundos.",
+			"dominio": "espacio",
+			"era_minima": "interplanetaria",
+			"requiere_tec": [
+				"patrulla_interplanetaria"
+			],
+			"coste": {
+				"aleaciones": 25,
+				"componentes": 14,
+				"combustible": 10
+			},
+			"fuerza": 42.0,
+			"defensa": 34.0,
+			"suministro": {
+				"combustible": 2.0,
+				"componentes": 0.3
+			},
+			"personal": 12,
+			"turnos": 7
+		},
+		{
+			"id": "fragatas_de_linea",
+			"nombre": "Fragatas de línea",
+			"descripcion": "Columna vertebral de una armada; abstracción estratégica de una escuadra.",
+			"dominio": "espacio",
+			"era_minima": "interestelar",
+			"requiere_tec": [
+				"armas_de_energia"
+			],
+			"coste": {
+				"aleaciones": 50,
+				"componentes": 30,
+				"nanomateriales": 6
+			},
+			"fuerza": 80.0,
+			"defensa": 65.0,
+			"suministro": {
+				"combustible": 3.0,
+				"componentes": 0.6
+			},
+			"personal": 30,
+			"turnos": 9
+		},
+		{
+			"id": "blindados_de_sustentacion",
+			"nombre": "Blindados de sustentación",
+			"descripcion": "Blindados que flotan sobre cualquier superficie.",
+			"dominio": "tierra",
+			"era_minima": "interestelar",
+			"requiere_tec": [
+				"armas_de_energia"
+			],
+			"coste": {
+				"aleaciones": 20,
+				"componentes": 12,
+				"nanomateriales": 3
+			},
+			"fuerza": 60.0,
+			"defensa": 55.0,
+			"suministro": {
+				"combustible": 1.0,
+				"componentes": 0.3
+			},
+			"personal": 6,
+			"turnos": 6
+		},
+		{
+			"id": "cazas_transatmosfericos",
+			"nombre": "Cazas transatmosféricos",
+			"descripcion": "Combaten igual en el aire que en órbita baja.",
+			"dominio": "aire",
+			"era_minima": "interestelar",
+			"requiere_tec": [
+				"armas_de_energia"
+			],
+			"coste": {
+				"aleaciones": 16,
+				"componentes": 12,
+				"nanomateriales": 3
+			},
+			"fuerza": 66.0,
+			"defensa": 44.0,
+			"suministro": {
+				"combustible": 1.5,
+				"componentes": 0.3
+			},
+			"personal": 3,
+			"turnos": 6
+		},
+		{
+			"id": "enjambres_de_drones",
+			"nombre": "Enjambres de drones",
+			"descripcion": "Nubes de máquinas que se reponen solas mientras haya materia prima.",
+			"dominio": "aire",
+			"era_minima": "galactica",
+			"requiere_tec": [
+				"enjambres_autonomos"
+			],
+			"coste": {
+				"nanomateriales": 10,
+				"componentes": 14,
+				"electronica": 10
+			},
+			"fuerza": 110.0,
+			"defensa": 70.0,
+			"suministro": {
+				"nanomateriales": 0.3
+			},
+			"personal": 1,
+			"turnos": 5
+		},
+		{
+			"id": "legiones_sinteticas",
+			"nombre": "Legiones sintéticas",
+			"descripcion": "Tropas fabricadas, no reclutadas.",
+			"dominio": "tierra",
+			"era_minima": "galactica",
+			"requiere_tec": [
+				"enjambres_autonomos"
+			],
+			"coste": {
+				"nanomateriales": 12,
+				"componentes": 16,
+				"aleaciones": 20
+			},
+			"fuerza": 120.0,
+			"defensa": 115.0,
+			"suministro": {
+				"componentes": 0.4
+			},
+			"personal": 2,
+			"turnos": 6
+		},
+		{
+			"id": "acorazados_estelares",
+			"nombre": "Acorazados estelares",
+			"descripcion": "Naves capitales capaces de sostener una campaña de sector.",
+			"dominio": "espacio",
+			"era_minima": "galactica",
+			"requiere_tec": [
+				"doctrina_de_flota"
+			],
+			"coste": {
+				"aleaciones": 120,
+				"componentes": 70,
+				"nanomateriales": 25,
+				"antimateria": 2
+			},
+			"fuerza": 240.0,
+			"defensa": 220.0,
+			"suministro": {
+				"combustible": 6.0,
+				"componentes": 1.5
+			},
+			"personal": 80,
+			"turnos": 14
+		},
+		{
+			"id": "flotas_autonomas",
+			"nombre": "Flotas autónomas",
+			"descripcion": "Armadas que deciden por sí mismas a millones de años luz del mando.",
+			"dominio": "espacio",
+			"era_minima": "intergalactica",
+			"requiere_tec": [
+				"defensa_de_cumulo"
+			],
+			"coste": {
+				"nanomateriales": 60,
+				"componentes": 90,
+				"antimateria": 6,
+				"computronio": 4
+			},
+			"fuerza": 520.0,
+			"defensa": 470.0,
+			"suministro": {
+				"componentes": 2.0,
+				"antimateria": 0.1
+			},
+			"personal": 2,
+			"turnos": 16
+		},
+		{
+			"id": "guardianes_posbiologicos",
+			"nombre": "Guardianes posbiológicos",
+			"descripcion": "Defensores que son a la vez arma, fortaleza y memoria.",
+			"dominio": "tierra",
+			"era_minima": "trascendencia",
+			"requiere_tec": [
+				"guardianes_persistentes"
+			],
+			"coste": {
+				"computronio": 12,
+				"nanomateriales": 40,
+				"materia_exotica": 3
+			},
+			"fuerza": 900.0,
+			"defensa": 950.0,
+			"suministro": {
+				"computronio": 0.1
+			},
+			"personal": 1,
+			"turnos": 12
+		}
+	]
+}

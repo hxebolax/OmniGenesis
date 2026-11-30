@@ -1,0 +1,13 @@
+{
+	"id": "ejemplo_escenario",
+	"nombre": "Escenario de ejemplo: los pueblos del delta",
+	"version": "1.0",
+	"autor": "Héctor J. Benítez Corredera",
+	"descripcion": "Un escenario de comienzo tranquilo y una lista de nombres propia. Enseña cómo depender de otro mod.",
+	"requiere_juego": "0.1.0",
+	"dependencias": [
+		"ejemplo_leyes"
+	],
+	"conflictos": [],
+	"cargar_despues_de": []
+}

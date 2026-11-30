@@ -1,0 +1,67 @@
+OMNIGÉNESIS
+Simulador de evolución y civilizaciones, del origen de la vida a las galaxias.
+En español y en inglés, y pensado para jugarse sin ver la pantalla. Versión 0.1.0.
+Se juega con el teclado o con un mando, por turnos y sin prisas.
+
+PARA JUGAR
+  Ejecuta OmniGenesis.exe. No hay que instalar nada.
+  Ten abierto tu lector de pantalla (NVDA o JAWS).
+  Si no hay lector, el juego habla con la voz de Windows.
+  Dentro del juego, F1 dice la ayuda de lo que tengas delante.
+
+DOS INTERFACES
+  Hablada: menús que dice el juego, con sonidos, como un audiojuego. Es la de serie.
+  Nativa: ventanas de Windows con listas y tablas que lee tu lector.
+  Las dos ofrecen lo mismo. Se elige la primera vez y se cambia en Opciones, General.
+
+EL MANUAL
+  Está en la carpeta data\docs\es y se abre también desde el juego, en Cómo se juega:
+    manual.html      Manual completo, navegable por encabezados.
+    teclas.html      Todas las teclas de las dos interfaces y del editor.
+    sonidos.html     Cómo cambiar los sonidos y poner tu música.
+    mods.html        Cómo crear mods.
+    editor.html      Manual del editor de mods.
+    novedades.html   Qué cambia en cada versión.
+  En inglés, las mismas guías están en data\docs\en.
+
+EL IDIOMA
+  El juego va en el idioma de Windows si lo tiene; si no, en inglés.
+  Se elige en Opciones, General, Idioma.
+
+TU MÚSICA
+  Copia tus archivos de audio en la carpeta del momento que quieras, dentro de data\musica.
+  Entran solos en la rotación. Está explicado en sonidos.html.
+
+MODS Y COMPONENTES
+  En el menú principal, Mods: activar, desactivar, instalar y abrir el editor.
+  Para crear mods, ejecuta EditorOmniGenesis.exe. Es accesible con lector de pantalla.
+  En Componentes y actualizaciones se descargan idiomas, voces, sonidos, música y mods,
+  solo cuando tú lo pides.
+
+PARA ACTUALIZAR
+  En el menú principal, Componentes y actualizaciones, Buscar una versión nueva del juego.
+  Tus partidas, tus opciones, tu música y tus mods no se tocan.
+
+SI ALGO FALLA
+  Jugando, F12 pone una marca en el registro en el momento en que notes algo raro.
+  En Opciones, Registro para informar de fallos, comprime el registro de la sesión.
+  Envía ese ZIP, contando qué hacías:
+    https://github.com/hxebolax/OmniGenesis/issues
+    o por Mastodon: https://comunidad.nvda.es/@HXeBoLaX
+  El registro no contiene datos personales ni rutas de tu equipo.
+
+TUS COSAS
+  data\partidas        Tus partidas guardadas.
+  data\config          Tus opciones.
+  data\mods            Los mods.
+  data\musica          La música, con la tuya.
+  data\exportaciones   Crónicas y registros que exportes.
+  Si pasas el juego a otra persona, no le pases data\partidas ni data\config.
+
+REQUISITOS
+  Windows 10 u 11 de 64 bits.
+
+AUTOR Y LICENCIA
+  Héctor J. Benítez Corredera. Software libre con licencia MIT.
+  Las voces neuronales tienen su propia licencia, de uso no comercial.
+  Si te gusta el juego, en Acerca de está Invítame a un café.

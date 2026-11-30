@@ -1,0 +1,79 @@
+{
+	"formato": 1,
+	"seccion": "grupos",
+	"elementos": [
+		{
+			"id": "hz_navegantes",
+			"nombre": "Navegantes",
+			"descripcion": "Marinos, pilotos y armadores: gente que mira hacia fuera.",
+			"era_minima": "antigua",
+			"peso_base": 0.6,
+			"intereses": {
+				"comercio": 0.9,
+				"expansion": 0.7,
+				"libertad": 0.5
+			},
+			"era_maxima": "intergalactica"
+		},
+		{
+			"id": "hz_cronistas",
+			"nombre": "Cronistas",
+			"descripcion": "Guardan los archivos y recuerdan lo que al poder le gustaría olvidar.",
+			"era_minima": "antigua",
+			"peso_base": 0.4,
+			"intereses": {
+				"tradicion": 0.6,
+				"ciencia": 0.6,
+				"honradez": 0.9
+			}
+		},
+		{
+			"id": "hz_cooperativistas",
+			"nombre": "Cooperativistas",
+			"descripcion": "Socios de talleres y tiendas que no quieren patrón.",
+			"era_minima": "industrial",
+			"peso_base": 0.6,
+			"intereses": {
+				"igualdad": 1.0,
+				"bienestar": 0.6,
+				"comercio": 0.3
+			}
+		},
+		{
+			"id": "hz_orbitales",
+			"nombre": "Orbitales",
+			"descripcion": "Nacidos o criados en estaciones: su patria es un casco presurizado.",
+			"era_minima": "orbital",
+			"peso_base": 0.5,
+			"intereses": {
+				"autonomia": 1.0,
+				"ciencia": 0.6,
+				"expansion": 0.5
+			}
+		},
+		{
+			"id": "hz_xenofilos",
+			"nombre": "Xenófilos",
+			"descripcion": "Quienes prefieren aprender de los otros a temerlos.",
+			"era_minima": "interestelar",
+			"peso_base": 0.5,
+			"intereses": {
+				"paz": 1.0,
+				"ciencia": 0.6,
+				"libertad": 0.5
+			}
+		},
+		{
+			"id": "hz_custodios",
+			"nombre": "Custodios",
+			"descripcion": "Cuidan lo antiguo: mundos, archivos y promesas.",
+			"era_minima": "galactica",
+			"peso_base": 0.6,
+			"intereses": {
+				"tradicion": 0.8,
+				"orden": 0.6,
+				"ecologia": 0.8
+			}
+		}
+	]
+}

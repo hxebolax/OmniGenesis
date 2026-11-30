@@ -1,0 +1,45 @@
+# Entornos y compilación
+.venv/
+build/
+dist/
+__pycache__/
+*.pyc
+.pytest_cache/
+.ruff_cache/
+
+# Material de consulta y herramientas del equipo de desarrollo
+adjuntos/
+.claude/
+.vscode/
+.idea/
+*.tmp
+*.bak
+*.log
+desktop.ini
+
+# Lo personal del jugador: nunca se sube
+data/partidas/
+data/config/
+data/logs/
+data/cache/
+data/exportaciones/
+data/actualizacion/
+data/componentes.json
+
+# Clave privada de firma
+herramientas/claves/
+
+# Modelo de voz (pesa mucho; se descarga como componente)
+data/phonon/*.gguf
+
+# Mods: solo se suben los de ejemplo
+data/mods/*
+!data/mods/LEEME_mods.txt
+!data/mods/README_mods_en.txt
+!data/mods/ejemplo_*/
+!data/mods/horizontes/
+
+# Salida de las herramientas de publicación
+publicacion/
+
+*.egg-info/

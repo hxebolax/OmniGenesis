@@ -1,0 +1,8 @@
+{
+	"nombre": "Sintético",
+	"descripcion": "Sonidos de serie, generados por síntesis. Siempre está completo.",
+	"autor": "OmniGénesis",
+	"licencia": "CC0 1.0",
+	"igualar": false,
+	"volumenes": {}
+}

@@ -1,0 +1,110 @@
+{
+	"formato": 1,
+	"seccion": "eventos",
+	"elementos": [
+		{
+			"id": "ev_gran_caza",
+			"nombre": "La gran caza",
+			"descripcion": "Una manada enorme cruza cerca de {lugar}.",
+			"era_minima": "primitiva",
+			"ambito": "asentamiento",
+			"peso": 1.2,
+			"unico": false,
+			"condiciones": [
+				{
+					"tipo": "poblacion_min",
+					"valor": 20
+				}
+			],
+			"opciones": [
+				{
+					"id": "cazar",
+					"texto": "Salir todos a cazar",
+					"efectos": [
+						{
+							"op": "recurso",
+							"recurso": "alimento",
+							"cantidad": 25
+						},
+						{
+							"op": "poblacion",
+							"factor": 0.995
+						}
+					],
+					"ia_peso": 1.0,
+					"defecto": true
+				},
+				{
+					"id": "seguir",
+					"texto": "Seguir a la manada y explorar",
+					"efectos": [
+						{
+							"op": "recurso",
+							"recurso": "alimento",
+							"cantidad": 10
+						},
+						{
+							"op": "temporal",
+							"clave": "exploracion",
+							"valor": 0.15,
+							"turnos": 3,
+							"origen": "Tras la manada"
+						}
+					],
+					"ia_peso": 1.0
+				},
+				{
+					"id": "festejar",
+					"texto": "Cazar lo justo y celebrarlo",
+					"efectos": [
+						{
+							"op": "recurso",
+							"recurso": "alimento",
+							"cantidad": 12
+						},
+						{
+							"op": "asentamiento",
+							"atributo": "bienestar",
+							"delta": 0.05
+						},
+						{
+							"op": "opinion_grupo",
+							"grupo": "ancianos",
+							"delta": 0.05
+						}
+					],
+					"ia_peso": 1.0
+				},
+				{
+					"id": "salar",
+					"texto": "Cazar mucho y salar la carne",
+					"ia_peso": 1.0,
+					"requiere": [
+						{
+							"tipo": "tec",
+							"tec": "hz_recoleccion_sal",
+							"estado": "conocida"
+						}
+					],
+					"efectos": [
+						{
+							"op": "recurso",
+							"recurso": "alimento",
+							"cantidad": 32.5
+						},
+						{
+							"op": "recurso",
+							"recurso": "hz_sal",
+							"cantidad": -3.9
+						},
+						{
+							"op": "poblacion",
+							"factor": 0.995
+						}
+					]
+				}
+			],
+			"era_maxima": "primitiva"
+		}
+	]
+}

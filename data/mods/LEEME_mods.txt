@@ -1,0 +1,29 @@
+MODS DE OMNIGÉNESIS
+
+Un mod añade o cambia contenido del juego: leyes, eventos, tecnologías, edificios, especies,
+escenarios, nombres, traducciones... Un mod es solo datos. El juego nunca ejecuta código de un mod.
+
+DÓNDE ESTÁN
+  Cada mod es una carpeta dentro de data\mods. Dentro tiene:
+    mod.json      Quién es: nombre, versión, autor, de qué otros mods depende.
+    contenido     Lo que añade, en archivos con el mismo formato que los del juego.
+    idiomas       Sus traducciones, una carpeta por idioma (en, pt...).
+
+CÓMO SE USAN
+  En el juego, Opciones, Mods: ahí se activan y se desactivan, se ve el orden de carga y, si un
+  mod tiene errores, se lee por qué no se carga. Los cambios valen al reiniciar el juego.
+  Para instalar un mod que te han pasado en un ZIP: Opciones, Mods, Instalar desde un archivo.
+  Para descargar los publicados: Opciones, Actualizaciones, Componentes, Mods.
+
+CÓMO SE HACEN
+  Con el editor del juego (EditorOmniGenesis.exe), que es accesible con lector de pantalla,
+  comprueba el mod y lo guarda en el formato que el juego admite.
+  En el juego compilado los mods no se escriben a mano: se guardan con el editor.
+
+LOS DE EJEMPLO
+  ejemplo_leyes        Cuatro leyes nuevas. La plantilla más sencilla.
+  ejemplo_escenario    Un escenario y una lista de nombres. Depende del anterior.
+
+SI UN MOD FALLA
+  No rompe el juego ni tus partidas: se salta y se dice el motivo en Opciones, Mods.
+  Al cargar una partida guardada con otros mods, el juego te avisa de las diferencias.

@@ -1,0 +1,273 @@
+{
+	"formato": 1,
+	"seccion": "escenarios",
+	"elementos": [
+		{
+			"id": "inicio_cosmogenesis",
+			"nombre": "Desde el principio",
+			"descripcion": "La campaña completa: un mundo recién formado, sin vida. Todo está por ocurrir.",
+			"era": "cosmogenesis",
+			"ajustes": {},
+			"inicio": {},
+			"objetivos": []
+		},
+		{
+			"id": "inicio_evolucion",
+			"nombre": "Vida en marcha",
+			"descripcion": "Empiezas con un linaje multicelular ya establecido. Queda el largo camino hasta la mente.",
+			"era": "evolucion",
+			"ajustes": {},
+			"inicio": {},
+			"objetivos": []
+		},
+		{
+			"id": "inicio_primitiva",
+			"nombre": "Los primeros clanes",
+			"descripcion": "Tu especie acaba de descubrir el fuego y la palabra. Unos cientos de personas y un mundo entero por conocer.",
+			"era": "primitiva",
+			"ajustes": {},
+			"inicio": {},
+			"objetivos": []
+		},
+		{
+			"id": "inicio_antigua",
+			"nombre": "Reinos y ciudades",
+			"descripcion": "Empiezas con un pequeño estado agrícola, con sus leyes, sus graneros y sus vecinos.",
+			"era": "antigua",
+			"ajustes": {},
+			"inicio": {},
+			"objetivos": []
+		},
+		{
+			"id": "inicio_industrial",
+			"nombre": "La edad del vapor",
+			"descripcion": "Máquinas, carbón y ciudades que crecen deprisa. La contaminación y las clases sociales llegan con ellas.",
+			"era": "industrial",
+			"ajustes": {},
+			"inicio": {},
+			"objetivos": []
+		},
+		{
+			"id": "inicio_contemporanea",
+			"nombre": "El mundo conectado",
+			"descripcion": "Electricidad, computación y política global. El espacio está al alcance de quien se organice.",
+			"era": "contemporanea",
+			"ajustes": {},
+			"inicio": {},
+			"objetivos": []
+		},
+		{
+			"id": "inicio_orbital",
+			"nombre": "Primeros pasos fuera",
+			"descripcion": "Tienes plataformas de lanzamiento y satélites. Falta aprender a vivir ahí arriba.",
+			"era": "orbital",
+			"ajustes": {},
+			"inicio": {},
+			"objetivos": []
+		},
+		{
+			"id": "inicio_interplanetaria",
+			"nombre": "El sistema es nuestro",
+			"descripcion": "Una civilización con su primera colonia en otro mundo del sistema y todo por colonizar.",
+			"era": "interplanetaria",
+			"ajustes": {},
+			"inicio": {},
+			"objetivos": []
+		},
+		{
+			"id": "inicio_interestelar",
+			"nombre": "Hacia otras estrellas",
+			"descripcion": "Colonias asentadas en el sistema natal y la tecnología para mirar más lejos.",
+			"era": "interestelar",
+			"ajustes": {},
+			"inicio": {},
+			"objetivos": []
+		},
+		{
+			"id": "inicio_galactica",
+			"nombre": "Un imperio entre estrellas",
+			"descripcion": "Empiezas como potencia interestelar. Sectores, federaciones y proyectos colosales te esperan.",
+			"era": "galactica",
+			"ajustes": {},
+			"inicio": {},
+			"objetivos": []
+		},
+		{
+			"id": "mundo_helado",
+			"nombre": "Mundo helado",
+			"descripcion": "Tu pueblo nace bajo el hielo, en un mundo sin sol ni bosques, con un océano oscuro bajo la corteza. Sobrevivir ya es una hazaña; llegar a las estrellas, una leyenda.",
+			"era": "primitiva",
+			"ajustes": {
+				"num_rivales": 1,
+				"crisis": "pocas"
+			},
+			"inicio": {
+				"cuerpo": "cue:0:0:5"
+			},
+			"objetivos": [
+				"supervivencia",
+				"ecologica"
+			]
+		},
+		{
+			"id": "dos_especies",
+			"nombre": "Dos especies, un planeta",
+			"descripcion": "En tu mundo natal han despertado varios pueblos a la vez. Compartís el planeta: podéis comerciar, federaros o disputároslo. Ninguna de esas salidas es obligatoria.",
+			"era": "primitiva",
+			"ajustes": {
+				"num_rivales": 4,
+				"crisis": "normal"
+			},
+			"inicio": {
+				"cuerpo": "cue:0:0:2"
+			},
+			"objetivos": [
+				"diplomatica",
+				"cultural"
+			]
+		},
+		{
+			"id": "colonia_olvidada",
+			"nombre": "La colonia olvidada",
+			"descripcion": "Una civilización interplanetaria con colonias que dependen de los suministros del mundo natal. Las crisis son frecuentes y las rutas, frágiles: mantén viva a tu gente y hazla autónoma.",
+			"era": "interplanetaria",
+			"ajustes": {
+				"num_rivales": 2,
+				"crisis": "muchas"
+			},
+			"inicio": {},
+			"objetivos": [
+				"supervivencia",
+				"economica"
+			]
+		},
+		{
+			"id": "prueba_primitiva",
+			"nombre": "Prueba de transición: Los primeros clanes",
+			"descripcion": "Escenario de prueba: una civilización sola, sin crisis, para comprobar las condiciones de paso a la era siguiente.",
+			"era": "primitiva",
+			"semilla": 20261129,
+			"ajustes": {
+				"num_rivales": 0,
+				"crisis": "ninguna"
+			},
+			"inicio": {
+				"cuerpo": "cue:0:0:2"
+			},
+			"objetivos": [],
+			"prueba": true
+		},
+		{
+			"id": "prueba_antigua",
+			"nombre": "Prueba de transición: Reinos y ciudades",
+			"descripcion": "Escenario de prueba: una civilización sola, sin crisis, para comprobar las condiciones de paso a la era siguiente.",
+			"era": "antigua",
+			"semilla": 20261129,
+			"ajustes": {
+				"num_rivales": 0,
+				"crisis": "ninguna"
+			},
+			"inicio": {
+				"cuerpo": "cue:0:0:2"
+			},
+			"objetivos": [],
+			"prueba": true
+		},
+		{
+			"id": "prueba_industrial",
+			"nombre": "Prueba de transición: La edad del vapor",
+			"descripcion": "Escenario de prueba: una civilización sola, sin crisis, para comprobar las condiciones de paso a la era siguiente.",
+			"era": "industrial",
+			"semilla": 20261129,
+			"ajustes": {
+				"num_rivales": 0,
+				"crisis": "ninguna"
+			},
+			"inicio": {
+				"cuerpo": "cue:0:0:2"
+			},
+			"objetivos": [],
+			"prueba": true
+		},
+		{
+			"id": "prueba_contemporanea",
+			"nombre": "Prueba de transición: El mundo conectado",
+			"descripcion": "Escenario de prueba: una civilización sola, sin crisis, para comprobar las condiciones de paso a la era siguiente.",
+			"era": "contemporanea",
+			"semilla": 20261129,
+			"ajustes": {
+				"num_rivales": 0,
+				"crisis": "ninguna"
+			},
+			"inicio": {
+				"cuerpo": "cue:0:0:2"
+			},
+			"objetivos": [],
+			"prueba": true
+		},
+		{
+			"id": "prueba_orbital",
+			"nombre": "Prueba de transición: Primeros pasos fuera",
+			"descripcion": "Escenario de prueba: una civilización sola, sin crisis, para comprobar las condiciones de paso a la era siguiente.",
+			"era": "orbital",
+			"semilla": 20261129,
+			"ajustes": {
+				"num_rivales": 0,
+				"crisis": "ninguna"
+			},
+			"inicio": {
+				"cuerpo": "cue:0:0:2"
+			},
+			"objetivos": [],
+			"prueba": true
+		},
+		{
+			"id": "prueba_interplanetaria",
+			"nombre": "Prueba de transición: El sistema es nuestro",
+			"descripcion": "Escenario de prueba: una civilización sola, sin crisis, para comprobar las condiciones de paso a la era siguiente.",
+			"era": "interplanetaria",
+			"semilla": 20261129,
+			"ajustes": {
+				"num_rivales": 0,
+				"crisis": "ninguna"
+			},
+			"inicio": {
+				"cuerpo": "cue:0:0:2"
+			},
+			"objetivos": [],
+			"prueba": true
+		},
+		{
+			"id": "prueba_interestelar",
+			"nombre": "Prueba de transición: Hacia otras estrellas",
+			"descripcion": "Escenario de prueba: una civilización sola, sin crisis, para comprobar las condiciones de paso a la era siguiente.",
+			"era": "interestelar",
+			"semilla": 20261129,
+			"ajustes": {
+				"num_rivales": 0,
+				"crisis": "ninguna"
+			},
+			"inicio": {
+				"cuerpo": "cue:0:0:2"
+			},
+			"objetivos": [],
+			"prueba": true
+		},
+		{
+			"id": "prueba_galactica",
+			"nombre": "Prueba de transición: Un imperio entre estrellas",
+			"descripcion": "Escenario de prueba: una civilización sola, sin crisis, para comprobar las condiciones de paso a la era siguiente.",
+			"era": "galactica",
+			"semilla": 20261129,
+			"ajustes": {
+				"num_rivales": 0,
+				"crisis": "ninguna"
+			},
+			"inicio": {
+				"cuerpo": "cue:0:0:2"
+			},
+			"objetivos": [],
+			"prueba": true
+		}
+	]
+}

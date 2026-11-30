@@ -1,0 +1,22 @@
+{
+	"formato": 1,
+	"seccion": "narracion",
+	"elementos": [
+		{"id": "bienvenida", "voz": "narrador", "texto": "Te damos la bienvenida a OmniGénesis. Vas a acompañar a la vida desde una charca tibia hasta más allá de las galaxias. No hay un único camino ni un final obligatorio: cada decisión deja huella en la historia."},
+		{"id": "tutorial_inicio", "voz": "tutorial", "texto": "Hola. Soy tu guía. Te iré explicando cada cosa cuando haga falta. Recuerda que con efe uno puedes pedir ayuda en cualquier momento, y que nada corre prisa: el tiempo solo avanza cuando tú lo decides."},
+		{"id": "intro_cosmogenesis", "voz": "narrador", "texto": "Al principio solo hay un mundo joven, todavía caliente. La lluvia cae sobre la roca, los volcanes respiran y el mar recién nacido se llena de moléculas sencillas. En algún lugar, con la energía adecuada, una de ellas aprenderá a copiarse. Elige dónde."},
+		{"id": "intro_evolucion", "voz": "narrador", "texto": "La vida ha echado a andar. Ahora hay linajes que se copian con errores, y esos errores son la materia de todo lo que vendrá. Unos comerán luz, otros se comerán entre sí. Cada rasgo tiene un precio, y el mundo no espera a nadie."},
+		{"id": "intro_primitiva", "voz": "cronista", "texto": "Tu especie ha levantado la vista. Tiene manos, o algo parecido, y palabras para nombrar el fuego. Los clanes siguen a las manadas y a las estaciones. Guardar comida, contar historias y cuidar de los suyos será más importante que cualquier arma."},
+		{"id": "intro_antigua", "voz": "cronista", "texto": "Los campamentos se han vuelto aldeas, y las aldeas, ciudades. Hay graneros, murallas, dioses y deudas. Alguien ha inventado la escritura para que las promesas no se olviden. Empieza el tiempo de las leyes, de las rutas y de los reyes."},
+		{"id": "intro_industrial", "voz": "cronista", "texto": "El vapor empuja los pistones y el humo cubre las ciudades. Nunca se había fabricado tanto ni tan deprisa. Con las máquinas llegan el ferrocarril, la electricidad y también el hollín, las barriadas y gente que exige su parte."},
+		{"id": "intro_contemporanea", "voz": "cientifico", "texto": "El mundo entero cabe ya en una red. Las máquinas calculan, los medicamentos curan lo que antes mataba y el átomo da luz, o la quita. Tu civilización tiene por primera vez el poder de destruirse, y también el de salir de su cuna."},
+		{"id": "intro_orbital", "voz": "cientifico", "texto": "Un cohete ha roto el cielo y no ha vuelto a caer. Ahí arriba todo cuesta: cada kilo, cada litro de aire, cada ventana de lanzamiento. Pero desde la órbita el mundo se ve entero y sin fronteras."},
+		{"id": "intro_interplanetaria", "voz": "cientifico", "texto": "Hay luces encendidas en otros mundos. Las colonias dependen de un hilo de suministros que cruza el vacío durante meses. Si aprenden a valerse solas, el sistema entero será vuestra casa. Si no, serán tumbas muy lejanas."},
+		{"id": "intro_interestelar", "voz": "narrador", "texto": "Las estrellas ya no son solo luces. Las sondas han vuelto con mapas, y las primeras naves parten sabiendo que quienes lleguen no serán quienes salieron. Ahí fuera puede que no estéis solos."},
+		{"id": "intro_galactica", "voz": "diplomatico", "texto": "Cientos de soles responden a un mismo nombre, y ese nombre ya no significa lo mismo en todos ellos. Hay federaciones, imperios y pueblos que nunca habíais imaginado. Gobernar es ahora decidir qué se decide lejos."},
+		{"id": "intro_intergalactica", "voz": "narrador", "texto": "Entre las galaxias no hay nada, y ese nada tarda edades en cruzarse. Las expediciones que partan fundarán civilizaciones hermanas que quizá, al volver a encontrarse, no se reconozcan."},
+		{"id": "intro_trascendencia", "voz": "narrador", "texto": "Habéis aprendido a encender y apagar estrellas, y a guardar una mente en algo que no es carne. Queda la última pregunta, y nadie puede responderla por vosotros: qué queréis ser."},
+		{"id": "epilogo_victoria", "voz": "cronista", "texto": "Queda escrito en la crónica: lo que os propusisteis está hecho. Los que vengan después lo leerán como algo que siempre estuvo ahí. Vosotros sabéis lo que costó."},
+		{"id": "epilogo_ascension", "voz": "narrador", "texto": "Empezó con una chispa en el agua, cuando no había nadie para verlo. Ahora hay alguien que mira atrás, entiende todo el camino y elige cómo continúa. No es un final. Es la primera página que escribís sabiendo que la escribís."}
+	]
+}

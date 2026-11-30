@@ -1,0 +1,673 @@
+{
+	"formato": 1,
+	"seccion": "unidades",
+	"elementos": [
+		{
+			"id": "hz_honderos",
+			"nombre": "Honderos",
+			"descripcion": "Pastores con hondas: baratos y molestos.",
+			"dominio": "tierra",
+			"era_minima": "primitiva",
+			"requiere_tec": [],
+			"coste": {
+				"madera": 5.4
+			},
+			"fuerza": 0.95,
+			"defensa": 0.52,
+			"suministro": {
+				"alimento": 0.6
+			},
+			"personal": 10,
+			"turnos": 1
+		},
+		{
+			"id": "hz_arqueros_de_clan",
+			"nombre": "Arqueros de clan",
+			"descripcion": "Cazadores que disparan desde lejos.",
+			"dominio": "tierra",
+			"era_minima": "primitiva",
+			"requiere_tec": [
+				"hz_arco_y_flecha"
+			],
+			"coste": {
+				"madera": 7.8
+			},
+			"fuerza": 1.37,
+			"defensa": 0.6,
+			"suministro": {
+				"alimento": 0.6
+			},
+			"personal": 10,
+			"turnos": 1
+		},
+		{
+			"id": "hz_canoas_de_guerra",
+			"nombre": "Canoas de guerra",
+			"descripcion": "Remeros armados que caen sobre la orilla al amanecer.",
+			"dominio": "mar",
+			"era_minima": "primitiva",
+			"requiere_tec": [
+				"hz_canoas"
+			],
+			"coste": {
+				"madera": 6.6
+			},
+			"fuerza": 1.16,
+			"defensa": 0.6,
+			"suministro": {
+				"alimento": 0.6
+			},
+			"personal": 12,
+			"turnos": 2
+		},
+		{
+			"id": "hz_caballeria_acorazada",
+			"nombre": "Caballería acorazada",
+			"descripcion": "La carga que decide la batalla.",
+			"dominio": "tierra",
+			"era_minima": "antigua",
+			"requiere_tec": [
+				"hz_caballeria_acorazada"
+			],
+			"coste": {
+				"madera": 19.2,
+				"fibras": 4.8
+			},
+			"fuerza": 4.48,
+			"defensa": 2.6,
+			"suministro": {
+				"alimento": 1.0
+			},
+			"personal": 8,
+			"turnos": 4
+		},
+		{
+			"id": "hz_milicia_gremial",
+			"nombre": "Milicia gremial",
+			"descripcion": "Artesanos con picas: defienden bien su ciudad y poco más.",
+			"dominio": "tierra",
+			"era_minima": "antigua",
+			"requiere_tec": [
+				"hz_gremios"
+			],
+			"coste": {
+				"madera": 9.6,
+				"fibras": 2.4
+			},
+			"fuerza": 2.24,
+			"defensa": 3.0,
+			"suministro": {
+				"alimento": 1.0
+			},
+			"personal": 15,
+			"turnos": 2
+		},
+		{
+			"id": "hz_galeras_mercantes_armadas",
+			"nombre": "Mercantes armados",
+			"descripcion": "Barcos de carga con arqueros en la borda.",
+			"dominio": "mar",
+			"era_minima": "antigua",
+			"requiere_tec": [
+				"hz_ruta_de_las_especias"
+			],
+			"coste": {
+				"madera": 12.0,
+				"fibras": 3.0
+			},
+			"fuerza": 2.8,
+			"defensa": 2.4,
+			"suministro": {
+				"alimento": 1.0
+			},
+			"personal": 20,
+			"turnos": 3
+		},
+		{
+			"id": "hz_guardacostas",
+			"nombre": "Guardacostas",
+			"descripcion": "Vapores rápidos contra piratas y contrabandistas.",
+			"dominio": "mar",
+			"era_minima": "industrial",
+			"requiere_tec": [
+				"blindaje_naval"
+			],
+			"coste": {
+				"metales": 4.5,
+				"maquinaria": 0.9
+			},
+			"fuerza": 4.95,
+			"defensa": 5.5,
+			"suministro": {
+				"alimento": 0.6,
+				"quimicos": 0.3
+			},
+			"personal": 20,
+			"turnos": 4
+		},
+		{
+			"id": "hz_sumergibles",
+			"nombre": "Sumergibles",
+			"descripcion": "Atacan sin ser vistos y huyen mal.",
+			"dominio": "mar",
+			"era_minima": "industrial",
+			"requiere_tec": [
+				"hz_sumergibles"
+			],
+			"coste": {
+				"metales": 7.5,
+				"maquinaria": 1.5
+			},
+			"fuerza": 8.25,
+			"defensa": 3.0,
+			"suministro": {
+				"alimento": 0.6,
+				"quimicos": 0.3
+			},
+			"personal": 15,
+			"turnos": 5
+		},
+		{
+			"id": "hz_dirigibles_de_reconocimiento",
+			"nombre": "Dirigibles de reconocimiento",
+			"descripcion": "Ven al enemigo mucho antes de que llegue.",
+			"dominio": "aire",
+			"era_minima": "industrial",
+			"requiere_tec": [
+				"hz_dirigibles"
+			],
+			"coste": {
+				"metales": 3.0,
+				"maquinaria": 0.6
+			},
+			"fuerza": 3.3,
+			"defensa": 3.0,
+			"suministro": {
+				"alimento": 0.6,
+				"quimicos": 0.3
+			},
+			"personal": 10,
+			"turnos": 4
+		},
+		{
+			"id": "hz_infanteria_de_montana",
+			"nombre": "Infantería de montaña",
+			"descripcion": "Donde no llegan los carros, llegan ellos.",
+			"dominio": "tierra",
+			"era_minima": "contemporanea",
+			"requiere_tec": [
+				"guerra_mecanizada"
+			],
+			"coste": {
+				"aleaciones": 6.4,
+				"quimicos": 4.0,
+				"electronica": 1.6
+			},
+			"fuerza": 14.0,
+			"defensa": 15.0,
+			"suministro": {
+				"alimento": 0.5,
+				"quimicos": 0.8
+			},
+			"personal": 10,
+			"turnos": 3
+		},
+		{
+			"id": "hz_drones_de_vigilancia",
+			"nombre": "Drones de vigilancia",
+			"descripcion": "Ojos que no duermen sobre la frontera.",
+			"dominio": "aire",
+			"era_minima": "contemporanea",
+			"requiere_tec": [
+				"hz_drones_civiles",
+				"sistemas_no_tripulados"
+			],
+			"coste": {
+				"aleaciones": 5.6,
+				"quimicos": 3.5,
+				"electronica": 1.4
+			},
+			"fuerza": 12.2,
+			"defensa": 9.2,
+			"suministro": {
+				"alimento": 0.5,
+				"quimicos": 0.8
+			},
+			"personal": 2,
+			"turnos": 3
+		},
+		{
+			"id": "hz_guardia_civica",
+			"nombre": "Guardia cívica",
+			"descripcion": "Reservistas que solo defienden su ciudad.",
+			"dominio": "tierra",
+			"era_minima": "contemporanea",
+			"requiere_tec": [
+				"derechos_universales"
+			],
+			"coste": {
+				"aleaciones": 4.0,
+				"quimicos": 2.5,
+				"electronica": 1.0
+			},
+			"fuerza": 8.75,
+			"defensa": 16.1,
+			"suministro": {
+				"alimento": 0.5,
+				"quimicos": 0.8
+			},
+			"personal": 20,
+			"turnos": 2
+		},
+		{
+			"id": "hz_plataformas_cineticas",
+			"nombre": "Plataformas cinéticas",
+			"descripcion": "Satélites armados con barras de metal.",
+			"dominio": "espacio",
+			"era_minima": "orbital",
+			"requiere_tec": [
+				"hz_proyectiles_cineticos"
+			],
+			"coste": {
+				"componentes": 7.0,
+				"aleaciones": 7.0,
+				"electronica": 5.6
+			},
+			"fuerza": 33.6,
+			"defensa": 14.0,
+			"suministro": {
+				"alimento": 0.6,
+				"electronica": 0.1
+			},
+			"personal": 1,
+			"turnos": 6
+		},
+		{
+			"id": "hz_patrulleras_orbitales",
+			"nombre": "Patrulleras orbitales",
+			"descripcion": "Pequeñas naves tripuladas que inspeccionan y escoltan.",
+			"dominio": "espacio",
+			"era_minima": "orbital",
+			"requiere_tec": [
+				"hz_remolcadores_orbitales",
+				"defensa_orbital"
+			],
+			"coste": {
+				"componentes": 4.5,
+				"aleaciones": 4.5,
+				"electronica": 3.6
+			},
+			"fuerza": 21.6,
+			"defensa": 20.0,
+			"suministro": {
+				"alimento": 0.6,
+				"electronica": 0.1
+			},
+			"personal": 4,
+			"turnos": 5
+		},
+		{
+			"id": "hz_brigada_de_rescate",
+			"nombre": "Brigada de rescate",
+			"descripcion": "No está para combatir, pero aguanta donde nadie más.",
+			"dominio": "espacio",
+			"era_minima": "orbital",
+			"requiere_tec": [
+				"vuelo_tripulado"
+			],
+			"coste": {
+				"componentes": 2.5,
+				"aleaciones": 2.5,
+				"electronica": 2.0
+			},
+			"fuerza": 7.2,
+			"defensa": 32.0,
+			"suministro": {
+				"alimento": 0.6,
+				"electronica": 0.1
+			},
+			"personal": 6,
+			"turnos": 4
+		},
+		{
+			"id": "hz_enjambres_de_asalto",
+			"nombre": "Enjambres de asalto",
+			"descripcion": "Miles de drones baratos que saturan cualquier defensa.",
+			"dominio": "espacio",
+			"era_minima": "interplanetaria",
+			"requiere_tec": [
+				"hz_guerra_de_enjambres"
+			],
+			"coste": {
+				"aleaciones": 45.0,
+				"componentes": 22.5,
+				"electronica": 15.0
+			},
+			"fuerza": 45.0,
+			"defensa": 20.4,
+			"suministro": {
+				"componentes": 0.4
+			},
+			"personal": 2,
+			"turnos": 5
+		},
+		{
+			"id": "hz_milicias_coloniales",
+			"nombre": "Milicias coloniales",
+			"descripcion": "Colonos que conocen cada túnel de su mundo.",
+			"dominio": "tierra",
+			"era_minima": "interplanetaria",
+			"requiere_tec": [
+				"ciudades_presurizadas"
+			],
+			"coste": {
+				"aleaciones": 18.0,
+				"componentes": 9.0,
+				"electronica": 6.0
+			},
+			"fuerza": 18.0,
+			"defensa": 54.4,
+			"suministro": {
+				"componentes": 0.4
+			},
+			"personal": 15,
+			"turnos": 3
+		},
+		{
+			"id": "hz_corbetas_de_helio3",
+			"nombre": "Corbetas de fusión",
+			"descripcion": "Rápidas, de largo alcance y caras de mantener.",
+			"dominio": "espacio",
+			"era_minima": "interplanetaria",
+			"requiere_tec": [
+				"hz_reactores_de_helio3",
+				"patrulla_interplanetaria"
+			],
+			"coste": {
+				"aleaciones": 39.0,
+				"componentes": 19.5,
+				"electronica": 13.0
+			},
+			"fuerza": 39.0,
+			"defensa": 37.4,
+			"suministro": {
+				"componentes": 0.4
+			},
+			"personal": 20,
+			"turnos": 7
+		},
+		{
+			"id": "hz_escoltas_de_campo",
+			"nombre": "Escoltas de campo",
+			"descripcion": "Naves con coraza de campo que protegen a los convoyes.",
+			"dominio": "espacio",
+			"era_minima": "interestelar",
+			"requiere_tec": [
+				"hz_corazas_de_campo"
+			],
+			"coste": {
+				"aleaciones": 14.4,
+				"componentes": 10.8,
+				"nanomateriales": 2.7
+			},
+			"fuerza": 59.4,
+			"defensa": 88.0,
+			"suministro": {
+				"combustible": 1.5,
+				"componentes": 0.3
+			},
+			"personal": 30,
+			"turnos": 8
+		},
+		{
+			"id": "hz_legion_de_bioformas",
+			"nombre": "Legión de bioformas",
+			"descripcion": "Soldados adaptados a respirar el aire de cada mundo.",
+			"dominio": "tierra",
+			"era_minima": "interestelar",
+			"requiere_tec": [
+				"hz_bioformas_adaptadas"
+			],
+			"coste": {
+				"aleaciones": 19.2,
+				"componentes": 14.4,
+				"nanomateriales": 3.6
+			},
+			"fuerza": 79.2,
+			"defensa": 66.0,
+			"suministro": {
+				"combustible": 1.5,
+				"componentes": 0.3
+			},
+			"personal": 25,
+			"turnos": 6
+		},
+		{
+			"id": "hz_sondas_centinela",
+			"nombre": "Sondas centinela",
+			"descripcion": "Vigilan las rutas entre estrellas durante siglos.",
+			"dominio": "espacio",
+			"era_minima": "interestelar",
+			"requiere_tec": [
+				"hz_sondas_embajadoras"
+			],
+			"coste": {
+				"aleaciones": 8.0,
+				"componentes": 6.0,
+				"nanomateriales": 1.5
+			},
+			"fuerza": 33.0,
+			"defensa": 49.5,
+			"suministro": {
+				"combustible": 1.5,
+				"componentes": 0.3
+			},
+			"personal": 0,
+			"turnos": 5
+		},
+		{
+			"id": "hz_escuadras_guardianas",
+			"nombre": "Escuadras guardianas",
+			"descripcion": "Flotas dormidas que despiertan al primer aviso.",
+			"dominio": "espacio",
+			"era_minima": "galactica",
+			"requiere_tec": [
+				"hz_flotas_guardianas"
+			],
+			"coste": {
+				"nanomateriales": 14.4,
+				"componentes": 19.2,
+				"aleaciones": 24.0
+			},
+			"fuerza": 144,
+			"defensa": 161,
+			"suministro": {
+				"componentes": 0.4
+			},
+			"personal": 5,
+			"turnos": 10
+		},
+		{
+			"id": "hz_monitores_degenerados",
+			"nombre": "Monitores de casco denso",
+			"descripcion": "Lentos como lunas y casi igual de duros.",
+			"dominio": "espacio",
+			"era_minima": "galactica",
+			"requiere_tec": [
+				"hz_forja_de_materia_degenerada"
+			],
+			"coste": {
+				"nanomateriales": 13.2,
+				"componentes": 17.6,
+				"aleaciones": 22.0
+			},
+			"fuerza": 132,
+			"defensa": 230,
+			"suministro": {
+				"componentes": 0.4
+			},
+			"personal": 50,
+			"turnos": 14
+		},
+		{
+			"id": "hz_cuerpo_de_mediadores",
+			"nombre": "Cuerpo de mediadores",
+			"descripcion": "Tropas de interposición: su fuerza es que nadie quiere dispararles.",
+			"dominio": "tierra",
+			"era_minima": "galactica",
+			"requiere_tec": [
+				"hz_senado_de_las_estrellas"
+			],
+			"coste": {
+				"nanomateriales": 6.0,
+				"componentes": 8.0,
+				"aleaciones": 10.0
+			},
+			"fuerza": 48.0,
+			"defensa": 207,
+			"suministro": {
+				"componentes": 0.4
+			},
+			"personal": 30,
+			"turnos": 6
+		},
+		{
+			"id": "hz_bastiones_errantes",
+			"nombre": "Bastiones errantes",
+			"descripcion": "Fortalezas que cruzan el vacío entre galaxias.",
+			"dominio": "espacio",
+			"era_minima": "intergalactica",
+			"requiere_tec": [
+				"hz_baluartes_del_vacio"
+			],
+			"coste": {
+				"nanomateriales": 60.0,
+				"componentes": 90.0,
+				"antimateria": 6.0,
+				"computronio": 4.0
+			},
+			"fuerza": 520,
+			"defensa": 940,
+			"suministro": {
+				"componentes": 2.0,
+				"antimateria": 0.1
+			},
+			"personal": 100,
+			"turnos": 20
+		},
+		{
+			"id": "hz_flotas_semilla",
+			"nombre": "Flotas semilla",
+			"descripcion": "Llegan pocas naves y se fabrican el resto allí.",
+			"dominio": "espacio",
+			"era_minima": "intergalactica",
+			"requiere_tec": [
+				"hz_semillas_galacticas"
+			],
+			"coste": {
+				"nanomateriales": 78.0,
+				"componentes": 117,
+				"antimateria": 7.8,
+				"computronio": 5.2
+			},
+			"fuerza": 676,
+			"defensa": 470,
+			"suministro": {
+				"componentes": 2.0,
+				"antimateria": 0.1
+			},
+			"personal": 10,
+			"turnos": 15
+		},
+		{
+			"id": "hz_vigias_del_cuasar",
+			"nombre": "Vigías del cuásar",
+			"descripcion": "Ven venir cualquier cosa con un milenio de antelación.",
+			"dominio": "espacio",
+			"era_minima": "intergalactica",
+			"requiere_tec": [
+				"hz_faros_de_cuasar"
+			],
+			"coste": {
+				"nanomateriales": 36.0,
+				"componentes": 54.0,
+				"antimateria": 3.6,
+				"computronio": 2.4
+			},
+			"fuerza": 312,
+			"defensa": 611,
+			"suministro": {
+				"componentes": 2.0,
+				"antimateria": 0.1
+			},
+			"personal": 2,
+			"turnos": 12
+		},
+		{
+			"id": "hz_centinelas_del_alba",
+			"nombre": "Centinelas del alba",
+			"descripcion": "Guardianes pensados para durar más que quien los hizo.",
+			"dominio": "espacio",
+			"era_minima": "trascendencia",
+			"requiere_tec": [
+				"hz_centinelas_del_alba"
+			],
+			"coste": {
+				"computronio": 15.6,
+				"nanomateriales": 52.0,
+				"materia_exotica": 3.9
+			},
+			"fuerza": 1170,
+			"defensa": 1520,
+			"suministro": {
+				"computronio": 0.1
+			},
+			"personal": 0,
+			"turnos": 20
+		},
+		{
+			"id": "hz_coro_defensor",
+			"nombre": "Coro defensor",
+			"descripcion": "Miles de mentes que piensan juntas cómo no tener que disparar.",
+			"dominio": "espacio",
+			"era_minima": "trascendencia",
+			"requiere_tec": [
+				"hz_comunion_de_mentes"
+			],
+			"coste": {
+				"computronio": 9.6,
+				"nanomateriales": 32.0,
+				"materia_exotica": 2.4
+			},
+			"fuerza": 720,
+			"defensa": 2090,
+			"suministro": {
+				"computronio": 0.1
+			},
+			"personal": 0,
+			"turnos": 15
+		},
+		{
+			"id": "hz_guardianes_nacidos",
+			"nombre": "Guardianes nacidos",
+			"descripcion": "Voluntarios de carne y hueso: pocos, tercos y muy respetados.",
+			"dominio": "tierra",
+			"era_minima": "trascendencia",
+			"requiere_tec": [
+				"hz_herencia_biologica"
+			],
+			"coste": {
+				"computronio": 8.4,
+				"nanomateriales": 28.0,
+				"materia_exotica": 2.1
+			},
+			"fuerza": 630,
+			"defensa": 1425,
+			"suministro": {
+				"computronio": 0.1
+			},
+			"personal": 20,
+			"turnos": 8
+		}
+	]
+}

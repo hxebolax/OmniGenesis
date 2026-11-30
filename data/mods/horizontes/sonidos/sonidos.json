@@ -1,0 +1,228 @@
+{
+	"sonidos": [
+		{
+			"id": "hz_cadena_sal",
+			"nombre": "Historia: la sal y el camino",
+			"descripcion": "Continúa la historia de la sal. Campanillas que suben sobre un rumor de granos.",
+			"bus": "avisos",
+			"bucle": false
+		},
+		{
+			"id": "hz_cadena_cronistas",
+			"nombre": "Historia: los cronistas",
+			"descripcion": "Continúa la historia de los cronistas. Tres notas lentas, como pasos en una sala vacía.",
+			"bus": "avisos",
+			"bucle": false
+		},
+		{
+			"id": "hz_cadena_aguas",
+			"nombre": "Historia: el mal de las aguas",
+			"descripcion": "Continúa la historia del mal de las aguas. Un tono que cae entre gotas.",
+			"bus": "avisos",
+			"bucle": false
+		},
+		{
+			"id": "hz_cadena_mar",
+			"nombre": "Historia: los hijos del mar",
+			"descripcion": "Continúa la historia de los hijos del mar. Una ola grave y dos campanas de boya.",
+			"bus": "avisos",
+			"bucle": false
+		},
+		{
+			"id": "hz_cadena_tierra",
+			"nombre": "Historia: la deuda con la tierra",
+			"descripcion": "Continúa la historia de la deuda con la tierra. Un acorde menor, grave y áspero.",
+			"bus": "avisos",
+			"bucle": false
+		},
+		{
+			"id": "hz_cadena_maquinas",
+			"nombre": "Historia: la voz de las máquinas",
+			"descripcion": "Continúa la historia de la voz de las máquinas. Pitidos cuadrados y rápidos.",
+			"bus": "avisos",
+			"bucle": false
+		},
+		{
+			"id": "hz_cadena_senal",
+			"nombre": "Historia: la señal",
+			"descripcion": "Continúa la historia de la señal. Un patrón de pitidos puros: dos, uno, dos.",
+			"bus": "avisos",
+			"bucle": false
+		},
+		{
+			"id": "hz_cadena_casa",
+			"nombre": "Historia: la casa dividida",
+			"descripcion": "Continúa la historia de la casa dividida. Dos notas que no se ponen de acuerdo.",
+			"bus": "avisos",
+			"bucle": false
+		},
+		{
+			"id": "hz_cadena_ausentes",
+			"nombre": "Historia: los que se fueron",
+			"descripcion": "Continúa la historia de los que se fueron. Un tono que sube despacio y una nota lejana.",
+			"bus": "avisos",
+			"bucle": false
+		},
+		{
+			"id": "hz_cadena_teatro",
+			"nombre": "Historia: el gran teatro del mundo",
+			"descripcion": "Continúa la historia del gran teatro. Un arpegio brillante y un rumor de aplausos.",
+			"bus": "avisos",
+			"bucle": false
+		},
+		{
+			"id": "hz_cadena_grano",
+			"nombre": "Historia: el grano y la espada",
+			"descripcion": "Continúa la historia del grano y la espada. Un golpe de metal y dos notas mansas.",
+			"bus": "avisos",
+			"bucle": false
+		},
+		{
+			"id": "hz_cadena_invierno",
+			"nombre": "Historia: el último invierno",
+			"descripcion": "Continúa la historia del último invierno. Viento helado y una campana grave.",
+			"bus": "avisos",
+			"bucle": false
+		},
+		{
+			"id": "hz_crisis_plaga",
+			"nombre": "Crisis: plaga",
+			"descripcion": "Una plaga o una enfermedad amenaza. Zumbido áspero que vibra.",
+			"bus": "avisos",
+			"bucle": false
+		},
+		{
+			"id": "hz_crisis_clima",
+			"nombre": "Crisis: clima y elementos",
+			"descripcion": "El tiempo, el fuego o el mar se vuelven contra ti. Ráfaga de viento y un trueno sordo.",
+			"bus": "avisos",
+			"bucle": false
+		},
+		{
+			"id": "hz_crisis_economica",
+			"nombre": "Crisis: economía",
+			"descripcion": "Falta dinero, energía o materias. Monedas que caen escalera abajo.",
+			"bus": "avisos",
+			"bucle": false
+		},
+		{
+			"id": "hz_crisis_social",
+			"nombre": "Crisis: sociedad",
+			"descripcion": "La gente se divide, protesta o se cansa. Rumor de multitud y tres golpes.",
+			"bus": "avisos",
+			"bucle": false
+		},
+		{
+			"id": "hz_crisis_orbital",
+			"nombre": "Crisis: órbita y colonias",
+			"descripcion": "Algo falla lejos del suelo. Pitidos de alarma entre estática.",
+			"bus": "avisos",
+			"bucle": false
+		},
+		{
+			"id": "hz_crisis_cosmica",
+			"nombre": "Crisis: lo desconocido",
+			"descripcion": "Algo que no se entiende se acerca. Un tono muy grave que desciende sobre un coro frío.",
+			"bus": "avisos",
+			"bucle": false
+		},
+		{
+			"id": "hz_crisis_fin_de_era",
+			"nombre": "Crisis de fin de era",
+			"descripcion": "Una amenaza capaz de cerrar una era. Tres golpes hondos y un acorde que no se resuelve.",
+			"bus": "avisos",
+			"bucle": false
+		},
+		{
+			"id": "hz_mega_planetaria",
+			"nombre": "Gran obra planetaria",
+			"descripcion": "Avanza o termina una gran obra en tu mundo. Fanfarria corta de metal.",
+			"bus": "avisos",
+			"bucle": false
+		},
+		{
+			"id": "hz_mega_estelar",
+			"nombre": "Gran obra entre las estrellas",
+			"descripcion": "Avanza o termina una obra a escala de sistemas. Fanfarria más alta, con campanas.",
+			"bus": "avisos",
+			"bucle": false
+		},
+		{
+			"id": "hz_mega_cosmica",
+			"nombre": "Gran obra cosmológica",
+			"descripcion": "Avanza o termina una obra a escala de galaxias. Acorde enorme que se abre despacio.",
+			"bus": "avisos",
+			"bucle": false
+		},
+		{
+			"id": "hz_hallazgo",
+			"nombre": "Hallazgo de Horizontes",
+			"descripcion": "Has encontrado algo de la expansión. Dos notas de cristal y un eco.",
+			"bus": "avisos",
+			"bucle": false
+		},
+		{
+			"id": "hz_escenario",
+			"nombre": "Empieza un escenario",
+			"descripcion": "Empieza un escenario de Horizontes. Un telón que se abre: barrido suave y acorde.",
+			"bus": "avisos",
+			"bucle": false
+		},
+		{
+			"id": "hz_amb_algas",
+			"nombre": "Ambiente: bosque de algas",
+			"descripcion": "Agua que se mece entre algas y burbujas que suben.",
+			"bus": "ambiente",
+			"bucle": true
+		},
+		{
+			"id": "hz_amb_manglar",
+			"nombre": "Ambiente: manglar",
+			"descripcion": "Agua quieta, gotas y pájaros lejanos.",
+			"bus": "ambiente",
+			"bucle": true
+		},
+		{
+			"id": "hz_amb_sabana",
+			"nombre": "Ambiente: sabana",
+			"descripcion": "Viento sobre la hierba alta e insectos al sol.",
+			"bus": "ambiente",
+			"bucle": true
+		},
+		{
+			"id": "hz_amb_taiga",
+			"nombre": "Ambiente: taiga",
+			"descripcion": "Viento entre coníferas y crujidos de ramas heladas.",
+			"bus": "ambiente",
+			"bucle": true
+		},
+		{
+			"id": "hz_amb_altiplano",
+			"nombre": "Ambiente: altiplano",
+			"descripcion": "Viento delgado y agudo en una llanura alta.",
+			"bus": "ambiente",
+			"bucle": true
+		},
+		{
+			"id": "hz_amb_geiseres",
+			"nombre": "Ambiente: campo de géiseres",
+			"descripcion": "Lodo que borbotea y vapor que silba.",
+			"bus": "ambiente",
+			"bucle": true
+		},
+		{
+			"id": "hz_amb_nubes",
+			"nombre": "Ambiente: mar de nubes",
+			"descripcion": "Aire amplio y lento, con un coro suave de fondo.",
+			"bus": "ambiente",
+			"bucle": true
+		},
+		{
+			"id": "hz_amb_cristal",
+			"nombre": "Ambiente: cavernas de cristal",
+			"descripcion": "Silencio de roca con tintineos de cristal y un zumbido cálido.",
+			"bus": "ambiente",
+			"bucle": true
+		}
+	]
+}

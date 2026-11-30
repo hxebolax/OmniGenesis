@@ -1,0 +1,1421 @@
+{
+	"formato": 1,
+	"seccion": "rasgos",
+	"elementos": [
+		{
+			"id": "replicacion",
+			"nombre": "Replicación",
+			"descripcion": "Moléculas que se copian a sí mismas. Cada nivel acelera la reproducción, pero copiar deprisa es copiar con errores.",
+			"grupo": "genetica",
+			"etapa": 0,
+			"nivel_max": 5,
+			"coste_variacion": 4,
+			"coste_energia": 0.05,
+			"efectos": {
+				"replicacion": 0.18,
+				"mutacion": 0.05
+			}
+		},
+		{
+			"id": "membrana",
+			"nombre": "Membrana",
+			"descripcion": "Una envoltura que separa el interior del exterior y permite controlar lo que entra y sale.",
+			"grupo": "estructura",
+			"etapa": 0,
+			"nivel_max": 3,
+			"coste_variacion": 5,
+			"coste_energia": 0.06,
+			"efectos": {
+				"defensa": 0.1,
+				"tol_toxinas": 0.15,
+				"eficiencia": 0.05
+			}
+		},
+		{
+			"id": "quimiosintesis",
+			"nombre": "Quimiosíntesis",
+			"descripcion": "Obtener energía de compuestos minerales. Rinde donde hay química abundante, como en las fumarolas, y nada donde no la hay.",
+			"grupo": "metabolismo",
+			"etapa": 0,
+			"nivel_max": 3,
+			"coste_variacion": 5,
+			"coste_energia": 0.08,
+			"efectos": {
+				"energia_quimica": 1.3
+			}
+		},
+		{
+			"id": "fermentacion",
+			"nombre": "Fermentación",
+			"descripcion": "Aprovechar la materia orgánica disuelta sin necesidad de oxígeno. Barato y poco eficiente.",
+			"grupo": "metabolismo",
+			"etapa": 0,
+			"nivel_max": 2,
+			"coste_variacion": 4,
+			"coste_energia": 0.04,
+			"efectos": {
+				"heterotrofia": 0.6,
+				"tol_toxinas": 0.1
+			}
+		},
+		{
+			"id": "fidelidad_copia",
+			"nombre": "Fidelidad de copia",
+			"descripcion": "Corrección de errores al copiarse. Da estabilidad y resta capacidad de cambio.",
+			"grupo": "genetica",
+			"etapa": 0,
+			"nivel_max": 3,
+			"coste_variacion": 6,
+			"coste_energia": 0.07,
+			"efectos": {
+				"fidelidad": 0.25,
+				"mutacion": -0.12,
+				"inmunidad": 0.05
+			},
+			"requiere": {
+				"replicacion": 1
+			}
+		},
+		{
+			"id": "termofilia",
+			"nombre": "Termofilia",
+			"descripcion": "Proteínas que aguantan el calor extremo y lo aprovechan. A cambio, el frío sienta peor.",
+			"grupo": "tolerancia",
+			"etapa": 0,
+			"nivel_max": 3,
+			"coste_variacion": 5,
+			"coste_energia": 0.05,
+			"efectos": {
+				"tol_calor": 22.0,
+				"energia_calor": 0.35,
+				"tol_frio": -6.0
+			},
+			"incompatible": [
+				"psicrofilia"
+			]
+		},
+		{
+			"id": "psicrofilia",
+			"nombre": "Psicrofilia",
+			"descripcion": "Membranas y enzimas que funcionan cerca del punto de congelación.",
+			"grupo": "tolerancia",
+			"etapa": 0,
+			"nivel_max": 3,
+			"coste_variacion": 5,
+			"coste_energia": 0.05,
+			"efectos": {
+				"tol_frio": 22.0,
+				"tol_calor": -6.0
+			},
+			"incompatible": [
+				"termofilia"
+			]
+		},
+		{
+			"id": "fotosintesis",
+			"nombre": "Fotosíntesis",
+			"descripcion": "Obtener energía de la luz. Solo sirve donde llega la luz.",
+			"grupo": "metabolismo",
+			"etapa": 1,
+			"nivel_max": 3,
+			"coste_variacion": 8,
+			"coste_energia": 0.1,
+			"efectos": {
+				"energia_luz": 1.5
+			},
+			"requiere": {
+				"membrana": 1
+			}
+		},
+		{
+			"id": "fotosintesis_oxigenica",
+			"nombre": "Fotosíntesis oxigénica",
+			"descripcion": "Romper el agua para fotosintetizar. Libera oxígeno, que con el tiempo cambia el planeta entero.",
+			"grupo": "metabolismo",
+			"etapa": 1,
+			"nivel_max": 2,
+			"coste_variacion": 12,
+			"coste_energia": 0.08,
+			"efectos": {
+				"energia_luz": 0.6,
+				"oxigeno_produce": 1.0
+			},
+			"requiere": {
+				"fotosintesis": 2
+			}
+		},
+		{
+			"id": "respiracion_aerobia",
+			"nombre": "Respiración aerobia",
+			"descripcion": "Quemar el alimento con oxígeno rinde mucha más energía. Sin oxígeno no sirve de nada.",
+			"grupo": "metabolismo",
+			"etapa": 1,
+			"nivel_max": 3,
+			"coste_variacion": 10,
+			"coste_energia": 0.06,
+			"efectos": {
+				"aerobio": 1.0,
+				"eficiencia": 0.12,
+				"tol_oxigeno": 0.5
+			},
+			"requiere": {
+				"membrana": 2
+			}
+		},
+		{
+			"id": "heterotrofia",
+			"nombre": "Heterotrofia",
+			"descripcion": "Alimentarse de materia orgánica y de restos. Recicla los nutrientes del ecosistema.",
+			"grupo": "metabolismo",
+			"etapa": 1,
+			"nivel_max": 3,
+			"coste_variacion": 6,
+			"coste_energia": 0.06,
+			"efectos": {
+				"heterotrofia": 1.0
+			},
+			"requiere": {
+				"membrana": 1
+			}
+		},
+		{
+			"id": "flagelo",
+			"nombre": "Flagelo",
+			"descripcion": "Un látigo para nadar hacia lo que conviene y lejos de lo que daña.",
+			"grupo": "movimiento",
+			"etapa": 1,
+			"nivel_max": 2,
+			"coste_variacion": 6,
+			"coste_energia": 0.1,
+			"efectos": {
+				"movilidad": 0.6,
+				"dispersion": 0.3
+			},
+			"requiere": {
+				"membrana": 1
+			}
+		},
+		{
+			"id": "pared_celular",
+			"nombre": "Pared celular",
+			"descripcion": "Una coraza rígida que protege y resta agilidad.",
+			"grupo": "estructura",
+			"etapa": 1,
+			"nivel_max": 3,
+			"coste_variacion": 6,
+			"coste_energia": 0.08,
+			"efectos": {
+				"defensa": 0.3,
+				"tol_presion": 0.3,
+				"tol_sequia": 0.2,
+				"movilidad": -0.1
+			},
+			"requiere": {
+				"membrana": 1
+			}
+		},
+		{
+			"id": "esporas",
+			"nombre": "Esporas",
+			"descripcion": "Formas latentes que aguantan casi todo y viajan lejos, a costa de reproducirse más despacio.",
+			"grupo": "tolerancia",
+			"etapa": 1,
+			"nivel_max": 2,
+			"coste_variacion": 7,
+			"coste_energia": 0.05,
+			"efectos": {
+				"tol_sequia": 0.5,
+				"tol_frio": 6.0,
+				"tol_calor": 6.0,
+				"dispersion": 0.5,
+				"replicacion": -0.04
+			},
+			"requiere": {
+				"pared_celular": 1
+			}
+		},
+		{
+			"id": "transferencia_genes",
+			"nombre": "Transferencia de genes",
+			"descripcion": "Intercambiar fragmentos de material genético con los vecinos. Acelera la innovación y abre la puerta a los parásitos.",
+			"grupo": "genetica",
+			"etapa": 1,
+			"nivel_max": 2,
+			"coste_variacion": 8,
+			"coste_energia": 0.05,
+			"efectos": {
+				"mutacion": 0.25,
+				"inmunidad": -0.1
+			},
+			"requiere": {
+				"replicacion": 2
+			}
+		},
+		{
+			"id": "fijacion_nitrogeno",
+			"nombre": "Fijación de nitrógeno",
+			"descripcion": "Fabricar los propios nutrientes a partir del aire o del agua. Cuesta mucha energía y convierte al linaje en un socio valioso.",
+			"grupo": "metabolismo",
+			"etapa": 1,
+			"nivel_max": 2,
+			"coste_variacion": 8,
+			"coste_energia": 0.1,
+			"efectos": {
+				"nutrientes_propios": 0.5,
+				"simbiosis": 0.5
+			},
+			"requiere": {
+				"membrana": 2
+			}
+		},
+		{
+			"id": "radiorresistencia",
+			"nombre": "Radiorresistencia",
+			"descripcion": "Reparación intensa del material genético frente a la radiación.",
+			"grupo": "tolerancia",
+			"etapa": 1,
+			"nivel_max": 3,
+			"coste_variacion": 7,
+			"coste_energia": 0.06,
+			"efectos": {
+				"tol_radiacion": 1.0,
+				"fidelidad": 0.05
+			},
+			"requiere": {
+				"fidelidad_copia": 1
+			}
+		},
+		{
+			"id": "osmorregulacion",
+			"nombre": "Osmorregulación",
+			"descripcion": "Controlar el agua y las sales del interior. Permite soportar charcas que se secan y aguas muy saladas.",
+			"grupo": "tolerancia",
+			"etapa": 1,
+			"nivel_max": 3,
+			"coste_variacion": 6,
+			"coste_energia": 0.06,
+			"efectos": {
+				"tol_sequia": 0.4,
+				"tol_toxinas": 0.2
+			},
+			"requiere": {
+				"membrana": 2
+			}
+		},
+		{
+			"id": "biopelicula",
+			"nombre": "Biopelícula",
+			"descripcion": "Vivir en tapetes pegados unos a otros. Protege y compromete la movilidad.",
+			"grupo": "social",
+			"etapa": 1,
+			"nivel_max": 2,
+			"coste_variacion": 6,
+			"coste_energia": 0.05,
+			"efectos": {
+				"defensa": 0.2,
+				"socialidad": 0.3,
+				"movilidad": -0.15
+			},
+			"requiere": {
+				"membrana": 1
+			}
+		},
+		{
+			"id": "quimiotaxis",
+			"nombre": "Quimiotaxis",
+			"descripcion": "Notar los gradientes químicos y seguirlos.",
+			"grupo": "sentidos",
+			"etapa": 1,
+			"nivel_max": 2,
+			"coste_variacion": 6,
+			"coste_energia": 0.04,
+			"efectos": {
+				"sentidos": 0.4,
+				"eficiencia": 0.05
+			},
+			"requiere": {
+				"flagelo": 1
+			}
+		},
+		{
+			"id": "toxinas",
+			"nombre": "Toxinas",
+			"descripcion": "Venenos químicos contra competidores y depredadores.",
+			"grupo": "defensa",
+			"etapa": 1,
+			"nivel_max": 2,
+			"coste_variacion": 7,
+			"coste_energia": 0.08,
+			"efectos": {
+				"defensa": 0.35,
+				"depredacion": 0.15
+			},
+			"requiere": {
+				"membrana": 2
+			}
+		},
+		{
+			"id": "nucleo",
+			"nombre": "Núcleo celular",
+			"descripcion": "El material genético queda protegido en un compartimento propio. Abre la puerta a células grandes y complejas.",
+			"grupo": "estructura",
+			"etapa": 2,
+			"nivel_max": 1,
+			"coste_variacion": 18,
+			"coste_energia": 0.12,
+			"efectos": {
+				"fidelidad": 0.2,
+				"tamano": 0.3,
+				"eficiencia": 0.05
+			},
+			"requiere": {
+				"membrana": 3,
+				"fidelidad_copia": 1
+			}
+		},
+		{
+			"id": "endosimbiosis",
+			"nombre": "Endosimbiosis",
+			"descripcion": "Alojar a otro organismo dentro de la célula y vivir de su trabajo. Permite integrar para siempre a un simbionte.",
+			"grupo": "social",
+			"etapa": 2,
+			"nivel_max": 2,
+			"coste_variacion": 16,
+			"coste_energia": 0.05,
+			"efectos": {
+				"simbiosis": 1.0,
+				"eficiencia": 0.15
+			},
+			"requiere": {
+				"nucleo": 1
+			}
+		},
+		{
+			"id": "reproduccion_sexual",
+			"nombre": "Reproducción sexual",
+			"descripcion": "Mezclar genomas en cada generación. Más variación y más defensa contra los parásitos, pero cuesta el doble reproducirse.",
+			"grupo": "genetica",
+			"etapa": 2,
+			"nivel_max": 2,
+			"coste_variacion": 14,
+			"coste_energia": 0.1,
+			"efectos": {
+				"mutacion": 0.4,
+				"inmunidad": 0.25,
+				"replicacion": -0.06
+			},
+			"requiere": {
+				"nucleo": 1
+			}
+		},
+		{
+			"id": "fagocitosis",
+			"nombre": "Fagocitosis",
+			"descripcion": "Engullir a otras células enteras. Nace el depredador.",
+			"grupo": "metabolismo",
+			"etapa": 2,
+			"nivel_max": 2,
+			"coste_variacion": 10,
+			"coste_energia": 0.1,
+			"efectos": {
+				"depredacion": 0.7,
+				"heterotrofia": 0.3
+			},
+			"requiere": {
+				"nucleo": 1
+			},
+			"incompatible": [
+				"pared_celular"
+			]
+		},
+		{
+			"id": "citoesqueleto",
+			"nombre": "Citoesqueleto",
+			"descripcion": "Un armazón interno que da forma, fuerza y movimiento.",
+			"grupo": "estructura",
+			"etapa": 2,
+			"nivel_max": 2,
+			"coste_variacion": 10,
+			"coste_energia": 0.08,
+			"efectos": {
+				"movilidad": 0.3,
+				"tamano": 0.3
+			},
+			"requiere": {
+				"nucleo": 1
+			}
+		},
+		{
+			"id": "organulos",
+			"nombre": "Orgánulos especializados",
+			"descripcion": "Compartimentos internos, cada uno con su tarea.",
+			"grupo": "estructura",
+			"etapa": 2,
+			"nivel_max": 2,
+			"coste_variacion": 10,
+			"coste_energia": 0.06,
+			"efectos": {
+				"eficiencia": 0.14
+			},
+			"requiere": {
+				"nucleo": 1
+			}
+		},
+		{
+			"id": "multicelularidad",
+			"nombre": "Multicelularidad",
+			"descripcion": "Muchas células que cooperan como un solo organismo. Más grande, más duradero y más caro de mantener.",
+			"grupo": "estructura",
+			"etapa": 3,
+			"nivel_max": 3,
+			"coste_variacion": 22,
+			"coste_energia": 0.15,
+			"efectos": {
+				"tamano": 0.8,
+				"defensa": 0.25,
+				"replicacion": -0.05,
+				"longevidad": 0.2
+			},
+			"requiere": {
+				"nucleo": 1
+			},
+			"requiere_alguna": {
+				"biopelicula": 1,
+				"citoesqueleto": 1
+			}
+		},
+		{
+			"id": "tejidos",
+			"nombre": "Tejidos diferenciados",
+			"descripcion": "Células especializadas que se reparten el trabajo.",
+			"grupo": "estructura",
+			"etapa": 3,
+			"nivel_max": 3,
+			"coste_variacion": 16,
+			"coste_energia": 0.1,
+			"efectos": {
+				"eficiencia": 0.08,
+				"tamano": 0.3
+			},
+			"requiere": {
+				"multicelularidad": 1
+			}
+		},
+		{
+			"id": "sistema_digestivo",
+			"nombre": "Sistema digestivo",
+			"descripcion": "Un tubo para procesar el alimento con calma.",
+			"grupo": "metabolismo",
+			"etapa": 3,
+			"nivel_max": 2,
+			"coste_variacion": 12,
+			"coste_energia": 0.08,
+			"efectos": {
+				"heterotrofia": 0.4,
+				"herbivoria": 0.2,
+				"depredacion": 0.2,
+				"eficiencia": 0.05
+			},
+			"requiere": {
+				"tejidos": 1
+			}
+		},
+		{
+			"id": "sistema_circulatorio",
+			"nombre": "Sistema circulatorio",
+			"descripcion": "Reparto interno de nutrientes y gases. Imprescindible para crecer.",
+			"grupo": "estructura",
+			"etapa": 3,
+			"nivel_max": 2,
+			"coste_variacion": 12,
+			"coste_energia": 0.1,
+			"efectos": {
+				"tamano": 0.5,
+				"eficiencia": 0.08
+			},
+			"requiere": {
+				"tejidos": 1
+			}
+		},
+		{
+			"id": "sistema_nervioso",
+			"nombre": "Sistema nervioso",
+			"descripcion": "Células que transmiten señales deprisa. Coordina el cuerpo y es la base de toda mente.",
+			"grupo": "sentidos",
+			"etapa": 3,
+			"nivel_max": 3,
+			"coste_variacion": 16,
+			"coste_energia": 0.16,
+			"efectos": {
+				"sentidos": 0.4,
+				"movilidad": 0.15
+			},
+			"requiere": {
+				"tejidos": 1
+			}
+		},
+		{
+			"id": "musculatura",
+			"nombre": "Musculatura",
+			"descripcion": "Tejido que se contrae. Movimiento rápido y potente, y hambre a juego.",
+			"grupo": "movimiento",
+			"etapa": 3,
+			"nivel_max": 3,
+			"coste_variacion": 12,
+			"coste_energia": 0.14,
+			"efectos": {
+				"movilidad": 0.45
+			},
+			"requiere": {
+				"tejidos": 1
+			},
+			"incompatible": [
+				"raices"
+			]
+		},
+		{
+			"id": "exoesqueleto",
+			"nombre": "Exoesqueleto",
+			"descripcion": "Una armadura externa articulada. Protege y no deja perder agua, pero limita el tamaño.",
+			"grupo": "estructura",
+			"etapa": 3,
+			"nivel_max": 3,
+			"coste_variacion": 12,
+			"coste_energia": 0.1,
+			"efectos": {
+				"defensa": 0.4,
+				"tol_sequia": 0.25,
+				"tamano": -0.2
+			},
+			"requiere": {
+				"tejidos": 1
+			},
+			"incompatible": [
+				"endoesqueleto"
+			]
+		},
+		{
+			"id": "endoesqueleto",
+			"nombre": "Endoesqueleto",
+			"descripcion": "Un armazón interno que crece con el cuerpo y sostiene tamaños grandes.",
+			"grupo": "estructura",
+			"etapa": 3,
+			"nivel_max": 3,
+			"coste_variacion": 14,
+			"coste_energia": 0.12,
+			"efectos": {
+				"tamano": 0.6,
+				"movilidad": 0.15,
+				"tol_gravedad": 0.25
+			},
+			"requiere": {
+				"tejidos": 2
+			},
+			"incompatible": [
+				"exoesqueleto"
+			]
+		},
+		{
+			"id": "vision",
+			"nombre": "Visión",
+			"descripcion": "Ojos, del simple detector de luz a la imagen nítida. Inútil en la oscuridad.",
+			"grupo": "sentidos",
+			"etapa": 3,
+			"nivel_max": 3,
+			"coste_variacion": 12,
+			"coste_energia": 0.1,
+			"efectos": {
+				"sentidos": 0.6
+			},
+			"requiere": {
+				"sistema_nervioso": 1
+			}
+		},
+		{
+			"id": "ecolocalizacion",
+			"nombre": "Ecolocalización",
+			"descripcion": "Ver con el sonido. Funciona en la oscuridad total.",
+			"grupo": "sentidos",
+			"etapa": 3,
+			"nivel_max": 2,
+			"coste_variacion": 12,
+			"coste_energia": 0.1,
+			"efectos": {
+				"sentidos": 0.6,
+				"comunicacion": 0.2
+			},
+			"requiere": {
+				"sistema_nervioso": 1
+			}
+		},
+		{
+			"id": "olfato",
+			"nombre": "Olfato",
+			"descripcion": "Leer el mundo por sus rastros químicos.",
+			"grupo": "sentidos",
+			"etapa": 3,
+			"nivel_max": 2,
+			"coste_variacion": 8,
+			"coste_energia": 0.05,
+			"efectos": {
+				"sentidos": 0.35
+			},
+			"requiere": {
+				"sistema_nervioso": 1
+			}
+		},
+		{
+			"id": "electrorrecepcion",
+			"nombre": "Electrorrecepción",
+			"descripcion": "Percibir los campos eléctricos de otros seres vivos bajo el agua.",
+			"grupo": "sentidos",
+			"etapa": 3,
+			"nivel_max": 2,
+			"coste_variacion": 10,
+			"coste_energia": 0.06,
+			"efectos": {
+				"sentidos": 0.4
+			},
+			"requiere": {
+				"sistema_nervioso": 1
+			}
+		},
+		{
+			"id": "branquias",
+			"nombre": "Branquias",
+			"descripcion": "Extraer del agua los gases disueltos.",
+			"grupo": "respiracion",
+			"etapa": 3,
+			"nivel_max": 2,
+			"coste_variacion": 10,
+			"coste_energia": 0.06,
+			"efectos": {
+				"medio_acuatico": 0.1,
+				"eficiencia": 0.06
+			},
+			"requiere": {
+				"sistema_circulatorio": 1
+			}
+		},
+		{
+			"id": "pulmones",
+			"nombre": "Pulmones",
+			"descripcion": "Respirar aire. La tierra firme se abre; el agua empieza a quedar atrás.",
+			"grupo": "respiracion",
+			"etapa": 3,
+			"nivel_max": 2,
+			"coste_variacion": 14,
+			"coste_energia": 0.08,
+			"efectos": {
+				"medio_terrestre": 0.45,
+				"medio_acuatico": -0.15
+			},
+			"requiere": {
+				"sistema_circulatorio": 1
+			}
+		},
+		{
+			"id": "piel_impermeable",
+			"nombre": "Piel impermeable",
+			"descripcion": "Una cubierta que no deja escapar el agua.",
+			"grupo": "tolerancia",
+			"etapa": 3,
+			"nivel_max": 2,
+			"coste_variacion": 10,
+			"coste_energia": 0.05,
+			"efectos": {
+				"medio_terrestre": 0.25,
+				"tol_sequia": 0.5
+			},
+			"requiere": {
+				"tejidos": 1
+			}
+		},
+		{
+			"id": "raices",
+			"nombre": "Raíces y vasos",
+			"descripcion": "Anclarse al suelo y subir el agua hasta la luz. La vida fija conquista la tierra.",
+			"grupo": "estructura",
+			"etapa": 3,
+			"nivel_max": 3,
+			"coste_variacion": 12,
+			"coste_energia": 0.08,
+			"efectos": {
+				"medio_terrestre": 0.35,
+				"energia_luz": 0.4,
+				"tol_sequia": 0.3,
+				"movilidad": -0.5
+			},
+			"requiere": {
+				"tejidos": 1,
+				"fotosintesis": 1
+			},
+			"incompatible": [
+				"musculatura"
+			]
+		},
+		{
+			"id": "semillas",
+			"nombre": "Semillas",
+			"descripcion": "Embriones protegidos que esperan el momento oportuno y viajan lejos.",
+			"grupo": "genetica",
+			"etapa": 3,
+			"nivel_max": 2,
+			"coste_variacion": 10,
+			"coste_energia": 0.06,
+			"efectos": {
+				"dispersion": 0.7,
+				"tol_sequia": 0.3,
+				"tol_frio": 5.0
+			},
+			"requiere": {
+				"raices": 1
+			}
+		},
+		{
+			"id": "aletas",
+			"nombre": "Aletas",
+			"descripcion": "Nadar con control y rapidez.",
+			"grupo": "movimiento",
+			"etapa": 3,
+			"nivel_max": 2,
+			"coste_variacion": 8,
+			"coste_energia": 0.06,
+			"efectos": {
+				"movilidad": 0.4,
+				"medio_acuatico": 0.1
+			},
+			"requiere": {
+				"musculatura": 1
+			}
+		},
+		{
+			"id": "patas",
+			"nombre": "Patas",
+			"descripcion": "Extremidades para caminar sobre el fondo o sobre la tierra.",
+			"grupo": "movimiento",
+			"etapa": 3,
+			"nivel_max": 3,
+			"coste_variacion": 12,
+			"coste_energia": 0.08,
+			"efectos": {
+				"movilidad": 0.35,
+				"medio_terrestre": 0.2,
+				"medio_subterraneo": 0.15
+			},
+			"requiere": {
+				"musculatura": 1
+			},
+			"requiere_alguna": {
+				"exoesqueleto": 1,
+				"endoesqueleto": 1
+			}
+		},
+		{
+			"id": "alas",
+			"nombre": "Alas",
+			"descripcion": "Volar. Alcance enorme, cuerpo ligero y un gasto de energía altísimo.",
+			"grupo": "movimiento",
+			"etapa": 3,
+			"nivel_max": 2,
+			"coste_variacion": 16,
+			"coste_energia": 0.16,
+			"efectos": {
+				"medio_aereo": 0.5,
+				"movilidad": 0.6,
+				"dispersion": 0.6,
+				"tamano": -0.3
+			},
+			"requiere": {
+				"patas": 1
+			}
+		},
+		{
+			"id": "vejiga_flotacion",
+			"nombre": "Vejigas de flotación",
+			"descripcion": "Sacos de gas que mantienen a flote, en el agua o en una atmósfera densa. Vivir suspendido sin tocar nunca el suelo.",
+			"grupo": "movimiento",
+			"etapa": 3,
+			"nivel_max": 3,
+			"coste_variacion": 12,
+			"coste_energia": 0.05,
+			"efectos": {
+				"medio_aereo": 0.4,
+				"dispersion": 0.3,
+				"defensa": -0.1
+			},
+			"requiere": {
+				"tejidos": 1
+			}
+		},
+		{
+			"id": "tentaculos",
+			"nombre": "Tentáculos",
+			"descripcion": "Brazos flexibles para agarrar y explorar.",
+			"grupo": "movimiento",
+			"etapa": 3,
+			"nivel_max": 2,
+			"coste_variacion": 10,
+			"coste_energia": 0.07,
+			"efectos": {
+				"manipulacion": 0.5,
+				"movilidad": 0.15,
+				"depredacion": 0.15
+			},
+			"requiere": {
+				"musculatura": 1
+			}
+		},
+		{
+			"id": "endotermia",
+			"nombre": "Endotermia",
+			"descripcion": "Mantener la temperatura del cuerpo. Actividad constante a cualquier hora a cambio de comer mucho más.",
+			"grupo": "tolerancia",
+			"etapa": 3,
+			"nivel_max": 2,
+			"coste_variacion": 16,
+			"coste_energia": 0.25,
+			"efectos": {
+				"tol_frio": 18.0,
+				"tol_calor": 6.0,
+				"movilidad": 0.2
+			},
+			"requiere": {
+				"sistema_circulatorio": 2
+			}
+		},
+		{
+			"id": "aislamiento",
+			"nombre": "Pelaje, plumas o grasa",
+			"descripcion": "Una capa aislante contra el frío.",
+			"grupo": "tolerancia",
+			"etapa": 3,
+			"nivel_max": 2,
+			"coste_variacion": 8,
+			"coste_energia": 0.04,
+			"efectos": {
+				"tol_frio": 14.0,
+				"tol_calor": -4.0
+			},
+			"requiere": {
+				"tejidos": 2
+			}
+		},
+		{
+			"id": "veneno",
+			"nombre": "Veneno",
+			"descripcion": "Veneno inyectado para cazar o para disuadir.",
+			"grupo": "defensa",
+			"etapa": 3,
+			"nivel_max": 2,
+			"coste_variacion": 10,
+			"coste_energia": 0.07,
+			"efectos": {
+				"defensa": 0.35,
+				"depredacion": 0.3
+			},
+			"requiere": {
+				"tejidos": 1
+			}
+		},
+		{
+			"id": "camuflaje",
+			"nombre": "Camuflaje",
+			"descripcion": "Pasar inadvertido.",
+			"grupo": "defensa",
+			"etapa": 3,
+			"nivel_max": 2,
+			"coste_variacion": 8,
+			"coste_energia": 0.03,
+			"efectos": {
+				"defensa": 0.35,
+				"depredacion": 0.1
+			},
+			"requiere": {
+				"tejidos": 1
+			}
+		},
+		{
+			"id": "armadura",
+			"nombre": "Armadura",
+			"descripcion": "Placas, conchas o espinas. Difícil de comer y lento de mover.",
+			"grupo": "defensa",
+			"etapa": 3,
+			"nivel_max": 2,
+			"coste_variacion": 10,
+			"coste_energia": 0.08,
+			"efectos": {
+				"defensa": 0.55,
+				"movilidad": -0.2
+			},
+			"requiere": {
+				"tejidos": 1
+			}
+		},
+		{
+			"id": "armas_naturales",
+			"nombre": "Garras y dientes",
+			"descripcion": "Herramientas del cuerpo para cazar y defenderse.",
+			"grupo": "defensa",
+			"etapa": 3,
+			"nivel_max": 3,
+			"coste_variacion": 10,
+			"coste_energia": 0.07,
+			"efectos": {
+				"depredacion": 0.5,
+				"defensa": 0.15
+			},
+			"requiere": {
+				"musculatura": 1
+			}
+		},
+		{
+			"id": "herbivoria",
+			"nombre": "Herbivoría",
+			"descripcion": "Alimentarse de los productores.",
+			"grupo": "metabolismo",
+			"etapa": 3,
+			"nivel_max": 3,
+			"coste_variacion": 10,
+			"coste_energia": 0.07,
+			"efectos": {
+				"herbivoria": 1.0
+			},
+			"requiere": {
+				"sistema_digestivo": 1
+			}
+		},
+		{
+			"id": "carnivoria",
+			"nombre": "Carnivoría",
+			"descripcion": "Alimentarse de otros animales.",
+			"grupo": "metabolismo",
+			"etapa": 3,
+			"nivel_max": 3,
+			"coste_variacion": 12,
+			"coste_energia": 0.08,
+			"efectos": {
+				"depredacion": 0.9
+			},
+			"requiere": {
+				"sistema_digestivo": 1
+			}
+		},
+		{
+			"id": "sistema_inmune",
+			"nombre": "Sistema inmune",
+			"descripcion": "Defensas internas que aprenden de cada infección.",
+			"grupo": "defensa",
+			"etapa": 3,
+			"nivel_max": 3,
+			"coste_variacion": 12,
+			"coste_energia": 0.08,
+			"efectos": {
+				"inmunidad": 0.3,
+				"longevidad": 0.1,
+				"soc_salud": 0.03
+			},
+			"requiere": {
+				"tejidos": 1
+			}
+		},
+		{
+			"id": "cuidado_parental",
+			"nombre": "Cuidado parental",
+			"descripcion": "Menos crías y mejor cuidadas. Así se transmite lo aprendido.",
+			"grupo": "social",
+			"etapa": 3,
+			"nivel_max": 2,
+			"coste_variacion": 12,
+			"coste_energia": 0.1,
+			"efectos": {
+				"replicacion": -0.05,
+				"defensa": 0.25,
+				"socialidad": 0.4,
+				"soc_educacion": 0.03
+			},
+			"requiere": {
+				"sistema_nervioso": 1
+			}
+		},
+		{
+			"id": "metamorfosis",
+			"nombre": "Metamorfosis",
+			"descripcion": "Fases de vida distintas que no compiten entre sí.",
+			"grupo": "genetica",
+			"etapa": 3,
+			"nivel_max": 1,
+			"coste_variacion": 10,
+			"coste_energia": 0.05,
+			"efectos": {
+				"dispersion": 0.4,
+				"eficiencia": 0.06
+			},
+			"requiere": {
+				"tejidos": 2
+			}
+		},
+		{
+			"id": "hibernacion",
+			"nombre": "Letargo",
+			"descripcion": "Dormir durante los malos tiempos.",
+			"grupo": "tolerancia",
+			"etapa": 3,
+			"nivel_max": 2,
+			"coste_variacion": 8,
+			"coste_energia": 0.02,
+			"efectos": {
+				"tol_frio": 8.0,
+				"tol_sequia": 0.3,
+				"eficiencia": 0.06,
+				"replicacion": -0.03
+			},
+			"requiere": {
+				"tejidos": 1
+			}
+		},
+		{
+			"id": "bioluminiscencia",
+			"nombre": "Bioluminiscencia",
+			"descripcion": "Producir luz propia para atraer, avisar o hablar en la oscuridad.",
+			"grupo": "sentidos",
+			"etapa": 3,
+			"nivel_max": 1,
+			"coste_variacion": 8,
+			"coste_energia": 0.04,
+			"efectos": {
+				"comunicacion": 0.3,
+				"sentidos": 0.2
+			},
+			"requiere": {
+				"tejidos": 1
+			}
+		},
+		{
+			"id": "regeneracion",
+			"nombre": "Regeneración",
+			"descripcion": "Rehacer los tejidos perdidos.",
+			"grupo": "defensa",
+			"etapa": 3,
+			"nivel_max": 2,
+			"coste_variacion": 10,
+			"coste_energia": 0.06,
+			"efectos": {
+				"defensa": 0.2,
+				"longevidad": 0.25,
+				"soc_longevidad": 0.03
+			},
+			"requiere": {
+				"tejidos": 2
+			}
+		},
+		{
+			"id": "gigantismo",
+			"nombre": "Gigantismo",
+			"descripcion": "Cuerpos enormes: pocos enemigos, mucha hambre y pocas crías.",
+			"grupo": "estructura",
+			"etapa": 3,
+			"nivel_max": 2,
+			"coste_variacion": 14,
+			"coste_energia": 0.2,
+			"efectos": {
+				"tamano": 1.0,
+				"defensa": 0.4,
+				"replicacion": -0.08,
+				"longevidad": 0.3
+			},
+			"requiere": {
+				"sistema_circulatorio": 2
+			},
+			"incompatible": [
+				"miniaturizacion"
+			]
+		},
+		{
+			"id": "miniaturizacion",
+			"nombre": "Miniaturización",
+			"descripcion": "Cuerpos pequeños que necesitan poco y se multiplican deprisa.",
+			"grupo": "estructura",
+			"etapa": 3,
+			"nivel_max": 2,
+			"coste_variacion": 10,
+			"coste_energia": 0.0,
+			"efectos": {
+				"tamano": -0.5,
+				"replicacion": 0.1,
+				"eficiencia": 0.1,
+				"defensa": -0.15
+			},
+			"requiere": {
+				"tejidos": 1
+			},
+			"incompatible": [
+				"gigantismo"
+			]
+		},
+		{
+			"id": "cerebro",
+			"nombre": "Cerebro",
+			"descripcion": "Un órgano que integra, recuerda y decide. Es el tejido más caro del cuerpo.",
+			"grupo": "mente",
+			"etapa": 4,
+			"nivel_max": 3,
+			"coste_variacion": 20,
+			"coste_energia": 0.22,
+			"efectos": {
+				"sentidos": 0.2,
+				"cognicion": 0.3
+			},
+			"requiere": {
+				"sistema_nervioso": 2
+			}
+		},
+		{
+			"id": "aprendizaje",
+			"nombre": "Aprendizaje",
+			"descripcion": "Cambiar de conducta con la experiencia en lugar de esperar a que cambien los genes.",
+			"grupo": "mente",
+			"etapa": 4,
+			"nivel_max": 3,
+			"coste_variacion": 14,
+			"coste_energia": 0.08,
+			"efectos": {
+				"cognicion": 0.3,
+				"eficiencia": 0.04,
+				"soc_educacion": 0.03
+			},
+			"requiere_alguna": {
+				"cerebro": 1,
+				"mente_colonial": 1
+			}
+		},
+		{
+			"id": "socialidad",
+			"nombre": "Socialidad",
+			"descripcion": "Vivir en grupos estables, con lazos, jerarquías y cooperación. Cada nivel es un grupo mayor y más complejo.",
+			"grupo": "social",
+			"etapa": 4,
+			"nivel_max": 5,
+			"coste_variacion": 12,
+			"coste_energia": 0.07,
+			"efectos": {
+				"socialidad": 1.0,
+				"defensa": 0.12,
+				"soc_estabilidad": 0.02
+			},
+			"requiere": {
+				"sistema_nervioso": 1
+			}
+		},
+		{
+			"id": "comunicacion",
+			"nombre": "Comunicación",
+			"descripcion": "Señales con significado: de la llamada de alarma al lenguaje con gramática.",
+			"grupo": "social",
+			"etapa": 4,
+			"nivel_max": 5,
+			"coste_variacion": 12,
+			"coste_energia": 0.06,
+			"efectos": {
+				"comunicacion": 1.0,
+				"soc_diplomacia": 0.02
+			},
+			"requiere": {
+				"sistema_nervioso": 1
+			}
+		},
+		{
+			"id": "caza_cooperativa",
+			"nombre": "Caza cooperativa",
+			"descripcion": "Coordinarse para abatir presas mayores que uno mismo.",
+			"grupo": "social",
+			"etapa": 4,
+			"nivel_max": 2,
+			"coste_variacion": 12,
+			"coste_energia": 0.06,
+			"efectos": {
+				"depredacion": 0.4,
+				"defensa": 0.2,
+				"soc_militar_moral": 0.03
+			},
+			"requiere": {
+				"socialidad": 2
+			}
+		},
+		{
+			"id": "eusocialidad",
+			"nombre": "Eusocialidad",
+			"descripcion": "Colonias con castas donde casi nadie se reproduce. Una cooperación extrema.",
+			"grupo": "social",
+			"etapa": 4,
+			"nivel_max": 3,
+			"coste_variacion": 16,
+			"coste_energia": 0.08,
+			"efectos": {
+				"socialidad": 0.8,
+				"defensa": 0.3,
+				"replicacion": 0.08,
+				"mutacion": -0.1,
+				"soc_estabilidad": 0.04,
+				"soc_desigualdad": 0.03
+			},
+			"requiere": {
+				"socialidad": 2
+			}
+		},
+		{
+			"id": "mente_colonial",
+			"nombre": "Mente colonial",
+			"descripcion": "La colonia entera piensa como un solo ser. Otro camino hacia la inteligencia, sin grandes cerebros individuales.",
+			"grupo": "mente",
+			"etapa": 4,
+			"nivel_max": 3,
+			"coste_variacion": 22,
+			"coste_energia": 0.15,
+			"efectos": {
+				"cognicion": 0.9,
+				"comunicacion": 0.5,
+				"soc_estabilidad": 0.05,
+				"soc_investigacion": -0.03
+			},
+			"requiere": {
+				"eusocialidad": 2,
+				"comunicacion": 2
+			}
+		},
+		{
+			"id": "territorialidad",
+			"nombre": "Territorialidad",
+			"descripcion": "Defender un territorio propio.",
+			"grupo": "social",
+			"etapa": 4,
+			"nivel_max": 2,
+			"coste_variacion": 8,
+			"coste_energia": 0.05,
+			"efectos": {
+				"defensa": 0.25,
+				"dispersion": -0.2,
+				"soc_militar_fuerza": 0.03
+			},
+			"requiere": {
+				"sistema_nervioso": 1
+			}
+		},
+		{
+			"id": "longevidad",
+			"nombre": "Longevidad",
+			"descripcion": "Vivir mucho. Hay más tiempo para aprender y enseñar, y menos generaciones para cambiar.",
+			"grupo": "genetica",
+			"etapa": 4,
+			"nivel_max": 3,
+			"coste_variacion": 12,
+			"coste_energia": 0.06,
+			"efectos": {
+				"longevidad": 0.5,
+				"replicacion": -0.04,
+				"soc_longevidad": 0.05,
+				"soc_natalidad": -0.02
+			},
+			"requiere": {
+				"multicelularidad": 2
+			}
+		},
+		{
+			"id": "cognicion",
+			"nombre": "Cognición",
+			"descripcion": "Razonar, planificar e imaginar. Cada nivel acerca al linaje a una mente capaz de crear cultura.",
+			"grupo": "mente",
+			"etapa": 5,
+			"nivel_max": 5,
+			"coste_variacion": 22,
+			"coste_energia": 0.2,
+			"efectos": {
+				"cognicion": 1.0,
+				"soc_investigacion": 0.02
+			},
+			"requiere_alguna": {
+				"cerebro": 2,
+				"mente_colonial": 2
+			}
+		},
+		{
+			"id": "manipulacion",
+			"nombre": "Manipulación fina",
+			"descripcion": "Manos, pinzas, trompas o tentáculos capaces de sujetar y transformar objetos con precisión.",
+			"grupo": "mente",
+			"etapa": 5,
+			"nivel_max": 5,
+			"coste_variacion": 16,
+			"coste_energia": 0.07,
+			"efectos": {
+				"manipulacion": 1.0,
+				"soc_produccion_industria": 0.01
+			},
+			"requiere_alguna": {
+				"patas": 2,
+				"tentaculos": 1
+			}
+		},
+		{
+			"id": "uso_herramientas",
+			"nombre": "Uso de herramientas",
+			"descripcion": "Usar y, después, fabricar objetos para lo que el cuerpo no alcanza.",
+			"grupo": "mente",
+			"etapa": 5,
+			"nivel_max": 3,
+			"coste_variacion": 18,
+			"coste_energia": 0.05,
+			"efectos": {
+				"manipulacion": 0.4,
+				"depredacion": 0.2,
+				"herbivoria": 0.15,
+				"defensa": 0.15,
+				"soc_construccion": 0.02
+			},
+			"requiere": {
+				"manipulacion": 2,
+				"cognicion": 2
+			}
+		},
+		{
+			"id": "cultura_incipiente",
+			"nombre": "Cultura incipiente",
+			"descripcion": "Costumbres que pasan de una generación a otra por imitación y enseñanza.",
+			"grupo": "mente",
+			"etapa": 5,
+			"nivel_max": 2,
+			"coste_variacion": 20,
+			"coste_energia": 0.05,
+			"efectos": {
+				"socialidad": 0.5,
+				"comunicacion": 0.5,
+				"cognicion": 0.3,
+				"soc_educacion": 0.04,
+				"soc_adopcion": 0.03
+			},
+			"requiere": {
+				"socialidad": 3,
+				"comunicacion": 3,
+				"aprendizaje": 1
+			}
+		},
+		{
+			"id": "autoconciencia",
+			"nombre": "Autoconciencia",
+			"descripcion": "Saberse uno mismo y saber que los demás también lo son.",
+			"grupo": "mente",
+			"etapa": 5,
+			"nivel_max": 1,
+			"coste_variacion": 24,
+			"coste_energia": 0.08,
+			"efectos": {
+				"cognicion": 0.6,
+				"soc_bienestar": 0.02,
+				"soc_legitimidad": 0.02
+			},
+			"requiere": {
+				"cognicion": 3
+			}
+		}
+	]
+}

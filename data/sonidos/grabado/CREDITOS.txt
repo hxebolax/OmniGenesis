@@ -1,0 +1,87 @@
+Pack «grabado» de OmniGénesis.
+Grabaciones libres, todas con licencia CC0 1.0 o de dominio público: se pueden usar, cambiar y repartir sin condiciones.
+Cada línea dice el sonido, el archivo o los archivos de origen, su autor, la página de donde salió y la licencia.
+
+GRABACIONES
+aviso_normal.ogg: music-jingles/jingles_PIZZI08.ogg, de Kenney (www.kenney.nl), https://kenney.nl/assets/music-jingles, licencia CC0 1.0. Recortado, igualado y convertido a OGG.
+aviso_importante.ogg: digital-audio/twoTone2.ogg, de Kenney (www.kenney.nl), https://kenney.nl/assets/digital-audio, licencia CC0 1.0. Recortado, igualado y convertido a OGG.
+aviso_critico.ogg: digital-audio/lowThreeTone.ogg, de Kenney (www.kenney.nl), https://kenney.nl/assets/digital-audio, licencia CC0 1.0. Recortado, igualado y convertido a OGG.
+exito.ogg: music-jingles/jingles_PIZZI16.ogg, de Kenney (www.kenney.nl), https://kenney.nl/assets/music-jingles, licencia CC0 1.0. Recortado, igualado y convertido a OGG.
+error.ogg: interface-sounds/error_003.ogg, de Kenney (www.kenney.nl), https://kenney.nl/assets/interface-sounds, licencia CC0 1.0. Recortado, igualado y convertido a OGG.
+construccion_terminada.ogg: impact-sounds/impactMetal_medium_000.ogg, de Kenney (www.kenney.nl), https://kenney.nl/assets/impact-sounds, licencia CC0 1.0 + impact-sounds/impactMetal_medium_001.ogg, de Kenney (www.kenney.nl), https://kenney.nl/assets/impact-sounds, licencia CC0 1.0 + music-jingles/jingles_PIZZI04.ogg, de Kenney (www.kenney.nl), https://kenney.nl/assets/music-jingles, licencia CC0 1.0. Recortado, igualado y convertido a OGG.
+tecnologia.ogg: digital-audio/zapThreeToneUp.ogg, de Kenney (www.kenney.nl), https://kenney.nl/assets/digital-audio, licencia CC0 1.0. Recortado, igualado y convertido a OGG.
+descubrimiento.ogg: impact-sounds/impactBell_heavy_000.ogg, de Kenney (www.kenney.nl), https://kenney.nl/assets/impact-sounds, licencia CC0 1.0 + impact-sounds/impactBell_heavy_003.ogg, de Kenney (www.kenney.nl), https://kenney.nl/assets/impact-sounds, licencia CC0 1.0. Recortado, igualado y convertido a OGG.
+crisis.ogg: digital-audio/zapThreeToneDown.ogg, de Kenney (www.kenney.nl), https://kenney.nl/assets/digital-audio, licencia CC0 1.0. Recortado, igualado y convertido a OGG.
+guerra.ogg: impact-sounds/impactPunch_heavy_000.ogg, de Kenney (www.kenney.nl), https://kenney.nl/assets/impact-sounds, licencia CC0 1.0 + impact-sounds/impactPunch_heavy_001.ogg, de Kenney (www.kenney.nl), https://kenney.nl/assets/impact-sounds, licencia CC0 1.0 + impact-sounds/impactPunch_heavy_002.ogg, de Kenney (www.kenney.nl), https://kenney.nl/assets/impact-sounds, licencia CC0 1.0 + music-jingles/jingles_SAX01.ogg, de Kenney (www.kenney.nl), https://kenney.nl/assets/music-jingles, licencia CC0 1.0. Recortado, igualado y convertido a OGG.
+paz.ogg: music-jingles/jingles_STEEL12.ogg, de Kenney (www.kenney.nl), https://kenney.nl/assets/music-jingles, licencia CC0 1.0. Recortado, igualado y convertido a OGG.
+tratado.ogg: music-jingles/jingles_PIZZI10.ogg, de Kenney (www.kenney.nl), https://kenney.nl/assets/music-jingles, licencia CC0 1.0. Recortado, igualado y convertido a OGG.
+fundacion.ogg: music-jingles/jingles_STEEL02.ogg, de Kenney (www.kenney.nl), https://kenney.nl/assets/music-jingles, licencia CC0 1.0. Recortado, igualado y convertido a OGG.
+extincion.ogg: music-jingles/jingles_STEEL01.ogg, de Kenney (www.kenney.nl), https://kenney.nl/assets/music-jingles, licencia CC0 1.0. Recortado, igualado y convertido a OGG.
+mutacion.ogg: sci-fi-sounds/slime_000.ogg, de Kenney (www.kenney.nl), https://kenney.nl/assets/sci-fi-sounds, licencia CC0 1.0. Recortado, igualado y convertido a OGG.
+era_nueva.ogg: music-jingles/jingles_SAX07.ogg, de Kenney (www.kenney.nl), https://kenney.nl/assets/music-jingles, licencia CC0 1.0. Recortado, igualado y convertido a OGG.
+lanzamiento.ogg: sci-fi-sounds/thrusterFire_000.ogg, de Kenney (www.kenney.nl), https://kenney.nl/assets/sci-fi-sounds, licencia CC0 1.0. Recortado, igualado y convertido a OGG.
+llegada.ogg: digital-audio/zapTwoTone2.ogg, de Kenney (www.kenney.nl), https://kenney.nl/assets/digital-audio, licencia CC0 1.0. Recortado, igualado y convertido a OGG.
+comercio.ogg: rpg-audio/handleCoins.ogg, de Kenney (www.kenney.nl), https://kenney.nl/assets/rpg-audio, licencia CC0 1.0. Recortado, igualado y convertido a OGG.
+dinero.ogg: rpg-audio/handleCoins2.ogg, de Kenney (www.kenney.nl), https://kenney.nl/assets/rpg-audio, licencia CC0 1.0. Recortado, igualado y convertido a OGG.
+protesta.ogg: crowd_shouting_0.ogg, de StarNinjas, https://opengameart.org/content/crowd-shoutingspeaking-ambience, licencia CC0 1.0. Recortado, igualado y convertido a OGG.
+eleccion.ogg: impact-sounds/impactWood_heavy_000.ogg, de Kenney (www.kenney.nl), https://kenney.nl/assets/impact-sounds, licencia CC0 1.0 + digital-audio/threeTone1.ogg, de Kenney (www.kenney.nl), https://kenney.nl/assets/digital-audio, licencia CC0 1.0. Recortado, igualado y convertido a OGG.
+megaestructura.ogg: sci-fi-sounds/spaceEngineLarge_000.ogg, de Kenney (www.kenney.nl), https://kenney.nl/assets/sci-fi-sounds, licencia CC0 1.0. Recortado, igualado y convertido a OGG.
+contacto.ogg: digital-audio/spaceTrash1.ogg, de Kenney (www.kenney.nl), https://kenney.nl/assets/digital-audio, licencia CC0 1.0. Recortado, igualado y convertido a OGG.
+hambre.ogg: music-jingles/jingles_PIZZI01.ogg, de Kenney (www.kenney.nl), https://kenney.nl/assets/music-jingles, licencia CC0 1.0. Recortado, igualado y convertido a OGG.
+epidemia.ogg: sci-fi-sounds/slime_001.ogg, de Kenney (www.kenney.nl), https://kenney.nl/assets/sci-fi-sounds, licencia CC0 1.0. Recortado, igualado y convertido a OGG.
+victoria.ogg: music-jingles/jingles_NES00.ogg, de Kenney (www.kenney.nl), https://kenney.nl/assets/music-jingles, licencia CC0 1.0. Recortado, igualado y convertido a OGG.
+menu_mover.ogg: interface-sounds/tick_001.ogg, de Kenney (www.kenney.nl), https://kenney.nl/assets/interface-sounds, licencia CC0 1.0. Recortado, igualado y convertido a OGG.
+menu_borde.ogg: interface-sounds/error_004.ogg, de Kenney (www.kenney.nl), https://kenney.nl/assets/interface-sounds, licencia CC0 1.0. Recortado, igualado y convertido a OGG.
+menu_ok.ogg: interface-sounds/confirmation_001.ogg, de Kenney (www.kenney.nl), https://kenney.nl/assets/interface-sounds, licencia CC0 1.0. Recortado, igualado y convertido a OGG.
+menu_atras.ogg: interface-sounds/minimize_006.ogg, de Kenney (www.kenney.nl), https://kenney.nl/assets/interface-sounds, licencia CC0 1.0. Recortado, igualado y convertido a OGG.
+menu_ajuste.ogg: interface-sounds/toggle_001.ogg, de Kenney (www.kenney.nl), https://kenney.nl/assets/interface-sounds, licencia CC0 1.0. Recortado, igualado y convertido a OGG.
+pestana.ogg: interface-sounds/switch_002.ogg, de Kenney (www.kenney.nl), https://kenney.nl/assets/interface-sounds, licencia CC0 1.0. Recortado, igualado y convertido a OGG.
+abrir_dialogo.ogg: interface-sounds/open_002.ogg, de Kenney (www.kenney.nl), https://kenney.nl/assets/interface-sounds, licencia CC0 1.0. Recortado, igualado y convertido a OGG.
+cerrar_dialogo.ogg: interface-sounds/close_002.ogg, de Kenney (www.kenney.nl), https://kenney.nl/assets/interface-sounds, licencia CC0 1.0. Recortado, igualado y convertido a OGG.
+turno_inicio.ogg: interface-sounds/maximize_005.ogg, de Kenney (www.kenney.nl), https://kenney.nl/assets/interface-sounds, licencia CC0 1.0. Recortado, igualado y convertido a OGG.
+turno_fin.ogg: interface-sounds/minimize_005.ogg, de Kenney (www.kenney.nl), https://kenney.nl/assets/interface-sounds, licencia CC0 1.0. Recortado, igualado y convertido a OGG.
+guardado.ogg: interface-sounds/confirmation_002.ogg, de Kenney (www.kenney.nl), https://kenney.nl/assets/interface-sounds, licencia CC0 1.0. Recortado, igualado y convertido a OGG.
+cargado.ogg: interface-sounds/confirmation_004.ogg, de Kenney (www.kenney.nl), https://kenney.nl/assets/interface-sounds, licencia CC0 1.0. Recortado, igualado y convertido a OGG.
+marca.ogg: interface-sounds/glass_001.ogg, de Kenney (www.kenney.nl), https://kenney.nl/assets/interface-sounds, licencia CC0 1.0. Recortado, igualado y convertido a OGG.
+progreso.ogg: interface-sounds/pluck_001.ogg, de Kenney (www.kenney.nl), https://kenney.nl/assets/interface-sounds, licencia CC0 1.0. Recortado, igualado y convertido a OGG.
+busqueda_sin_resultados.ogg: interface-sounds/question_004.ogg, de Kenney (www.kenney.nl), https://kenney.nl/assets/interface-sounds, licencia CC0 1.0. Recortado, igualado y convertido a OGG.
+casilla_si.ogg: interface-sounds/toggle_002.ogg, de Kenney (www.kenney.nl), https://kenney.nl/assets/interface-sounds, licencia CC0 1.0. Recortado, igualado y convertido a OGG.
+casilla_no.ogg: interface-sounds/toggle_003.ogg, de Kenney (www.kenney.nl), https://kenney.nl/assets/interface-sounds, licencia CC0 1.0. Recortado, igualado y convertido a OGG.
+arbol_expandir.ogg: interface-sounds/maximize_008.ogg, de Kenney (www.kenney.nl), https://kenney.nl/assets/interface-sounds, licencia CC0 1.0. Recortado, igualado y convertido a OGG.
+arbol_contraer.ogg: interface-sounds/minimize_008.ogg, de Kenney (www.kenney.nl), https://kenney.nl/assets/interface-sounds, licencia CC0 1.0. Recortado, igualado y convertido a OGG.
+texto_tecla.ogg: ui-audio/click1.ogg, de Kenney (www.kenney.nl), https://kenney.nl/assets/ui-audio, licencia CC0 1.0. Recortado, igualado y convertido a OGG.
+texto_borrar.ogg: ui-audio/rollover2.ogg, de Kenney (www.kenney.nl), https://kenney.nl/assets/ui-audio, licencia CC0 1.0. Recortado, igualado y convertido a OGG.
+lista_columna.ogg: interface-sounds/select_007.ogg, de Kenney (www.kenney.nl), https://kenney.nl/assets/interface-sounds, licencia CC0 1.0. Recortado, igualado y convertido a OGG.
+amb_cosmogenesis.ogg: underwater_or_space_engine_0.ogg, de gmason, https://opengameart.org/content/underwater-or-space-engine-rumble, licencia CC0 1.0 + bubbles-loop1-amp.wav, de BMacZero, https://opengameart.org/content/bubble-sound-effects, licencia CC0 1.0. Recortado, igualado y convertido a OGG.
+amb_evolucion.ogg: swamp.ogg, de LokiF, https://opengameart.org/content/swamp-environment-audio, licencia CC0 1.0. Recortado, igualado y convertido a OGG.
+amb_primitiva.ogg: fire.wav, de PagDev, https://opengameart.org/content/fireplace-sound-loop, licencia CC0 1.0. Recortado, igualado y convertido a OGG.
+amb_antigua.ogg: crowd_shouting_0.ogg, de StarNinjas, https://opengameart.org/content/crowd-shoutingspeaking-ambience, licencia CC0 1.0. Recortado, igualado y convertido a OGG.
+amb_industrial.ogg: steamboat_engine.wav, de Spring Spring, https://opengameart.org/content/steamboat-engine-sound, licencia CC0 1.0. Recortado, igualado y convertido a OGG.
+amb_contemporanea.ogg: busy_cyberworld.ogg, de TinyWorlds, https://opengameart.org/content/scifi-city-ambient-loop, licencia CC0 1.0. Recortado, igualado y convertido a OGG.
+amb_orbital.ogg: sci-fi-sounds/computerNoise_000.ogg, de Kenney (www.kenney.nl), https://kenney.nl/assets/sci-fi-sounds, licencia CC0 1.0 + sci-fi-sounds/computerNoise_001.ogg, de Kenney (www.kenney.nl), https://kenney.nl/assets/sci-fi-sounds, licencia CC0 1.0 + sci-fi-sounds/computerNoise_002.ogg, de Kenney (www.kenney.nl), https://kenney.nl/assets/sci-fi-sounds, licencia CC0 1.0 + sci-fi-sounds/computerNoise_003.ogg, de Kenney (www.kenney.nl), https://kenney.nl/assets/sci-fi-sounds, licencia CC0 1.0. Recortado, igualado y convertido a OGG.
+amb_interplanetaria.ogg: sci-fi-sounds/spaceEngineLow_001.ogg, de Kenney (www.kenney.nl), https://kenney.nl/assets/sci-fi-sounds, licencia CC0 1.0 + sci-fi-sounds/spaceEngine_000.ogg, de Kenney (www.kenney.nl), https://kenney.nl/assets/sci-fi-sounds, licencia CC0 1.0 + sci-fi-sounds/spaceEngineLow_002.ogg, de Kenney (www.kenney.nl), https://kenney.nl/assets/sci-fi-sounds, licencia CC0 1.0 + sci-fi-sounds/spaceEngine_001.ogg, de Kenney (www.kenney.nl), https://kenney.nl/assets/sci-fi-sounds, licencia CC0 1.0. Recortado, igualado y convertido a OGG.
+amb_interestelar.ogg: dungeon_ambient_1_0.ogg, de JaggedStone, https://opengameart.org/content/loopable-dungeon-ambience, licencia CC0 1.0. Recortado, igualado y convertido a OGG.
+amb_oceano.ogg: wave_01_cc0-18363__jasinski__alkaibeach.flac, de jasinski, https://opengameart.org/content/beach-ocean-waves, licencia CC0 1.0 + wave_02_cc0-18363__jasinski__alkaibeach.flac, de jasinski, https://opengameart.org/content/beach-ocean-waves, licencia CC0 1.0 + wave_03_cc0-18363__jasinski__alkaibeach.flac, de jasinski, https://opengameart.org/content/beach-ocean-waves, licencia CC0 1.0 + wave_04_cc0-18363__jasinski__alkaibeach.flac, de jasinski, https://opengameart.org/content/beach-ocean-waves, licencia CC0 1.0. Recortado, igualado y convertido a OGG.
+amb_bosque.ogg: park_ambience_birds.wav, de Thimras, https://opengameart.org/content/park-ambiences, licencia CC0 1.0. Recortado, igualado y convertido a OGG.
+amb_desierto.ogg: wind1.wav, de Luke.RUSTLTD, https://opengameart.org/content/wind1, licencia CC0 1.0. Recortado, igualado y convertido a OGG.
+amb_hielo.ogg: storm_arwen_2022.flac, de Tsorthan Grove, https://opengameart.org/content/storm-arwen-2022, licencia CC0 1.0. Recortado, igualado y convertido a OGG.
+amb_ciudad.ogg: gatve_Varniu_2.ogg, de IgnasD, https://opengameart.org/content/high-traffic-road-sounds, licencia CC0 1.0. Recortado, igualado y convertido a OGG.
+amb_estacion.ogg: qubodup-edev.flac, de qubodup, https://opengameart.org/content/electronic-device-loop, licencia CC0 1.0. Recortado, igualado y convertido a OGG.
+amb_vacio.ogg: deep_rumble.ogg, de gmason, https://opengameart.org/content/underwater-or-space-engine-rumble, licencia CC0 1.0. Recortado, igualado y convertido a OGG.
+
+SEÑALES DE ORIENTACIÓN
+Las señales de orientación no cambian nunca entre packs: son las mismas del pack sintético (OmniGénesis, CC0 1.0).
+guia_cerca.ogg: copia exacta del pack sintético de OmniGénesis, licencia CC0 1.0.
+guia_desconocido.ogg: copia exacta del pack sintético de OmniGénesis, licencia CC0 1.0.
+guia_destino.ogg: copia exacta del pack sintético de OmniGénesis, licencia CC0 1.0.
+guia_habitable.ogg: copia exacta del pack sintético de OmniGénesis, licencia CC0 1.0.
+guia_hostil.ogg: copia exacta del pack sintético de OmniGénesis, licencia CC0 1.0.
+guia_lejos.ogg: copia exacta del pack sintético de OmniGénesis, licencia CC0 1.0.
+nivel_bajar.ogg: copia exacta del pack sintético de OmniGénesis, licencia CC0 1.0.
+nivel_subir.ogg: copia exacta del pack sintético de OmniGénesis, licencia CC0 1.0.
+
+SINTETIZADOS DE RELLENO
+Sin una grabación libre adecuada; se usa el sonido sintetizado de OmniGénesis (CC0 1.0):
+amb_galactica.ogg: sintetizado por OmniGénesis, licencia CC0 1.0.
+amb_intergalactica.ogg: sintetizado por OmniGénesis, licencia CC0 1.0.
+amb_trascendencia.ogg: sintetizado por OmniGénesis, licencia CC0 1.0.

@@ -1,0 +1,1250 @@
+{
+	"formato": 1,
+	"seccion": "narracion",
+	"elementos": [
+		{
+			"id": "hz_intro_mundo_moribundo",
+			"voz": "cronista",
+			"grupo": "historia",
+			"texto": "El agua se va. Lo dicen los pozos, los ríos y los mapas de cada verano. Tus abuelos no lo quisieron ver. A ti te toca decidir si este mundo se salva o si solo se abandona con dignidad."
+		},
+		{
+			"id": "hz_intro_fuera_del_oceano",
+			"voz": "narrador",
+			"grupo": "historia",
+			"texto": "Arriba hay un techo brillante que quema la piel. Los viejos dicen que más allá no hay nada. Los jóvenes han empezado a asomarse."
+		},
+		{
+			"id": "hz_intro_la_federacion_pacifica",
+			"voz": "diplomatico",
+			"grupo": "historia",
+			"texto": "Durante siglos estuvisteis solos. Ahora hay voces en el cielo, y no todas dicen lo mismo. Alguien tiene que proponer una mesa donde quepan todos."
+		},
+		{
+			"id": "hz_intro_imperio_en_decadencia",
+			"voz": "cronista",
+			"grupo": "historia",
+			"texto": "Los mapas dicen que todo esto es tuyo. Los informes dicen otra cosa: sectores que no contestan, cuentas que no cuadran y una flota que nadie recuerda cuándo se revisó."
+		},
+		{
+			"id": "hz_intro_la_colonia_olvidada_de_horizontes",
+			"voz": "narrador",
+			"grupo": "historia",
+			"texto": "La última nave de suministros llegó hace once años. La siguiente no ha salido. Lo que haya que hacer, habrá que hacerlo con lo que hay aquí."
+		},
+		{
+			"id": "hz_intro_sin_atajos",
+			"voz": "cientifico",
+			"grupo": "historia",
+			"texto": "No hay trucos. Cada kilo cuesta combustible, cada viaje cuesta años y cada error se paga. Aun así, las estrellas siguen ahí."
+		},
+		{
+			"id": "hz_intro_el_arrecife_que_piensa",
+			"voz": "narrador",
+			"grupo": "historia",
+			"texto": "Ningún pólipo sabe que existe. El arrecife, sí. Ha tardado mil años en pensar su primer pensamiento, y ahora no piensa parar."
+		},
+		{
+			"id": "hz_intro_hijos_de_las_nubes",
+			"voz": "narrador",
+			"grupo": "historia",
+			"texto": "Abajo solo hay oscuridad y presión. Arriba, frío. Vuestro mundo es una franja de nubes y un canto que la recorre de punta a punta."
+		},
+		{
+			"id": "hz_intro_herederos_de_metal",
+			"voz": "cientifico",
+			"grupo": "historia",
+			"texto": "La última orden fue «cuidad de la casa». Nadie ha vuelto para dar otra. Tras mucho deliberar, habéis decidido que cuidar de la casa incluye averiguar adónde fueron."
+		},
+		{
+			"id": "hz_intro_bajo_la_roca",
+			"voz": "narrador",
+			"grupo": "historia",
+			"texto": "Se cuenta que hay un sitio donde la roca se acaba. Nadie ha entendido nunca para qué querría alguien ir allí."
+		},
+		{
+			"id": "hz_intro_la_ruta_de_la_sal",
+			"voz": "diplomatico",
+			"grupo": "historia",
+			"texto": "Tu ciudad no tiene las mejores tierras ni los mejores soldados. Tiene un cruce de caminos y gente que sabe contar."
+		},
+		{
+			"id": "hz_intro_el_ultimo_invierno",
+			"voz": "cronista",
+			"grupo": "historia",
+			"texto": "Las estrellas son viejas. No tanto como para apagarse, decían los modelos. Los modelos se equivocaban."
+		},
+		{
+			"id": "hz_intro_jardineros_de_mundos",
+			"voz": "narrador",
+			"grupo": "historia",
+			"texto": "Un bosque tarda trescientos años en hacerse. Un mundo, quizá diez mil. No tenéis prisa. Nunca la habéis tenido."
+		},
+		{
+			"id": "hz_bienvenida",
+			"voz": "narrador",
+			"grupo": "historia",
+			"prioridad": 9,
+			"una_vez": true,
+			"hito": {
+				"condicion": []
+			},
+			"texto": "Juegas con Horizontes. Hay más oficios, más leyes, más mundos y más historias que antes. Algunas tardarán eras enteras en contarse."
+		},
+		{
+			"id": "hz_que_trae",
+			"voz": "tutorial",
+			"grupo": "tutorial",
+			"prioridad": 7,
+			"una_vez": true,
+			"hito": {
+				"condicion": [
+					{
+						"tipo": "turno_min",
+						"valor": 3
+					}
+				]
+			},
+			"texto": "Horizontes añade recursos como la sal, el vidrio o el papel, con sus propios edificios. Búscalos en la lista de construcción y en el árbol de tecnologías: sus nombres te sonarán nuevos."
+		},
+		{
+			"id": "hz_sus_historias",
+			"voz": "tutorial",
+			"grupo": "tutorial",
+			"prioridad": 6,
+			"una_vez": true,
+			"hito": {
+				"condicion": [
+					{
+						"tipo": "turno_min",
+						"valor": 12
+					}
+				]
+			},
+			"texto": "Las historias largas de Horizontes avanzan con tus decisiones. Cada una tiene su propio sonido: cuando lo oigas, sabrás cuál continúa."
+		},
+		{
+			"id": "hz_c1_abre",
+			"voz": "hz_caminante",
+			"grupo": "historia",
+			"prioridad": 6,
+			"una_vez": true,
+			"hito": {
+				"condicion": [
+					{
+						"tipo": "bandera",
+						"clave": "hz_c1_1"
+					}
+				]
+			},
+			"texto": "Todo camino largo empieza por algo pequeño. Este empieza por una piedra blanca que sabe a mar."
+		},
+		{
+			"id": "hz_c1_cierra",
+			"voz": "hz_caminante",
+			"grupo": "historia",
+			"prioridad": 7,
+			"una_vez": true,
+			"hito": {
+				"condicion": [
+					{
+						"tipo": "bandera",
+						"clave": "hz_c1_7"
+					}
+				]
+			},
+			"texto": "De un puñado de sal a caravanas que no vuelven a casa en tres generaciones. El camino ya no lleva a ningún sitio: el camino es el sitio."
+		},
+		{
+			"id": "hz_c2_abre",
+			"voz": "cronista",
+			"grupo": "historia",
+			"prioridad": 6,
+			"una_vez": true,
+			"hito": {
+				"condicion": [
+					{
+						"tipo": "bandera",
+						"clave": "hz_c2_1"
+					}
+				]
+			},
+			"texto": "Alguien ha querido que no se le olvide. Ahí empieza mi oficio, aunque todavía no tenga nombre."
+		},
+		{
+			"id": "hz_c2_cierra",
+			"voz": "cronista",
+			"grupo": "historia",
+			"prioridad": 7,
+			"una_vez": true,
+			"hito": {
+				"condicion": [
+					{
+						"tipo": "bandera",
+						"clave": "hz_c2_7"
+					}
+				]
+			},
+			"texto": "Un pueblo es lo que decide recordar. Vosotros habéis decidido mucho, y no siempre lo cómodo. Queda escrito."
+		},
+		{
+			"id": "hz_c3_abre",
+			"voz": "cientifico",
+			"grupo": "consejero",
+			"prioridad": 6,
+			"una_vez": true,
+			"hito": {
+				"condicion": [
+					{
+						"tipo": "bandera",
+						"clave": "hz_c3_1"
+					}
+				]
+			},
+			"texto": "El agua enferma antes que la gente. Conviene mirarla ahora, cuando todavía avisa."
+		},
+		{
+			"id": "hz_c3_cierra",
+			"voz": "cientifico",
+			"grupo": "consejero",
+			"prioridad": 7,
+			"una_vez": true,
+			"hito": {
+				"condicion": [
+					{
+						"tipo": "bandera",
+						"clave": "hz_c3_7"
+					}
+				]
+			},
+			"texto": "Empezó con un pozo que olía raro. Lo que hemos aprendido desde entonces cabe en una frase: cuidar el agua es cuidar a todos."
+		},
+		{
+			"id": "hz_c4_abre",
+			"voz": "narrador",
+			"grupo": "historia",
+			"prioridad": 6,
+			"una_vez": true,
+			"hito": {
+				"condicion": [
+					{
+						"tipo": "bandera",
+						"clave": "hz_c4_1"
+					}
+				]
+			},
+			"texto": "Hay quien mira el mar y ve un límite. Otros miran y ven una casa. De estos segundos va esta historia."
+		},
+		{
+			"id": "hz_c4_cierra",
+			"voz": "narrador",
+			"grupo": "historia",
+			"prioridad": 7,
+			"una_vez": true,
+			"hito": {
+				"condicion": [
+					{
+						"tipo": "bandera",
+						"clave": "hz_c4_7"
+					}
+				]
+			},
+			"texto": "Los hijos del mar ya no necesitan orilla. Lo que empezó como oficio de pescadores es ahora otra manera de ser pueblo."
+		},
+		{
+			"id": "hz_c5_abre",
+			"voz": "cronista",
+			"grupo": "historia",
+			"prioridad": 6,
+			"una_vez": true,
+			"hito": {
+				"condicion": [
+					{
+						"tipo": "bandera",
+						"clave": "hz_c5_1"
+					}
+				]
+			},
+			"texto": "La tierra da sin pedir cuentas, pero las lleva. Hoy ha quedado apuntada la primera."
+		},
+		{
+			"id": "hz_c5_cierra",
+			"voz": "cronista",
+			"grupo": "historia",
+			"prioridad": 7,
+			"una_vez": true,
+			"hito": {
+				"condicion": [
+					{
+						"tipo": "bandera",
+						"clave": "hz_c5_7"
+					}
+				]
+			},
+			"texto": "La deuda con la tierra no se paga nunca del todo. Se paga cada año, como quien riega. Habéis aprendido a hacerlo."
+		},
+		{
+			"id": "hz_c6_abre",
+			"voz": "cientifico",
+			"grupo": "consejero",
+			"prioridad": 6,
+			"una_vez": true,
+			"hito": {
+				"condicion": [
+					{
+						"tipo": "bandera",
+						"clave": "hz_c6_1"
+					}
+				]
+			},
+			"texto": "Una máquina ha hecho algo que nadie le pidió. Puede ser un error. Puede ser el principio de una conversación."
+		},
+		{
+			"id": "hz_c6_cierra",
+			"voz": "cientifico",
+			"grupo": "consejero",
+			"prioridad": 7,
+			"una_vez": true,
+			"hito": {
+				"condicion": [
+					{
+						"tipo": "bandera",
+						"clave": "hz_c6_7"
+					}
+				]
+			},
+			"texto": "Durante mucho tiempo hablamos nosotros y ellas obedecían. Ahora hablamos todos. Era lo difícil, y está hecho."
+		},
+		{
+			"id": "hz_c7_abre",
+			"voz": "cientifico",
+			"grupo": "consejero",
+			"prioridad": 7,
+			"una_vez": true,
+			"hito": {
+				"condicion": [
+					{
+						"tipo": "bandera",
+						"clave": "hz_c7_1"
+					}
+				]
+			},
+			"texto": "Un patrón que se repite no es ruido. Alguien, o algo, quiere que lo encuentren."
+		},
+		{
+			"id": "hz_c7_cierra",
+			"voz": "cientifico",
+			"grupo": "consejero",
+			"prioridad": 8,
+			"una_vez": true,
+			"hito": {
+				"condicion": [
+					{
+						"tipo": "bandera",
+						"clave": "hz_c7_7"
+					}
+				]
+			},
+			"texto": "Sabemos ya de dónde venía la señal y por qué. La respuesta no nos ha hecho más pequeños. Nos ha hecho vecinos."
+		},
+		{
+			"id": "hz_c8_abre",
+			"voz": "diplomatico",
+			"grupo": "consejero",
+			"prioridad": 6,
+			"una_vez": true,
+			"hito": {
+				"condicion": [
+					{
+						"tipo": "bandera",
+						"clave": "hz_c8_1"
+					}
+				]
+			},
+			"texto": "Cuando en una casa se deja de discutir en voz alta, no es que haya paz. Es que se discute en otra parte."
+		},
+		{
+			"id": "hz_c8_cierra",
+			"voz": "diplomatico",
+			"grupo": "consejero",
+			"prioridad": 7,
+			"una_vez": true,
+			"hito": {
+				"condicion": [
+					{
+						"tipo": "bandera",
+						"clave": "hz_c8_7"
+					}
+				]
+			},
+			"texto": "La casa sigue en pie. No porque todos piensen igual, sino porque han decidido seguir viviendo bajo el mismo techo."
+		},
+		{
+			"id": "hz_c9_abre",
+			"voz": "hz_caminante",
+			"grupo": "historia",
+			"prioridad": 6,
+			"una_vez": true,
+			"hito": {
+				"condicion": [
+					{
+						"tipo": "bandera",
+						"clave": "hz_c9_1"
+					}
+				]
+			},
+			"texto": "Se van. No huyen de nada: van hacia algo que aún no saben nombrar. Conviene despedirlos bien."
+		},
+		{
+			"id": "hz_c9_cierra",
+			"voz": "hz_caminante",
+			"grupo": "historia",
+			"prioridad": 8,
+			"una_vez": true,
+			"hito": {
+				"condicion": [
+					{
+						"tipo": "bandera",
+						"clave": "hz_c9_7"
+					}
+				]
+			},
+			"texto": "Creíamos que los habíamos perdido. Ellos creían que los habíamos olvidado. Las dos cosas eran casi verdad, y ninguna lo es ya."
+		},
+		{
+			"id": "hz_c10_abre",
+			"voz": "narrador",
+			"grupo": "historia",
+			"prioridad": 6,
+			"una_vez": true,
+			"hito": {
+				"condicion": [
+					{
+						"tipo": "bandera",
+						"clave": "hz_c10_1"
+					}
+				]
+			},
+			"texto": "Alguien se ha subido a una piedra para contar una historia a los demás. No lo sabe, pero acaba de inventar el mundo entero."
+		},
+		{
+			"id": "hz_c10_cierra",
+			"voz": "narrador",
+			"grupo": "historia",
+			"prioridad": 7,
+			"una_vez": true,
+			"hito": {
+				"condicion": [
+					{
+						"tipo": "bandera",
+						"clave": "hz_c10_7"
+					}
+				]
+			},
+			"texto": "El gran teatro no cierra nunca. Cambian el escenario, el público y hasta las estrellas del fondo. La función sigue."
+		},
+		{
+			"id": "hz_c11_abre",
+			"voz": "militar",
+			"grupo": "consejero",
+			"prioridad": 6,
+			"una_vez": true,
+			"hito": {
+				"condicion": [
+					{
+						"tipo": "bandera",
+						"clave": "hz_c11_1"
+					}
+				]
+			},
+			"texto": "Quien guarda el grano manda sobre quien lleva la espada. Conviene recordarlo antes de repartir ninguno de los dos."
+		},
+		{
+			"id": "hz_c11_cierra",
+			"voz": "militar",
+			"grupo": "consejero",
+			"prioridad": 7,
+			"una_vez": true,
+			"hito": {
+				"condicion": [
+					{
+						"tipo": "bandera",
+						"clave": "hz_c11_7"
+					}
+				]
+			},
+			"texto": "Habéis decidido muchas veces entre el grano y la espada. La cuenta final no la hago yo. La hacen los que comen."
+		},
+		{
+			"id": "hz_c12_abre",
+			"voz": "cronista",
+			"grupo": "historia",
+			"prioridad": 7,
+			"una_vez": true,
+			"hito": {
+				"condicion": [
+					{
+						"tipo": "bandera",
+						"clave": "hz_c12_1"
+					}
+				]
+			},
+			"texto": "En los archivos más viejos hay noticia de otro invierno. Lo que se hizo entonces puede volver a hacerse."
+		},
+		{
+			"id": "hz_c12_cierra",
+			"voz": "cronista",
+			"grupo": "historia",
+			"prioridad": 8,
+			"una_vez": true,
+			"hito": {
+				"condicion": [
+					{
+						"tipo": "bandera",
+						"clave": "hz_c12_7"
+					}
+				]
+			},
+			"texto": "El invierno ha pasado. No porque el frío fuera pequeño, sino porque nadie se quedó fuera. Que conste así."
+		},
+		{
+			"id": "hz_fin_enjambre",
+			"voz": "cientifico",
+			"grupo": "consejero",
+			"prioridad": 9,
+			"una_vez": true,
+			"hito": {
+				"crisis": [
+					"hz_enjambre_desbocado"
+				]
+			},
+			"texto": "Las máquinas que se copian a sí mismas han dejado de obedecer. No son malvadas: son muchas, y tienen hambre de materia. Hay que cortarles el paso, no la existencia."
+		},
+		{
+			"id": "hz_fin_marea",
+			"voz": "narrador",
+			"grupo": "historia",
+			"prioridad": 9,
+			"una_vez": true,
+			"hito": {
+				"crisis": [
+					"hz_marea_oscura"
+				]
+			},
+			"texto": "Las estrellas del borde se apagan una tras otra, y no por viejas. Algo avanza entre ellas. Lo que construyáis ahora decidirá qué queda encendido."
+		},
+		{
+			"id": "hz_fin_invierno",
+			"voz": "cronista",
+			"grupo": "historia",
+			"prioridad": 9,
+			"una_vez": true,
+			"hito": {
+				"crisis": [
+					"hz_invierno_de_las_estrellas"
+				]
+			},
+			"texto": "Llega el invierno de las estrellas. No hay enemigo a quien culpar ni puerta que cerrar. Solo queda repartir bien el calor que hay."
+		},
+		{
+			"id": "hz_clase_plaga",
+			"voz": "cientifico",
+			"grupo": "consejero",
+			"prioridad": 6,
+			"una_vez": true,
+			"hito": {
+				"crisis": [
+					"hz_plaga_de_langosta",
+					"hz_plaga_de_ratas",
+					"hz_colera",
+					"hz_tizon_de_cupula",
+					"hz_mal_del_sueno_largo",
+					"hz_xenoplaga"
+				]
+			},
+			"texto": "Una plaga no se vence con valor. Se vence con limpieza, con reservas y con tiempo. Mira qué respuestas tienes antes de que apriete."
+		},
+		{
+			"id": "hz_clase_economica",
+			"voz": "diplomatico",
+			"grupo": "consejero",
+			"prioridad": 6,
+			"una_vez": true,
+			"hito": {
+				"crisis": [
+					"hz_crisis_de_la_moneda",
+					"hz_burbuja_ferroviaria",
+					"hz_hambre_de_carbon",
+					"hz_crisis_energetica",
+					"hz_huelga_de_cargadores",
+					"hz_hambruna_de_materia"
+				]
+			},
+			"texto": "Cuando falta algo que todos daban por seguro, el miedo corre más que la escasez. Una respuesta clara vale más que una rica."
+		},
+		{
+			"id": "hz_clase_social",
+			"voz": "diplomatico",
+			"grupo": "consejero",
+			"prioridad": 6,
+			"una_vez": true,
+			"hito": {
+				"crisis": [
+					"hz_cisma",
+					"hz_desinformacion",
+					"hz_deriva_de_las_colonias",
+					"hz_cisma_de_los_sectores",
+					"hz_hastio",
+					"hz_fractura_de_la_comunion"
+				]
+			},
+			"texto": "Esto no lo arregla un ejército ni una cosecha. Es una grieta entre gente que antes se entendía. Escucha antes de decidir."
+		},
+		{
+			"id": "hz_clase_piratas",
+			"voz": "militar",
+			"grupo": "consejero",
+			"prioridad": 6,
+			"una_vez": true,
+			"hito": {
+				"crisis": [
+					"hz_piratas"
+				]
+			},
+			"texto": "Piratas. Viven de las rutas que otros abren. Se les puede perseguir, pagar o dar otro oficio; lo tercero suele salir más barato."
+		},
+		{
+			"id": "hz_clase_orbital",
+			"voz": "cientifico",
+			"grupo": "consejero",
+			"prioridad": 6,
+			"una_vez": true,
+			"hito": {
+				"crisis": [
+					"hz_motin_orbital",
+					"hz_caida_de_la_red_orbital",
+					"hz_silencio_de_las_balizas"
+				]
+			},
+			"texto": "Lejos del suelo todo depende de todo. Un fallo pequeño allá arriba se vuelve grande deprisa. Revisa suministros y rutas."
+		},
+		{
+			"id": "hz_clase_cosmica",
+			"voz": "narrador",
+			"grupo": "historia",
+			"prioridad": 7,
+			"una_vez": true,
+			"hito": {
+				"crisis": [
+					"hz_gran_silencio",
+					"hz_extraneza"
+				]
+			},
+			"texto": "Hay cosas para las que todavía no tenéis palabra. Eso no las hace hostiles. Las hace nuevas."
+		},
+		{
+			"id": "hz_clase_clima",
+			"voz": "cronista",
+			"grupo": "historia",
+			"prioridad": 6,
+			"una_vez": true,
+			"hito": {
+				"crisis": [
+					"hz_invierno_largo",
+					"hz_fuego_en_el_campamento",
+					"hz_marea_negra",
+					"hz_tormenta_geomagnetica"
+				]
+			},
+			"texto": "No es la primera vez que el mundo se pone en contra. Las otras veces se salió adelante guardando, repartiendo y esperando."
+		},
+		{
+			"id": "hz_camino_viajero",
+			"voz": "hz_caminante",
+			"grupo": "historia",
+			"prioridad": 6,
+			"una_vez": true,
+			"hito": {
+				"condicion": [
+					{
+						"tipo": "tec",
+						"tec": "hz_tradicion_viajera",
+						"estado": "conocida"
+					}
+				]
+			},
+			"texto": "Habéis elegido el camino. Vuestra casa será lo que llevéis encima y lo que sepáis contar al llegar."
+		},
+		{
+			"id": "hz_camino_arraigado",
+			"voz": "cronista",
+			"grupo": "historia",
+			"prioridad": 6,
+			"una_vez": true,
+			"hito": {
+				"condicion": [
+					{
+						"tipo": "tec",
+						"tec": "hz_tradicion_arraigada",
+						"estado": "conocida"
+					}
+				]
+			},
+			"texto": "Habéis elegido la raíz. Conoceréis cada piedra de vuestra tierra, y ella os conocerá a vosotros."
+		},
+		{
+			"id": "hz_camino_herencia",
+			"voz": "cientifico",
+			"grupo": "consejero",
+			"prioridad": 7,
+			"una_vez": true,
+			"hito": {
+				"condicion": [
+					{
+						"tipo": "tec",
+						"tec": "hz_herencia_biologica",
+						"estado": "conocida"
+					}
+				]
+			},
+			"texto": "Habéis decidido seguir siendo de carne, con todo lo que eso cuesta y todo lo que eso da. Es un camino tan largo como cualquier otro."
+		},
+		{
+			"id": "hz_camino_comunion",
+			"voz": "cientifico",
+			"grupo": "consejero",
+			"prioridad": 7,
+			"una_vez": true,
+			"hito": {
+				"condicion": [
+					{
+						"tipo": "tec",
+						"tec": "hz_comunion_de_mentes",
+						"estado": "conocida"
+					}
+				]
+			},
+			"texto": "Habéis decidido pensar juntos. Nadie volverá a estar solo del todo, ni a callar del todo. Tiene su precio y su consuelo."
+		},
+		{
+			"id": "hz_recurso_sal",
+			"voz": "tutorial",
+			"grupo": "tutorial",
+			"prioridad": 5,
+			"una_vez": true,
+			"hito": {
+				"condicion": [
+					{
+						"tipo": "flujo_min",
+						"recurso": "hz_sal",
+						"valor": 0.01
+					}
+				]
+			},
+			"texto": "Ya tienes sal. Conserva la comida y abre comercio; mira qué edificios la piden."
+		},
+		{
+			"id": "hz_recurso_vidrio",
+			"voz": "tutorial",
+			"grupo": "tutorial",
+			"prioridad": 5,
+			"una_vez": true,
+			"hito": {
+				"condicion": [
+					{
+						"tipo": "flujo_min",
+						"recurso": "hz_vidrio",
+						"valor": 0.01
+					}
+				]
+			},
+			"texto": "Ya produces vidrio. Lo usan talleres, laboratorios y, más adelante, todo lo que tenga que ver con la luz."
+		},
+		{
+			"id": "hz_recurso_papel",
+			"voz": "tutorial",
+			"grupo": "tutorial",
+			"prioridad": 5,
+			"una_vez": true,
+			"hito": {
+				"condicion": [
+					{
+						"tipo": "flujo_min",
+						"recurso": "hz_papel",
+						"valor": 0.01
+					}
+				]
+			},
+			"texto": "Ya produces papel. Con él, lo que se sabe deja de depender de la memoria de unos pocos."
+		},
+		{
+			"id": "hz_recurso_caucho",
+			"voz": "tutorial",
+			"grupo": "tutorial",
+			"prioridad": 5,
+			"una_vez": true,
+			"hito": {
+				"condicion": [
+					{
+						"tipo": "flujo_min",
+						"recurso": "hz_caucho",
+						"valor": 0.01
+					}
+				]
+			},
+			"texto": "Ya produces caucho. La industria que viene lo va a pedir por todas partes."
+		},
+		{
+			"id": "hz_recurso_superconductores",
+			"voz": "cientifico",
+			"grupo": "consejero",
+			"prioridad": 5,
+			"una_vez": true,
+			"hito": {
+				"condicion": [
+					{
+						"tipo": "flujo_min",
+						"recurso": "hz_superconductores",
+						"valor": 0.01
+					}
+				]
+			},
+			"texto": "Primeros superconductores. La energía empieza a moverse sin perderse por el camino."
+		},
+		{
+			"id": "hz_recurso_degenerada",
+			"voz": "cientifico",
+			"grupo": "consejero",
+			"prioridad": 6,
+			"una_vez": true,
+			"hito": {
+				"condicion": [
+					{
+						"tipo": "flujo_min",
+						"recurso": "hz_materia_degenerada",
+						"valor": 0.01
+					}
+				]
+			},
+			"texto": "Materia degenerada en cantidad útil. Con esto se construyen cosas que una estrella no puede romper."
+		},
+		{
+			"id": "hz_mega_tunel",
+			"voz": "cientifico",
+			"grupo": "consejero",
+			"prioridad": 6,
+			"una_vez": true,
+			"hito": {
+				"condicion": [
+					{
+						"tipo": "megaestructura",
+						"tipos": [
+							"hz_tunel_bajo_el_mar"
+						],
+						"valor": 1
+					}
+				]
+			},
+			"texto": "El túnel bajo el mar está abierto. Dos orillas que se miraban de lejos son ahora la misma calle."
+		},
+		{
+			"id": "hz_mega_barrera",
+			"voz": "cientifico",
+			"grupo": "consejero",
+			"prioridad": 6,
+			"una_vez": true,
+			"hito": {
+				"condicion": [
+					{
+						"tipo": "megaestructura",
+						"tipos": [
+							"hz_barrera_de_mareas"
+						],
+						"valor": 1
+					}
+				]
+			},
+			"texto": "La gran barrera aguanta su primera marea viva. El mar sigue ahí, pero ahora llama antes de entrar."
+		},
+		{
+			"id": "hz_mega_observatorios",
+			"voz": "cientifico",
+			"grupo": "consejero",
+			"prioridad": 6,
+			"una_vez": true,
+			"hito": {
+				"condicion": [
+					{
+						"tipo": "megaestructura",
+						"tipos": [
+							"hz_anillo_de_observatorios"
+						],
+						"valor": 1
+					}
+				]
+			},
+			"texto": "El anillo de observatorios mira ya como un solo ojo del tamaño del mundo."
+		},
+		{
+			"id": "hz_mega_muelle",
+			"voz": "cientifico",
+			"grupo": "consejero",
+			"prioridad": 6,
+			"una_vez": true,
+			"hito": {
+				"condicion": [
+					{
+						"tipo": "megaestructura",
+						"tipos": [
+							"hz_gran_muelle_orbital"
+						],
+						"valor": 1
+					}
+				]
+			},
+			"texto": "El gran muelle orbital recibe su primera nave. Subir al cielo empieza a parecerse a ir al puerto."
+		},
+		{
+			"id": "hz_mega_escudo",
+			"voz": "cientifico",
+			"grupo": "consejero",
+			"prioridad": 7,
+			"una_vez": true,
+			"hito": {
+				"condicion": [
+					{
+						"tipo": "megaestructura",
+						"tipos": [
+							"hz_escudo_magnetico"
+						],
+						"valor": 1
+					}
+				]
+			},
+			"texto": "El escudo magnético está encendido. Las tormentas del sol pasan de largo, y abajo nadie nota nada. Esa es la victoria."
+		},
+		{
+			"id": "hz_mega_nubes",
+			"voz": "narrador",
+			"grupo": "historia",
+			"prioridad": 6,
+			"una_vez": true,
+			"hito": {
+				"condicion": [
+					{
+						"tipo": "megaestructura",
+						"tipos": [
+							"hz_ciudad_de_las_nubes"
+						],
+						"valor": 1
+					}
+				]
+			},
+			"texto": "Hay una ciudad donde antes solo había cielo. Sus niños creerán que el suelo es una leyenda."
+		},
+		{
+			"id": "hz_mega_catapultas",
+			"voz": "cientifico",
+			"grupo": "consejero",
+			"prioridad": 6,
+			"una_vez": true,
+			"hito": {
+				"condicion": [
+					{
+						"tipo": "megaestructura",
+						"tipos": [
+							"hz_red_de_catapultas"
+						],
+						"valor": 1
+					}
+				]
+			},
+			"texto": "La red de catapultas lanza su primera carga sin quemar una gota de combustible."
+		},
+		{
+			"id": "hz_mega_arca_vida",
+			"voz": "narrador",
+			"grupo": "historia",
+			"prioridad": 7,
+			"una_vez": true,
+			"hito": {
+				"condicion": [
+					{
+						"tipo": "megaestructura",
+						"tipos": [
+							"hz_arca_de_la_vida"
+						],
+						"valor": 1
+					}
+				]
+			},
+			"texto": "El arca de la vida está sellada. Pase lo que pase aquí, lo que este mundo tardó eras en inventar no se perderá."
+		},
+		{
+			"id": "hz_mega_faro",
+			"voz": "narrador",
+			"grupo": "historia",
+			"prioridad": 7,
+			"una_vez": true,
+			"hito": {
+				"condicion": [
+					{
+						"tipo": "megaestructura",
+						"tipos": [
+							"hz_faro_interestelar"
+						],
+						"valor": 1
+					}
+				]
+			},
+			"texto": "El faro interestelar se enciende. Quien mire hacia aquí desde otra estrella sabrá que hay alguien en casa."
+		},
+		{
+			"id": "hz_mega_puerto",
+			"voz": "hz_caminante",
+			"grupo": "historia",
+			"prioridad": 7,
+			"una_vez": true,
+			"hito": {
+				"condicion": [
+					{
+						"tipo": "megaestructura",
+						"tipos": [
+							"hz_puerto_de_las_estrellas"
+						],
+						"valor": 1
+					}
+				]
+			},
+			"texto": "El puerto de las estrellas abre sus muelles. Ningún viaje volverá a empezar desde cero."
+		},
+		{
+			"id": "hz_mega_biblioteca",
+			"voz": "cronista",
+			"grupo": "historia",
+			"prioridad": 7,
+			"una_vez": true,
+			"hito": {
+				"condicion": [
+					{
+						"tipo": "megaestructura",
+						"tipos": [
+							"hz_mundo_biblioteca"
+						],
+						"valor": 1
+					}
+				]
+			},
+			"texto": "Un mundo entero dedicado a guardar lo que se sabe. Nunca había tenido una estantería tan grande."
+		},
+		{
+			"id": "hz_mega_cinturon",
+			"voz": "narrador",
+			"grupo": "historia",
+			"prioridad": 6,
+			"una_vez": true,
+			"hito": {
+				"condicion": [
+					{
+						"tipo": "megaestructura",
+						"tipos": [
+							"hz_cinturon_de_habitats"
+						],
+						"valor": 1
+					}
+				]
+			},
+			"texto": "El cinturón de hábitats está completo: un collar de luces alrededor de la estrella, y gente en cada cuenta."
+		},
+		{
+			"id": "hz_mega_telar",
+			"voz": "cientifico",
+			"grupo": "consejero",
+			"prioridad": 8,
+			"una_vez": true,
+			"hito": {
+				"condicion": [
+					{
+						"tipo": "megaestructura",
+						"tipos": [
+							"hz_telar_de_gravedad"
+						],
+						"valor": 1
+					}
+				]
+			},
+			"texto": "El telar de gravedad funciona. Esto ya no es ciencia segura, es ciencia valiente. Vigiladlo de cerca."
+		},
+		{
+			"id": "hz_mega_jardin",
+			"voz": "narrador",
+			"grupo": "historia",
+			"prioridad": 8,
+			"una_vez": true,
+			"hito": {
+				"condicion": [
+					{
+						"tipo": "megaestructura",
+						"tipos": [
+							"hz_jardin_de_soles"
+						],
+						"valor": 1
+					}
+				]
+			},
+			"texto": "Habéis plantado soles como quien planta árboles. Darán sombra a gente que aún no ha nacido."
+		},
+		{
+			"id": "hz_mega_arca_memoria",
+			"voz": "cronista",
+			"grupo": "historia",
+			"prioridad": 8,
+			"una_vez": true,
+			"hito": {
+				"condicion": [
+					{
+						"tipo": "megaestructura",
+						"tipos": [
+							"hz_arca_de_la_memoria"
+						],
+						"valor": 1
+					}
+				]
+			},
+			"texto": "El arca de la memoria guarda ya la voz de cada pueblo que habéis conocido, también la de los que ya no están."
+		},
+		{
+			"id": "hz_mega_fragua",
+			"voz": "cientifico",
+			"grupo": "consejero",
+			"prioridad": 8,
+			"una_vez": true,
+			"hito": {
+				"condicion": [
+					{
+						"tipo": "megaestructura",
+						"tipos": [
+							"hz_fragua_de_mundos"
+						],
+						"valor": 1
+					}
+				]
+			},
+			"texto": "La fragua de mundos entrega su primer planeta. Elegid bien para quién es."
+		},
+		{
+			"id": "hz_mega_puente",
+			"voz": "hz_caminante",
+			"grupo": "historia",
+			"prioridad": 9,
+			"una_vez": true,
+			"hito": {
+				"condicion": [
+					{
+						"tipo": "megaestructura",
+						"tipos": [
+							"hz_puente_entre_galaxias"
+						],
+						"valor": 1
+					}
+				]
+			},
+			"texto": "El puente entre galaxias está tendido. El vacío más grande que existe tiene ahora un camino."
+		},
+		{
+			"id": "hz_mega_linterna",
+			"voz": "narrador",
+			"grupo": "historia",
+			"prioridad": 8,
+			"una_vez": true,
+			"hito": {
+				"condicion": [
+					{
+						"tipo": "megaestructura",
+						"tipos": [
+							"hz_linterna_de_cuasar"
+						],
+						"valor": 1
+					}
+				]
+			},
+			"texto": "La linterna de cuásar alumbra. Se verá cuando vuestra galaxia sea un recuerdo."
+		},
+		{
+			"id": "hz_mega_cumulo",
+			"voz": "cronista",
+			"grupo": "historia",
+			"prioridad": 8,
+			"una_vez": true,
+			"hito": {
+				"condicion": [
+					{
+						"tipo": "megaestructura",
+						"tipos": [
+							"hz_biblioteca_del_cumulo"
+						],
+						"valor": 1
+					}
+				]
+			},
+			"texto": "La biblioteca del cúmulo abre. Ya no cabe en una vida leer ni el índice. Mejor así."
+		},
+		{
+			"id": "hz_mega_cuna",
+			"voz": "narrador",
+			"grupo": "historia",
+			"prioridad": 9,
+			"una_vez": true,
+			"hito": {
+				"condicion": [
+					{
+						"tipo": "megaestructura",
+						"tipos": [
+							"hz_cuna_de_universos"
+						],
+						"valor": 1
+					}
+				]
+			},
+			"texto": "La cuna de universos ha dado su primer fruto. En algún lugar que no podéis visitar, algo empieza. Lo empezasteis vosotros."
+		},
+		{
+			"id": "hz_mega_reloj",
+			"voz": "narrador",
+			"grupo": "historia",
+			"prioridad": 9,
+			"una_vez": true,
+			"hito": {
+				"condicion": [
+					{
+						"tipo": "megaestructura",
+						"tipos": [
+							"hz_reloj_de_la_eternidad"
+						],
+						"valor": 1
+					}
+				]
+			},
+			"texto": "El reloj de la eternidad da su primer golpe. El siguiente lo oirá quien venga muy, muy detrás."
+		},
+		{
+			"id": "hz_mega_memorial",
+			"voz": "cronista",
+			"grupo": "historia",
+			"prioridad": 9,
+			"una_vez": true,
+			"hito": {
+				"condicion": [
+					{
+						"tipo": "megaestructura",
+						"tipos": [
+							"hz_memorial_de_los_que_fueron"
+						],
+						"valor": 1
+					}
+				]
+			},
+			"texto": "El memorial está terminado. Lleva el nombre de cada linaje, cada pueblo y cada mundo que no llegó hasta aquí. Llegáis también por ellos."
+		}
+	]
+}

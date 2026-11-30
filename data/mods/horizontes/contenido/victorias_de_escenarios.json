@@ -1,0 +1,217 @@
+{
+	"formato": 1,
+	"seccion": "victorias",
+	"elementos": [
+		{
+			"id": "hz_meta_mundo_moribundo",
+			"nombre": "Meta: Mundo moribundo",
+			"descripcion": "Tu mundo se seca y se calienta. Tienes que salvarlo o aprender a irte antes de que sea tarde.",
+			"condiciones": [
+				{
+					"tipo": "contaminacion_max",
+					"valor": 0.15,
+					"texto": "Dejar el mundo natal casi limpio"
+				},
+				{
+					"tipo": "era_min",
+					"era": "orbital",
+					"texto": "Llegar a la era orbital"
+				}
+			],
+			"escenario": "hz_mundo_moribundo"
+		},
+		{
+			"id": "hz_meta_fuera_del_oceano",
+			"nombre": "Meta: Fuera del océano",
+			"descripcion": "Un pueblo del arrecife que nunca ha visto el fuego. ¿Cómo se forja el metal bajo el agua?",
+			"condiciones": [
+				{
+					"tipo": "era_min",
+					"era": "industrial",
+					"texto": "Llegar a la industrialización"
+				}
+			],
+			"escenario": "hz_fuera_del_oceano"
+		},
+		{
+			"id": "hz_meta_la_federacion_pacifica",
+			"nombre": "Meta: La federación pacífica",
+			"descripcion": "Varias civilizaciones al alcance unas de otras. Demuestra que se puede llegar lejos sin disparar.",
+			"condiciones": [
+				{
+					"tipo": "tratados_min",
+					"tipos": [
+						"federacion"
+					],
+					"valor": 1,
+					"texto": "Fundar una federación"
+				},
+				{
+					"tipo": "en_paz"
+				}
+			],
+			"escenario": "hz_la_federacion_pacifica"
+		},
+		{
+			"id": "hz_meta_imperio_en_decadencia",
+			"nombre": "Meta: Imperio en decadencia",
+			"descripcion": "Heredas un imperio enorme, corrupto y cansado. Recupéralo o repártelo bien.",
+			"condiciones": [
+				{
+					"tipo": "estabilidad_min",
+					"valor": 0.7,
+					"texto": "Recuperar la estabilidad"
+				},
+				{
+					"tipo": "atributo_faccion_max",
+					"atributo": "corrupcion",
+					"valor": 0.15,
+					"texto": "Acabar con la corrupción"
+				}
+			],
+			"escenario": "hz_imperio_en_decadencia"
+		},
+		{
+			"id": "hz_meta_la_colonia_olvidada_de_horizontes",
+			"nombre": "Meta: Los que se quedaron atrás",
+			"descripcion": "Una colonia sin nadie cerca a quien pedir ayuda. Sin rivales, sin excusas.",
+			"condiciones": [
+				{
+					"tipo": "autonomia_colonias_min",
+					"valor": 0.8,
+					"texto": "Una colonia que se baste sola"
+				}
+			],
+			"escenario": "hz_la_colonia_olvidada_de_horizontes"
+		},
+		{
+			"id": "hz_meta_sin_atajos",
+			"nombre": "Meta: Sin atajos",
+			"descripcion": "Física clásica y ningún viaje más rápido que la luz. Las estrellas están lejos de verdad.",
+			"condiciones": [
+				{
+					"tipo": "sistemas_min",
+					"valor": 2,
+					"texto": "Habitar un segundo sistema estelar"
+				}
+			],
+			"escenario": "hz_sin_atajos"
+		},
+		{
+			"id": "hz_meta_el_arrecife_que_piensa",
+			"nombre": "Meta: El arrecife que piensa",
+			"descripcion": "Una sola mente hecha de millones de pólipos. Lenta, paciente y difícil de engañar.",
+			"condiciones": [
+				{
+					"tipo": "era_min",
+					"era": "contemporanea",
+					"texto": "Llegar a la era contemporánea"
+				}
+			],
+			"escenario": "hz_el_arrecife_que_piensa"
+		},
+		{
+			"id": "hz_meta_hijos_de_las_nubes",
+			"nombre": "Meta: Hijos de las nubes",
+			"descripcion": "Seres flotantes que nunca tocan el suelo. Todo lo que construyan tendrá que volar.",
+			"condiciones": [
+				{
+					"tipo": "era_min",
+					"era": "antigua",
+					"texto": "Fundar las primeras ciudades"
+				}
+			],
+			"escenario": "hz_hijos_de_las_nubes"
+		},
+		{
+			"id": "hz_meta_herederos_de_metal",
+			"nombre": "Meta: Herederos de metal",
+			"descripcion": "Las máquinas que quedaron cuando sus creadores se fueron. No comen ni duermen: se desgastan.",
+			"condiciones": [
+				{
+					"tipo": "era_min",
+					"era": "orbital",
+					"texto": "Volver al cielo del que hablaban los creadores"
+				}
+			],
+			"escenario": "hz_herederos_de_metal"
+		},
+		{
+			"id": "hz_meta_bajo_la_roca",
+			"nombre": "Meta: Bajo la roca",
+			"descripcion": "Un pueblo ciego de las galerías, en un mundo helado. La superficie es para ellos el espacio exterior.",
+			"condiciones": [
+				{
+					"tipo": "asentamientos_min",
+					"valor": 5,
+					"texto": "Cinco ciudades bajo la roca"
+				}
+			],
+			"escenario": "hz_bajo_la_roca"
+		},
+		{
+			"id": "hz_meta_la_ruta_de_la_sal",
+			"nombre": "Meta: La ruta de la sal",
+			"descripcion": "Muchos vecinos y una sola riqueza: el comercio. Hazte imprescindible para todos.",
+			"condiciones": [
+				{
+					"tipo": "rutas_min",
+					"valor": 6,
+					"texto": "Seis rutas de comercio activas"
+				},
+				{
+					"tipo": "tratados_min",
+					"tipos": [
+						"comercio"
+					],
+					"valor": 3,
+					"texto": "Tres tratados de comercio"
+				}
+			],
+			"escenario": "hz_la_ruta_de_la_sal"
+		},
+		{
+			"id": "hz_meta_el_ultimo_invierno",
+			"nombre": "Meta: El último invierno",
+			"descripcion": "Las crisis de fin de era llegan antes y más fuertes. Sobrevive y sigue aquí para contarlo.",
+			"condiciones": [
+				{
+					"tipo": "bandera",
+					"clave": "hz_gran_crisis_superada",
+					"texto": "Superar una crisis de fin de era"
+				}
+			],
+			"escenario": "hz_el_ultimo_invierno"
+		},
+		{
+			"id": "hz_meta_jardineros_de_mundos",
+			"nombre": "Meta: Jardineros de mundos",
+			"descripcion": "Una especie que vive de la luz y no entiende la prisa. Puebla otros mundos sin estropear ninguno.",
+			"condiciones": [
+				{
+					"tipo": "asentamientos_fuera_min",
+					"ambito": "cuerpo",
+					"valor": 3,
+					"texto": "Asentamientos en tres mundos más"
+				},
+				{
+					"tipo": "contaminacion_max",
+					"valor": 0.15
+				}
+			],
+			"escenario": "hz_jardineros_de_mundos"
+		},
+		{
+			"id": "hz_meta_prueba_horizontes",
+			"nombre": "Meta: Prueba de Horizontes",
+			"descripcion": "Escenario mínimo para comprobar que el mod crea partidas.",
+			"condiciones": [
+				{
+					"tipo": "poblacion_min",
+					"valor": 100
+				}
+			],
+			"escenario": "hz_prueba_horizontes"
+		}
+	]
+}

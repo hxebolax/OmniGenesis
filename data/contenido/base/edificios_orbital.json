@@ -1,0 +1,373 @@
+{
+	"formato": 1,
+	"seccion": "edificios",
+	"elementos": [
+		{
+			"id": "plataforma_lanzamiento",
+			"nombre": "Plataforma de lanzamiento",
+			"descripcion": "Rampa, torre de servicio y depósitos para lanzar cohetes.",
+			"categoria": "espacial",
+			"era_minima": "contemporanea",
+			"coste": {
+				"materiales": 500,
+				"aleaciones": 200,
+				"componentes": 20
+			},
+			"turnos": 10,
+			"trabajadores": 300,
+			"requiere_tec": [
+				"coheteria"
+			],
+			"entradas": {
+				"combustible": 20
+			},
+			"efectos": {
+				"transporte_orbital": 200,
+				"capacidad_lanzamiento": 1
+			},
+			"medio": "superficie"
+		},
+		{
+			"id": "centro_control_misiones",
+			"nombre": "Centro de control de misiones",
+			"descripcion": "Sigue y dirige cada misión.",
+			"categoria": "espacial",
+			"era_minima": "contemporanea",
+			"coste": {
+				"materiales": 100.0,
+				"aleaciones": 100.0,
+				"componentes": 15.0,
+				"electronica": 15.0
+			},
+			"turnos": 8,
+			"trabajadores": 150,
+			"requiere_tec": [
+				"telemetria"
+			],
+			"salidas": {
+				"conocimiento": 100
+			},
+			"energia": 100,
+			"efectos": {
+				"comunicaciones": 50000
+			},
+			"unico": true
+		},
+		{
+			"id": "planta_combustible",
+			"nombre": "Planta de combustible criogénico",
+			"descripcion": "Propelentes para cohetes.",
+			"categoria": "industria",
+			"era_minima": "orbital",
+			"coste": {
+				"materiales": 100.0,
+				"aleaciones": 100.0,
+				"componentes": 15.0,
+				"electronica": 15.0
+			},
+			"turnos": 8,
+			"trabajadores": 100,
+			"requiere_tec": [
+				"coheteria"
+			],
+			"entradas": {
+				"quimicos": 60
+			},
+			"salidas": {
+				"combustible": 160
+			},
+			"energia": 300
+		},
+		{
+			"id": "fabrica_aeroespacial",
+			"nombre": "Fábrica aeroespacial",
+			"descripcion": "Estructuras, motores y aviónica de vuelo.",
+			"categoria": "industria",
+			"era_minima": "orbital",
+			"coste": {
+				"materiales": 200.0,
+				"aleaciones": 200.0,
+				"componentes": 30.0,
+				"electronica": 30.0
+			},
+			"turnos": 8,
+			"trabajadores": 300,
+			"requiere_tec": [
+				"materiales_aeroespaciales"
+			],
+			"entradas": {
+				"aleaciones": 80,
+				"electronica": 20
+			},
+			"salidas": {
+				"componentes": 42
+			},
+			"energia": 400
+		},
+		{
+			"id": "biorreactor",
+			"nombre": "Biorreactor industrial",
+			"descripcion": "Microorganismos que fabrican productos químicos y polímeros.",
+			"categoria": "industria",
+			"era_minima": "orbital",
+			"coste": {
+				"materiales": 100.0,
+				"aleaciones": 100.0,
+				"componentes": 15.0,
+				"electronica": 15.0
+			},
+			"turnos": 8,
+			"trabajadores": 100,
+			"requiere_tec": [
+				"biotecnologia"
+			],
+			"entradas": {
+				"agua": 100,
+				"alimento": 20
+			},
+			"salidas": {
+				"quimicos": 620,
+				"plasticos": 300
+			},
+			"energia": 300
+		},
+		{
+			"id": "granja_vertical",
+			"nombre": "Granja vertical",
+			"descripcion": "Cultivo en torres con luz artificial. No depende del suelo.",
+			"categoria": "agricultura",
+			"era_minima": "orbital",
+			"coste": {
+				"materiales": 160.0,
+				"aleaciones": 160.0,
+				"componentes": 24.0,
+				"electronica": 24.0
+			},
+			"turnos": 8,
+			"trabajadores": 100,
+			"requiere_tec": [
+				"soporte_vital_cerrado",
+				"biotecnologia"
+			],
+			"entradas": {
+				"agua": 100,
+				"quimicos": 10
+			},
+			"salidas": {
+				"alimento": 5200
+			},
+			"energia": 600,
+			"medio": "artificial",
+			"obsoleto_por": "sintetizador_alimentos"
+		},
+		{
+			"id": "modulo_habitat",
+			"nombre": "Módulo de hábitat",
+			"descripcion": "Camarotes presurizados para una estación.",
+			"categoria": "vivienda",
+			"era_minima": "orbital",
+			"coste": {
+				"aleaciones": 60,
+				"componentes": 15
+			},
+			"turnos": 8,
+			"trabajadores": 0,
+			"requiere_tec": [
+				"estaciones_orbitales"
+			],
+			"energia": 20,
+			"efectos": {
+				"vivienda": 60,
+				"capacidad_soporte": 60
+			},
+			"medio": "orbital"
+		},
+		{
+			"id": "soporte_vital",
+			"nombre": "Sistema de soporte vital",
+			"descripcion": "Aire, presión y temperatura para quien vive fuera de un mundo habitable.",
+			"categoria": "soporte",
+			"era_minima": "orbital",
+			"coste": {
+				"aleaciones": 50,
+				"componentes": 20,
+				"electronica": 10
+			},
+			"turnos": 8,
+			"trabajadores": 10,
+			"requiere_tec": [
+				"soporte_vital_cerrado"
+			],
+			"entradas": {
+				"quimicos": 1
+			},
+			"mantenimiento": {
+				"componentes": 0.2
+			},
+			"energia": 60,
+			"efectos": {
+				"capacidad_soporte": 400
+			},
+			"obsoleto_por": "reciclador_cerrado"
+		},
+		{
+			"id": "hidroponia",
+			"nombre": "Módulo hidropónico",
+			"descripcion": "Huerto sin suelo para estaciones y colonias.",
+			"categoria": "agricultura",
+			"era_minima": "orbital",
+			"coste": {
+				"aleaciones": 40,
+				"componentes": 10,
+				"electronica": 10
+			},
+			"turnos": 8,
+			"trabajadores": 20,
+			"requiere_tec": [
+				"soporte_vital_cerrado"
+			],
+			"entradas": {
+				"agua": 10
+			},
+			"salidas": {
+				"alimento": 150
+			},
+			"energia": 80,
+			"medio": "artificial"
+		},
+		{
+			"id": "paneles_orbitales",
+			"nombre": "Paneles solares orbitales",
+			"descripcion": "Paneles desplegados en el vacío, siempre al sol.",
+			"categoria": "energia",
+			"era_minima": "orbital",
+			"coste": {
+				"electronica": 30,
+				"aleaciones": 20
+			},
+			"turnos": 8,
+			"trabajadores": 2,
+			"requiere_tec": [
+				"paneles_solares_espaciales"
+			],
+			"salidas": {
+				"energia": 520
+			},
+			"medio": "orbital"
+		},
+		{
+			"id": "muelle_orbital",
+			"nombre": "Muelle orbital",
+			"descripcion": "Puertos de atraque para naves de carga.",
+			"categoria": "transporte",
+			"era_minima": "orbital",
+			"coste": {
+				"aleaciones": 80,
+				"componentes": 20
+			},
+			"turnos": 8,
+			"trabajadores": 20,
+			"requiere_tec": [
+				"acoplamiento_orbital"
+			],
+			"energia": 30,
+			"efectos": {
+				"transporte_orbital": 200
+			},
+			"medio": "orbital",
+			"unico": true
+		},
+		{
+			"id": "astillero_orbital",
+			"nombre": "Astillero orbital",
+			"descripcion": "Ensambla naves en el vacío.",
+			"categoria": "espacial",
+			"era_minima": "orbital",
+			"coste": {
+				"aleaciones": 300,
+				"componentes": 80,
+				"electronica": 40
+			},
+			"turnos": 12,
+			"trabajadores": 200,
+			"requiere_tec": [
+				"estaciones_orbitales",
+				"acoplamiento_orbital"
+			],
+			"energia": 300,
+			"efectos": {
+				"capacidad_astillero": 1
+			},
+			"medio": "orbital"
+		},
+		{
+			"id": "laboratorio_orbital",
+			"nombre": "Laboratorio orbital",
+			"descripcion": "Ciencia en microgravedad.",
+			"categoria": "ciencia",
+			"era_minima": "orbital",
+			"coste": {
+				"aleaciones": 80,
+				"componentes": 30,
+				"electronica": 30
+			},
+			"turnos": 8,
+			"trabajadores": 30,
+			"requiere_tec": [
+				"estaciones_orbitales"
+			],
+			"salidas": {
+				"conocimiento": 200
+			},
+			"energia": 80,
+			"medio": "orbital"
+		},
+		{
+			"id": "red_satelites",
+			"nombre": "Red de satélites",
+			"descripcion": "Comunicaciones, navegación y observación desde la órbita.",
+			"categoria": "espacial",
+			"era_minima": "orbital",
+			"coste": {
+				"componentes": 40,
+				"electronica": 40
+			},
+			"turnos": 8,
+			"trabajadores": 30,
+			"requiere_tec": [
+				"satelites"
+			],
+			"salidas": {
+				"servicios": 150
+			},
+			"efectos": {
+				"comunicaciones": 1000000
+			},
+			"unico": true
+		},
+		{
+			"id": "telescopio_espacial",
+			"nombre": "Telescopio espacial",
+			"descripcion": "Observa el cosmos sin atmósfera de por medio.",
+			"categoria": "ciencia",
+			"era_minima": "orbital",
+			"coste": {
+				"componentes": 60,
+				"electronica": 40,
+				"aleaciones": 40
+			},
+			"turnos": 8,
+			"trabajadores": 20,
+			"requiere_tec": [
+				"telescopios_espaciales"
+			],
+			"salidas": {
+				"conocimiento": 150
+			},
+			"unico": true,
+			"efectos": {
+				"capacidad_observacion": 14
+			}
+		}
+	]
+}

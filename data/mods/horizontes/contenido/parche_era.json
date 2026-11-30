@@ -1,0 +1,45 @@
+{
+	"formato": 1,
+	"seccion": "eras",
+	"parches": [
+		{
+			"id": "antigua",
+			"anadir": {
+				"condiciones": [
+					{
+						"ruta": "Pueblos de la sal y el trueque",
+						"todas": [
+							{
+								"tipo": "tec",
+								"tec": "hz_recoleccion_sal",
+								"estado": "produccion"
+							},
+							{
+								"tipo": "tec",
+								"tec": "hz_rutas_de_trueque",
+								"estado": "produccion"
+							},
+							{
+								"tipo": "tecs_era_fraccion_min",
+								"era": "primitiva",
+								"valor": 0.45
+							},
+							{
+								"tipo": "asentamientos_min",
+								"valor": 2,
+								"poblacion": 80
+							},
+							{
+								"tipo": "poblacion_min",
+								"valor": 400
+							},
+							{
+								"tipo": "gobierno_formado"
+							}
+						]
+					}
+				]
+			}
+		}
+	]
+}

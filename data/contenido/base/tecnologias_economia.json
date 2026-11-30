@@ -1,0 +1,1354 @@
+{
+	"formato": 1,
+	"seccion": "tecnologias",
+	"elementos": [
+		{
+			"id": "fuego",
+			"nombre": "Dominio del fuego",
+			"descripcion": "Calor, luz y comida cocinada.",
+			"era": "primitiva",
+			"rama": "agricultura",
+			"tipo": "basica",
+			"coste": 15,
+			"efectos": {
+				"salud": 0.03
+			}
+		},
+		{
+			"id": "talla_piedra",
+			"nombre": "Talla de piedra",
+			"descripcion": "Herramientas de piedra, hueso y madera.",
+			"era": "primitiva",
+			"rama": "industria",
+			"tipo": "aplicada",
+			"coste": 15
+		},
+		{
+			"id": "cesteria",
+			"nombre": "Cestería",
+			"descripcion": "Cestos y cuerdas para llevar y guardar.",
+			"era": "primitiva",
+			"rama": "industria",
+			"tipo": "aplicada",
+			"coste": 20,
+			"efectos": {
+				"almacenamiento": 0.1
+			}
+		},
+		{
+			"id": "caza_organizada",
+			"nombre": "Caza organizada",
+			"descripcion": "Partidas, trampas y reparto de papeles.",
+			"era": "primitiva",
+			"rama": "agricultura",
+			"tipo": "aplicada",
+			"coste": 25,
+			"requiere": [
+				"talla_piedra"
+			]
+		},
+		{
+			"id": "pesca",
+			"nombre": "Pesca",
+			"descripcion": "Redes, anzuelos y nasas.",
+			"era": "primitiva",
+			"rama": "agricultura",
+			"tipo": "aplicada",
+			"coste": 25,
+			"requiere": [
+				"cesteria"
+			]
+		},
+		{
+			"id": "curtido",
+			"nombre": "Curtido de pieles",
+			"descripcion": "Pieles que duran y abrigan.",
+			"era": "primitiva",
+			"rama": "industria",
+			"tipo": "aplicada",
+			"coste": 25,
+			"requiere": [
+				"talla_piedra"
+			]
+		},
+		{
+			"id": "pozos",
+			"nombre": "Pozos",
+			"descripcion": "Cavar hasta el agua.",
+			"era": "primitiva",
+			"rama": "agricultura",
+			"tipo": "aplicada",
+			"coste": 30,
+			"requiere": [
+				"talla_piedra"
+			],
+			"prototipo": {
+				"madera": 5
+			},
+			"industria": 0
+		},
+		{
+			"id": "agricultura",
+			"nombre": "Agricultura",
+			"descripcion": "Sembrar y cosechar en vez de buscar.",
+			"era": "primitiva",
+			"rama": "agricultura",
+			"tipo": "aplicada",
+			"coste": 45,
+			"requiere": [
+				"cesteria"
+			],
+			"prototipo": {
+				"madera": 5
+			},
+			"industria": 0,
+			"efectos": {
+				"natalidad": 0.05
+			}
+		},
+		{
+			"id": "domesticacion",
+			"nombre": "Domesticación",
+			"descripcion": "Animales que viven con el grupo.",
+			"era": "primitiva",
+			"rama": "agricultura",
+			"tipo": "aplicada",
+			"coste": 45,
+			"requiere": [
+				"caza_organizada"
+			],
+			"prototipo": {
+				"madera": 5
+			},
+			"industria": 0
+		},
+		{
+			"id": "alfareria",
+			"nombre": "Alfarería",
+			"descripcion": "Barro cocido: vasijas y adobe.",
+			"era": "primitiva",
+			"rama": "industria",
+			"tipo": "aplicada",
+			"coste": 38,
+			"requiere": [
+				"fuego"
+			],
+			"prototipo": {
+				"madera": 5
+			},
+			"industria": 0
+		},
+		{
+			"id": "rueda",
+			"nombre": "Rueda",
+			"descripcion": "Carros, tornos y poleas.",
+			"era": "antigua",
+			"rama": "industria",
+			"tipo": "aplicada",
+			"coste": 77,
+			"requiere": [
+				"alfareria"
+			],
+			"prototipo": {
+				"herramientas": 5,
+				"materiales": 5
+			},
+			"industria": 1,
+			"efectos": {
+				"logistica": 0.1
+			}
+		},
+		{
+			"id": "arado",
+			"nombre": "Arado",
+			"descripcion": "Labranza con animales de tiro.",
+			"era": "antigua",
+			"rama": "agricultura",
+			"tipo": "aplicada",
+			"coste": 88,
+			"requiere": [
+				"agricultura",
+				"domesticacion"
+			],
+			"prototipo": {
+				"herramientas": 5,
+				"materiales": 5
+			},
+			"industria": 1
+		},
+		{
+			"id": "mineria",
+			"nombre": "Minería",
+			"descripcion": "Buscar y excavar vetas.",
+			"era": "antigua",
+			"rama": "industria",
+			"tipo": "aplicada",
+			"coste": 88,
+			"requiere": [
+				"talla_piedra"
+			],
+			"prototipo": {
+				"herramientas": 5,
+				"materiales": 5
+			},
+			"industria": 1
+		},
+		{
+			"id": "albanileria",
+			"nombre": "Albañilería",
+			"descripcion": "Ladrillo, mortero y sillares.",
+			"era": "antigua",
+			"rama": "construccion",
+			"tipo": "aplicada",
+			"coste": 99,
+			"requiere": [
+				"alfareria"
+			],
+			"prototipo": {
+				"piedra": 10,
+				"arcilla": 10,
+				"herramientas": 3
+			},
+			"industria": 1,
+			"efectos": {
+				"construccion": 0.1
+			}
+		},
+		{
+			"id": "tejido",
+			"nombre": "Tejido",
+			"descripcion": "Hilar y tejer.",
+			"era": "antigua",
+			"rama": "industria",
+			"tipo": "aplicada",
+			"coste": 88,
+			"requiere": [
+				"curtido"
+			],
+			"prototipo": {
+				"herramientas": 5,
+				"materiales": 5
+			},
+			"industria": 1
+		},
+		{
+			"id": "metalurgia",
+			"nombre": "Metalurgia",
+			"descripcion": "Fundir y forjar metales.",
+			"era": "antigua",
+			"rama": "industria",
+			"tipo": "aplicada",
+			"coste": 143,
+			"requiere": [
+				"mineria",
+				"fuego"
+			],
+			"prototipo": {
+				"herramientas": 5,
+				"materiales": 5
+			},
+			"industria": 1,
+			"efectos": {
+				"produccion_extraccion": 0.05
+			}
+		},
+		{
+			"id": "irrigacion",
+			"nombre": "Irrigación",
+			"descripcion": "Canales, norias y embalses.",
+			"era": "antigua",
+			"rama": "agricultura",
+			"tipo": "aplicada",
+			"coste": 132,
+			"requiere": [
+				"arado"
+			],
+			"prototipo": {
+				"herramientas": 5,
+				"materiales": 5
+			},
+			"industria": 1
+		},
+		{
+			"id": "registros_escritos",
+			"nombre": "Registros escritos",
+			"descripcion": "Cuentas, inventarios y archivos.",
+			"era": "antigua",
+			"rama": "ciencia",
+			"tipo": "basica",
+			"coste": 110,
+			"requiere": [
+				"tradicion_oral"
+			],
+			"efectos": {
+				"impuestos_eficiencia": 0.05
+			}
+		},
+		{
+			"id": "moneda",
+			"nombre": "Moneda",
+			"descripcion": "Un patrón de valor que todos aceptan.",
+			"era": "antigua",
+			"rama": "comercio",
+			"tipo": "aplicada",
+			"coste": 143,
+			"requiere": [
+				"metalurgia",
+				"registros_escritos"
+			],
+			"prototipo": {
+				"herramientas": 5,
+				"materiales": 5
+			},
+			"industria": 1,
+			"efectos": {
+				"produccion_comercio": 0.15,
+				"impuestos_eficiencia": 0.1
+			}
+		},
+		{
+			"id": "caminos",
+			"nombre": "Caminos empedrados",
+			"descripcion": "Vías que aguantan el paso de carros todo el año.",
+			"era": "antigua",
+			"rama": "transporte",
+			"tipo": "aplicada",
+			"coste": 132,
+			"requiere": [
+				"rueda",
+				"albanileria"
+			],
+			"prototipo": {
+				"herramientas": 5,
+				"materiales": 5
+			},
+			"industria": 1
+		},
+		{
+			"id": "navegacion",
+			"nombre": "Navegación",
+			"descripcion": "Barcos de vela y cabotaje.",
+			"era": "antigua",
+			"rama": "transporte",
+			"tipo": "aplicada",
+			"coste": 154,
+			"requiere": [
+				"tejido"
+			],
+			"prototipo": {
+				"herramientas": 5,
+				"materiales": 5
+			},
+			"industria": 1,
+			"efectos": {
+				"comercio_capacidad": 0.1
+			}
+		},
+		{
+			"id": "herboristeria",
+			"nombre": "Herboristería",
+			"descripcion": "Remedios de plantas y cuidados.",
+			"era": "antigua",
+			"rama": "ciencia",
+			"tipo": "aplicada",
+			"coste": 99,
+			"requiere": [
+				"tradicion_oral",
+				"herbolaria"
+			],
+			"prototipo": {
+				"herramientas": 5,
+				"materiales": 5
+			},
+			"industria": 1,
+			"efectos": {
+				"salud": 0.03
+			}
+		},
+		{
+			"id": "rotacion_cultivos",
+			"nombre": "Rotación de cultivos",
+			"descripcion": "Alternar siembras para no agotar la tierra.",
+			"era": "antigua",
+			"rama": "agricultura",
+			"tipo": "aplicada",
+			"coste": 165,
+			"requiere": [
+				"arado"
+			],
+			"prototipo": {
+				"herramientas": 5,
+				"materiales": 5
+			},
+			"industria": 1,
+			"efectos": {
+				"produccion_agricultura": 0.15
+			}
+		},
+		{
+			"id": "molinos",
+			"nombre": "Molinos de agua y viento",
+			"descripcion": "La fuerza del agua y del viento mueve muelas y fuelles.",
+			"era": "antigua",
+			"rama": "industria",
+			"tipo": "aplicada",
+			"coste": 176,
+			"requiere": [
+				"rueda",
+				"metalurgia"
+			],
+			"prototipo": {
+				"herramientas": 5,
+				"materiales": 5
+			},
+			"industria": 1,
+			"efectos": {
+				"produccion_industria": 0.15
+			}
+		},
+		{
+			"id": "maquina_vapor",
+			"nombre": "Máquina de vapor",
+			"descripcion": "El calor convertido en trabajo.",
+			"era": "industrial",
+			"rama": "energia",
+			"tipo": "aplicada",
+			"coste": 336,
+			"requiere": [
+				"metalurgia",
+				"molinos"
+			],
+			"prototipo": {
+				"metales": 30,
+				"herramientas": 15
+			},
+			"industria": 2,
+			"efectos": {
+				"produccion_extraccion": 0.1
+			}
+		},
+		{
+			"id": "siderurgia",
+			"nombre": "Siderurgia",
+			"descripcion": "Hierro y acero en grandes cantidades.",
+			"era": "industrial",
+			"rama": "industria",
+			"tipo": "aplicada",
+			"coste": 420,
+			"requiere": [
+				"maquina_vapor"
+			],
+			"prototipo": {
+				"metales": 30,
+				"herramientas": 15
+			},
+			"industria": 2
+		},
+		{
+			"id": "cemento",
+			"nombre": "Cemento",
+			"descripcion": "Hormigón que fragua bajo el agua.",
+			"era": "industrial",
+			"rama": "construccion",
+			"tipo": "aplicada",
+			"coste": 336,
+			"requiere": [
+				"albanileria"
+			],
+			"prototipo": {
+				"metales": 30,
+				"herramientas": 15
+			},
+			"industria": 2,
+			"efectos": {
+				"construccion": 0.15
+			}
+		},
+		{
+			"id": "produccion_en_cadena",
+			"nombre": "Producción en cadena",
+			"descripcion": "Dividir el trabajo en pasos repetidos.",
+			"era": "industrial",
+			"rama": "industria",
+			"tipo": "aplicada",
+			"coste": 504,
+			"requiere": [
+				"maquina_vapor"
+			],
+			"prototipo": {
+				"metales": 30,
+				"herramientas": 15
+			},
+			"industria": 2,
+			"efectos": {
+				"produccion_industria": 0.1
+			}
+		},
+		{
+			"id": "quimica_industrial",
+			"nombre": "Química industrial",
+			"descripcion": "Ácidos, sosas y abonos a escala.",
+			"era": "industrial",
+			"rama": "industria",
+			"tipo": "aplicada",
+			"coste": 504,
+			"requiere": [
+				"maquina_vapor"
+			],
+			"prototipo": {
+				"metales": 30,
+				"herramientas": 15
+			},
+			"industria": 2
+		},
+		{
+			"id": "ferrocarril",
+			"nombre": "Ferrocarril",
+			"descripcion": "Raíles y locomotoras.",
+			"era": "industrial",
+			"rama": "transporte",
+			"tipo": "aplicada",
+			"coste": 504,
+			"requiere": [
+				"maquina_vapor",
+				"siderurgia"
+			],
+			"prototipo": {
+				"metales": 30,
+				"herramientas": 15
+			},
+			"industria": 2,
+			"efectos": {
+				"logistica": 0.2
+			}
+		},
+		{
+			"id": "saneamiento",
+			"nombre": "Saneamiento",
+			"descripcion": "Agua corriente y alcantarillas.",
+			"era": "industrial",
+			"rama": "ciencia",
+			"tipo": "aplicada",
+			"coste": 420,
+			"requiere": [
+				"cemento"
+			],
+			"prototipo": {
+				"metales": 30,
+				"herramientas": 15
+			},
+			"industria": 2,
+			"efectos": {
+				"mortalidad": -0.1
+			}
+		},
+		{
+			"id": "medicina_cientifica",
+			"nombre": "Medicina científica",
+			"descripcion": "Gérmenes, vacunas y cirugía con asepsia.",
+			"era": "industrial",
+			"rama": "ciencia",
+			"tipo": "aplicada",
+			"coste": 588,
+			"requiere": [
+				"quimica_industrial",
+				"herboristeria"
+			],
+			"prototipo": {
+				"metales": 30,
+				"herramientas": 15
+			},
+			"industria": 2,
+			"efectos": {
+				"mortalidad": -0.15,
+				"salud": 0.05
+			}
+		},
+		{
+			"id": "electricidad",
+			"nombre": "Electricidad",
+			"descripcion": "Generar, transportar y usar corriente.",
+			"era": "industrial",
+			"rama": "energia",
+			"tipo": "basica",
+			"coste": 630,
+			"requiere": [
+				"maquina_vapor"
+			]
+		},
+		{
+			"id": "telegrafo",
+			"nombre": "Telégrafo",
+			"descripcion": "Mensajes por cable.",
+			"era": "industrial",
+			"rama": "transporte",
+			"tipo": "aplicada",
+			"coste": 420,
+			"requiere": [
+				"electricidad"
+			],
+			"prototipo": {
+				"metales": 30,
+				"herramientas": 15
+			},
+			"industria": 2,
+			"efectos": {
+				"capacidad_administrativa": 2
+			}
+		},
+		{
+			"id": "perforacion_petrolifera",
+			"nombre": "Perforación petrolífera",
+			"descripcion": "Sacar crudo del subsuelo.",
+			"era": "industrial",
+			"rama": "industria",
+			"tipo": "aplicada",
+			"coste": 546,
+			"requiere": [
+				"maquina_vapor"
+			],
+			"prototipo": {
+				"metales": 30,
+				"herramientas": 15
+			},
+			"industria": 2
+		},
+		{
+			"id": "motor_combustion",
+			"nombre": "Motor de combustión",
+			"descripcion": "Motores ligeros que queman combustible líquido.",
+			"era": "industrial",
+			"rama": "energia",
+			"tipo": "aplicada",
+			"coste": 672,
+			"requiere": [
+				"perforacion_petrolifera",
+				"siderurgia"
+			],
+			"prototipo": {
+				"metales": 30,
+				"herramientas": 15
+			},
+			"industria": 2,
+			"efectos": {
+				"logistica": 0.1
+			}
+		},
+		{
+			"id": "mecanizacion_agricola",
+			"nombre": "Mecanización agrícola",
+			"descripcion": "Máquinas en el campo.",
+			"era": "industrial",
+			"rama": "agricultura",
+			"tipo": "aplicada",
+			"coste": 630,
+			"requiere": [
+				"motor_combustion"
+			],
+			"prototipo": {
+				"metales": 30,
+				"herramientas": 15
+			},
+			"industria": 2
+		},
+		{
+			"id": "fertilizantes",
+			"nombre": "Fertilizantes sintéticos",
+			"descripcion": "Nitrógeno fijado en fábrica.",
+			"era": "industrial",
+			"rama": "agricultura",
+			"tipo": "aplicada",
+			"coste": 672,
+			"requiere": [
+				"quimica_industrial"
+			],
+			"prototipo": {
+				"metales": 30,
+				"herramientas": 15
+			},
+			"industria": 2,
+			"efectos": {
+				"produccion_agricultura": 0.2,
+				"contaminacion": 0.05
+			}
+		},
+		{
+			"id": "gas_natural",
+			"nombre": "Gas natural",
+			"descripcion": "Extraer, canalizar y quemar gas.",
+			"era": "contemporanea",
+			"rama": "energia",
+			"tipo": "aplicada",
+			"coste": 900,
+			"requiere": [
+				"perforacion_petrolifera"
+			],
+			"prototipo": {
+				"aleaciones": 30,
+				"maquinaria": 8
+			},
+			"industria": 3
+		},
+		{
+			"id": "petroquimica",
+			"nombre": "Petroquímica",
+			"descripcion": "Polímeros y derivados del crudo.",
+			"era": "contemporanea",
+			"rama": "industria",
+			"tipo": "aplicada",
+			"coste": 1200,
+			"requiere": [
+				"quimica_industrial",
+				"perforacion_petrolifera"
+			],
+			"prototipo": {
+				"aleaciones": 30,
+				"maquinaria": 8
+			},
+			"industria": 3
+		},
+		{
+			"id": "aviacion",
+			"nombre": "Aviación comercial",
+			"descripcion": "Transporte aéreo regular.",
+			"era": "contemporanea",
+			"rama": "transporte",
+			"tipo": "aplicada",
+			"coste": 1200,
+			"requiere": [
+				"motor_combustion"
+			],
+			"prototipo": {
+				"aleaciones": 30,
+				"maquinaria": 8
+			},
+			"industria": 3
+		},
+		{
+			"id": "semiconductores",
+			"nombre": "Semiconductores",
+			"descripcion": "Transistores y circuitos integrados.",
+			"era": "contemporanea",
+			"rama": "industria",
+			"tipo": "basica",
+			"coste": 1500,
+			"requiere": [
+				"electricidad"
+			]
+		},
+		{
+			"id": "computacion",
+			"nombre": "Computación",
+			"descripcion": "Máquinas que calculan y guardan información.",
+			"era": "contemporanea",
+			"rama": "ciencia",
+			"tipo": "aplicada",
+			"coste": 1800,
+			"requiere": [
+				"semiconductores",
+				"ciencia_computacion"
+			],
+			"prototipo": {
+				"aleaciones": 30,
+				"maquinaria": 8
+			},
+			"industria": 3,
+			"efectos": {
+				"investigacion": 0.1
+			}
+		},
+		{
+			"id": "telecomunicaciones",
+			"nombre": "Telecomunicaciones",
+			"descripcion": "Redes de voz y datos.",
+			"era": "contemporanea",
+			"rama": "transporte",
+			"tipo": "aplicada",
+			"coste": 1500,
+			"requiere": [
+				"semiconductores",
+				"telegrafo"
+			],
+			"prototipo": {
+				"aleaciones": 30,
+				"maquinaria": 8
+			},
+			"industria": 3,
+			"efectos": {
+				"capacidad_administrativa": 3
+			}
+		},
+		{
+			"id": "fision_nuclear",
+			"nombre": "Fisión nuclear",
+			"descripcion": "Energía del núcleo del átomo.",
+			"era": "contemporanea",
+			"rama": "energia",
+			"tipo": "aplicada",
+			"coste": 2100,
+			"requiere": [
+				"electricidad",
+				"quimica_industrial"
+			],
+			"prototipo": {
+				"aleaciones": 30,
+				"maquinaria": 8
+			},
+			"industria": 3
+		},
+		{
+			"id": "energias_renovables",
+			"nombre": "Energías renovables",
+			"descripcion": "Sol y viento convertidos en electricidad.",
+			"era": "contemporanea",
+			"rama": "energia",
+			"tipo": "aplicada",
+			"coste": 1650,
+			"requiere": [
+				"semiconductores"
+			],
+			"prototipo": {
+				"aleaciones": 30,
+				"maquinaria": 8
+			},
+			"industria": 3,
+			"efectos": {
+				"contaminacion": -0.1
+			}
+		},
+		{
+			"id": "automatizacion_industrial",
+			"nombre": "Automatización industrial",
+			"descripcion": "Máquinas controladas por ordenador.",
+			"era": "contemporanea",
+			"rama": "industria",
+			"tipo": "aplicada",
+			"coste": 1950,
+			"requiere": [
+				"computacion",
+				"produccion_en_cadena"
+			],
+			"prototipo": {
+				"aleaciones": 30,
+				"maquinaria": 8
+			},
+			"industria": 3,
+			"efectos": {
+				"produccion_industria": 0.15
+			}
+		},
+		{
+			"id": "agricultura_intensiva",
+			"nombre": "Agricultura intensiva",
+			"descripcion": "Semillas mejoradas, riego y abonos.",
+			"era": "contemporanea",
+			"rama": "agricultura",
+			"tipo": "aplicada",
+			"coste": 1650,
+			"requiere": [
+				"fertilizantes",
+				"mecanizacion_agricola"
+			],
+			"prototipo": {
+				"aleaciones": 30,
+				"maquinaria": 8
+			},
+			"industria": 3
+		},
+		{
+			"id": "biotecnologia",
+			"nombre": "Biotecnología",
+			"descripcion": "Leer y editar la maquinaria de la vida.",
+			"era": "contemporanea",
+			"rama": "ciencia",
+			"tipo": "aplicada",
+			"coste": 2250,
+			"requiere": [
+				"medicina_cientifica",
+				"computacion",
+				"medicina_avanzada"
+			],
+			"prototipo": {
+				"aleaciones": 30,
+				"maquinaria": 8
+			},
+			"industria": 3,
+			"efectos": {
+				"longevidad": 0.1
+			}
+		},
+		{
+			"id": "robotica",
+			"nombre": "Robótica",
+			"descripcion": "Máquinas que hacen trabajo físico por sí solas.",
+			"era": "contemporanea",
+			"rama": "industria",
+			"tipo": "aplicada",
+			"coste": 2400,
+			"requiere": [
+				"automatizacion_industrial"
+			],
+			"prototipo": {
+				"aleaciones": 30,
+				"maquinaria": 8
+			},
+			"industria": 3,
+			"efectos": {
+				"produccion_industria": 0.1,
+				"produccion_extraccion": 0.1
+			}
+		},
+		{
+			"id": "fusion_nuclear",
+			"nombre": "Fusión nuclear",
+			"descripcion": "La energía de las estrellas, en una central.",
+			"era": "interplanetaria",
+			"rama": "energia",
+			"tipo": "aplicada",
+			"coste": 7000,
+			"requiere": [
+				"fision_nuclear"
+			],
+			"prototipo": {
+				"componentes": 40,
+				"electronica": 30
+			},
+			"industria": 5
+		},
+		{
+			"id": "nanofabricacion",
+			"nombre": "Nanofabricación",
+			"descripcion": "Construir materiales átomo a átomo.",
+			"era": "interplanetaria",
+			"rama": "industria",
+			"tipo": "aplicada",
+			"coste": 8400,
+			"requiere": [
+				"robotica",
+				"biotecnologia"
+			],
+			"prototipo": {
+				"componentes": 40,
+				"electronica": 30
+			},
+			"industria": 5,
+			"efectos": {
+				"mantenimiento": -0.1
+			}
+		},
+		{
+			"id": "puertos_espaciales",
+			"nombre": "Puertos espaciales",
+			"descripcion": "Terminales y cargueros para el tráfico entre mundos.",
+			"era": "interplanetaria",
+			"rama": "transporte",
+			"tipo": "aplicada",
+			"coste": 5600,
+			"requiere": [
+				"automatizacion_industrial"
+			],
+			"prototipo": {
+				"componentes": 40,
+				"electronica": 30
+			},
+			"industria": 5,
+			"efectos": {
+				"logistica": 0.1
+			}
+		},
+		{
+			"id": "reciclaje_total",
+			"nombre": "Reciclaje total",
+			"descripcion": "Casi nada se tira: todo vuelve al ciclo.",
+			"era": "interplanetaria",
+			"rama": "industria",
+			"tipo": "aplicada",
+			"coste": 9100,
+			"requiere": [
+				"nanofabricacion"
+			],
+			"prototipo": {
+				"componentes": 40,
+				"electronica": 30
+			},
+			"industria": 5,
+			"efectos": {
+				"contaminacion": -0.25,
+				"mantenimiento": -0.1
+			}
+		},
+		{
+			"id": "produccion_antimateria",
+			"nombre": "Producción de antimateria",
+			"descripcion": "Fabricar y confinar antimateria.",
+			"era": "interestelar",
+			"rama": "energia",
+			"tipo": "aplicada",
+			"coste": 14000,
+			"requiere": [
+				"fusion_nuclear"
+			],
+			"prototipo": {
+				"componentes": 150,
+				"nanomateriales": 40
+			},
+			"industria": 6
+		},
+		{
+			"id": "fisica_exotica",
+			"nombre": "Física de la materia exótica",
+			"descripcion": "Entender y manejar materia de propiedades extremas.",
+			"era": "interestelar",
+			"rama": "ciencia",
+			"tipo": "basica",
+			"coste": 16800,
+			"requiere": [
+				"fusion_nuclear"
+			]
+		},
+		{
+			"id": "construccion_interestelar",
+			"nombre": "Construcción interestelar",
+			"descripcion": "Obras y gradas para el espacio entre estrellas.",
+			"era": "interestelar",
+			"rama": "industria",
+			"tipo": "aplicada",
+			"coste": 12600,
+			"requiere": [
+				"nanofabricacion",
+				"puertos_espaciales"
+			],
+			"prototipo": {
+				"componentes": 150,
+				"nanomateriales": 40
+			},
+			"industria": 6,
+			"efectos": {
+				"construccion": 0.2
+			}
+		},
+		{
+			"id": "sintesis_molecular",
+			"nombre": "Síntesis molecular",
+			"descripcion": "Alimentos y bienes fabricados molécula a molécula.",
+			"era": "interestelar",
+			"rama": "industria",
+			"tipo": "aplicada",
+			"coste": 15400,
+			"requiere": [
+				"nanofabricacion"
+			],
+			"prototipo": {
+				"componentes": 150,
+				"nanomateriales": 40
+			},
+			"industria": 6,
+			"efectos": {
+				"consumo_bienes": -0.05
+			}
+		},
+		{
+			"id": "materia_programable",
+			"nombre": "Materia programable",
+			"descripcion": "Materia que cambia de forma y función a voluntad.",
+			"era": "galactica",
+			"rama": "industria",
+			"tipo": "aplicada",
+			"coste": 30000,
+			"requiere": [
+				"sintesis_molecular",
+				"fisica_exotica"
+			],
+			"prototipo": {
+				"nanomateriales": 300,
+				"componentes": 600
+			},
+			"industria": 8,
+			"efectos": {
+				"produccion_industria": 0.2
+			}
+		},
+		{
+			"id": "captacion_estelar",
+			"nombre": "Captación estelar",
+			"descripcion": "Recoger en órbita una parte apreciable de la luz de una estrella.",
+			"era": "galactica",
+			"rama": "energia",
+			"tipo": "aplicada",
+			"coste": 30000,
+			"requiere": [
+				"produccion_antimateria",
+				"construccion_interestelar"
+			],
+			"prototipo": {
+				"nanomateriales": 300,
+				"componentes": 600
+			},
+			"industria": 8,
+			"efectos": {
+				"produccion_energia": 0.2
+			}
+		},
+		{
+			"id": "conversion_energia_materia",
+			"nombre": "Conversión de energía en materia",
+			"descripcion": "Condensar energía en materia y al revés.",
+			"era": "intergalactica",
+			"rama": "energia",
+			"tipo": "aplicada",
+			"coste": 60000,
+			"requiere": [
+				"materia_programable",
+				"captacion_estelar"
+			],
+			"prototipo": {
+				"nanomateriales": 2000,
+				"antimateria": 2
+			},
+			"industria": 10
+		},
+		{
+			"id": "economia_de_abundancia",
+			"nombre": "Economía de la abundancia",
+			"descripcion": "Producir deja de ser el problema; lo es decidir para qué.",
+			"era": "trascendencia",
+			"rama": "industria",
+			"tipo": "aplicada",
+			"coste": 120000,
+			"requiere": [
+				"conversion_energia_materia"
+			],
+			"prototipo": {
+				"computronio": 30,
+				"antimateria": 10
+			},
+			"industria": 12,
+			"efectos": {
+				"bienestar": 0.1,
+				"desigualdad": -0.1,
+				"produccion_industria": 0.3
+			}
+		},
+		{
+			"id": "conservacion_alimentos",
+			"nombre": "Conservación de alimentos",
+			"descripcion": "Secar, ahumar y salar para que la comida aguante.",
+			"era": "primitiva",
+			"rama": "agricultura",
+			"tipo": "aplicada",
+			"coste": 30,
+			"requiere": [
+				"fuego"
+			],
+			"efectos": {
+				"almacenamiento": 0.15
+			}
+		},
+		{
+			"id": "ingenieria_hidraulica",
+			"nombre": "Ingeniería hidráulica",
+			"descripcion": "Presas, norias y canales bien trazados.",
+			"era": "antigua",
+			"rama": "construccion",
+			"tipo": "aplicada",
+			"coste": 165,
+			"requiere": [
+				"irrigacion",
+				"albanileria"
+			],
+			"prototipo": {
+				"herramientas": 5,
+				"materiales": 5
+			},
+			"industria": 1,
+			"efectos": {
+				"produccion_agricultura": 0.1
+			}
+		},
+		{
+			"id": "construccion_naval",
+			"nombre": "Construcción naval",
+			"descripcion": "Cascos mayores y más marineros.",
+			"era": "antigua",
+			"rama": "transporte",
+			"tipo": "aplicada",
+			"coste": 165,
+			"requiere": [
+				"navegacion"
+			],
+			"prototipo": {
+				"herramientas": 5,
+				"materiales": 5
+			},
+			"industria": 1,
+			"efectos": {
+				"comercio_capacidad": 0.15
+			}
+		},
+		{
+			"id": "contabilidad",
+			"nombre": "Contabilidad",
+			"descripcion": "Libros de cuentas, pesos y medidas comunes.",
+			"era": "antigua",
+			"rama": "comercio",
+			"tipo": "aplicada",
+			"coste": 154,
+			"requiere": [
+				"moneda"
+			],
+			"prototipo": {
+				"herramientas": 5,
+				"materiales": 5
+			},
+			"industria": 1,
+			"efectos": {
+				"impuestos_eficiencia": 0.1,
+				"corrupcion": -0.03
+			}
+		},
+		{
+			"id": "piezas_intercambiables",
+			"nombre": "Piezas intercambiables",
+			"descripcion": "Piezas hechas a medida exacta: reparar es cambiar una por otra.",
+			"era": "industrial",
+			"rama": "industria",
+			"tipo": "aplicada",
+			"coste": 546,
+			"requiere": [
+				"siderurgia"
+			],
+			"prototipo": {
+				"metales": 30,
+				"herramientas": 15
+			},
+			"industria": 2,
+			"efectos": {
+				"mantenimiento": -0.1,
+				"produccion_industria": 0.1
+			}
+		},
+		{
+			"id": "refrigeracion",
+			"nombre": "Refrigeración",
+			"descripcion": "Frío artificial para conservar y transportar alimentos.",
+			"era": "industrial",
+			"rama": "agricultura",
+			"tipo": "aplicada",
+			"coste": 588,
+			"requiere": [
+				"electricidad"
+			],
+			"prototipo": {
+				"metales": 30,
+				"herramientas": 15
+			},
+			"industria": 2,
+			"efectos": {
+				"almacenamiento": 0.2,
+				"consumo_alimento": -0.05
+			}
+		},
+		{
+			"id": "materiales_compuestos",
+			"nombre": "Materiales compuestos",
+			"descripcion": "Fibras y resinas más ligeras y fuertes que el acero.",
+			"era": "contemporanea",
+			"rama": "construccion",
+			"tipo": "aplicada",
+			"coste": 1800,
+			"requiere": [
+				"petroquimica"
+			],
+			"prototipo": {
+				"aleaciones": 30,
+				"maquinaria": 8
+			},
+			"industria": 3,
+			"efectos": {
+				"construccion": 0.1
+			}
+		},
+		{
+			"id": "logistica_contenedores",
+			"nombre": "Logística de contenedores",
+			"descripcion": "Una caja normalizada que pasa del barco al tren y al camión.",
+			"era": "contemporanea",
+			"rama": "transporte",
+			"tipo": "aplicada",
+			"coste": 1800,
+			"requiere": [
+				"automatizacion_industrial"
+			],
+			"prototipo": {
+				"aleaciones": 30,
+				"maquinaria": 8
+			},
+			"industria": 3,
+			"efectos": {
+				"logistica": 0.2
+			}
+		},
+		{
+			"id": "redes_inteligentes",
+			"nombre": "Redes eléctricas inteligentes",
+			"descripcion": "La red equilibra sola la generación y el consumo.",
+			"era": "orbital",
+			"rama": "energia",
+			"tipo": "aplicada",
+			"coste": 2800,
+			"requiere": [
+				"energias_renovables",
+				"computacion"
+			],
+			"prototipo": {
+				"componentes": 15,
+				"electronica": 15
+			},
+			"industria": 4,
+			"efectos": {
+				"produccion_energia": 0.15
+			}
+		},
+		{
+			"id": "fabricacion_aditiva",
+			"nombre": "Fabricación aditiva",
+			"descripcion": "Imprimir piezas capa a capa, allí donde hacen falta.",
+			"era": "orbital",
+			"rama": "industria",
+			"tipo": "aplicada",
+			"coste": 3500,
+			"requiere": [
+				"robotica"
+			],
+			"prototipo": {
+				"componentes": 15,
+				"electronica": 15
+			},
+			"industria": 4,
+			"efectos": {
+				"construccion": 0.15,
+				"mantenimiento": -0.1
+			}
+		},
+		{
+			"id": "superconductores",
+			"nombre": "Superconductores",
+			"descripcion": "Transportar energía sin pérdidas.",
+			"era": "interplanetaria",
+			"rama": "energia",
+			"tipo": "aplicada",
+			"coste": 7700,
+			"requiere": [
+				"fusion_nuclear"
+			],
+			"prototipo": {
+				"componentes": 40,
+				"electronica": 30
+			},
+			"industria": 5,
+			"efectos": {
+				"produccion_energia": 0.2
+			}
+		}
+	]
+}

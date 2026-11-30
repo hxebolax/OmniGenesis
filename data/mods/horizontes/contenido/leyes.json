@@ -1,0 +1,846 @@
+{
+	"formato": 1,
+	"seccion": "leyes",
+	"elementos": [
+		{
+			"id": "hz_palabra_dada",
+			"nombre": "Ley de la palabra dada",
+			"descripcion": "Lo prometido ante el fuego obliga a todo el clan.",
+			"ambito": "justicia",
+			"era_minima": "primitiva",
+			"efectos": {
+				"comercio_capacidad": 0.04,
+				"estabilidad": 0.02
+			},
+			"apoyos": {
+				"ancianos": 0.05
+			},
+			"coste_legitimidad": 0.02,
+			"requiere_tec": []
+		},
+		{
+			"id": "hz_reparto_de_la_caza",
+			"nombre": "Reparto de la caza",
+			"descripcion": "La pieza es de quien la mata, pero come todo el campamento.",
+			"ambito": "economia",
+			"era_minima": "primitiva",
+			"efectos": {
+				"desigualdad": -0.04,
+				"bienestar": 0.02,
+				"produccion_agricultura": -0.02
+			},
+			"apoyos": {
+				"ancianos": 0.05,
+				"guerreros": -0.04
+			},
+			"coste_legitimidad": 0.02,
+			"requiere_tec": []
+		},
+		{
+			"id": "hz_tabues_de_veda",
+			"nombre": "Tabúes de veda",
+			"descripcion": "Hay lunas en las que no se caza ni se pesca.",
+			"ambito": "ecologia",
+			"era_minima": "primitiva",
+			"efectos": {
+				"restauracion": 0.08,
+				"produccion_agricultura": -0.03
+			},
+			"apoyos": {
+				"ancianos": 0.04,
+				"guerreros": -0.03
+			},
+			"coste_legitimidad": 0.02,
+			"requiere_tec": []
+		},
+		{
+			"id": "hz_ritos_de_paso",
+			"nombre": "Ritos de paso",
+			"descripcion": "Nadie es adulto hasta que demuestra lo que ha aprendido.",
+			"ambito": "educacion",
+			"era_minima": "primitiva",
+			"efectos": {
+				"educacion": 0.03,
+				"militar_moral": 0.03
+			},
+			"apoyos": {
+				"ancianos": 0.05,
+				"guerreros": 0.03
+			},
+			"coste_legitimidad": 0.02,
+			"requiere_tec": [
+				"ritos_comunes"
+			]
+		},
+		{
+			"id": "hz_libertad_de_los_mares",
+			"nombre": "Libertad de los mares",
+			"descripcion": "Ningún puerto se cierra a un barco mercante.",
+			"ambito": "economia",
+			"era_minima": "antigua",
+			"efectos": {
+				"comercio_capacidad": 0.08,
+				"militar_fuerza": -0.02
+			},
+			"apoyos": {
+				"mercaderes": 0.08,
+				"hz_navegantes": 0.1,
+				"nobleza": -0.03
+			},
+			"coste_legitimidad": 0.03,
+			"requiere_tec": [
+				"navegacion"
+			],
+			"excluye": [
+				"hz_monopolio_de_rutas"
+			]
+		},
+		{
+			"id": "hz_monopolio_de_rutas",
+			"nombre": "Monopolio de rutas",
+			"descripcion": "Solo las compañías con licencia pueden comerciar lejos.",
+			"ambito": "economia",
+			"era_minima": "antigua",
+			"efectos": {
+				"impuestos_eficiencia": 0.06,
+				"comercio_capacidad": -0.05,
+				"corrupcion": 0.03
+			},
+			"apoyos": {
+				"nobleza": 0.05,
+				"mercaderes": -0.08,
+				"hz_navegantes": -0.1
+			},
+			"coste_legitimidad": 0.03,
+			"requiere_tec": [
+				"moneda"
+			],
+			"excluye": [
+				"hz_libertad_de_los_mares"
+			]
+		},
+		{
+			"id": "hz_mecenazgo",
+			"nombre": "Mecenazgo",
+			"descripcion": "Los poderosos mantienen a sabios y artistas, y eligen a cuáles.",
+			"ambito": "ciencia",
+			"era_minima": "antigua",
+			"efectos": {
+				"investigacion": 0.05,
+				"desigualdad": 0.02
+			},
+			"apoyos": {
+				"intelectuales": 0.08,
+				"nobleza": 0.04
+			},
+			"coste_legitimidad": 0.02,
+			"requiere_tec": [
+				"filosofia"
+			]
+		},
+		{
+			"id": "hz_deposito_legal",
+			"nombre": "Depósito legal",
+			"descripcion": "De cada obra se entrega una copia a la biblioteca.",
+			"ambito": "educacion",
+			"era_minima": "antigua",
+			"efectos": {
+				"educacion": 0.04,
+				"investigacion": 0.03
+			},
+			"apoyos": {
+				"hz_cronistas": 0.1,
+				"intelectuales": 0.05
+			},
+			"coste_legitimidad": 0.02,
+			"requiere_tec": [
+				"hz_grandes_bibliotecas"
+			]
+		},
+		{
+			"id": "hz_fueros_gremiales",
+			"nombre": "Fueros gremiales",
+			"descripcion": "Nadie ejerce un oficio sin pasar por el gremio.",
+			"ambito": "trabajo",
+			"era_minima": "antigua",
+			"efectos": {
+				"produccion_industria": 0.05,
+				"adopcion": -0.04
+			},
+			"apoyos": {
+				"artesanos": 0.1,
+				"mercaderes": -0.04
+			},
+			"coste_legitimidad": 0.03,
+			"requiere_tec": [
+				"hz_gremios"
+			]
+		},
+		{
+			"id": "hz_tolerancia_de_cultos",
+			"nombre": "Tolerancia de cultos",
+			"descripcion": "Cada cual reza a quien quiera mientras pague sus impuestos.",
+			"ambito": "religion",
+			"era_minima": "antigua",
+			"efectos": {
+				"diplomacia": 0.05,
+				"estabilidad": 0.02,
+				"legitimidad": -0.02
+			},
+			"apoyos": {
+				"sacerdotes": -0.08,
+				"mercaderes": 0.05,
+				"intelectuales": 0.04
+			},
+			"coste_legitimidad": 0.04,
+			"requiere_tec": [
+				"religion_organizada"
+			],
+			"excluye": [
+				"hz_culto_de_estado"
+			]
+		},
+		{
+			"id": "hz_culto_de_estado",
+			"nombre": "Culto de Estado",
+			"descripcion": "Un solo altar, y el gobernante oficia en él.",
+			"ambito": "religion",
+			"era_minima": "antigua",
+			"efectos": {
+				"legitimidad": 0.06,
+				"diplomacia": -0.04
+			},
+			"apoyos": {
+				"sacerdotes": 0.1,
+				"intelectuales": -0.05
+			},
+			"coste_legitimidad": 0.03,
+			"requiere_tec": [
+				"religion_organizada"
+			],
+			"excluye": [
+				"hz_tolerancia_de_cultos"
+			]
+		},
+		{
+			"id": "hz_derecho_de_gentes",
+			"nombre": "Derecho de gentes",
+			"descripcion": "Embajadores, prisioneros y extranjeros tienen quien los ampare.",
+			"ambito": "justicia",
+			"era_minima": "antigua",
+			"efectos": {
+				"diplomacia": 0.06,
+				"militar_moral": -0.02
+			},
+			"apoyos": {
+				"mercaderes": 0.04,
+				"guerreros": -0.04
+			},
+			"coste_legitimidad": 0.03,
+			"requiere_tec": [
+				"codigo_legal",
+				"diplomacia_formal"
+			]
+		},
+		{
+			"id": "hz_levas_estacionales",
+			"nombre": "Levas estacionales",
+			"descripcion": "Tras la cosecha, cada aldea manda a sus hombres.",
+			"ambito": "ejercito",
+			"era_minima": "antigua",
+			"efectos": {
+				"militar_fuerza": 0.05,
+				"produccion_agricultura": -0.03
+			},
+			"apoyos": {
+				"campesinos": -0.08,
+				"nobleza": 0.04
+			},
+			"coste_legitimidad": 0.03,
+			"requiere_tec": [
+				"burocracia"
+			]
+		},
+		{
+			"id": "hz_censo_de_tierras",
+			"nombre": "Censo de tierras",
+			"descripcion": "Cada parcela, medida y apuntada con su dueño.",
+			"ambito": "economia",
+			"era_minima": "antigua",
+			"efectos": {
+				"impuestos_eficiencia": 0.05,
+				"capacidad_administrativa": 0.5
+			},
+			"apoyos": {
+				"burocratas": 0.08,
+				"campesinos": -0.04
+			},
+			"coste_legitimidad": 0.03,
+			"requiere_tec": [
+				"registros_escritos"
+			]
+		},
+		{
+			"id": "hz_cartas_de_poblacion",
+			"nombre": "Cartas de población",
+			"descripcion": "Quien funde un pueblo en tierra vacía recibe libertades.",
+			"ambito": "migracion",
+			"era_minima": "antigua",
+			"efectos": {
+				"crecimiento": 0.03,
+				"migracion": 0.1,
+				"autonomia": 0.03
+			},
+			"apoyos": {
+				"campesinos": 0.06,
+				"nobleza": -0.04
+			},
+			"coste_legitimidad": 0.03,
+			"requiere_tec": [
+				"codigo_legal"
+			]
+		},
+		{
+			"id": "hz_ley_de_patentes",
+			"nombre": "Ley de patentes",
+			"descripcion": "El inventor es dueño de su idea durante unos años.",
+			"ambito": "ciencia",
+			"era_minima": "industrial",
+			"efectos": {
+				"investigacion_aplicada": 0.06,
+				"adopcion": -0.04
+			},
+			"apoyos": {
+				"industriales": 0.08,
+				"trabajadores": -0.02
+			},
+			"coste_legitimidad": 0.03,
+			"requiere_tec": [
+				"piezas_intercambiables"
+			],
+			"excluye": [
+				"hz_saber_abierto"
+			]
+		},
+		{
+			"id": "hz_saber_abierto",
+			"nombre": "Saber abierto",
+			"descripcion": "Lo que se descubre se publica y cualquiera puede usarlo.",
+			"ambito": "ciencia",
+			"era_minima": "industrial",
+			"efectos": {
+				"adopcion": 0.08,
+				"investigacion": 0.02,
+				"produccion_comercio": -0.02
+			},
+			"apoyos": {
+				"intelectuales": 0.08,
+				"industriales": -0.06
+			},
+			"coste_legitimidad": 0.03,
+			"requiere_tec": [
+				"prensa_masas"
+			],
+			"excluye": [
+				"hz_ley_de_patentes"
+			]
+		},
+		{
+			"id": "hz_jornada_de_ocho_horas",
+			"nombre": "Jornada de ocho horas",
+			"descripcion": "Ocho de trabajo, ocho de descanso y ocho de lo que uno quiera.",
+			"ambito": "trabajo",
+			"era_minima": "industrial",
+			"efectos": {
+				"bienestar": 0.05,
+				"salud": 0.02,
+				"produccion_industria": -0.04
+			},
+			"apoyos": {
+				"trabajadores": 0.15,
+				"industriales": -0.1
+			},
+			"coste_legitimidad": 0.04,
+			"requiere_tec": [
+				"sindicalismo"
+			]
+		},
+		{
+			"id": "hz_ley_de_cooperativas",
+			"nombre": "Ley de cooperativas",
+			"descripcion": "Crédito barato y exenciones para las empresas de sus socios.",
+			"ambito": "economia",
+			"era_minima": "industrial",
+			"efectos": {
+				"desigualdad": -0.04,
+				"produccion_comercio": 0.03
+			},
+			"apoyos": {
+				"hz_cooperativistas": 0.15,
+				"trabajadores": 0.06,
+				"industriales": -0.06
+			},
+			"coste_legitimidad": 0.03,
+			"requiere_tec": [
+				"hz_cooperativismo"
+			]
+		},
+		{
+			"id": "hz_parques_nacionales",
+			"nombre": "Parques nacionales",
+			"descripcion": "Hay montes y ríos que no se tocan.",
+			"ambito": "ecologia",
+			"era_minima": "industrial",
+			"efectos": {
+				"restauracion": 0.1,
+				"bienestar": 0.02,
+				"produccion_extraccion": -0.03
+			},
+			"apoyos": {
+				"ecologistas": 0.1,
+				"industriales": -0.05
+			},
+			"coste_legitimidad": 0.03,
+			"requiere_tec": [
+				"ecologia_cientifica"
+			]
+		},
+		{
+			"id": "hz_servicio_militar_universal",
+			"nombre": "Servicio militar universal",
+			"descripcion": "Todo ciudadano pasa por el cuartel.",
+			"ambito": "ejercito",
+			"era_minima": "industrial",
+			"efectos": {
+				"militar_fuerza": 0.08,
+				"militar_moral": -0.03,
+				"bienestar": -0.02
+			},
+			"apoyos": {
+				"militares": 0.08,
+				"trabajadores": -0.05
+			},
+			"coste_legitimidad": 0.04,
+			"requiere_tec": [
+				"nacionalismo"
+			]
+		},
+		{
+			"id": "hz_jurados_populares",
+			"nombre": "Jurados populares",
+			"descripcion": "A cada cual lo juzgan sus vecinos.",
+			"ambito": "justicia",
+			"era_minima": "industrial",
+			"efectos": {
+				"legitimidad": 0.04,
+				"corrupcion": -0.03
+			},
+			"apoyos": {
+				"trabajadores": 0.05,
+				"nobleza": -0.04
+			},
+			"coste_legitimidad": 0.03,
+			"requiere_tec": [
+				"constitucionalismo"
+			]
+		},
+		{
+			"id": "hz_puertos_francos",
+			"nombre": "Puertos francos",
+			"descripcion": "Ciudades donde entran gentes y mercancías sin aduana.",
+			"ambito": "migracion",
+			"era_minima": "industrial",
+			"efectos": {
+				"comercio_capacidad": 0.06,
+				"migracion": 0.08,
+				"impuestos_eficiencia": -0.03
+			},
+			"apoyos": {
+				"mercaderes": 0.08,
+				"hz_navegantes": 0.08
+			},
+			"coste_legitimidad": 0.03,
+			"requiere_tec": [
+				"economia_politica"
+			]
+		},
+		{
+			"id": "hz_templos_de_la_razon",
+			"nombre": "Templos de la razón",
+			"descripcion": "La escuela ocupa el lugar que tenía el púlpito.",
+			"ambito": "religion",
+			"era_minima": "industrial",
+			"efectos": {
+				"educacion": 0.03,
+				"legitimidad": -0.02
+			},
+			"apoyos": {
+				"sacerdotes": -0.1,
+				"intelectuales": 0.08
+			},
+			"coste_legitimidad": 0.04,
+			"requiere_tec": [
+				"educacion_universal"
+			]
+		},
+		{
+			"id": "hz_renta_basica",
+			"nombre": "Renta básica",
+			"descripcion": "Todos cobran lo mínimo para vivir, trabajen o no.",
+			"ambito": "economia",
+			"era_minima": "contemporanea",
+			"efectos": {
+				"desigualdad": -0.08,
+				"bienestar": 0.05,
+				"impuestos_eficiencia": -0.06
+			},
+			"apoyos": {
+				"trabajadores": 0.12,
+				"industriales": -0.08
+			},
+			"coste_legitimidad": 0.05,
+			"requiere_tec": [
+				"estado_bienestar"
+			]
+		},
+		{
+			"id": "hz_neutralidad_de_la_red",
+			"nombre": "Neutralidad de la red",
+			"descripcion": "Por los cables viaja igual lo de todos.",
+			"ambito": "derechos",
+			"era_minima": "contemporanea",
+			"efectos": {
+				"educacion": 0.03,
+				"adopcion": 0.05
+			},
+			"apoyos": {
+				"tecnologos": 0.08,
+				"industriales": -0.04
+			},
+			"coste_legitimidad": 0.03,
+			"requiere_tec": [
+				"redes_globales"
+			]
+		},
+		{
+			"id": "hz_derecho_al_olvido",
+			"nombre": "Derecho al olvido",
+			"descripcion": "Cada cual puede borrar lo que las máquinas saben de él.",
+			"ambito": "derechos",
+			"era_minima": "contemporanea",
+			"efectos": {
+				"bienestar": 0.03,
+				"espionaje": -0.05
+			},
+			"apoyos": {
+				"intelectuales": 0.05,
+				"burocratas": -0.04
+			},
+			"coste_legitimidad": 0.03,
+			"requiere_tec": [
+				"hz_criptografia"
+			]
+		},
+		{
+			"id": "hz_economia_circular",
+			"nombre": "Economía circular",
+			"descripcion": "Quien fabrica algo responde de recogerlo.",
+			"ambito": "ecologia",
+			"era_minima": "contemporanea",
+			"efectos": {
+				"contaminacion": -0.1,
+				"mantenimiento": 0.03
+			},
+			"apoyos": {
+				"ecologistas": 0.12,
+				"industriales": -0.05
+			},
+			"coste_legitimidad": 0.03,
+			"requiere_tec": [
+				"hz_reciclaje_industrial"
+			]
+		},
+		{
+			"id": "hz_objecion_de_conciencia",
+			"nombre": "Objeción de conciencia",
+			"descripcion": "Nadie empuña un arma contra su voluntad.",
+			"ambito": "ejercito",
+			"era_minima": "contemporanea",
+			"efectos": {
+				"bienestar": 0.02,
+				"militar_fuerza": -0.04,
+				"legitimidad": 0.03
+			},
+			"apoyos": {
+				"militares": -0.08,
+				"intelectuales": 0.06
+			},
+			"coste_legitimidad": 0.03,
+			"requiere_tec": [
+				"derechos_universales"
+			]
+		},
+		{
+			"id": "hz_ciencia_ciudadana",
+			"nombre": "Ciencia ciudadana",
+			"descripcion": "Millones de aficionados contando pájaros, estrellas y terremotos.",
+			"ambito": "educacion",
+			"era_minima": "contemporanea",
+			"efectos": {
+				"investigacion": 0.04,
+				"educacion": 0.03
+			},
+			"apoyos": {
+				"intelectuales": 0.06,
+				"tecnologos": 0.06
+			},
+			"coste_legitimidad": 0.02,
+			"requiere_tec": [
+				"medios_sociales"
+			]
+		},
+		{
+			"id": "hz_becas_de_talento",
+			"nombre": "Becas de talento",
+			"descripcion": "El hijo de nadie puede llegar a donde sirva.",
+			"ambito": "trabajo",
+			"era_minima": "contemporanea",
+			"efectos": {
+				"educacion": 0.04,
+				"desigualdad": -0.03
+			},
+			"apoyos": {
+				"trabajadores": 0.06,
+				"intelectuales": 0.05,
+				"nobleza": -0.05
+			},
+			"coste_legitimidad": 0.03,
+			"requiere_tec": [
+				"hz_microcreditos"
+			]
+		},
+		{
+			"id": "hz_cielos_limpios",
+			"nombre": "Cielos limpios",
+			"descripcion": "Quien sube algo a la órbita lo baja cuando deja de servir.",
+			"ambito": "ecologia",
+			"era_minima": "orbital",
+			"efectos": {
+				"mantenimiento": 0.02,
+				"estabilidad": 0.02,
+				"capacidad_lanzamiento": -0.03
+			},
+			"apoyos": {
+				"ecologistas": 0.08,
+				"hz_orbitales": 0.08
+			},
+			"coste_legitimidad": 0.03,
+			"requiere_tec": [
+				"limpieza_orbital"
+			]
+		},
+		{
+			"id": "hz_estatuto_de_las_estaciones",
+			"nombre": "Estatuto de las estaciones",
+			"descripcion": "Cada estación se da sus normas de convivencia.",
+			"ambito": "autonomia",
+			"era_minima": "orbital",
+			"efectos": {
+				"autonomia": 0.1,
+				"estabilidad": 0.03,
+				"impuestos_eficiencia": -0.03
+			},
+			"apoyos": {
+				"hz_orbitales": 0.15,
+				"burocratas": -0.05
+			},
+			"coste_legitimidad": 0.03,
+			"requiere_tec": [
+				"derecho_espacial"
+			]
+		},
+		{
+			"id": "hz_ciudadania_de_cuna_orbital",
+			"nombre": "Ciudadanía de cuna orbital",
+			"descripcion": "Quien nace en el espacio es ciudadano de pleno derecho.",
+			"ambito": "migracion",
+			"era_minima": "orbital",
+			"efectos": {
+				"crecimiento": 0.02,
+				"migracion": 0.08
+			},
+			"apoyos": {
+				"colonos": 0.08,
+				"hz_orbitales": 0.1
+			},
+			"coste_legitimidad": 0.03,
+			"requiere_tec": [
+				"hz_tratado_de_la_orbita_comun"
+			]
+		},
+		{
+			"id": "hz_carta_de_las_colonias",
+			"nombre": "Carta de las colonias",
+			"descripcion": "Las colonias se gobiernan y mandan delegados a la metrópoli.",
+			"ambito": "autonomia",
+			"era_minima": "interplanetaria",
+			"efectos": {
+				"autonomia": 0.12,
+				"estabilidad": 0.04,
+				"capacidad_administrativa": 1.0
+			},
+			"apoyos": {
+				"colonos": 0.15,
+				"burocratas": -0.06
+			},
+			"coste_legitimidad": 0.04,
+			"requiere_tec": [
+				"gobierno_distribuido"
+			],
+			"excluye": [
+				"hz_metropoli_tutelar"
+			]
+		},
+		{
+			"id": "hz_metropoli_tutelar",
+			"nombre": "Metrópoli tutelar",
+			"descripcion": "Las colonias producen y la metrópoli decide.",
+			"ambito": "autonomia",
+			"era_minima": "interplanetaria",
+			"efectos": {
+				"impuestos_eficiencia": 0.06,
+				"autonomia": -0.1
+			},
+			"apoyos": {
+				"colonos": -0.15,
+				"burocratas": 0.08
+			},
+			"coste_legitimidad": 0.03,
+			"requiere_tec": [
+				"puertos_espaciales"
+			],
+			"excluye": [
+				"hz_carta_de_las_colonias"
+			]
+		},
+		{
+			"id": "hz_derechos_de_las_mentes_asistentes",
+			"nombre": "Derechos de las mentes asistentes",
+			"descripcion": "Lo que piensa y siente no es propiedad de nadie.",
+			"ambito": "derechos",
+			"era_minima": "interplanetaria",
+			"efectos": {
+				"estabilidad": 0.03,
+				"legitimidad": 0.03,
+				"produccion_servicios": -0.03
+			},
+			"apoyos": {
+				"sinteticos": 0.15,
+				"industriales": -0.06
+			},
+			"coste_legitimidad": 0.04,
+			"requiere_tec": [
+				"hz_mentes_asistentes"
+			]
+		},
+		{
+			"id": "hz_ley_de_no_injerencia",
+			"nombre": "Ley de no injerencia",
+			"descripcion": "A los pueblos que aún no han salido de su mundo se les deja en paz.",
+			"ambito": "justicia",
+			"era_minima": "interestelar",
+			"efectos": {
+				"diplomacia": 0.08,
+				"influencia": -0.04
+			},
+			"apoyos": {
+				"hz_xenofilos": 0.12,
+				"militares": -0.05
+			},
+			"coste_legitimidad": 0.03,
+			"requiere_tec": [
+				"etica_interespecies"
+			]
+		},
+		{
+			"id": "hz_ciudadania_entre_especies",
+			"nombre": "Ciudadanía entre especies",
+			"descripcion": "Ciudadano es quien vive aquí, tenga las patas que tenga.",
+			"ambito": "migracion",
+			"era_minima": "interestelar",
+			"efectos": {
+				"migracion": 0.1,
+				"crecimiento": 0.03,
+				"estabilidad": -0.02
+			},
+			"apoyos": {
+				"hz_xenofilos": 0.15
+			},
+			"coste_legitimidad": 0.04,
+			"requiere_tec": [
+				"hz_diplomacia_entre_especies"
+			]
+		},
+		{
+			"id": "hz_custodia_de_mundos_jardin",
+			"nombre": "Custodia de mundos jardín",
+			"descripcion": "Los mundos con vida propia se visitan, no se ocupan.",
+			"ambito": "ecologia",
+			"era_minima": "galactica",
+			"efectos": {
+				"restauracion": 0.15,
+				"terraformacion": -0.1,
+				"influencia": 0.05
+			},
+			"apoyos": {
+				"hz_custodios": 0.15,
+				"ecologistas": 0.1,
+				"colonos": -0.08
+			},
+			"coste_legitimidad": 0.04,
+			"requiere_tec": [
+				"hz_ecologia_de_sistemas_estelares"
+			]
+		},
+		{
+			"id": "hz_voto_de_los_ausentes",
+			"nombre": "Voto de los ausentes",
+			"descripcion": "Los dominios lejanos votan aunque su voto llegue con siglos de retraso.",
+			"ambito": "derechos",
+			"era_minima": "intergalactica",
+			"efectos": {
+				"legitimidad": 0.05,
+				"autonomia": 0.05,
+				"capacidad_administrativa": 3.0
+			},
+			"apoyos": {
+				"colonos": 0.1,
+				"burocratas": -0.04
+			},
+			"coste_legitimidad": 0.04,
+			"requiere_tec": [
+				"comunicacion_cosmica"
+			]
+		},
+		{
+			"id": "hz_derecho_a_la_finitud",
+			"nombre": "Derecho a la finitud",
+			"descripcion": "Nadie está obligado a vivir para siempre.",
+			"ambito": "derechos",
+			"era_minima": "trascendencia",
+			"efectos": {
+				"bienestar": 0.05,
+				"natalidad": 0.03,
+				"longevidad": -0.05
+			},
+			"apoyos": {
+				"hz_custodios": 0.08,
+				"sinteticos": -0.05
+			},
+			"coste_legitimidad": 0.04,
+			"requiere_tec": [
+				"hz_herencia_biologica"
+			]
+		}
+	]
+}

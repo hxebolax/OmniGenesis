@@ -1,0 +1,76 @@
+{
+	"formato": 1,
+	"seccion": "ajustes",
+	"elementos": [
+		{
+			"id": "diplomacia",
+			"valores": {
+				"traduccion_por_turno": 0.04,
+				"traduccion_misma_especie": 0.6,
+				"traduccion_mismo_mundo": 0.2,
+				"traduccion_minima_tratos": 0.25,
+				"traduccion_minima_alianzas": 0.6,
+				"decaimiento_memoria": 0.97,
+				"decaimiento_promesa_rota": 0.992,
+				"decaimiento_reputacion": 0.98,
+				"turnos_caducidad_propuesta": 4,
+				"capacidad_ruta_tratado": 40.0,
+				"coste_reputacion_romper": 0.25,
+				"coste_reputacion_guerra_sin_motivo": 0.3,
+				"coste_legitimidad_romper": 0.05,
+				"integracion_federacion_por_turno": 0.01,
+				"umbral_secesion_descontento": 0.85,
+				"umbral_secesion_estabilidad": 0.25,
+				"enfriamiento_mejorar": 3,
+				"umbral_aceptar": 0.0,
+				"margen_contraoferta": 0.35
+			}
+		},
+		{
+			"id": "ia",
+			"valores": {
+				"max_facciones_por_turno": 8,
+				"max_acciones_por_faccion": 6,
+				"max_candidatas": 60,
+				"turnos_entre_propuestas": 4,
+				"ventaja_para_atacar": 1.6,
+				"cansancio_para_paz": 0.5,
+				"fraccion_adultos_en_armas": 0.06,
+				"reserva_tesoro": 50.0
+			}
+		},
+		{
+			"id": "automatizacion",
+			"valores": {
+				"max_obras_por_asentamiento": 2,
+				"max_acciones_por_politica": 4,
+				"historial_maximo": 50,
+				"guarnicion_objetivo": 0.02
+			}
+		},
+		{
+			"id": "conflictos",
+			"valores": {
+				"max_fraccion_adultos": 0.3,
+				"sueldo_por_persona": 0.02,
+				"azar_batalla": 0.15,
+				"ventaja_defensor": 1.15,
+				"bonus_sorpresa": 0.25,
+				"bajas_base": 0.18,
+				"moral_ruptura": 0.25,
+				"desgaste_sin_suministro": 0.05,
+				"asedio_por_turno": 0.12,
+				"bajas_civiles": 0.01,
+				"dano_edificios": 0.05,
+				"cansancio_por_turno": 0.01,
+				"cansancio_por_bajas": 0.4,
+				"preparacion_por_turno": 0.05,
+				"saqueo": 0.3,
+				"fortificacion_paso": 0.1,
+				"umbral_guerra_civil_estabilidad": 0.15,
+				"umbral_guerra_civil_legitimidad": 0.2,
+				"probabilidad_guerra_civil": 0.15
+			}
+		}
+	]
+}

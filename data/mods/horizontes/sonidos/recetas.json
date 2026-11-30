@@ -1,0 +1,950 @@
+{
+	"recetas": [
+		{
+			"id": "hz_cadena_sal",
+			"semilla": 9101,
+			"segundos": 1.1,
+			"bucle": false,
+			"capas": [
+				{
+					"tipo": "notas",
+					"frecuencias": [
+						523.25,
+						659.26,
+						783.99,
+						1046.5
+					],
+					"paso": 0.11,
+					"duracion": 0.35,
+					"timbre": "campana"
+				},
+				{
+					"tipo": "ruido",
+					"segundos": 0.7,
+					"bajo": 3000,
+					"alto": 9000,
+					"ritmo": 5,
+					"vol": 0.25,
+					"inicio": 0.1
+				}
+			]
+		},
+		{
+			"id": "hz_cadena_cronistas",
+			"semilla": 9102,
+			"segundos": 1.3,
+			"bucle": false,
+			"capas": [
+				{
+					"tipo": "notas",
+					"frecuencias": [
+						293.66,
+						349.23,
+						440.0
+					],
+					"paso": 0.32,
+					"duracion": 0.6,
+					"timbre": "suave",
+					"ritmo": 3.5
+				},
+				{
+					"tipo": "barrido",
+					"desde": 110,
+					"hasta": 70,
+					"segundos": 0.4,
+					"timbre": "seno",
+					"vol": 0.5
+				}
+			]
+		},
+		{
+			"id": "hz_cadena_aguas",
+			"semilla": 9103,
+			"segundos": 1.2,
+			"bucle": false,
+			"capas": [
+				{
+					"tipo": "barrido",
+					"desde": 520,
+					"hasta": 180,
+					"segundos": 0.9,
+					"timbre": "suave",
+					"ritmo": 2.5
+				},
+				{
+					"tipo": "salpicado",
+					"cantidad": 7,
+					"desde": 900,
+					"hasta": 2400,
+					"duracion": 0.09,
+					"timbre": "seno",
+					"ritmo": 18,
+					"vol": 0.6
+				}
+			]
+		},
+		{
+			"id": "hz_cadena_mar",
+			"semilla": 9104,
+			"segundos": 1.4,
+			"bucle": false,
+			"capas": [
+				{
+					"tipo": "ruido",
+					"segundos": 1.3,
+					"bajo": 120,
+					"alto": 900,
+					"periodo": 1.3,
+					"vol": 0.6
+				},
+				{
+					"tipo": "notas",
+					"frecuencias": [
+						392.0,
+						587.33
+					],
+					"paso": 0.45,
+					"duracion": 0.7,
+					"timbre": "campana",
+					"ritmo": 3,
+					"inicio": 0.2
+				}
+			]
+		},
+		{
+			"id": "hz_cadena_tierra",
+			"semilla": 9105,
+			"segundos": 1.3,
+			"bucle": false,
+			"capas": [
+				{
+					"tipo": "acorde",
+					"frecuencias": [
+						110.0,
+						164.81,
+						220.0,
+						261.63
+					],
+					"segundos": 1.2,
+					"timbre": "metal",
+					"ataque": 0.02,
+					"caida": 0.7
+				}
+			]
+		},
+		{
+			"id": "hz_cadena_maquinas",
+			"semilla": 9106,
+			"segundos": 0.9,
+			"bucle": false,
+			"capas": [
+				{
+					"tipo": "notas",
+					"frecuencias": [
+						880.0,
+						659.26,
+						880.0,
+						1318.51,
+						659.26
+					],
+					"paso": 0.08,
+					"duracion": 0.09,
+					"timbre": "cuadrada",
+					"ritmo": 14,
+					"vol": 0.7
+				},
+				{
+					"tipo": "barrido",
+					"desde": 200,
+					"hasta": 400,
+					"segundos": 0.5,
+					"timbre": "sierra",
+					"vol": 0.25,
+					"inicio": 0.35
+				}
+			]
+		},
+		{
+			"id": "hz_cadena_senal",
+			"semilla": 9107,
+			"segundos": 1.2,
+			"bucle": false,
+			"capas": [
+				{
+					"tipo": "notas",
+					"frecuencias": [
+						1318.51,
+						1318.51
+					],
+					"paso": 0.1,
+					"duracion": 0.08,
+					"timbre": "seno",
+					"ritmo": 20
+				},
+				{
+					"tipo": "notas",
+					"frecuencias": [
+						1318.51
+					],
+					"paso": 0.1,
+					"duracion": 0.08,
+					"timbre": "seno",
+					"ritmo": 20,
+					"inicio": 0.42
+				},
+				{
+					"tipo": "notas",
+					"frecuencias": [
+						1318.51,
+						1318.51
+					],
+					"paso": 0.1,
+					"duracion": 0.08,
+					"timbre": "seno",
+					"ritmo": 20,
+					"inicio": 0.74
+				}
+			]
+		},
+		{
+			"id": "hz_cadena_casa",
+			"semilla": 9108,
+			"segundos": 1.1,
+			"bucle": false,
+			"capas": [
+				{
+					"tipo": "acorde",
+					"frecuencias": [
+						293.66,
+						311.13
+					],
+					"segundos": 1.0,
+					"timbre": "metal",
+					"ataque": 0.01,
+					"caida": 0.6
+				},
+				{
+					"tipo": "barrido",
+					"desde": 90,
+					"hasta": 60,
+					"segundos": 0.3,
+					"timbre": "seno",
+					"vol": 0.6
+				}
+			]
+		},
+		{
+			"id": "hz_cadena_ausentes",
+			"semilla": 9109,
+			"segundos": 1.5,
+			"bucle": false,
+			"capas": [
+				{
+					"tipo": "barrido",
+					"desde": 220,
+					"hasta": 440,
+					"segundos": 1.2,
+					"timbre": "suave",
+					"ritmo": 1.5,
+					"vol": 0.7
+				},
+				{
+					"tipo": "notas",
+					"frecuencias": [
+						1174.66
+					],
+					"paso": 0.1,
+					"duracion": 0.6,
+					"timbre": "campana",
+					"ritmo": 3,
+					"inicio": 0.8,
+					"vol": 0.5
+				}
+			]
+		},
+		{
+			"id": "hz_cadena_teatro",
+			"semilla": 9110,
+			"segundos": 1.2,
+			"bucle": false,
+			"capas": [
+				{
+					"tipo": "notas",
+					"frecuencias": [
+						261.63,
+						329.63,
+						392.0,
+						523.25,
+						659.26
+					],
+					"paso": 0.09,
+					"duracion": 0.25,
+					"timbre": "sierra",
+					"ritmo": 7,
+					"vol": 0.6
+				},
+				{
+					"tipo": "ruido",
+					"segundos": 0.8,
+					"bajo": 1500,
+					"alto": 6000,
+					"ritmo": 3,
+					"vol": 0.35,
+					"inicio": 0.4
+				}
+			]
+		},
+		{
+			"id": "hz_cadena_grano",
+			"semilla": 9111,
+			"segundos": 1.0,
+			"bucle": false,
+			"capas": [
+				{
+					"tipo": "acorde",
+					"frecuencias": [
+						587.33,
+						895.38,
+						1288.4
+					],
+					"segundos": 0.5,
+					"timbre": "metal",
+					"ataque": 0.002,
+					"caida": 0.4
+				},
+				{
+					"tipo": "notas",
+					"frecuencias": [
+						261.63,
+						329.63
+					],
+					"paso": 0.22,
+					"duracion": 0.4,
+					"timbre": "suave",
+					"inicio": 0.35
+				}
+			]
+		},
+		{
+			"id": "hz_cadena_invierno",
+			"semilla": 9112,
+			"segundos": 1.6,
+			"bucle": false,
+			"capas": [
+				{
+					"tipo": "ruido",
+					"segundos": 1.5,
+					"bajo": 500,
+					"alto": 3500,
+					"periodo": 1.6,
+					"vol": 0.5
+				},
+				{
+					"tipo": "notas",
+					"frecuencias": [
+						146.83
+					],
+					"paso": 0.1,
+					"duracion": 1.2,
+					"timbre": "campana",
+					"ritmo": 2,
+					"inicio": 0.3
+				}
+			]
+		},
+		{
+			"id": "hz_crisis_plaga",
+			"semilla": 9201,
+			"segundos": 1.2,
+			"bucle": false,
+			"capas": [
+				{
+					"tipo": "acorde",
+					"frecuencias": [
+						196,
+						199,
+						207
+					],
+					"segundos": 1.1,
+					"timbre": "sierra",
+					"ataque": 0.05,
+					"caida": 0.3
+				},
+				{
+					"tipo": "salpicado",
+					"cantidad": 14,
+					"desde": 2500,
+					"hasta": 4500,
+					"duracion": 0.04,
+					"timbre": "cuadrada",
+					"ritmo": 30,
+					"vol": 0.35
+				}
+			]
+		},
+		{
+			"id": "hz_crisis_clima",
+			"semilla": 9202,
+			"segundos": 1.5,
+			"bucle": false,
+			"capas": [
+				{
+					"tipo": "ruido",
+					"segundos": 1.4,
+					"bajo": 300,
+					"alto": 2500,
+					"periodo": 0.9,
+					"vol": 0.7
+				},
+				{
+					"tipo": "barrido",
+					"desde": 90,
+					"hasta": 40,
+					"segundos": 0.9,
+					"timbre": "seno",
+					"ritmo": 3,
+					"inicio": 0.4
+				}
+			]
+		},
+		{
+			"id": "hz_crisis_economica",
+			"semilla": 9203,
+			"segundos": 1.1,
+			"bucle": false,
+			"capas": [
+				{
+					"tipo": "notas",
+					"frecuencias": [
+						1046.5,
+						880.0,
+						698.46,
+						587.33,
+						466.16,
+						392.0
+					],
+					"paso": 0.1,
+					"duracion": 0.14,
+					"timbre": "cuadrada",
+					"ritmo": 12,
+					"vol": 0.6
+				},
+				{
+					"tipo": "barrido",
+					"desde": 160,
+					"hasta": 80,
+					"segundos": 0.5,
+					"timbre": "sierra",
+					"vol": 0.4,
+					"inicio": 0.6
+				}
+			]
+		},
+		{
+			"id": "hz_crisis_social",
+			"semilla": 9204,
+			"segundos": 1.3,
+			"bucle": false,
+			"capas": [
+				{
+					"tipo": "ruido",
+					"segundos": 1.2,
+					"bajo": 250,
+					"alto": 1800,
+					"periodo": 0.5,
+					"vol": 0.55
+				},
+				{
+					"tipo": "notas",
+					"frecuencias": [
+						110,
+						110,
+						110
+					],
+					"paso": 0.22,
+					"duracion": 0.15,
+					"timbre": "seno",
+					"ritmo": 14,
+					"inicio": 0.2
+				}
+			]
+		},
+		{
+			"id": "hz_crisis_orbital",
+			"semilla": 9205,
+			"segundos": 1.2,
+			"bucle": false,
+			"capas": [
+				{
+					"tipo": "notas",
+					"frecuencias": [
+						1174.66,
+						880.0,
+						1174.66,
+						880.0
+					],
+					"paso": 0.18,
+					"duracion": 0.14,
+					"timbre": "seno",
+					"ritmo": 9
+				},
+				{
+					"tipo": "ruido",
+					"segundos": 1.1,
+					"bajo": 4000,
+					"alto": 11000,
+					"periodo": 0.25,
+					"vol": 0.3
+				}
+			]
+		},
+		{
+			"id": "hz_crisis_cosmica",
+			"semilla": 9206,
+			"segundos": 1.8,
+			"bucle": false,
+			"capas": [
+				{
+					"tipo": "barrido",
+					"desde": 140,
+					"hasta": 45,
+					"segundos": 1.7,
+					"timbre": "suave",
+					"ritmo": 1.2
+				},
+				{
+					"tipo": "colchon",
+					"frecuencias": [
+						220.0,
+						311.13,
+						369.99
+					],
+					"segundos": 1.7,
+					"timbre": "seno",
+					"vol": 0.5
+				}
+			]
+		},
+		{
+			"id": "hz_crisis_fin_de_era",
+			"semilla": 9207,
+			"segundos": 2.2,
+			"bucle": false,
+			"capas": [
+				{
+					"tipo": "notas",
+					"frecuencias": [
+						55,
+						55,
+						55
+					],
+					"paso": 0.4,
+					"duracion": 0.5,
+					"timbre": "seno",
+					"ritmo": 5
+				},
+				{
+					"tipo": "acorde",
+					"frecuencias": [
+						110.0,
+						155.56,
+						185.0,
+						233.08
+					],
+					"segundos": 1.4,
+					"timbre": "metal",
+					"ataque": 0.3,
+					"caida": 0.6,
+					"inicio": 0.8,
+					"vol": 0.8
+				}
+			]
+		},
+		{
+			"id": "hz_mega_planetaria",
+			"semilla": 9301,
+			"segundos": 1.3,
+			"bucle": false,
+			"capas": [
+				{
+					"tipo": "notas",
+					"frecuencias": [
+						196.0,
+						293.66,
+						392.0
+					],
+					"paso": 0.18,
+					"duracion": 0.5,
+					"timbre": "metal",
+					"ritmo": 4
+				},
+				{
+					"tipo": "acorde",
+					"frecuencias": [
+						196.0,
+						293.66,
+						392.0,
+						493.88
+					],
+					"segundos": 0.7,
+					"timbre": "suave",
+					"inicio": 0.55
+				}
+			]
+		},
+		{
+			"id": "hz_mega_estelar",
+			"semilla": 9302,
+			"segundos": 1.5,
+			"bucle": false,
+			"capas": [
+				{
+					"tipo": "notas",
+					"frecuencias": [
+						293.66,
+						440.0,
+						587.33,
+						880.0
+					],
+					"paso": 0.16,
+					"duracion": 0.5,
+					"timbre": "metal",
+					"ritmo": 4
+				},
+				{
+					"tipo": "notas",
+					"frecuencias": [
+						1174.66,
+						1760.0
+					],
+					"paso": 0.2,
+					"duracion": 0.6,
+					"timbre": "campana",
+					"ritmo": 3,
+					"inicio": 0.7
+				}
+			]
+		},
+		{
+			"id": "hz_mega_cosmica",
+			"semilla": 9303,
+			"segundos": 1.9,
+			"bucle": false,
+			"capas": [
+				{
+					"tipo": "colchon",
+					"frecuencias": [
+						73.42,
+						146.83,
+						220.0,
+						293.66,
+						369.99
+					],
+					"segundos": 1.8,
+					"timbre": "suave"
+				},
+				{
+					"tipo": "notas",
+					"frecuencias": [
+						587.33,
+						880.0,
+						1174.66,
+						1760.0
+					],
+					"paso": 0.22,
+					"duracion": 0.7,
+					"timbre": "campana",
+					"ritmo": 2.5,
+					"inicio": 0.5,
+					"vol": 0.6
+				}
+			]
+		},
+		{
+			"id": "hz_hallazgo",
+			"semilla": 9401,
+			"segundos": 1.0,
+			"bucle": false,
+			"capas": [
+				{
+					"tipo": "notas",
+					"frecuencias": [
+						783.99,
+						1567.98
+					],
+					"paso": 0.14,
+					"duracion": 0.4,
+					"timbre": "campana",
+					"ritmo": 5
+				},
+				{
+					"tipo": "notas",
+					"frecuencias": [
+						1567.98
+					],
+					"paso": 0.1,
+					"duracion": 0.3,
+					"timbre": "seno",
+					"ritmo": 6,
+					"inicio": 0.55,
+					"vol": 0.35
+				}
+			]
+		},
+		{
+			"id": "hz_escenario",
+			"semilla": 9402,
+			"segundos": 1.6,
+			"bucle": false,
+			"capas": [
+				{
+					"tipo": "ruido",
+					"segundos": 0.9,
+					"bajo": 400,
+					"alto": 5000,
+					"ritmo": 2.5,
+					"vol": 0.3
+				},
+				{
+					"tipo": "acorde",
+					"frecuencias": [
+						220.0,
+						329.63,
+						440.0,
+						554.37
+					],
+					"segundos": 1.1,
+					"timbre": "suave",
+					"ataque": 0.25,
+					"caida": 0.5,
+					"inicio": 0.4
+				}
+			]
+		},
+		{
+			"id": "hz_amb_algas",
+			"semilla": 9501,
+			"segundos": 12.0,
+			"bucle": true,
+			"capas": [
+				{
+					"tipo": "ruido",
+					"segundos": 12,
+					"bajo": 120,
+					"alto": 800,
+					"periodo": 5.0
+				},
+				{
+					"tipo": "salpicado",
+					"cantidad": 26,
+					"desde": 500,
+					"hasta": 1500,
+					"duracion": 0.12,
+					"timbre": "seno",
+					"ritmo": 16,
+					"vol": 0.35
+				}
+			]
+		},
+		{
+			"id": "hz_amb_manglar",
+			"semilla": 9502,
+			"segundos": 12.0,
+			"bucle": true,
+			"capas": [
+				{
+					"tipo": "ruido",
+					"segundos": 12,
+					"bajo": 200,
+					"alto": 1200,
+					"periodo": 7.0,
+					"vol": 0.6
+				},
+				{
+					"tipo": "salpicado",
+					"cantidad": 18,
+					"desde": 2200,
+					"hasta": 4200,
+					"duracion": 0.14,
+					"timbre": "seno",
+					"ritmo": 12,
+					"vol": 0.3
+				},
+				{
+					"tipo": "salpicado",
+					"cantidad": 14,
+					"desde": 700,
+					"hasta": 1300,
+					"duracion": 0.08,
+					"timbre": "suave",
+					"ritmo": 22,
+					"vol": 0.3
+				}
+			]
+		},
+		{
+			"id": "hz_amb_sabana",
+			"semilla": 9503,
+			"segundos": 12.0,
+			"bucle": true,
+			"capas": [
+				{
+					"tipo": "ruido",
+					"segundos": 12,
+					"bajo": 400,
+					"alto": 2200,
+					"periodo": 6.0,
+					"vol": 0.7
+				},
+				{
+					"tipo": "salpicado",
+					"cantidad": 60,
+					"desde": 3500,
+					"hasta": 5500,
+					"duracion": 0.05,
+					"timbre": "cuadrada",
+					"ritmo": 28,
+					"vol": 0.12
+				}
+			]
+		},
+		{
+			"id": "hz_amb_taiga",
+			"semilla": 9504,
+			"segundos": 12.0,
+			"bucle": true,
+			"capas": [
+				{
+					"tipo": "ruido",
+					"segundos": 12,
+					"bajo": 150,
+					"alto": 900,
+					"periodo": 8.0
+				},
+				{
+					"tipo": "salpicado",
+					"cantidad": 9,
+					"desde": 180,
+					"hasta": 420,
+					"duracion": 0.1,
+					"timbre": "sierra",
+					"ritmo": 25,
+					"vol": 0.3
+				}
+			]
+		},
+		{
+			"id": "hz_amb_altiplano",
+			"semilla": 9505,
+			"segundos": 12.0,
+			"bucle": true,
+			"capas": [
+				{
+					"tipo": "ruido",
+					"segundos": 12,
+					"bajo": 900,
+					"alto": 4000,
+					"periodo": 7.0,
+					"vol": 0.8
+				},
+				{
+					"tipo": "ruido",
+					"segundos": 12,
+					"bajo": 150,
+					"alto": 500,
+					"periodo": 11.0,
+					"vol": 0.3
+				}
+			]
+		},
+		{
+			"id": "hz_amb_geiseres",
+			"semilla": 9506,
+			"segundos": 12.0,
+			"bucle": true,
+			"capas": [
+				{
+					"tipo": "ruido",
+					"segundos": 12,
+					"bajo": 80,
+					"alto": 500,
+					"periodo": 3.0,
+					"vol": 0.7
+				},
+				{
+					"tipo": "salpicado",
+					"cantidad": 40,
+					"desde": 120,
+					"hasta": 380,
+					"duracion": 0.16,
+					"timbre": "seno",
+					"ritmo": 14,
+					"vol": 0.45
+				},
+				{
+					"tipo": "ruido",
+					"segundos": 12,
+					"bajo": 3500,
+					"alto": 9000,
+					"periodo": 4.0,
+					"vol": 0.18
+				}
+			]
+		},
+		{
+			"id": "hz_amb_nubes",
+			"semilla": 9507,
+			"segundos": 12.0,
+			"bucle": true,
+			"capas": [
+				{
+					"tipo": "colchon",
+					"frecuencias": [
+						220.0,
+						329.63,
+						440.0
+					],
+					"segundos": 12,
+					"timbre": "seno",
+					"vol": 0.5
+				},
+				{
+					"tipo": "ruido",
+					"segundos": 12,
+					"bajo": 300,
+					"alto": 1500,
+					"periodo": 9.0,
+					"vol": 0.5
+				}
+			]
+		},
+		{
+			"id": "hz_amb_cristal",
+			"semilla": 9508,
+			"segundos": 12.0,
+			"bucle": true,
+			"capas": [
+				{
+					"tipo": "colchon",
+					"frecuencias": [
+						110.0,
+						164.81
+					],
+					"segundos": 12,
+					"timbre": "campana",
+					"vol": 0.4
+				},
+				{
+					"tipo": "salpicado",
+					"cantidad": 22,
+					"desde": 1800,
+					"hasta": 4800,
+					"duracion": 0.5,
+					"timbre": "campana",
+					"ritmo": 5,
+					"vol": 0.3
+				}
+			]
+		}
+	]
+}

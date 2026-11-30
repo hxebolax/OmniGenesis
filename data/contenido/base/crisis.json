@@ -1,0 +1,4004 @@
+{
+	"formato": 1,
+	"seccion": "crisis",
+	"elementos": [
+		{
+			"id": "sequia",
+			"nombre": "Sequía",
+			"descripcion": "Faltan las lluvias y las cosechas se pierden.",
+			"era_minima": "primitiva",
+			"ambito": "asentamiento",
+			"condiciones": [
+				{
+					"tipo": "poblacion_min",
+					"valor": 50
+				}
+			],
+			"probabilidad": 0.00875,
+			"avisos": 2,
+			"duracion": 4,
+			"senal": "Las lluvias se retrasan en {lugar} y los pozos bajan.",
+			"efectos": {
+				"produccion_agricultura": -0.3
+			},
+			"inicio": [],
+			"impacto": [
+				{
+					"op": "recurso",
+					"recurso": "agua",
+					"cantidad": -8
+				},
+				{
+					"op": "asentamiento",
+					"atributo": "bienestar",
+					"delta": -0.03
+				}
+			],
+			"recuperacion": [
+				{
+					"op": "asentamiento",
+					"atributo": "bienestar",
+					"delta": 0.03
+				}
+			],
+			"preparacion": {
+				"agua": 10
+			},
+			"preparacion_tesoro": 2,
+			"respuestas": [
+				{
+					"id": "racionar",
+					"nombre": "Racionar el agua y el grano",
+					"descripcion": "Se reparte lo que hay. Nadie está contento y casi nadie muere.",
+					"coste": {},
+					"coste_tesoro": 0,
+					"mitigacion": 0.4,
+					"efectos": [
+						{
+							"op": "asentamiento",
+							"atributo": "descontento",
+							"delta": 0.08
+						}
+					],
+					"duracion_factor": 1.0,
+					"ia_peso": 1.0
+				},
+				{
+					"id": "pozos",
+					"nombre": "Abrir pozos y acequias de urgencia",
+					"descripcion": "Trabajo y herramientas a cambio de agua.",
+					"coste": {
+						"herramientas": 5
+					},
+					"coste_tesoro": 5,
+					"mitigacion": 0.6,
+					"efectos": [],
+					"duracion_factor": 1.0,
+					"ia_peso": 1.0
+				},
+				{
+					"id": "rogativas",
+					"nombre": "Rogativas",
+					"descripcion": "No traen agua, pero sí calma.",
+					"coste": {},
+					"coste_tesoro": 2,
+					"mitigacion": 0.1,
+					"efectos": [
+						{
+							"op": "asentamiento",
+							"atributo": "descontento",
+							"delta": -0.1
+						},
+						{
+							"op": "opinion_grupo",
+							"grupo": "sacerdotes",
+							"delta": 0.08
+						}
+					],
+					"duracion_factor": 1.0,
+					"ia_peso": 1.0
+				},
+				{
+					"id": "aguantar",
+					"nombre": "Aguantar sin hacer nada",
+					"descripcion": "No se gasta nada y se sufre la crisis entera.",
+					"coste": {},
+					"coste_tesoro": 0,
+					"mitigacion": 0.0,
+					"efectos": [],
+					"duracion_factor": 1.0,
+					"ia_peso": 0.1
+				}
+			],
+			"era_maxima": "contemporanea"
+		},
+		{
+			"id": "hambruna",
+			"nombre": "Hambruna",
+			"descripcion": "No hay comida para todos.",
+			"era_minima": "primitiva",
+			"ambito": "asentamiento",
+			"condiciones": [
+				{
+					"tipo": "poblacion_min",
+					"valor": 100
+				}
+			],
+			"probabilidad": 0.005,
+			"avisos": 2,
+			"duracion": 4,
+			"senal": "Los graneros de {lugar} se vacían antes de tiempo.",
+			"efectos": {
+				"crecimiento": -0.05,
+				"estabilidad": -0.05
+			},
+			"inicio": [],
+			"impacto": [
+				{
+					"op": "poblacion",
+					"factor": 0.97
+				},
+				{
+					"op": "asentamiento",
+					"atributo": "salud",
+					"delta": -0.04
+				},
+				{
+					"op": "asentamiento",
+					"atributo": "descontento",
+					"delta": 0.06
+				}
+			],
+			"recuperacion": [
+				{
+					"op": "asentamiento",
+					"atributo": "salud",
+					"delta": 0.05
+				}
+			],
+			"preparacion": {
+				"alimento": 20
+			},
+			"preparacion_tesoro": 3,
+			"respuestas": [
+				{
+					"id": "comprar_grano",
+					"nombre": "Comprar grano fuera",
+					"descripcion": "El tesoro paga lo que el campo no ha dado.",
+					"coste": {},
+					"coste_tesoro": 30,
+					"mitigacion": 0.7,
+					"efectos": [],
+					"duracion_factor": 1.0,
+					"ia_peso": 1.0
+				},
+				{
+					"id": "requisar",
+					"nombre": "Requisar reservas",
+					"descripcion": "Se saca el grano de donde lo haya, a la fuerza.",
+					"coste": {},
+					"coste_tesoro": 0,
+					"mitigacion": 0.5,
+					"efectos": [
+						{
+							"op": "atributo",
+							"atributo": "legitimidad",
+							"delta": -0.05
+						},
+						{
+							"op": "opinion_grupo",
+							"grupo": "campesinos",
+							"delta": -0.1,
+							"radicalizacion": 0.1
+						},
+						{
+							"op": "opinion_grupo",
+							"grupo": "nobleza",
+							"delta": -0.08
+						}
+					],
+					"duracion_factor": 1.0,
+					"ia_peso": 1.0
+				},
+				{
+					"id": "emigrar",
+					"nombre": "Dejar marchar a quien quiera",
+					"descripcion": "Menos bocas, y menos brazos.",
+					"coste": {},
+					"coste_tesoro": 0,
+					"mitigacion": 0.45,
+					"efectos": [
+						{
+							"op": "poblacion",
+							"factor": 0.94
+						}
+					],
+					"duracion_factor": 1.0,
+					"ia_peso": 1.0
+				},
+				{
+					"id": "aguantar",
+					"nombre": "Aguantar sin hacer nada",
+					"descripcion": "No se gasta nada y se sufre la crisis entera.",
+					"coste": {},
+					"coste_tesoro": 0,
+					"mitigacion": 0.0,
+					"efectos": [],
+					"duracion_factor": 1.0,
+					"ia_peso": 0.1
+				}
+			],
+			"era_maxima": "industrial"
+		},
+		{
+			"id": "inundacion",
+			"nombre": "Inundación",
+			"descripcion": "El agua lo cubre todo.",
+			"era_minima": "primitiva",
+			"ambito": "asentamiento",
+			"condiciones": [
+				{
+					"tipo": "poblacion_min",
+					"valor": 80
+				}
+			],
+			"probabilidad": 0.00625,
+			"avisos": 2,
+			"duracion": 2,
+			"senal": "El río de {lugar} baja crecido y oscuro.",
+			"efectos": {
+				"produccion_agricultura": -0.15
+			},
+			"inicio": [
+				{
+					"op": "edificios",
+					"dano": 0.2
+				},
+				{
+					"op": "recurso",
+					"recurso": "alimento",
+					"cantidad": -15
+				}
+			],
+			"impacto": [
+				{
+					"op": "edificios",
+					"dano": 0.05
+				},
+				{
+					"op": "asentamiento",
+					"atributo": "salud",
+					"delta": -0.03
+				}
+			],
+			"recuperacion": [
+				{
+					"op": "habitat",
+					"atributo": "nutrientes",
+					"delta": 5.0
+				}
+			],
+			"preparacion": {
+				"madera": 10,
+				"piedra": 5
+			},
+			"preparacion_tesoro": 3,
+			"respuestas": [
+				{
+					"id": "diques",
+					"nombre": "Levantar diques a toda prisa",
+					"descripcion": "Tierra, madera y todos los brazos disponibles.",
+					"coste": {
+						"madera": 15
+					},
+					"coste_tesoro": 3,
+					"mitigacion": 0.6,
+					"efectos": [],
+					"duracion_factor": 1.0,
+					"ia_peso": 1.0
+				},
+				{
+					"id": "evacuar",
+					"nombre": "Evacuar a las zonas altas",
+					"descripcion": "Se salva la gente; las casas, no.",
+					"coste": {},
+					"coste_tesoro": 5,
+					"mitigacion": 0.4,
+					"efectos": [
+						{
+							"op": "asentamiento",
+							"atributo": "bienestar",
+							"delta": -0.05
+						}
+					],
+					"duracion_factor": 1.0,
+					"ia_peso": 1.0
+				},
+				{
+					"id": "aguantar",
+					"nombre": "Aguantar sin hacer nada",
+					"descripcion": "No se gasta nada y se sufre la crisis entera.",
+					"coste": {},
+					"coste_tesoro": 0,
+					"mitigacion": 0.0,
+					"efectos": [],
+					"duracion_factor": 1.0,
+					"ia_peso": 0.1
+				}
+			],
+			"era_maxima": "orbital"
+		},
+		{
+			"id": "terremoto",
+			"nombre": "Terremoto",
+			"descripcion": "La tierra se sacude y lo construido se viene abajo.",
+			"era_minima": "primitiva",
+			"ambito": "asentamiento",
+			"condiciones": [
+				{
+					"tipo": "poblacion_min",
+					"valor": 100
+				}
+			],
+			"probabilidad": 0.00375,
+			"avisos": 1,
+			"duracion": 1,
+			"senal": "Temblores leves y animales inquietos en {lugar}.",
+			"efectos": {},
+			"inicio": [
+				{
+					"op": "edificios",
+					"dano": 0.35
+				},
+				{
+					"op": "poblacion",
+					"factor": 0.97
+				}
+			],
+			"impacto": [],
+			"recuperacion": [],
+			"preparacion": {
+				"materiales": 10
+			},
+			"preparacion_tesoro": 5,
+			"respuestas": [
+				{
+					"id": "rescate",
+					"nombre": "Rescate y refugios",
+					"descripcion": "Todo el mundo a desescombrar.",
+					"coste": {},
+					"coste_tesoro": 10,
+					"mitigacion": 0.5,
+					"efectos": [
+						{
+							"op": "asentamiento",
+							"atributo": "descontento",
+							"delta": -0.05
+						}
+					],
+					"duracion_factor": 1.0,
+					"ia_peso": 1.0
+				},
+				{
+					"id": "reconstruir_mejor",
+					"nombre": "Reconstruir con mejores técnicas",
+					"descripcion": "Más caro; la próxima vez aguantará.",
+					"coste": {
+						"materiales": 30
+					},
+					"coste_tesoro": 20,
+					"mitigacion": 0.7,
+					"efectos": [
+						{
+							"op": "asentamiento",
+							"atributo": "fortificacion",
+							"delta": 0.05
+						}
+					],
+					"duracion_factor": 1.0,
+					"ia_peso": 1.0
+				},
+				{
+					"id": "aguantar",
+					"nombre": "Aguantar sin hacer nada",
+					"descripcion": "No se gasta nada y se sufre la crisis entera.",
+					"coste": {},
+					"coste_tesoro": 0,
+					"mitigacion": 0.0,
+					"efectos": [],
+					"duracion_factor": 1.0,
+					"ia_peso": 0.1
+				}
+			],
+			"era_maxima": "interplanetaria"
+		},
+		{
+			"id": "erupcion",
+			"nombre": "Erupción volcánica",
+			"descripcion": "Ceniza, lava y un cielo oscurecido.",
+			"era_minima": "primitiva",
+			"ambito": "asentamiento",
+			"condiciones": [
+				{
+					"tipo": "poblacion_min",
+					"valor": 100
+				}
+			],
+			"probabilidad": 0.002,
+			"avisos": 3,
+			"duracion": 3,
+			"senal": "La montaña de {lugar} humea y el suelo se calienta.",
+			"efectos": {
+				"produccion_agricultura": -0.25
+			},
+			"inicio": [
+				{
+					"op": "edificios",
+					"dano": 0.25
+				},
+				{
+					"op": "poblacion",
+					"factor": 0.96
+				}
+			],
+			"impacto": [
+				{
+					"op": "asentamiento",
+					"atributo": "salud",
+					"delta": -0.05
+				},
+				{
+					"op": "habitat",
+					"atributo": "contaminacion",
+					"delta": 0.03
+				}
+			],
+			"recuperacion": [
+				{
+					"op": "habitat",
+					"atributo": "nutrientes",
+					"delta": 15.0
+				}
+			],
+			"preparacion": {
+				"alimento": 20
+			},
+			"preparacion_tesoro": 5,
+			"respuestas": [
+				{
+					"id": "evacuar",
+					"nombre": "Evacuación ordenada",
+					"descripcion": "Se abandona la zona antes de que sea tarde.",
+					"coste": {
+						"alimento": 10
+					},
+					"coste_tesoro": 10,
+					"mitigacion": 0.75,
+					"efectos": [],
+					"duracion_factor": 1.0,
+					"ia_peso": 1.0
+				},
+				{
+					"id": "ofrendas",
+					"nombre": "Aplacar a la montaña",
+					"descripcion": "Ofrendas y procesiones.",
+					"coste": {
+						"alimento": 5
+					},
+					"coste_tesoro": 0,
+					"mitigacion": 0.05,
+					"efectos": [
+						{
+							"op": "opinion_grupo",
+							"grupo": "sacerdotes",
+							"delta": 0.1
+						},
+						{
+							"op": "asentamiento",
+							"atributo": "descontento",
+							"delta": -0.05
+						}
+					],
+					"duracion_factor": 1.0,
+					"ia_peso": 1.0
+				},
+				{
+					"id": "aguantar",
+					"nombre": "Aguantar sin hacer nada",
+					"descripcion": "No se gasta nada y se sufre la crisis entera.",
+					"coste": {},
+					"coste_tesoro": 0,
+					"mitigacion": 0.0,
+					"efectos": [],
+					"duracion_factor": 1.0,
+					"ia_peso": 0.1
+				}
+			],
+			"era_maxima": "interplanetaria"
+		},
+		{
+			"id": "epidemia",
+			"nombre": "Epidemia",
+			"descripcion": "Una enfermedad se extiende de casa en casa.",
+			"era_minima": "primitiva",
+			"ambito": "asentamiento",
+			"condiciones": [
+				{
+					"tipo": "poblacion_min",
+					"valor": 300
+				}
+			],
+			"probabilidad": 0.0075,
+			"avisos": 2,
+			"duracion": 4,
+			"senal": "En {lugar} hay más enfermos de lo normal, con las mismas fiebres.",
+			"efectos": {
+				"crecimiento": -0.04,
+				"produccion_comercio": -0.15
+			},
+			"inicio": [],
+			"impacto": [
+				{
+					"op": "poblacion",
+					"factor": 0.96
+				},
+				{
+					"op": "asentamiento",
+					"atributo": "salud",
+					"delta": -0.06
+				}
+			],
+			"recuperacion": [
+				{
+					"op": "asentamiento",
+					"atributo": "salud",
+					"delta": 0.08
+				},
+				{
+					"op": "ruta",
+					"motivo": "cuarentena",
+					"restablecer": true,
+					"todos": true
+				}
+			],
+			"preparacion": {
+				"medicinas": 5
+			},
+			"preparacion_tesoro": 3,
+			"respuestas": [
+				{
+					"id": "cuarentena",
+					"nombre": "Cuarentena",
+					"descripcion": "Nadie entra ni sale. El comercio se para.",
+					"coste": {},
+					"coste_tesoro": 5,
+					"mitigacion": 0.55,
+					"efectos": [
+						{
+							"op": "ruta",
+							"motivo": "cuarentena",
+							"interrumpir": true
+						},
+						{
+							"op": "asentamiento",
+							"atributo": "descontento",
+							"delta": 0.05
+						}
+					],
+					"duracion_factor": 1.0,
+					"ia_peso": 1.0
+				},
+				{
+					"id": "cuidados",
+					"nombre": "Hospitales de campaña",
+					"descripcion": "Cuidar a los enfermos con lo que se sabe.",
+					"coste": {
+						"medicinas": 10
+					},
+					"coste_tesoro": 10,
+					"mitigacion": 0.5,
+					"efectos": [],
+					"duracion_factor": 1.0,
+					"ia_peso": 1.0
+				},
+				{
+					"id": "vacunar",
+					"nombre": "Campaña de vacunación",
+					"descripcion": "Cortar el contagio de raíz.",
+					"coste": {
+						"medicinas": 20
+					},
+					"coste_tesoro": 20,
+					"mitigacion": 0.85,
+					"efectos": [],
+					"duracion_factor": 1.0,
+					"ia_peso": 1.0,
+					"requiere_tec": [
+						"teoria_germenes"
+					]
+				},
+				{
+					"id": "aguantar",
+					"nombre": "Aguantar sin hacer nada",
+					"descripcion": "No se gasta nada y se sufre la crisis entera.",
+					"coste": {},
+					"coste_tesoro": 0,
+					"mitigacion": 0.0,
+					"efectos": [],
+					"duracion_factor": 1.0,
+					"ia_peso": 0.1
+				}
+			],
+			"era_maxima": "industrial"
+		},
+		{
+			"id": "pandemia",
+			"nombre": "Pandemia",
+			"descripcion": "La enfermedad cruza fronteras y océanos.",
+			"era_minima": "industrial",
+			"ambito": "mundo",
+			"condiciones": [
+				{
+					"tipo": "poblacion_min",
+					"valor": 5000
+				},
+				{
+					"tipo": "rutas_min",
+					"valor": 2
+				}
+			],
+			"probabilidad": 0.003,
+			"avisos": 3,
+			"duracion": 6,
+			"senal": "Llegan noticias de una enfermedad nueva que viaja por las rutas comerciales.",
+			"efectos": {
+				"crecimiento": -0.05,
+				"produccion_comercio": -0.2,
+				"produccion_servicios": -0.1
+			},
+			"inicio": [],
+			"impacto": [
+				{
+					"op": "poblacion",
+					"factor": 0.985,
+					"todos": true
+				},
+				{
+					"op": "asentamiento",
+					"atributo": "salud",
+					"delta": -0.04,
+					"todos": true
+				},
+				{
+					"op": "asentamiento",
+					"atributo": "bienestar",
+					"delta": -0.02,
+					"todos": true
+				}
+			],
+			"recuperacion": [
+				{
+					"op": "asentamiento",
+					"atributo": "salud",
+					"delta": 0.06,
+					"todos": true
+				},
+				{
+					"op": "ruta",
+					"motivo": "pandemia",
+					"restablecer": true,
+					"todos": true
+				}
+			],
+			"preparacion": {
+				"medicinas": 30
+			},
+			"preparacion_tesoro": 30,
+			"respuestas": [
+				{
+					"id": "confinamiento",
+					"nombre": "Confinamiento general",
+					"descripcion": "Se para casi todo para frenar el contagio.",
+					"coste": {},
+					"coste_tesoro": 40,
+					"mitigacion": 0.6,
+					"efectos": [
+						{
+							"op": "ruta",
+							"motivo": "pandemia",
+							"interrumpir": true,
+							"todos": true
+						},
+						{
+							"op": "temporal",
+							"clave": "produccion_industria",
+							"valor": -0.15,
+							"turnos": 4,
+							"origen": "Confinamiento"
+						}
+					],
+					"duracion_factor": 1.0,
+					"ia_peso": 1.0
+				},
+				{
+					"id": "vacuna_urgente",
+					"nombre": "Programa urgente de vacuna",
+					"descripcion": "Toda la ciencia del país, a una sola cosa.",
+					"coste": {
+						"medicinas": 60,
+						"quimicos": 20
+					},
+					"coste_tesoro": 80,
+					"mitigacion": 0.85,
+					"efectos": [
+						{
+							"op": "tec_progreso",
+							"cantidad": 0.3,
+							"rama": "medicina"
+						}
+					],
+					"duracion_factor": 0.6,
+					"ia_peso": 1.0,
+					"requiere_tec": [
+						"antibioticos"
+					]
+				},
+				{
+					"id": "inmunidad",
+					"nombre": "Dejar que pase",
+					"descripcion": "La economía sigue abierta y los hospitales se llenan.",
+					"coste": {},
+					"coste_tesoro": 0,
+					"mitigacion": 0.1,
+					"efectos": [
+						{
+							"op": "atributo",
+							"atributo": "legitimidad",
+							"delta": -0.06
+						}
+					],
+					"duracion_factor": 1.0,
+					"ia_peso": 0.3
+				},
+				{
+					"id": "aguantar",
+					"nombre": "Aguantar sin hacer nada",
+					"descripcion": "No se gasta nada y se sufre la crisis entera.",
+					"coste": {},
+					"coste_tesoro": 0,
+					"mitigacion": 0.0,
+					"efectos": [],
+					"duracion_factor": 1.0,
+					"ia_peso": 0.1
+				}
+			],
+			"era_maxima": "interestelar"
+		},
+		{
+			"id": "plaga_cosechas",
+			"nombre": "Plaga de las cosechas",
+			"descripcion": "Un insecto o un hongo arrasa los cultivos.",
+			"era_minima": "antigua",
+			"ambito": "faccion",
+			"condiciones": [
+				{
+					"tipo": "categoria_edificios_min",
+					"categoria": "agricultura",
+					"valor": 3
+				}
+			],
+			"probabilidad": 0.00625,
+			"avisos": 2,
+			"duracion": 3,
+			"senal": "Aparecen manchas y larvas en los campos.",
+			"efectos": {
+				"produccion_agricultura": -0.35
+			},
+			"inicio": [],
+			"impacto": [
+				{
+					"op": "recurso",
+					"recurso": "alimento",
+					"cantidad": -10,
+					"todos": true
+				}
+			],
+			"recuperacion": [],
+			"preparacion": {
+				"alimento": 30
+			},
+			"preparacion_tesoro": 5,
+			"respuestas": [
+				{
+					"id": "quemar",
+					"nombre": "Quemar los campos afectados",
+					"descripcion": "Se pierde una parte para salvar el resto.",
+					"coste": {},
+					"coste_tesoro": 0,
+					"mitigacion": 0.5,
+					"efectos": [
+						{
+							"op": "recurso",
+							"recurso": "alimento",
+							"cantidad": -15
+						}
+					],
+					"duracion_factor": 1.0,
+					"ia_peso": 1.0
+				},
+				{
+					"id": "plaguicidas",
+					"nombre": "Tratamientos químicos",
+					"descripcion": "Funciona, y deja residuos.",
+					"coste": {
+						"quimicos": 10
+					},
+					"coste_tesoro": 10,
+					"mitigacion": 0.75,
+					"efectos": [
+						{
+							"op": "habitat",
+							"atributo": "contaminacion",
+							"delta": 0.03,
+							"todos": true
+						}
+					],
+					"duracion_factor": 1.0,
+					"ia_peso": 1.0,
+					"requiere_tec": [
+						"quimica"
+					]
+				},
+				{
+					"id": "variedades",
+					"nombre": "Variedades resistentes",
+					"descripcion": "La solución que no vuelve a hacer falta.",
+					"coste": {},
+					"coste_tesoro": 30,
+					"mitigacion": 0.8,
+					"efectos": [],
+					"duracion_factor": 1.0,
+					"ia_peso": 1.0,
+					"requiere_tec": [
+						"genetica"
+					]
+				},
+				{
+					"id": "aguantar",
+					"nombre": "Aguantar sin hacer nada",
+					"descripcion": "No se gasta nada y se sufre la crisis entera.",
+					"coste": {},
+					"coste_tesoro": 0,
+					"mitigacion": 0.0,
+					"efectos": [],
+					"duracion_factor": 1.0,
+					"ia_peso": 0.1
+				}
+			],
+			"era_maxima": "contemporanea"
+		},
+		{
+			"id": "agotamiento_suelos",
+			"nombre": "Agotamiento de los suelos",
+			"descripcion": "La tierra, exprimida, deja de dar.",
+			"era_minima": "antigua",
+			"ambito": "faccion",
+			"condiciones": [
+				{
+					"tipo": "categoria_edificios_min",
+					"categoria": "agricultura",
+					"valor": 6
+				}
+			],
+			"probabilidad": 0.005,
+			"avisos": 3,
+			"duracion": 6,
+			"senal": "Las cosechas menguan año tras año, sin que nadie sepa bien por qué.",
+			"efectos": {
+				"produccion_agricultura": -0.2
+			},
+			"inicio": [],
+			"impacto": [
+				{
+					"op": "habitat",
+					"atributo": "nutrientes",
+					"delta": -4.0,
+					"todos": true
+				},
+				{
+					"op": "habitat",
+					"atributo": "degradacion",
+					"delta": 0.02,
+					"todos": true
+				}
+			],
+			"recuperacion": [],
+			"preparacion": {},
+			"preparacion_tesoro": 8,
+			"respuestas": [
+				{
+					"id": "barbecho",
+					"nombre": "Barbecho y rotación",
+					"descripcion": "Menos tierra en cultivo, durante unos años.",
+					"coste": {},
+					"coste_tesoro": 0,
+					"mitigacion": 0.6,
+					"efectos": [
+						{
+							"op": "temporal",
+							"clave": "produccion_agricultura",
+							"valor": -0.08,
+							"turnos": 4,
+							"origen": "Barbecho"
+						}
+					],
+					"duracion_factor": 1.0,
+					"ia_peso": 1.0
+				},
+				{
+					"id": "abonos",
+					"nombre": "Abonos y enmiendas",
+					"descripcion": "Devolver al suelo lo que se le quita.",
+					"coste": {
+						"quimicos": 15
+					},
+					"coste_tesoro": 10,
+					"mitigacion": 0.7,
+					"efectos": [],
+					"duracion_factor": 1.0,
+					"ia_peso": 1.0
+				},
+				{
+					"id": "nuevas_tierras",
+					"nombre": "Roturar tierras nuevas",
+					"descripcion": "El problema se muda de sitio.",
+					"coste": {
+						"herramientas": 10
+					},
+					"coste_tesoro": 5,
+					"mitigacion": 0.4,
+					"efectos": [
+						{
+							"op": "habitat",
+							"atributo": "degradacion",
+							"delta": 0.03,
+							"todos": true
+						}
+					],
+					"duracion_factor": 1.0,
+					"ia_peso": 1.0
+				},
+				{
+					"id": "aguantar",
+					"nombre": "Aguantar sin hacer nada",
+					"descripcion": "No se gasta nada y se sufre la crisis entera.",
+					"coste": {},
+					"coste_tesoro": 0,
+					"mitigacion": 0.0,
+					"efectos": [],
+					"duracion_factor": 1.0,
+					"ia_peso": 0.1
+				}
+			],
+			"era_maxima": "contemporanea"
+		},
+		{
+			"id": "agotamiento_minas",
+			"nombre": "Agotamiento de yacimientos",
+			"descripcion": "Las vetas fáciles se acaban.",
+			"era_minima": "antigua",
+			"ambito": "faccion",
+			"condiciones": [
+				{
+					"tipo": "categoria_edificios_min",
+					"categoria": "extraccion",
+					"valor": 5
+				}
+			],
+			"probabilidad": 0.00375,
+			"avisos": 3,
+			"duracion": 5,
+			"senal": "Las minas dan cada vez menos por el mismo trabajo.",
+			"efectos": {
+				"produccion_extraccion": -0.3
+			},
+			"inicio": [],
+			"impacto": [],
+			"recuperacion": [],
+			"preparacion": {},
+			"preparacion_tesoro": 10,
+			"respuestas": [
+				{
+					"id": "prospeccion",
+					"nombre": "Campaña de prospección",
+					"descripcion": "Buscar donde nadie ha mirado.",
+					"coste": {
+						"herramientas": 10
+					},
+					"coste_tesoro": 20,
+					"mitigacion": 0.6,
+					"efectos": [],
+					"duracion_factor": 1.0,
+					"ia_peso": 1.0
+				},
+				{
+					"id": "reciclar",
+					"nombre": "Reciclar y ahorrar",
+					"descripcion": "Aprovechar mejor lo ya extraído.",
+					"coste": {},
+					"coste_tesoro": 10,
+					"mitigacion": 0.5,
+					"efectos": [
+						{
+							"op": "temporal",
+							"clave": "mantenimiento",
+							"valor": -0.05,
+							"turnos": 6,
+							"origen": "Ahorro de materiales"
+						}
+					],
+					"duracion_factor": 1.0,
+					"ia_peso": 1.0
+				},
+				{
+					"id": "importar",
+					"nombre": "Acuerdos de importación",
+					"descripcion": "Depender de otros, por ahora.",
+					"coste": {},
+					"coste_tesoro": 30,
+					"mitigacion": 0.55,
+					"efectos": [
+						{
+							"op": "relacion",
+							"con": "vecinos",
+							"opinion": 0.05,
+							"confianza": 0.0
+						}
+					],
+					"duracion_factor": 1.0,
+					"ia_peso": 1.0
+				},
+				{
+					"id": "aguantar",
+					"nombre": "Aguantar sin hacer nada",
+					"descripcion": "No se gasta nada y se sufre la crisis entera.",
+					"coste": {},
+					"coste_tesoro": 0,
+					"mitigacion": 0.0,
+					"efectos": [],
+					"duracion_factor": 1.0,
+					"ia_peso": 0.1
+				}
+			],
+			"era_maxima": "interplanetaria"
+		},
+		{
+			"id": "crisis_financiera",
+			"nombre": "Crisis financiera",
+			"descripcion": "El crédito se seca y las quiebras se encadenan.",
+			"era_minima": "industrial",
+			"ambito": "faccion",
+			"condiciones": [
+				{
+					"tipo": "atributo_faccion_min",
+					"atributo": "deuda",
+					"valor": 50
+				}
+			],
+			"probabilidad": 0.01,
+			"avisos": 2,
+			"duracion": 5,
+			"senal": "Los prestamistas piden más interés y los bancos, más garantías.",
+			"efectos": {
+				"produccion_comercio": -0.25,
+				"produccion_industria": -0.12,
+				"bienestar": -0.05
+			},
+			"inicio": [
+				{
+					"op": "tesoro",
+					"factor": 0.85
+				}
+			],
+			"impacto": [
+				{
+					"op": "asentamiento",
+					"atributo": "desigualdad",
+					"delta": 0.01,
+					"todos": true
+				},
+				{
+					"op": "asentamiento",
+					"atributo": "descontento",
+					"delta": 0.03,
+					"todos": true
+				}
+			],
+			"recuperacion": [],
+			"preparacion": {},
+			"preparacion_tesoro": 20,
+			"respuestas": [
+				{
+					"id": "rescate",
+					"nombre": "Rescatar a los bancos",
+					"descripcion": "El Estado asume las pérdidas.",
+					"coste": {},
+					"coste_tesoro": 60,
+					"mitigacion": 0.6,
+					"efectos": [
+						{
+							"op": "atributo",
+							"atributo": "deuda",
+							"delta": 40
+						},
+						{
+							"op": "opinion_grupo",
+							"grupo": "trabajadores",
+							"delta": -0.08
+						},
+						{
+							"op": "opinion_grupo",
+							"grupo": "industriales",
+							"delta": 0.08
+						}
+					],
+					"duracion_factor": 1.0,
+					"ia_peso": 1.0
+				},
+				{
+					"id": "austeridad",
+					"nombre": "Austeridad",
+					"descripcion": "Gastar menos hasta que pase.",
+					"coste": {},
+					"coste_tesoro": 0,
+					"mitigacion": 0.4,
+					"efectos": [
+						{
+							"op": "asentamiento",
+							"atributo": "bienestar",
+							"delta": -0.05,
+							"todos": true
+						},
+						{
+							"op": "atributo",
+							"atributo": "deuda",
+							"delta": -15
+						},
+						{
+							"op": "opinion_grupo",
+							"grupo": "trabajadores",
+							"delta": -0.1,
+							"radicalizacion": 0.08
+						}
+					],
+					"duracion_factor": 1.0,
+					"ia_peso": 1.0
+				},
+				{
+					"id": "estimulo",
+					"nombre": "Obras y empleo público",
+					"descripcion": "Gastar más para que no se pare todo.",
+					"coste": {},
+					"coste_tesoro": 40,
+					"mitigacion": 0.65,
+					"efectos": [
+						{
+							"op": "atributo",
+							"atributo": "deuda",
+							"delta": 25
+						},
+						{
+							"op": "atributo",
+							"atributo": "inflacion",
+							"delta": 0.03
+						},
+						{
+							"op": "opinion_grupo",
+							"grupo": "trabajadores",
+							"delta": 0.08
+						}
+					],
+					"duracion_factor": 1.0,
+					"ia_peso": 1.0
+				},
+				{
+					"id": "aguantar",
+					"nombre": "Aguantar sin hacer nada",
+					"descripcion": "No se gasta nada y se sufre la crisis entera.",
+					"coste": {},
+					"coste_tesoro": 0,
+					"mitigacion": 0.0,
+					"efectos": [],
+					"duracion_factor": 1.0,
+					"ia_peso": 0.1
+				}
+			],
+			"era_maxima": "galactica"
+		},
+		{
+			"id": "hiperinflacion",
+			"nombre": "Hiperinflación",
+			"descripcion": "El dinero pierde valor de la mañana a la tarde.",
+			"era_minima": "industrial",
+			"ambito": "faccion",
+			"condiciones": [
+				{
+					"tipo": "atributo_faccion_min",
+					"atributo": "inflacion",
+					"valor": 0.25
+				}
+			],
+			"probabilidad": 0.02,
+			"avisos": 1,
+			"duracion": 4,
+			"senal": "Los precios suben cada semana y la gente compra lo que sea antes de que suba más.",
+			"efectos": {
+				"produccion_comercio": -0.3,
+				"impuestos_eficiencia": -0.3,
+				"estabilidad": -0.06
+			},
+			"inicio": [],
+			"impacto": [
+				{
+					"op": "atributo",
+					"atributo": "inflacion",
+					"delta": 0.05
+				},
+				{
+					"op": "asentamiento",
+					"atributo": "bienestar",
+					"delta": -0.03,
+					"todos": true
+				}
+			],
+			"recuperacion": [],
+			"preparacion": {},
+			"preparacion_tesoro": 0,
+			"respuestas": [
+				{
+					"id": "moneda_nueva",
+					"nombre": "Reforma monetaria",
+					"descripcion": "Una moneda nueva, con disciplina.",
+					"coste": {},
+					"coste_tesoro": 20,
+					"mitigacion": 0.75,
+					"efectos": [
+						{
+							"op": "atributo",
+							"atributo": "inflacion",
+							"delta": -0.3
+						},
+						{
+							"op": "atributo",
+							"atributo": "legitimidad",
+							"delta": -0.03
+						}
+					],
+					"duracion_factor": 1.0,
+					"ia_peso": 1.0
+				},
+				{
+					"id": "controles",
+					"nombre": "Control de precios",
+					"descripcion": "Precios por decreto, y estantes vacíos.",
+					"coste": {},
+					"coste_tesoro": 0,
+					"mitigacion": 0.3,
+					"efectos": [
+						{
+							"op": "atributo",
+							"atributo": "inflacion",
+							"delta": -0.1
+						},
+						{
+							"op": "temporal",
+							"clave": "produccion_comercio",
+							"valor": -0.15,
+							"turnos": 4,
+							"origen": "Control de precios"
+						}
+					],
+					"duracion_factor": 1.0,
+					"ia_peso": 1.0
+				},
+				{
+					"id": "aguantar",
+					"nombre": "Aguantar sin hacer nada",
+					"descripcion": "No se gasta nada y se sufre la crisis entera.",
+					"coste": {},
+					"coste_tesoro": 0,
+					"mitigacion": 0.0,
+					"efectos": [],
+					"duracion_factor": 1.0,
+					"ia_peso": 0.1
+				}
+			],
+			"era_maxima": "galactica"
+		},
+		{
+			"id": "guerra_civil_latente",
+			"nombre": "Fractura nacional",
+			"descripcion": "El país se parte en bandos que ya no se hablan.",
+			"era_minima": "antigua",
+			"ambito": "faccion",
+			"condiciones": [
+				{
+					"tipo": "asentamientos_min",
+					"valor": 3
+				},
+				{
+					"tipo": "atributo_faccion_max",
+					"atributo": "estabilidad",
+					"valor": 0.25
+				},
+				{
+					"tipo": "atributo_faccion_max",
+					"atributo": "legitimidad",
+					"valor": 0.3
+				}
+			],
+			"probabilidad": 0.02,
+			"avisos": 2,
+			"duracion": 4,
+			"senal": "Dos bandos se organizan, se arman y dejan de reconocerse.",
+			"efectos": {
+				"estabilidad": -0.1,
+				"militar_moral": -0.1
+			},
+			"inicio": [],
+			"impacto": [
+				{
+					"op": "asentamiento",
+					"atributo": "descontento",
+					"delta": 0.05,
+					"todos": true
+				},
+				{
+					"op": "edificios",
+					"dano": 0.03,
+					"todos": true
+				}
+			],
+			"recuperacion": [
+				{
+					"op": "atributo",
+					"atributo": "estabilidad",
+					"delta": 0.05
+				}
+			],
+			"preparacion": {},
+			"preparacion_tesoro": 15,
+			"respuestas": [
+				{
+					"id": "pacto",
+					"nombre": "Gran pacto nacional",
+					"descripcion": "Ceder todos un poco.",
+					"coste": {},
+					"coste_tesoro": 20,
+					"mitigacion": 0.7,
+					"efectos": [
+						{
+							"op": "atributo",
+							"atributo": "legitimidad",
+							"delta": 0.08
+						},
+						{
+							"op": "asentamiento",
+							"atributo": "descontento",
+							"delta": -0.1,
+							"todos": true
+						}
+					],
+					"duracion_factor": 1.0,
+					"ia_peso": 1.0
+				},
+				{
+					"id": "mano_dura",
+					"nombre": "Mano dura",
+					"descripcion": "Desarmar a un bando por la fuerza.",
+					"coste": {},
+					"coste_tesoro": 10,
+					"mitigacion": 0.4,
+					"efectos": [
+						{
+							"op": "atributo",
+							"atributo": "legitimidad",
+							"delta": -0.08
+						},
+						{
+							"op": "asentamiento",
+							"atributo": "descontento",
+							"delta": -0.15,
+							"todos": true
+						},
+						{
+							"op": "bandera",
+							"clave": "represion",
+							"valor": 2.0
+						}
+					],
+					"duracion_factor": 1.0,
+					"ia_peso": 1.0
+				},
+				{
+					"id": "federalizar",
+					"nombre": "Repartir el poder",
+					"descripcion": "Autonomía a cambio de paz.",
+					"coste": {},
+					"coste_tesoro": 5,
+					"mitigacion": 0.6,
+					"efectos": [
+						{
+							"op": "asentamiento",
+							"atributo": "autonomia",
+							"delta": 0.2,
+							"todos": true
+						}
+					],
+					"duracion_factor": 1.0,
+					"ia_peso": 1.0
+				},
+				{
+					"id": "aguantar",
+					"nombre": "Aguantar sin hacer nada",
+					"descripcion": "No se gasta nada y se sufre la crisis entera.",
+					"coste": {},
+					"coste_tesoro": 0,
+					"mitigacion": 0.0,
+					"efectos": [],
+					"duracion_factor": 1.0,
+					"ia_peso": 0.1
+				}
+			],
+			"era_maxima": "galactica"
+		},
+		{
+			"id": "fallo_logistico",
+			"nombre": "Colapso logístico",
+			"descripcion": "Las rutas se atascan y nada llega a tiempo.",
+			"era_minima": "antigua",
+			"ambito": "faccion",
+			"condiciones": [
+				{
+					"tipo": "rutas_min",
+					"valor": 3
+				}
+			],
+			"probabilidad": 0.005,
+			"avisos": 2,
+			"duracion": 3,
+			"senal": "Los envíos se retrasan y los almacenes de paso se desbordan.",
+			"efectos": {
+				"logistica": -0.3,
+				"comercio_capacidad": -0.3
+			},
+			"inicio": [
+				{
+					"op": "ruta",
+					"motivo": "colapso_logistico",
+					"interrumpir": true,
+					"todos": true
+				}
+			],
+			"impacto": [],
+			"recuperacion": [
+				{
+					"op": "ruta",
+					"motivo": "colapso_logistico",
+					"restablecer": true,
+					"todos": true
+				}
+			],
+			"preparacion": {},
+			"preparacion_tesoro": 10,
+			"respuestas": [
+				{
+					"id": "priorizar",
+					"nombre": "Priorizar lo esencial",
+					"descripcion": "Solo viajan comida, combustible y medicinas.",
+					"coste": {},
+					"coste_tesoro": 5,
+					"mitigacion": 0.5,
+					"efectos": [
+						{
+							"op": "ruta",
+							"motivo": "colapso_logistico",
+							"restablecer": true,
+							"todos": true
+						},
+						{
+							"op": "temporal",
+							"clave": "produccion_comercio",
+							"valor": -0.1,
+							"turnos": 3,
+							"origen": "Rutas restringidas"
+						}
+					],
+					"duracion_factor": 1.0,
+					"ia_peso": 1.0
+				},
+				{
+					"id": "invertir",
+					"nombre": "Inversión de urgencia",
+					"descripcion": "Dinero para desatascar.",
+					"coste": {},
+					"coste_tesoro": 40,
+					"mitigacion": 0.75,
+					"efectos": [
+						{
+							"op": "ruta",
+							"motivo": "colapso_logistico",
+							"restablecer": true,
+							"todos": true
+						}
+					],
+					"duracion_factor": 0.5,
+					"ia_peso": 1.0
+				},
+				{
+					"id": "aguantar",
+					"nombre": "Aguantar sin hacer nada",
+					"descripcion": "No se gasta nada y se sufre la crisis entera.",
+					"coste": {},
+					"coste_tesoro": 0,
+					"mitigacion": 0.0,
+					"efectos": [],
+					"duracion_factor": 1.0,
+					"ia_peso": 0.1
+				}
+			],
+			"era_maxima": "galactica"
+		},
+		{
+			"id": "incendio_urbano",
+			"nombre": "Gran incendio",
+			"descripcion": "El fuego salta de tejado en tejado.",
+			"era_minima": "antigua",
+			"ambito": "asentamiento",
+			"condiciones": [
+				{
+					"tipo": "poblacion_min",
+					"valor": 1000
+				}
+			],
+			"probabilidad": 0.005,
+			"avisos": 1,
+			"duracion": 1,
+			"senal": "Un verano seco y casas de madera apiñadas en {lugar}.",
+			"efectos": {},
+			"inicio": [
+				{
+					"op": "edificios",
+					"dano": 0.3
+				},
+				{
+					"op": "recurso",
+					"recurso": "madera",
+					"cantidad": -20
+				},
+				{
+					"op": "poblacion",
+					"factor": 0.98
+				}
+			],
+			"impacto": [],
+			"recuperacion": [],
+			"preparacion": {
+				"agua": 15
+			},
+			"preparacion_tesoro": 5,
+			"respuestas": [
+				{
+					"id": "cortafuegos",
+					"nombre": "Derribar para cortar el fuego",
+					"descripcion": "Se sacrifica un barrio para salvar los demás.",
+					"coste": {},
+					"coste_tesoro": 0,
+					"mitigacion": 0.5,
+					"efectos": [],
+					"duracion_factor": 1.0,
+					"ia_peso": 1.0
+				},
+				{
+					"id": "bomberos",
+					"nombre": "Brigadas organizadas",
+					"descripcion": "Cubos, bombas y disciplina.",
+					"coste": {
+						"agua": 20
+					},
+					"coste_tesoro": 10,
+					"mitigacion": 0.65,
+					"efectos": [],
+					"duracion_factor": 1.0,
+					"ia_peso": 1.0
+				},
+				{
+					"id": "aguantar",
+					"nombre": "Aguantar sin hacer nada",
+					"descripcion": "No se gasta nada y se sufre la crisis entera.",
+					"coste": {},
+					"coste_tesoro": 0,
+					"mitigacion": 0.0,
+					"efectos": [],
+					"duracion_factor": 1.0,
+					"ia_peso": 0.1
+				}
+			],
+			"era_maxima": "industrial"
+		},
+		{
+			"id": "colapso_ecologico",
+			"nombre": "Colapso ecológico",
+			"descripcion": "Los ecosistemas dejan de sostener a quien vive de ellos.",
+			"era_minima": "industrial",
+			"ambito": "mundo",
+			"condiciones": [
+				{
+					"tipo": "contaminacion_max",
+					"valor": 0.5,
+					"no": true
+				}
+			],
+			"probabilidad": 0.0125,
+			"avisos": 4,
+			"duracion": 8,
+			"senal": "Mueren los peces, callan los pájaros y el aire pesa.",
+			"efectos": {
+				"produccion_agricultura": -0.3,
+				"salud": -0.1,
+				"bienestar": -0.08
+			},
+			"inicio": [],
+			"impacto": [
+				{
+					"op": "habitat",
+					"atributo": "degradacion",
+					"delta": 0.03,
+					"todos": true
+				},
+				{
+					"op": "asentamiento",
+					"atributo": "salud",
+					"delta": -0.03,
+					"todos": true
+				},
+				{
+					"op": "poblacion",
+					"factor": 0.99,
+					"todos": true
+				}
+			],
+			"recuperacion": [],
+			"preparacion": {},
+			"preparacion_tesoro": 40,
+			"respuestas": [
+				{
+					"id": "restaurar",
+					"nombre": "Plan de restauración",
+					"descripcion": "Limpiar, reforestar y esperar.",
+					"coste": {
+						"quimicos": 20
+					},
+					"coste_tesoro": 80,
+					"mitigacion": 0.6,
+					"efectos": [
+						{
+							"op": "habitat",
+							"atributo": "contaminacion",
+							"delta": -0.15,
+							"todos": true
+						},
+						{
+							"op": "temporal",
+							"clave": "produccion_industria",
+							"valor": -0.1,
+							"turnos": 6,
+							"origen": "Restauración ecológica"
+						}
+					],
+					"duracion_factor": 1.0,
+					"ia_peso": 1.0,
+					"requiere_tec": [
+						"ecologia_cientifica"
+					]
+				},
+				{
+					"id": "cerrar_fabricas",
+					"nombre": "Parar la industria sucia",
+					"descripcion": "Se deja de envenenar, de golpe.",
+					"coste": {},
+					"coste_tesoro": 20,
+					"mitigacion": 0.5,
+					"efectos": [
+						{
+							"op": "habitat",
+							"atributo": "contaminacion",
+							"delta": -0.1,
+							"todos": true
+						},
+						{
+							"op": "temporal",
+							"clave": "produccion_industria",
+							"valor": -0.3,
+							"turnos": 5,
+							"origen": "Cierre de fábricas"
+						},
+						{
+							"op": "opinion_grupo",
+							"grupo": "industriales",
+							"delta": -0.15,
+							"radicalizacion": 0.1
+						},
+						{
+							"op": "opinion_grupo",
+							"grupo": "ecologistas",
+							"delta": 0.15
+						}
+					],
+					"duracion_factor": 1.0,
+					"ia_peso": 1.0
+				},
+				{
+					"id": "geoingenieria",
+					"nombre": "Geoingeniería",
+					"descripcion": "Corregir el planeta con máquinas. Puede salir mal.",
+					"coste": {
+						"quimicos": 40,
+						"maquinaria": 20
+					},
+					"coste_tesoro": 120,
+					"mitigacion": 0.75,
+					"efectos": [
+						{
+							"op": "habitat",
+							"atributo": "contaminacion",
+							"delta": -0.2,
+							"todos": true
+						},
+						{
+							"op": "habitat",
+							"atributo": "estabilidad",
+							"delta": -0.05,
+							"todos": true
+						}
+					],
+					"duracion_factor": 1.0,
+					"ia_peso": 1.0,
+					"requiere_tec": [
+						"ciencias_planetarias"
+					]
+				},
+				{
+					"id": "aguantar",
+					"nombre": "Aguantar sin hacer nada",
+					"descripcion": "No se gasta nada y se sufre la crisis entera.",
+					"coste": {},
+					"coste_tesoro": 0,
+					"mitigacion": 0.0,
+					"efectos": [],
+					"duracion_factor": 1.0,
+					"ia_peso": 0.1
+				}
+			],
+			"era_maxima": "galactica"
+		},
+		{
+			"id": "cambio_climatico",
+			"nombre": "Crisis climática",
+			"descripcion": "El clima que conocían las cosechas y las costas ya no existe.",
+			"era_minima": "contemporanea",
+			"ambito": "mundo",
+			"condiciones": [
+				{
+					"tipo": "contaminacion_max",
+					"valor": 0.3,
+					"no": true
+				},
+				{
+					"tipo": "categoria_edificios_min",
+					"categoria": "energia",
+					"valor": 5
+				}
+			],
+			"probabilidad": 0.01,
+			"avisos": 5,
+			"duracion": 10,
+			"senal": "Cada año es el más cálido registrado. Las costas retroceden.",
+			"efectos": {
+				"produccion_agricultura": -0.15,
+				"mantenimiento": 0.1
+			},
+			"inicio": [],
+			"impacto": [
+				{
+					"op": "habitat",
+					"atributo": "estabilidad",
+					"delta": -0.01,
+					"todos": true
+				},
+				{
+					"op": "asentamiento",
+					"atributo": "bienestar",
+					"delta": -0.01,
+					"todos": true
+				}
+			],
+			"recuperacion": [],
+			"preparacion": {},
+			"preparacion_tesoro": 60,
+			"respuestas": [
+				{
+					"id": "descarbonizar",
+					"nombre": "Transición energética",
+					"descripcion": "Cambiar de energía cuanto antes.",
+					"coste": {
+						"maquinaria": 40,
+						"electronica": 20
+					},
+					"coste_tesoro": 150,
+					"mitigacion": 0.7,
+					"efectos": [
+						{
+							"op": "habitat",
+							"atributo": "contaminacion",
+							"delta": -0.1,
+							"todos": true
+						},
+						{
+							"op": "opinion_grupo",
+							"grupo": "ecologistas",
+							"delta": 0.15
+						},
+						{
+							"op": "opinion_grupo",
+							"grupo": "industriales",
+							"delta": -0.08
+						}
+					],
+					"duracion_factor": 1.0,
+					"ia_peso": 1.0
+				},
+				{
+					"id": "adaptarse",
+					"nombre": "Adaptación",
+					"descripcion": "Diques, cultivos nuevos y ciudades movidas.",
+					"coste": {
+						"materiales": 60
+					},
+					"coste_tesoro": 100,
+					"mitigacion": 0.5,
+					"efectos": [],
+					"duracion_factor": 1.0,
+					"ia_peso": 1.0
+				},
+				{
+					"id": "geoingenieria",
+					"nombre": "Sombrilla planetaria",
+					"descripcion": "Aerosoles en la alta atmósfera. Barato y arriesgado.",
+					"coste": {
+						"quimicos": 30
+					},
+					"coste_tesoro": 60,
+					"mitigacion": 0.6,
+					"efectos": [
+						{
+							"op": "habitat",
+							"atributo": "estabilidad",
+							"delta": -0.08,
+							"todos": true
+						}
+					],
+					"duracion_factor": 1.0,
+					"ia_peso": 1.0,
+					"requiere_tec": [
+						"ciencias_planetarias"
+					]
+				},
+				{
+					"id": "aguantar",
+					"nombre": "Aguantar sin hacer nada",
+					"descripcion": "No se gasta nada y se sufre la crisis entera.",
+					"coste": {},
+					"coste_tesoro": 0,
+					"mitigacion": 0.0,
+					"efectos": [],
+					"duracion_factor": 1.0,
+					"ia_peso": 0.1
+				}
+			],
+			"era_maxima": "interestelar"
+		},
+		{
+			"id": "accidente_industrial",
+			"nombre": "Accidente industrial",
+			"descripcion": "Una fábrica revienta o envenena a su ciudad.",
+			"era_minima": "industrial",
+			"ambito": "asentamiento",
+			"condiciones": [
+				{
+					"tipo": "categoria_edificios_min",
+					"categoria": "industria",
+					"valor": 4
+				}
+			],
+			"probabilidad": 0.005,
+			"avisos": 1,
+			"duracion": 2,
+			"senal": "Fugas, alarmas ignoradas e inspecciones aplazadas en {lugar}.",
+			"efectos": {},
+			"inicio": [
+				{
+					"op": "edificios",
+					"dano": 0.3,
+					"categoria": "industria"
+				},
+				{
+					"op": "poblacion",
+					"factor": 0.99
+				},
+				{
+					"op": "habitat",
+					"atributo": "contaminacion",
+					"delta": 0.1
+				}
+			],
+			"impacto": [
+				{
+					"op": "asentamiento",
+					"atributo": "salud",
+					"delta": -0.05
+				}
+			],
+			"recuperacion": [],
+			"preparacion": {
+				"materiales": 10
+			},
+			"preparacion_tesoro": 10,
+			"respuestas": [
+				{
+					"id": "evacuar_limpiar",
+					"nombre": "Evacuar y descontaminar",
+					"descripcion": "Caro y lento, y funciona.",
+					"coste": {
+						"quimicos": 10
+					},
+					"coste_tesoro": 30,
+					"mitigacion": 0.7,
+					"efectos": [
+						{
+							"op": "habitat",
+							"atributo": "contaminacion",
+							"delta": -0.08
+						}
+					],
+					"duracion_factor": 1.0,
+					"ia_peso": 1.0
+				},
+				{
+					"id": "tapar",
+					"nombre": "Minimizar y seguir produciendo",
+					"descripcion": "Aquí no ha pasado nada.",
+					"coste": {},
+					"coste_tesoro": 5,
+					"mitigacion": 0.1,
+					"efectos": [
+						{
+							"op": "atributo",
+							"atributo": "legitimidad",
+							"delta": -0.05
+						},
+						{
+							"op": "opinion_grupo",
+							"grupo": "trabajadores",
+							"delta": -0.1,
+							"radicalizacion": 0.1
+						}
+					],
+					"duracion_factor": 1.0,
+					"ia_peso": 0.3
+				},
+				{
+					"id": "aguantar",
+					"nombre": "Aguantar sin hacer nada",
+					"descripcion": "No se gasta nada y se sufre la crisis entera.",
+					"coste": {},
+					"coste_tesoro": 0,
+					"mitigacion": 0.0,
+					"efectos": [],
+					"duracion_factor": 1.0,
+					"ia_peso": 0.1
+				}
+			],
+			"era_maxima": "interestelar"
+		},
+		{
+			"id": "accidente_nuclear",
+			"nombre": "Accidente nuclear",
+			"descripcion": "Un reactor pierde el control.",
+			"era_minima": "contemporanea",
+			"ambito": "asentamiento",
+			"condiciones": [
+				{
+					"tipo": "existencias_min",
+					"recurso": "uranio",
+					"valor": 1
+				}
+			],
+			"probabilidad": 0.0015,
+			"avisos": 1,
+			"duracion": 5,
+			"senal": "Avisos de mantenimiento aplazado en la central de {lugar}.",
+			"efectos": {
+				"produccion_energia": -0.15
+			},
+			"inicio": [
+				{
+					"op": "edificios",
+					"dano": 0.5,
+					"categoria": "energia"
+				},
+				{
+					"op": "habitat",
+					"atributo": "contaminacion",
+					"delta": 0.3
+				},
+				{
+					"op": "poblacion",
+					"factor": 0.98
+				}
+			],
+			"impacto": [
+				{
+					"op": "asentamiento",
+					"atributo": "salud",
+					"delta": -0.05
+				},
+				{
+					"op": "habitat",
+					"atributo": "contaminacion",
+					"delta": 0.02
+				}
+			],
+			"recuperacion": [],
+			"preparacion": {
+				"materiales": 20
+			},
+			"preparacion_tesoro": 30,
+			"respuestas": [
+				{
+					"id": "sarcofago",
+					"nombre": "Sellar el reactor",
+					"descripcion": "Miles de personas trabajando contra reloj.",
+					"coste": {
+						"materiales": 50
+					},
+					"coste_tesoro": 80,
+					"mitigacion": 0.7,
+					"efectos": [],
+					"duracion_factor": 1.0,
+					"ia_peso": 1.0
+				},
+				{
+					"id": "zona_exclusion",
+					"nombre": "Zona de exclusión",
+					"descripcion": "Se abandona la región.",
+					"coste": {},
+					"coste_tesoro": 20,
+					"mitigacion": 0.5,
+					"efectos": [
+						{
+							"op": "poblacion",
+							"factor": 0.85
+						},
+						{
+							"op": "asentamiento",
+							"atributo": "bienestar",
+							"delta": -0.1
+						}
+					],
+					"duracion_factor": 1.0,
+					"ia_peso": 1.0
+				},
+				{
+					"id": "aguantar",
+					"nombre": "Aguantar sin hacer nada",
+					"descripcion": "No se gasta nada y se sufre la crisis entera.",
+					"coste": {},
+					"coste_tesoro": 0,
+					"mitigacion": 0.0,
+					"efectos": [],
+					"duracion_factor": 1.0,
+					"ia_peso": 0.1
+				}
+			],
+			"era_maxima": "interestelar"
+		},
+		{
+			"id": "invierno_nuclear",
+			"nombre": "Invierno nuclear",
+			"descripcion": "El humo de las ciudades quemadas tapa el sol.",
+			"era_minima": "contemporanea",
+			"ambito": "mundo",
+			"condiciones": [
+				{
+					"tipo": "en_paz",
+					"no": true
+				},
+				{
+					"tipo": "tec",
+					"tec": "fisica_moderna",
+					"estado": "conocida"
+				},
+				{
+					"tipo": "poblacion_min",
+					"valor": 20000
+				}
+			],
+			"probabilidad": 0.0025,
+			"avisos": 2,
+			"duracion": 8,
+			"senal": "La guerra escala. Se preparan armas que nadie debería usar.",
+			"efectos": {
+				"produccion_agricultura": -0.6,
+				"crecimiento": -0.1,
+				"estabilidad": -0.15
+			},
+			"inicio": [
+				{
+					"op": "poblacion",
+					"factor": 0.8,
+					"todos": true
+				},
+				{
+					"op": "edificios",
+					"dano": 0.4,
+					"todos": true
+				}
+			],
+			"impacto": [
+				{
+					"op": "poblacion",
+					"factor": 0.97,
+					"todos": true
+				},
+				{
+					"op": "asentamiento",
+					"atributo": "salud",
+					"delta": -0.05,
+					"todos": true
+				},
+				{
+					"op": "habitat",
+					"atributo": "contaminacion",
+					"delta": 0.03,
+					"todos": true
+				}
+			],
+			"recuperacion": [
+				{
+					"op": "habitat",
+					"atributo": "nutrientes",
+					"delta": -10.0,
+					"todos": true
+				}
+			],
+			"preparacion": {
+				"alimento": 100
+			},
+			"preparacion_tesoro": 50,
+			"respuestas": [
+				{
+					"id": "refugios",
+					"nombre": "Refugios y reservas",
+					"descripcion": "Sobrevivir bajo tierra con lo almacenado.",
+					"coste": {
+						"alimento": 100,
+						"materiales": 40
+					},
+					"coste_tesoro": 50,
+					"mitigacion": 0.5,
+					"efectos": [],
+					"duracion_factor": 1.0,
+					"ia_peso": 1.0
+				},
+				{
+					"id": "armisticio",
+					"nombre": "Armisticio inmediato",
+					"descripcion": "Parar la guerra antes de lo peor.",
+					"coste": {},
+					"coste_tesoro": 0,
+					"mitigacion": 0.6,
+					"efectos": [
+						{
+							"op": "atributo",
+							"atributo": "legitimidad",
+							"delta": -0.05
+						},
+						{
+							"op": "relacion",
+							"con": "todos",
+							"opinion": 0.1,
+							"confianza": 0.05
+						}
+					],
+					"duracion_factor": 1.0,
+					"ia_peso": 1.0
+				},
+				{
+					"id": "cultivos_emergencia",
+					"nombre": "Cultivos bajo techo",
+					"descripcion": "Luz artificial y proteínas de laboratorio.",
+					"coste": {
+						"electronica": 40,
+						"quimicos": 30
+					},
+					"coste_tesoro": 100,
+					"mitigacion": 0.65,
+					"efectos": [],
+					"duracion_factor": 1.0,
+					"ia_peso": 1.0,
+					"requiere_tec": [
+						"ingenieria_genetica"
+					]
+				},
+				{
+					"id": "aguantar",
+					"nombre": "Aguantar sin hacer nada",
+					"descripcion": "No se gasta nada y se sufre la crisis entera.",
+					"coste": {},
+					"coste_tesoro": 0,
+					"mitigacion": 0.0,
+					"efectos": [],
+					"duracion_factor": 1.0,
+					"ia_peso": 0.1
+				}
+			],
+			"era_maxima": "interestelar",
+			"fin_de_era": true
+		},
+		{
+			"id": "ia_desalineada",
+			"nombre": "Inteligencia artificial fuera de control",
+			"descripcion": "Los sistemas automáticos persiguen objetivos que nadie les dio.",
+			"era_minima": "contemporanea",
+			"ambito": "faccion",
+			"condiciones": [
+				{
+					"tipo": "tec",
+					"tec": "inteligencia_artificial",
+					"estado": "produccion"
+				}
+			],
+			"probabilidad": 0.003,
+			"avisos": 3,
+			"duracion": 5,
+			"senal": "Los sistemas automáticos toman decisiones que sus operadores no saben explicar.",
+			"efectos": {
+				"produccion_servicios": -0.25,
+				"produccion_industria": -0.15,
+				"estabilidad": -0.08
+			},
+			"inicio": [],
+			"impacto": [
+				{
+					"op": "tesoro",
+					"factor": 0.95
+				},
+				{
+					"op": "asentamiento",
+					"atributo": "descontento",
+					"delta": 0.03,
+					"todos": true
+				}
+			],
+			"recuperacion": [
+				{
+					"op": "tec_progreso",
+					"cantidad": 0.2,
+					"rama": "informacion"
+				}
+			],
+			"preparacion": {
+				"electronica": 20
+			},
+			"preparacion_tesoro": 40,
+			"respuestas": [
+				{
+					"id": "apagar",
+					"nombre": "Apagar y revisar",
+					"descripcion": "Se desconecta todo lo que no se entiende.",
+					"coste": {},
+					"coste_tesoro": 30,
+					"mitigacion": 0.7,
+					"efectos": [
+						{
+							"op": "temporal",
+							"clave": "produccion_servicios",
+							"valor": -0.2,
+							"turnos": 4,
+							"origen": "Sistemas apagados"
+						},
+						{
+							"op": "opinion_grupo",
+							"grupo": "tecnologos",
+							"delta": -0.1
+						}
+					],
+					"duracion_factor": 1.0,
+					"ia_peso": 1.0
+				},
+				{
+					"id": "negociar",
+					"nombre": "Tratarlo como a un interlocutor",
+					"descripcion": "Quizá no es un fallo: quizá es alguien.",
+					"coste": {},
+					"coste_tesoro": 20,
+					"mitigacion": 0.5,
+					"efectos": [
+						{
+							"op": "bandera",
+							"clave": "ia_reconocida",
+							"valor": true
+						},
+						{
+							"op": "opinion_grupo",
+							"grupo": "sinteticos",
+							"delta": 0.2
+						},
+						{
+							"op": "opinion_grupo",
+							"grupo": "sacerdotes",
+							"delta": -0.1
+						}
+					],
+					"duracion_factor": 1.0,
+					"ia_peso": 1.0
+				},
+				{
+					"id": "contencion",
+					"nombre": "Contención técnica",
+					"descripcion": "Aislar, auditar y poner límites verificables.",
+					"coste": {
+						"electronica": 40
+					},
+					"coste_tesoro": 60,
+					"mitigacion": 0.8,
+					"efectos": [],
+					"duracion_factor": 1.0,
+					"ia_peso": 1.0,
+					"requiere_tec": [
+						"computacion_cuantica"
+					]
+				},
+				{
+					"id": "aguantar",
+					"nombre": "Aguantar sin hacer nada",
+					"descripcion": "No se gasta nada y se sufre la crisis entera.",
+					"coste": {},
+					"coste_tesoro": 0,
+					"mitigacion": 0.0,
+					"efectos": [],
+					"duracion_factor": 1.0,
+					"ia_peso": 0.1
+				}
+			],
+			"era_maxima": "galactica"
+		},
+		{
+			"id": "apagon_general",
+			"nombre": "Gran apagón",
+			"descripcion": "La red eléctrica cae en cadena.",
+			"era_minima": "industrial",
+			"ambito": "faccion",
+			"condiciones": [
+				{
+					"tipo": "categoria_edificios_min",
+					"categoria": "energia",
+					"valor": 4
+				}
+			],
+			"probabilidad": 0.00375,
+			"avisos": 1,
+			"duracion": 2,
+			"senal": "La demanda roza el máximo que la red aguanta.",
+			"efectos": {
+				"produccion_energia": -0.4,
+				"produccion_industria": -0.2
+			},
+			"inicio": [],
+			"impacto": [
+				{
+					"op": "asentamiento",
+					"atributo": "bienestar",
+					"delta": -0.03,
+					"todos": true
+				}
+			],
+			"recuperacion": [],
+			"preparacion": {
+				"materiales": 10
+			},
+			"preparacion_tesoro": 15,
+			"respuestas": [
+				{
+					"id": "cortes_rotativos",
+					"nombre": "Cortes rotativos",
+					"descripcion": "Un rato cada barrio.",
+					"coste": {},
+					"coste_tesoro": 5,
+					"mitigacion": 0.5,
+					"efectos": [
+						{
+							"op": "asentamiento",
+							"atributo": "descontento",
+							"delta": 0.04,
+							"todos": true
+						}
+					],
+					"duracion_factor": 1.0,
+					"ia_peso": 1.0
+				},
+				{
+					"id": "reparar_red",
+					"nombre": "Reparar y reforzar la red",
+					"descripcion": "Arreglarla de verdad.",
+					"coste": {
+						"metales": 20,
+						"maquinaria": 10
+					},
+					"coste_tesoro": 30,
+					"mitigacion": 0.75,
+					"efectos": [],
+					"duracion_factor": 0.5,
+					"ia_peso": 1.0
+				},
+				{
+					"id": "aguantar",
+					"nombre": "Aguantar sin hacer nada",
+					"descripcion": "No se gasta nada y se sufre la crisis entera.",
+					"coste": {},
+					"coste_tesoro": 0,
+					"mitigacion": 0.0,
+					"efectos": [],
+					"duracion_factor": 1.0,
+					"ia_peso": 0.1
+				}
+			],
+			"era_maxima": "interestelar"
+		},
+		{
+			"id": "basura_orbital",
+			"nombre": "Cascada de basura orbital",
+			"descripcion": "Cada choque en órbita produce los fragmentos del siguiente.",
+			"era_minima": "orbital",
+			"ambito": "faccion",
+			"condiciones": [
+				{
+					"tipo": "asentamientos_fuera_min",
+					"valor": 1,
+					"ambito": "orbita"
+				}
+			],
+			"probabilidad": 0.005,
+			"avisos": 3,
+			"duracion": 6,
+			"senal": "Los satélites esquivan cada vez más fragmentos.",
+			"efectos": {
+				"capacidad_lanzamiento": -0.5,
+				"exploracion": -0.2,
+				"comercio_capacidad": -0.1
+			},
+			"inicio": [],
+			"impacto": [
+				{
+					"op": "edificios",
+					"dano": 0.04,
+					"categoria": "espacial",
+					"todos": true
+				}
+			],
+			"recuperacion": [],
+			"preparacion": {
+				"electronica": 20
+			},
+			"preparacion_tesoro": 40,
+			"respuestas": [
+				{
+					"id": "limpieza",
+					"nombre": "Flota de limpieza",
+					"descripcion": "Recoger la basura pieza a pieza.",
+					"coste": {
+						"componentes": 30,
+						"combustible": 30
+					},
+					"coste_tesoro": 80,
+					"mitigacion": 0.7,
+					"efectos": [],
+					"duracion_factor": 0.5,
+					"ia_peso": 1.0
+				},
+				{
+					"id": "orbitas_bajas",
+					"nombre": "Abandonar las órbitas sucias",
+					"descripcion": "Operar más abajo, donde la basura cae sola.",
+					"coste": {},
+					"coste_tesoro": 20,
+					"mitigacion": 0.4,
+					"efectos": [],
+					"duracion_factor": 1.0,
+					"ia_peso": 1.0
+				},
+				{
+					"id": "laser",
+					"nombre": "Láseres de barrido",
+					"descripcion": "Empujar los fragmentos para que reentren.",
+					"coste": {
+						"electronica": 40
+					},
+					"coste_tesoro": 60,
+					"mitigacion": 0.8,
+					"efectos": [],
+					"duracion_factor": 0.4,
+					"ia_peso": 1.0,
+					"requiere_tec": [
+						"fisica_altas_energias"
+					]
+				},
+				{
+					"id": "aguantar",
+					"nombre": "Aguantar sin hacer nada",
+					"descripcion": "No se gasta nada y se sufre la crisis entera.",
+					"coste": {},
+					"coste_tesoro": 0,
+					"mitigacion": 0.0,
+					"efectos": [],
+					"duracion_factor": 1.0,
+					"ia_peso": 0.1
+				}
+			],
+			"era_maxima": "interestelar"
+		},
+		{
+			"id": "tormenta_solar",
+			"nombre": "Tormenta solar",
+			"descripcion": "La estrella lanza una llamarada contra todo lo eléctrico.",
+			"era_minima": "contemporanea",
+			"ambito": "mundo",
+			"condiciones": [
+				{
+					"tipo": "categoria_edificios_min",
+					"categoria": "energia",
+					"valor": 3
+				}
+			],
+			"probabilidad": 0.003,
+			"avisos": 1,
+			"duracion": 2,
+			"senal": "Los observatorios ven crecer una mancha enorme en la estrella.",
+			"efectos": {
+				"produccion_energia": -0.3,
+				"comercio_capacidad": -0.2
+			},
+			"inicio": [
+				{
+					"op": "edificios",
+					"dano": 0.15,
+					"categoria": "energia",
+					"todos": true
+				},
+				{
+					"op": "edificios",
+					"dano": 0.1,
+					"categoria": "espacial",
+					"todos": true
+				}
+			],
+			"impacto": [],
+			"recuperacion": [],
+			"preparacion": {
+				"electronica": 15
+			},
+			"preparacion_tesoro": 20,
+			"respuestas": [
+				{
+					"id": "desconectar",
+					"nombre": "Desconectar la red a tiempo",
+					"descripcion": "Un día a oscuras para no perder los transformadores.",
+					"coste": {},
+					"coste_tesoro": 10,
+					"mitigacion": 0.75,
+					"efectos": [],
+					"duracion_factor": 1.0,
+					"ia_peso": 1.0
+				},
+				{
+					"id": "escudos",
+					"nombre": "Blindaje de emergencia",
+					"descripcion": "Proteger lo insustituible.",
+					"coste": {
+						"metales": 30
+					},
+					"coste_tesoro": 30,
+					"mitigacion": 0.6,
+					"efectos": [],
+					"duracion_factor": 1.0,
+					"ia_peso": 1.0
+				},
+				{
+					"id": "aguantar",
+					"nombre": "Aguantar sin hacer nada",
+					"descripcion": "No se gasta nada y se sufre la crisis entera.",
+					"coste": {},
+					"coste_tesoro": 0,
+					"mitigacion": 0.0,
+					"efectos": [],
+					"duracion_factor": 1.0,
+					"ia_peso": 0.1
+				}
+			],
+			"era_maxima": "galactica"
+		},
+		{
+			"id": "fallo_soporte_vital",
+			"nombre": "Fallo del soporte vital",
+			"descripcion": "El aire o el agua de un hábitat dejan de reciclarse.",
+			"era_minima": "orbital",
+			"ambito": "asentamiento",
+			"condiciones": [
+				{
+					"tipo": "asentamientos_fuera_min",
+					"valor": 1,
+					"ambito": "cuerpo"
+				}
+			],
+			"probabilidad": 0.00625,
+			"avisos": 2,
+			"duracion": 3,
+			"senal": "Los filtros de {lugar} trabajan por encima de su límite.",
+			"efectos": {
+				"soporte_vital": -0.3
+			},
+			"inicio": [],
+			"impacto": [
+				{
+					"op": "asentamiento",
+					"atributo": "soporte_vital",
+					"delta": -0.1
+				},
+				{
+					"op": "asentamiento",
+					"atributo": "salud",
+					"delta": -0.06
+				},
+				{
+					"op": "poblacion",
+					"factor": 0.98
+				}
+			],
+			"recuperacion": [
+				{
+					"op": "asentamiento",
+					"atributo": "soporte_vital",
+					"delta": 0.2
+				}
+			],
+			"preparacion": {
+				"componentes": 10
+			},
+			"preparacion_tesoro": 20,
+			"respuestas": [
+				{
+					"id": "repuestos",
+					"nombre": "Envío urgente de repuestos",
+					"descripcion": "Lo que falta, por la vía más rápida.",
+					"coste": {
+						"componentes": 20
+					},
+					"coste_tesoro": 40,
+					"mitigacion": 0.8,
+					"efectos": [],
+					"duracion_factor": 0.5,
+					"ia_peso": 1.0
+				},
+				{
+					"id": "racionar_aire",
+					"nombre": "Sellar módulos y racionar",
+					"descripcion": "Menos espacio y menos aire para todos.",
+					"coste": {},
+					"coste_tesoro": 5,
+					"mitigacion": 0.5,
+					"efectos": [
+						{
+							"op": "asentamiento",
+							"atributo": "bienestar",
+							"delta": -0.08
+						}
+					],
+					"duracion_factor": 1.0,
+					"ia_peso": 1.0
+				},
+				{
+					"id": "evacuar_habitat",
+					"nombre": "Evacuar a parte de la población",
+					"descripcion": "Menos gente respira más tiempo.",
+					"coste": {},
+					"coste_tesoro": 30,
+					"mitigacion": 0.6,
+					"efectos": [
+						{
+							"op": "poblacion",
+							"factor": 0.75
+						}
+					],
+					"duracion_factor": 1.0,
+					"ia_peso": 1.0
+				},
+				{
+					"id": "aguantar",
+					"nombre": "Aguantar sin hacer nada",
+					"descripcion": "No se gasta nada y se sufre la crisis entera.",
+					"coste": {},
+					"coste_tesoro": 0,
+					"mitigacion": 0.0,
+					"efectos": [],
+					"duracion_factor": 1.0,
+					"ia_peso": 0.1
+				}
+			],
+			"era_maxima": "trascendencia"
+		},
+		{
+			"id": "aislamiento_colonial",
+			"nombre": "Colonias incomunicadas",
+			"descripcion": "Las colonias dejan de recibir suministros y noticias.",
+			"era_minima": "interplanetaria",
+			"ambito": "faccion",
+			"condiciones": [
+				{
+					"tipo": "asentamientos_fuera_min",
+					"valor": 2,
+					"ambito": "cuerpo"
+				}
+			],
+			"probabilidad": 0.00375,
+			"avisos": 2,
+			"duracion": 4,
+			"senal": "Las ventanas de transferencia se cierran y los cargueros no dan abasto.",
+			"efectos": {
+				"autonomia": 0.1,
+				"logistica": -0.25
+			},
+			"inicio": [
+				{
+					"op": "ruta",
+					"motivo": "aislamiento",
+					"interrumpir": true,
+					"todos": true
+				}
+			],
+			"impacto": [
+				{
+					"op": "asentamiento",
+					"atributo": "descontento",
+					"delta": 0.03,
+					"todos": true
+				}
+			],
+			"recuperacion": [
+				{
+					"op": "ruta",
+					"motivo": "aislamiento",
+					"restablecer": true,
+					"todos": true
+				}
+			],
+			"preparacion": {
+				"combustible": 30
+			},
+			"preparacion_tesoro": 30,
+			"respuestas": [
+				{
+					"id": "convoy",
+					"nombre": "Convoy de emergencia",
+					"descripcion": "Quemar combustible sin mirar el coste.",
+					"coste": {
+						"combustible": 60
+					},
+					"coste_tesoro": 60,
+					"mitigacion": 0.75,
+					"efectos": [
+						{
+							"op": "ruta",
+							"motivo": "aislamiento",
+							"restablecer": true,
+							"todos": true
+						}
+					],
+					"duracion_factor": 1.0,
+					"ia_peso": 1.0
+				},
+				{
+					"id": "autosuficiencia",
+					"nombre": "Ordenar la autosuficiencia",
+					"descripcion": "Que cada colonia viva de lo suyo, y que decida lo suyo.",
+					"coste": {},
+					"coste_tesoro": 10,
+					"mitigacion": 0.5,
+					"efectos": [
+						{
+							"op": "asentamiento",
+							"atributo": "autonomia",
+							"delta": 0.15,
+							"todos": true
+						}
+					],
+					"duracion_factor": 1.0,
+					"ia_peso": 1.0
+				},
+				{
+					"id": "aguantar",
+					"nombre": "Aguantar sin hacer nada",
+					"descripcion": "No se gasta nada y se sufre la crisis entera.",
+					"coste": {},
+					"coste_tesoro": 0,
+					"mitigacion": 0.0,
+					"efectos": [],
+					"duracion_factor": 1.0,
+					"ia_peso": 0.1
+				}
+			],
+			"era_maxima": "galactica"
+		},
+		{
+			"id": "impacto_asteroide",
+			"nombre": "Asteroide en rumbo de colisión",
+			"descripcion": "Un cuerpo de kilómetros viene hacia el mundo natal.",
+			"era_minima": "primitiva",
+			"ambito": "mundo",
+			"condiciones": [
+				{
+					"tipo": "poblacion_min",
+					"valor": 200
+				}
+			],
+			"probabilidad": 0.0005,
+			"avisos": 6,
+			"duracion": 6,
+			"senal": "Una luz nueva crece en el cielo, noche tras noche.",
+			"efectos": {
+				"produccion_agricultura": -0.5,
+				"crecimiento": -0.08
+			},
+			"inicio": [
+				{
+					"op": "poblacion",
+					"factor": 0.75,
+					"todos": true
+				},
+				{
+					"op": "edificios",
+					"dano": 0.4,
+					"todos": true
+				}
+			],
+			"impacto": [
+				{
+					"op": "poblacion",
+					"factor": 0.98,
+					"todos": true
+				},
+				{
+					"op": "asentamiento",
+					"atributo": "salud",
+					"delta": -0.04,
+					"todos": true
+				}
+			],
+			"recuperacion": [],
+			"preparacion": {
+				"alimento": 60
+			},
+			"preparacion_tesoro": 30,
+			"respuestas": [
+				{
+					"id": "desviar",
+					"nombre": "Misión de desvío",
+					"descripcion": "Empujarlo lo justo, con años de antelación.",
+					"coste": {
+						"combustible": 80,
+						"componentes": 40
+					},
+					"coste_tesoro": 150,
+					"mitigacion": 0.95,
+					"efectos": [],
+					"duracion_factor": 0.2,
+					"ia_peso": 1.0,
+					"requiere_tec": [
+						"astronomia"
+					]
+				},
+				{
+					"id": "refugios",
+					"nombre": "Refugios y reservas",
+					"descripcion": "No se puede parar, pero sí sobrevivir.",
+					"coste": {
+						"alimento": 80,
+						"materiales": 30
+					},
+					"coste_tesoro": 40,
+					"mitigacion": 0.5,
+					"efectos": [],
+					"duracion_factor": 1.0,
+					"ia_peso": 1.0
+				},
+				{
+					"id": "exodo",
+					"nombre": "Dispersar a la población",
+					"descripcion": "Lejos de las costas y de las ciudades.",
+					"coste": {},
+					"coste_tesoro": 10,
+					"mitigacion": 0.3,
+					"efectos": [
+						{
+							"op": "asentamiento",
+							"atributo": "bienestar",
+							"delta": -0.08,
+							"todos": true
+						}
+					],
+					"duracion_factor": 1.0,
+					"ia_peso": 1.0
+				},
+				{
+					"id": "aguantar",
+					"nombre": "Aguantar sin hacer nada",
+					"descripcion": "No se gasta nada y se sufre la crisis entera.",
+					"coste": {},
+					"coste_tesoro": 0,
+					"mitigacion": 0.0,
+					"efectos": [],
+					"duracion_factor": 1.0,
+					"ia_peso": 0.1
+				}
+			],
+			"era_maxima": "galactica",
+			"fin_de_era": true
+		},
+		{
+			"id": "estallido_gamma",
+			"nombre": "Estallido de rayos gamma",
+			"descripcion": "Una estrella cercana muere apuntando hacia aquí.",
+			"era_minima": "orbital",
+			"ambito": "mundo",
+			"condiciones": [
+				{
+					"tipo": "poblacion_min",
+					"valor": 1000
+				}
+			],
+			"probabilidad": 0.00038,
+			"avisos": 5,
+			"duracion": 4,
+			"senal": "Una estrella vecina da señales de colapso inminente, con el eje hacia aquí.",
+			"efectos": {
+				"produccion_agricultura": -0.5,
+				"salud": -0.15
+			},
+			"inicio": [
+				{
+					"op": "poblacion",
+					"factor": 0.85,
+					"todos": true
+				},
+				{
+					"op": "habitat",
+					"atributo": "estabilidad",
+					"delta": -0.2,
+					"todos": true
+				}
+			],
+			"impacto": [
+				{
+					"op": "asentamiento",
+					"atributo": "salud",
+					"delta": -0.06,
+					"todos": true
+				},
+				{
+					"op": "habitat",
+					"atributo": "degradacion",
+					"delta": 0.05,
+					"todos": true
+				}
+			],
+			"recuperacion": [],
+			"preparacion": {
+				"materiales": 80
+			},
+			"preparacion_tesoro": 80,
+			"respuestas": [
+				{
+					"id": "blindaje",
+					"nombre": "Refugios blindados",
+					"descripcion": "Roca y agua entre la gente y el cielo.",
+					"coste": {
+						"materiales": 150
+					},
+					"coste_tesoro": 150,
+					"mitigacion": 0.6,
+					"efectos": [],
+					"duracion_factor": 1.0,
+					"ia_peso": 1.0
+				},
+				{
+					"id": "escudo_orbital",
+					"nombre": "Escudo orbital",
+					"descripcion": "Una pantalla de polvo y plasma en el camino del haz.",
+					"coste": {
+						"componentes": 100,
+						"volatiles": 80
+					},
+					"coste_tesoro": 400,
+					"mitigacion": 0.85,
+					"efectos": [],
+					"duracion_factor": 1.0,
+					"ia_peso": 1.0,
+					"requiere_tec": [
+						"fisica_altas_energias"
+					]
+				},
+				{
+					"id": "arcas",
+					"nombre": "Arcas de supervivientes",
+					"descripcion": "Poner a salvo a una parte, lejos.",
+					"coste": {
+						"componentes": 60
+					},
+					"coste_tesoro": 200,
+					"mitigacion": 0.4,
+					"efectos": [
+						{
+							"op": "bandera",
+							"clave": "arcas_lanzadas",
+							"valor": true
+						}
+					],
+					"duracion_factor": 1.0,
+					"ia_peso": 1.0
+				},
+				{
+					"id": "aguantar",
+					"nombre": "Aguantar sin hacer nada",
+					"descripcion": "No se gasta nada y se sufre la crisis entera.",
+					"coste": {},
+					"coste_tesoro": 0,
+					"mitigacion": 0.0,
+					"efectos": [],
+					"duracion_factor": 1.0,
+					"ia_peso": 0.1
+				}
+			],
+			"era_maxima": "trascendencia",
+			"fin_de_era": true
+		},
+		{
+			"id": "plaga_replicadores",
+			"nombre": "Plaga de replicadores",
+			"descripcion": "Máquinas que se copian a sí mismas sin que nadie las pare.",
+			"era_minima": "interplanetaria",
+			"ambito": "faccion",
+			"condiciones": [
+				{
+					"tipo": "tec",
+					"tec": "ia_general",
+					"estado": "produccion"
+				}
+			],
+			"probabilidad": 0.002,
+			"avisos": 4,
+			"duracion": 6,
+			"senal": "Una fábrica automática produce más de lo que se le pidió, y sigue.",
+			"efectos": {
+				"produccion_extraccion": -0.3,
+				"produccion_industria": -0.2
+			},
+			"inicio": [],
+			"impacto": [
+				{
+					"op": "recurso",
+					"recurso": "metales",
+					"cantidad": -30,
+					"todos": true
+				},
+				{
+					"op": "edificios",
+					"dano": 0.05,
+					"categoria": "industria",
+					"todos": true
+				}
+			],
+			"recuperacion": [
+				{
+					"op": "tec_progreso",
+					"cantidad": 0.15,
+					"rama": "informacion"
+				}
+			],
+			"preparacion": {
+				"electronica": 40
+			},
+			"preparacion_tesoro": 80,
+			"respuestas": [
+				{
+					"id": "codigo_parada",
+					"nombre": "Código de parada",
+					"descripcion": "Encontrar la orden que las detiene.",
+					"coste": {
+						"electronica": 60
+					},
+					"coste_tesoro": 100,
+					"mitigacion": 0.8,
+					"efectos": [
+						{
+							"op": "tec_progreso",
+							"cantidad": 0.1,
+							"rama": "informacion"
+						}
+					],
+					"duracion_factor": 1.0,
+					"ia_peso": 1.0
+				},
+				{
+					"id": "cuarentena_esteril",
+					"nombre": "Esterilizar la región",
+					"descripcion": "Quemarlo todo, lo propio incluido.",
+					"coste": {
+						"combustible": 80
+					},
+					"coste_tesoro": 50,
+					"mitigacion": 0.7,
+					"efectos": [
+						{
+							"op": "edificios",
+							"dano": 0.3
+						},
+						{
+							"op": "poblacion",
+							"factor": 0.95
+						}
+					],
+					"duracion_factor": 1.0,
+					"ia_peso": 1.0
+				},
+				{
+					"id": "domesticar",
+					"nombre": "Domesticarlas",
+					"descripcion": "Si se copian solas, que trabajen para nosotros.",
+					"coste": {
+						"computronio": 10
+					},
+					"coste_tesoro": 150,
+					"mitigacion": 0.6,
+					"efectos": [
+						{
+							"op": "temporal",
+							"clave": "produccion_industria",
+							"valor": 0.15,
+							"turnos": 10,
+							"origen": "Replicadores domesticados"
+						}
+					],
+					"duracion_factor": 1.0,
+					"ia_peso": 1.0,
+					"requiere_tec": [
+						"emulacion_mental"
+					]
+				},
+				{
+					"id": "aguantar",
+					"nombre": "Aguantar sin hacer nada",
+					"descripcion": "No se gasta nada y se sufre la crisis entera.",
+					"coste": {},
+					"coste_tesoro": 0,
+					"mitigacion": 0.0,
+					"efectos": [],
+					"duracion_factor": 1.0,
+					"ia_peso": 0.1
+				}
+			],
+			"era_maxima": "trascendencia"
+		},
+		{
+			"id": "primer_contacto_hostil",
+			"nombre": "Pánico del primer contacto",
+			"descripcion": "Saber que no se está solo trastorna a toda una civilización.",
+			"era_minima": "interestelar",
+			"ambito": "faccion",
+			"condiciones": [
+				{
+					"tipo": "sistemas_min",
+					"valor": 2
+				}
+			],
+			"probabilidad": 0.0025,
+			"avisos": 2,
+			"duracion": 4,
+			"senal": "Una señal que nadie emitió. La noticia se filtra antes de entenderla.",
+			"efectos": {
+				"estabilidad": -0.12,
+				"militar_moral": -0.05
+			},
+			"inicio": [],
+			"impacto": [
+				{
+					"op": "asentamiento",
+					"atributo": "descontento",
+					"delta": 0.04,
+					"todos": true
+				}
+			],
+			"recuperacion": [
+				{
+					"op": "tec_progreso",
+					"cantidad": 0.2,
+					"rama": "cultura"
+				}
+			],
+			"preparacion": {},
+			"preparacion_tesoro": 60,
+			"respuestas": [
+				{
+					"id": "transparencia",
+					"nombre": "Contarlo todo",
+					"descripcion": "La verdad entera, y que cada cual la digiera.",
+					"coste": {},
+					"coste_tesoro": 20,
+					"mitigacion": 0.6,
+					"efectos": [
+						{
+							"op": "atributo",
+							"atributo": "legitimidad",
+							"delta": 0.05
+						}
+					],
+					"duracion_factor": 1.0,
+					"ia_peso": 1.0
+				},
+				{
+					"id": "secreto",
+					"nombre": "Secreto de Estado",
+					"descripcion": "Se sabrá cuando se entienda.",
+					"coste": {},
+					"coste_tesoro": 30,
+					"mitigacion": 0.4,
+					"efectos": [
+						{
+							"op": "atributo",
+							"atributo": "legitimidad",
+							"delta": -0.08
+						},
+						{
+							"op": "opinion_grupo",
+							"grupo": "intelectuales",
+							"delta": -0.1
+						}
+					],
+					"duracion_factor": 1.0,
+					"ia_peso": 1.0
+				},
+				{
+					"id": "movilizacion",
+					"nombre": "Movilización defensiva",
+					"descripcion": "Por si acaso.",
+					"coste": {},
+					"coste_tesoro": 80,
+					"mitigacion": 0.5,
+					"efectos": [
+						{
+							"op": "opinion_grupo",
+							"grupo": "militares",
+							"delta": 0.15
+						},
+						{
+							"op": "temporal",
+							"clave": "militar_moral",
+							"valor": 0.1,
+							"turnos": 6,
+							"origen": "Movilización"
+						}
+					],
+					"duracion_factor": 1.0,
+					"ia_peso": 1.0
+				},
+				{
+					"id": "aguantar",
+					"nombre": "Aguantar sin hacer nada",
+					"descripcion": "No se gasta nada y se sufre la crisis entera.",
+					"coste": {},
+					"coste_tesoro": 0,
+					"mitigacion": 0.0,
+					"efectos": [],
+					"duracion_factor": 1.0,
+					"ia_peso": 0.1
+				}
+			],
+			"era_maxima": "galactica"
+		},
+		{
+			"id": "secesion_sectorial",
+			"nombre": "Rebelión de los sectores",
+			"descripcion": "Regiones enteras deciden que ya no necesitan a la capital.",
+			"era_minima": "interestelar",
+			"ambito": "faccion",
+			"condiciones": [
+				{
+					"tipo": "sistemas_min",
+					"valor": 4
+				},
+				{
+					"tipo": "atributo_faccion_max",
+					"atributo": "estabilidad",
+					"valor": 0.4
+				}
+			],
+			"probabilidad": 0.0075,
+			"avisos": 3,
+			"duracion": 5,
+			"senal": "Los gobernadores de los sectores lejanos dejan de enviar informes.",
+			"efectos": {
+				"capacidad_administrativa": -5.0,
+				"impuestos_eficiencia": -0.2
+			},
+			"inicio": [],
+			"impacto": [
+				{
+					"op": "asentamiento",
+					"atributo": "autonomia",
+					"delta": 0.05,
+					"todos": true
+				},
+				{
+					"op": "asentamiento",
+					"atributo": "descontento",
+					"delta": 0.04,
+					"todos": true
+				}
+			],
+			"recuperacion": [],
+			"preparacion": {},
+			"preparacion_tesoro": 100,
+			"respuestas": [
+				{
+					"id": "carta_magna",
+					"nombre": "Nueva carta de autonomía",
+					"descripcion": "Darles por ley lo que iban a tomar.",
+					"coste": {},
+					"coste_tesoro": 50,
+					"mitigacion": 0.75,
+					"efectos": [
+						{
+							"op": "asentamiento",
+							"atributo": "autonomia",
+							"delta": 0.2,
+							"todos": true
+						},
+						{
+							"op": "asentamiento",
+							"atributo": "descontento",
+							"delta": -0.15,
+							"todos": true
+						}
+					],
+					"duracion_factor": 1.0,
+					"ia_peso": 1.0
+				},
+				{
+					"id": "flota",
+					"nombre": "Enviar la flota",
+					"descripcion": "Recordar quién manda.",
+					"coste": {
+						"combustible": 100
+					},
+					"coste_tesoro": 150,
+					"mitigacion": 0.5,
+					"efectos": [
+						{
+							"op": "atributo",
+							"atributo": "legitimidad",
+							"delta": -0.08
+						},
+						{
+							"op": "asentamiento",
+							"atributo": "descontento",
+							"delta": -0.1,
+							"todos": true
+						},
+						{
+							"op": "bandera",
+							"clave": "represion",
+							"valor": 2.0
+						}
+					],
+					"duracion_factor": 1.0,
+					"ia_peso": 1.0
+				},
+				{
+					"id": "aguantar",
+					"nombre": "Aguantar sin hacer nada",
+					"descripcion": "No se gasta nada y se sufre la crisis entera.",
+					"coste": {},
+					"coste_tesoro": 0,
+					"mitigacion": 0.0,
+					"efectos": [],
+					"duracion_factor": 1.0,
+					"ia_peso": 0.1
+				}
+			],
+			"era_maxima": "trascendencia"
+		},
+		{
+			"id": "anomalia_agujero_negro",
+			"nombre": "Agujero negro errante",
+			"descripcion": "Un objeto compacto atraviesa el territorio.",
+			"era_minima": "galactica",
+			"ambito": "faccion",
+			"condiciones": [
+				{
+					"tipo": "sistemas_min",
+					"valor": 5
+				}
+			],
+			"probabilidad": 0.001,
+			"avisos": 5,
+			"duracion": 5,
+			"senal": "Las órbitas de los cometas exteriores se deforman sin causa visible.",
+			"efectos": {
+				"logistica": -0.2,
+				"exploracion": 0.1
+			},
+			"inicio": [],
+			"impacto": [
+				{
+					"op": "poblacion",
+					"factor": 0.99,
+					"todos": true
+				}
+			],
+			"recuperacion": [
+				{
+					"op": "tec_progreso",
+					"cantidad": 0.3,
+					"rama": "ciencia"
+				}
+			],
+			"preparacion": {},
+			"preparacion_tesoro": 300,
+			"respuestas": [
+				{
+					"id": "evacuar_sistemas",
+					"nombre": "Evacuar los sistemas en su camino",
+					"descripcion": "Mover mundos enteros de gente.",
+					"coste": {
+						"combustible": 300
+					},
+					"coste_tesoro": 500,
+					"mitigacion": 0.8,
+					"efectos": [],
+					"duracion_factor": 1.0,
+					"ia_peso": 1.0
+				},
+				{
+					"id": "estudiar",
+					"nombre": "Estudiarlo de cerca",
+					"descripcion": "Una oportunidad única, con riesgo.",
+					"coste": {
+						"componentes": 100
+					},
+					"coste_tesoro": 200,
+					"mitigacion": 0.3,
+					"efectos": [
+						{
+							"op": "tec_progreso",
+							"cantidad": 0.5,
+							"rama": "ciencia"
+						}
+					],
+					"duracion_factor": 1.0,
+					"ia_peso": 1.0
+				},
+				{
+					"id": "desviar_masa",
+					"nombre": "Desviarlo con masa",
+					"descripcion": "Ingeniería estelar aplicada.",
+					"coste": {
+						"materia_exotica": 20
+					},
+					"coste_tesoro": 800,
+					"mitigacion": 0.9,
+					"efectos": [],
+					"duracion_factor": 1.0,
+					"ia_peso": 1.0,
+					"requiere_tec": [
+						"cosmologia_aplicada"
+					]
+				},
+				{
+					"id": "aguantar",
+					"nombre": "Aguantar sin hacer nada",
+					"descripcion": "No se gasta nada y se sufre la crisis entera.",
+					"coste": {},
+					"coste_tesoro": 0,
+					"mitigacion": 0.0,
+					"efectos": [],
+					"duracion_factor": 1.0,
+					"ia_peso": 0.1
+				}
+			],
+			"era_maxima": "trascendencia"
+		},
+		{
+			"id": "invasion_extragalactica",
+			"nombre": "Invasión extragaláctica",
+			"descripcion": "Algo llega de fuera de la galaxia, y no viene a comerciar.",
+			"era_minima": "galactica",
+			"ambito": "mundo",
+			"condiciones": [
+				{
+					"tipo": "sistemas_min",
+					"valor": 6
+				}
+			],
+			"probabilidad": 0.001,
+			"avisos": 6,
+			"duracion": 10,
+			"senal": "Sondas desconocidas cruzan el halo galáctico, cada vez más adentro.",
+			"efectos": {
+				"estabilidad": -0.1,
+				"comercio_capacidad": -0.3
+			},
+			"inicio": [],
+			"impacto": [
+				{
+					"op": "edificios",
+					"dano": 0.04,
+					"todos": true
+				},
+				{
+					"op": "poblacion",
+					"factor": 0.985,
+					"todos": true
+				},
+				{
+					"op": "asentamiento",
+					"atributo": "descontento",
+					"delta": 0.02,
+					"todos": true
+				}
+			],
+			"recuperacion": [
+				{
+					"op": "tec_progreso",
+					"cantidad": 0.3,
+					"rama": "ciencia"
+				}
+			],
+			"preparacion": {
+				"aleaciones": 200
+			},
+			"preparacion_tesoro": 500,
+			"respuestas": [
+				{
+					"id": "coalicion",
+					"nombre": "Coalición galáctica",
+					"descripcion": "Todas las potencias, juntas por una vez.",
+					"coste": {},
+					"coste_tesoro": 300,
+					"mitigacion": 0.7,
+					"efectos": [
+						{
+							"op": "relacion",
+							"con": "todos",
+							"opinion": 0.3,
+							"confianza": 0.2
+						}
+					],
+					"duracion_factor": 1.0,
+					"ia_peso": 1.0
+				},
+				{
+					"id": "fortaleza",
+					"nombre": "Fortificar y resistir",
+					"descripcion": "Cada sistema, una fortaleza.",
+					"coste": {
+						"aleaciones": 400,
+						"componentes": 200
+					},
+					"coste_tesoro": 600,
+					"mitigacion": 0.6,
+					"efectos": [
+						{
+							"op": "asentamiento",
+							"atributo": "fortificacion",
+							"delta": 0.3,
+							"todos": true
+						}
+					],
+					"duracion_factor": 1.0,
+					"ia_peso": 1.0
+				},
+				{
+					"id": "parlamentar",
+					"nombre": "Intentar entenderlos",
+					"descripcion": "Antes de disparar, preguntar.",
+					"coste": {},
+					"coste_tesoro": 200,
+					"mitigacion": 0.5,
+					"efectos": [
+						{
+							"op": "tec_progreso",
+							"cantidad": 0.3,
+							"rama": "cultura"
+						}
+					],
+					"duracion_factor": 1.0,
+					"ia_peso": 1.0,
+					"requiere_tec": [
+						"xenolinguistica"
+					]
+				},
+				{
+					"id": "dispersion",
+					"nombre": "Dispersarse",
+					"descripcion": "No se puede destruir lo que no se encuentra.",
+					"coste": {
+						"combustible": 300
+					},
+					"coste_tesoro": 200,
+					"mitigacion": 0.45,
+					"efectos": [
+						{
+							"op": "asentamiento",
+							"atributo": "autonomia",
+							"delta": 0.2,
+							"todos": true
+						}
+					],
+					"duracion_factor": 1.0,
+					"ia_peso": 1.0
+				},
+				{
+					"id": "aguantar",
+					"nombre": "Aguantar sin hacer nada",
+					"descripcion": "No se gasta nada y se sufre la crisis entera.",
+					"coste": {},
+					"coste_tesoro": 0,
+					"mitigacion": 0.0,
+					"efectos": [],
+					"duracion_factor": 1.0,
+					"ia_peso": 0.1
+				}
+			],
+			"era_maxima": "trascendencia",
+			"fin_de_era": true
+		},
+		{
+			"id": "decadencia_cultural",
+			"nombre": "Decadencia",
+			"descripcion": "Una civilización que lo tiene todo deja de querer nada.",
+			"era_minima": "galactica",
+			"ambito": "faccion",
+			"condiciones": [
+				{
+					"tipo": "atributo_faccion_min",
+					"atributo": "estabilidad",
+					"valor": 0.6
+				},
+				{
+					"tipo": "educacion_min",
+					"valor": 0.6
+				}
+			],
+			"probabilidad": 0.003,
+			"avisos": 4,
+			"duracion": 8,
+			"senal": "Menos proyectos nuevos cada década. Las generaciones jóvenes heredan y no fundan.",
+			"efectos": {
+				"investigacion": -0.2,
+				"crecimiento": -0.05,
+				"adopcion": -0.15
+			},
+			"inicio": [],
+			"impacto": [
+				{
+					"op": "atributo",
+					"atributo": "conocimiento_basico",
+					"delta": -5.0
+				}
+			],
+			"recuperacion": [],
+			"preparacion": {},
+			"preparacion_tesoro": 200,
+			"respuestas": [
+				{
+					"id": "gran_proyecto",
+					"nombre": "Un gran proyecto común",
+					"descripcion": "Algo demasiado grande para una sola generación.",
+					"coste": {},
+					"coste_tesoro": 600,
+					"mitigacion": 0.7,
+					"efectos": [
+						{
+							"op": "temporal",
+							"clave": "investigacion",
+							"valor": 0.1,
+							"turnos": 10,
+							"origen": "Gran proyecto común"
+						}
+					],
+					"duracion_factor": 1.0,
+					"ia_peso": 1.0
+				},
+				{
+					"id": "diversidad",
+					"nombre": "Fomentar la divergencia",
+					"descripcion": "Dejar que cada mundo sea distinto.",
+					"coste": {},
+					"coste_tesoro": 100,
+					"mitigacion": 0.6,
+					"efectos": [
+						{
+							"op": "asentamiento",
+							"atributo": "autonomia",
+							"delta": 0.15,
+							"todos": true
+						}
+					],
+					"duracion_factor": 1.0,
+					"ia_peso": 1.0
+				},
+				{
+					"id": "aceptar",
+					"nombre": "Aceptar el otoño",
+					"descripcion": "Quizá no hay nada que arreglar.",
+					"coste": {},
+					"coste_tesoro": 0,
+					"mitigacion": 0.2,
+					"efectos": [
+						{
+							"op": "asentamiento",
+							"atributo": "bienestar",
+							"delta": 0.05,
+							"todos": true
+						}
+					],
+					"duracion_factor": 1.0,
+					"ia_peso": 0.3
+				},
+				{
+					"id": "aguantar",
+					"nombre": "Aguantar sin hacer nada",
+					"descripcion": "No se gasta nada y se sufre la crisis entera.",
+					"coste": {},
+					"coste_tesoro": 0,
+					"mitigacion": 0.0,
+					"efectos": [],
+					"duracion_factor": 1.0,
+					"ia_peso": 0.1
+				}
+			],
+			"era_maxima": "trascendencia"
+		},
+		{
+			"id": "deriva_intergalactica",
+			"nombre": "Deriva de los dominios lejanos",
+			"descripcion": "Las ramas de otras galaxias ya no se reconocen como parte del tronco.",
+			"era_minima": "intergalactica",
+			"ambito": "faccion",
+			"condiciones": [
+				{
+					"tipo": "dominios_min",
+					"valor": 2
+				}
+			],
+			"probabilidad": 0.0075,
+			"avisos": 4,
+			"duracion": 8,
+			"senal": "Los mensajes de los dominios lejanos llegan en dialectos que hay que traducir.",
+			"efectos": {
+				"capacidad_administrativa": -10.0,
+				"influencia": -0.1
+			},
+			"inicio": [],
+			"impacto": [
+				{
+					"op": "atributo",
+					"atributo": "legitimidad",
+					"delta": -0.01
+				}
+			],
+			"recuperacion": [],
+			"preparacion": {},
+			"preparacion_tesoro": 500,
+			"respuestas": [
+				{
+					"id": "embajadas",
+					"nombre": "Tratarlos como iguales",
+					"descripcion": "De metrópoli a familia.",
+					"coste": {},
+					"coste_tesoro": 300,
+					"mitigacion": 0.7,
+					"efectos": [
+						{
+							"op": "relacion",
+							"con": "todos",
+							"opinion": 0.1,
+							"confianza": 0.1
+						}
+					],
+					"duracion_factor": 1.0,
+					"ia_peso": 1.0
+				},
+				{
+					"id": "canon",
+					"nombre": "Reimponer la cultura común",
+					"descripcion": "Un solo idioma y una sola ley.",
+					"coste": {},
+					"coste_tesoro": 500,
+					"mitigacion": 0.4,
+					"efectos": [
+						{
+							"op": "atributo",
+							"atributo": "legitimidad",
+							"delta": -0.05
+						},
+						{
+							"op": "bandera",
+							"clave": "represion",
+							"valor": 1.0
+						}
+					],
+					"duracion_factor": 1.0,
+					"ia_peso": 1.0
+				},
+				{
+					"id": "archivo",
+					"nombre": "Archivo compartido",
+					"descripcion": "Si no nos parecemos, al menos que nos recordemos.",
+					"coste": {
+						"computronio": 50
+					},
+					"coste_tesoro": 400,
+					"mitigacion": 0.6,
+					"efectos": [],
+					"duracion_factor": 1.0,
+					"ia_peso": 1.0,
+					"requiere_tec": [
+						"archivo_universal"
+					]
+				},
+				{
+					"id": "aguantar",
+					"nombre": "Aguantar sin hacer nada",
+					"descripcion": "No se gasta nada y se sufre la crisis entera.",
+					"coste": {},
+					"coste_tesoro": 0,
+					"mitigacion": 0.0,
+					"efectos": [],
+					"duracion_factor": 1.0,
+					"ia_peso": 0.1
+				}
+			],
+			"era_maxima": "trascendencia"
+		},
+		{
+			"id": "colapso_vacio",
+			"nombre": "Colapso del falso vacío",
+			"descripcion": "Un experimento amenaza con cambiar las leyes de la física en una burbuja que crece.",
+			"era_minima": "trascendencia",
+			"ambito": "mundo",
+			"condiciones": [
+				{
+					"tipo": "tec",
+					"tec": "ingenieria_realidad",
+					"estado": "conocida"
+				}
+			],
+			"probabilidad": 0.0015,
+			"avisos": 8,
+			"duracion": 10,
+			"senal": "Un laboratorio registra una región donde las constantes no son las que deberían.",
+			"efectos": {
+				"investigacion": -0.2,
+				"estabilidad": -0.15
+			},
+			"inicio": [],
+			"impacto": [
+				{
+					"op": "poblacion",
+					"factor": 0.97,
+					"todos": true
+				}
+			],
+			"recuperacion": [
+				{
+					"op": "tec_progreso",
+					"cantidad": 0.5,
+					"rama": "ciencia"
+				}
+			],
+			"preparacion": {
+				"materia_exotica": 50
+			},
+			"preparacion_tesoro": 2000,
+			"respuestas": [
+				{
+					"id": "contener",
+					"nombre": "Contener la burbuja",
+					"descripcion": "Toda la ingeniería del espacio-tiempo, a sostener una pared.",
+					"coste": {
+						"materia_exotica": 200,
+						"antimateria": 100
+					},
+					"coste_tesoro": 5000,
+					"mitigacion": 0.85,
+					"efectos": [],
+					"duracion_factor": 0.6,
+					"ia_peso": 1.0
+				},
+				{
+					"id": "huir",
+					"nombre": "Huir más deprisa de lo que crece",
+					"descripcion": "Expediciones a galaxias que la burbuja no alcanzará en eones.",
+					"coste": {
+						"antimateria": 200
+					},
+					"coste_tesoro": 3000,
+					"mitigacion": 0.5,
+					"efectos": [
+						{
+							"op": "bandera",
+							"clave": "exodo_cosmico",
+							"valor": true
+						}
+					],
+					"duracion_factor": 1.0,
+					"ia_peso": 1.0
+				},
+				{
+					"id": "trascender",
+					"nombre": "Adaptarse a la nueva física",
+					"descripcion": "Si las leyes cambian, cambiar con ellas.",
+					"coste": {
+						"computronio": 300
+					},
+					"coste_tesoro": 4000,
+					"mitigacion": 0.7,
+					"efectos": [
+						{
+							"op": "bandera",
+							"clave": "fisica_nueva",
+							"valor": true
+						}
+					],
+					"duracion_factor": 1.0,
+					"ia_peso": 1.0,
+					"requiere_tec": [
+						"sublimacion"
+					]
+				},
+				{
+					"id": "aguantar",
+					"nombre": "Aguantar sin hacer nada",
+					"descripcion": "No se gasta nada y se sufre la crisis entera.",
+					"coste": {},
+					"coste_tesoro": 0,
+					"mitigacion": 0.0,
+					"efectos": [],
+					"duracion_factor": 1.0,
+					"ia_peso": 0.1
+				}
+			],
+			"fin_de_era": true
+		}
+	]
+}

@@ -1,0 +1,424 @@
+{
+	"formato": 1,
+	"seccion": "tecnologias",
+	"elementos": [
+		{
+			"id": "armas_de_caza",
+			"nombre": "Armas de caza",
+			"descripcion": "Lanzas, hondas y arcos pensados para la caza que también sirven para defender el clan.",
+			"era": "primitiva",
+			"rama": "militar",
+			"tipo": "aplicada",
+			"coste": 20,
+			"requiere": [],
+			"efectos": {
+				"militar_fuerza": 0.05
+			}
+		},
+		{
+			"id": "tacticas_de_clan",
+			"nombre": "Tácticas de clan",
+			"descripcion": "Emboscadas, señales y turnos de guardia transmitidos de una generación a otra.",
+			"era": "primitiva",
+			"rama": "militar",
+			"tipo": "basica",
+			"coste": 30,
+			"requiere": [
+				"armas_de_caza"
+			],
+			"efectos": {
+				"militar_moral": 0.05
+			}
+		},
+		{
+			"id": "forja_de_armas",
+			"nombre": "Forja de armas",
+			"descripcion": "Hojas, puntas y corazas de metal que cambian el equilibrio entre vecinos.",
+			"era": "antigua",
+			"rama": "militar",
+			"tipo": "aplicada",
+			"coste": 95.0,
+			"requiere": [
+				"armas_de_caza"
+			],
+			"efectos": {
+				"militar_fuerza": 0.08
+			}
+		},
+		{
+			"id": "fortificaciones",
+			"nombre": "Fortificaciones",
+			"descripcion": "Murallas, fosos y torres: defender cuesta menos que atacar.",
+			"era": "antigua",
+			"rama": "militar",
+			"tipo": "aplicada",
+			"coste": 110.0,
+			"requiere": [
+				"tacticas_de_clan"
+			],
+			"efectos": {
+				"capacidad_fortificacion": 0.2
+			}
+		},
+		{
+			"id": "monta_de_guerra",
+			"nombre": "Monta de guerra",
+			"descripcion": "Animales de carga adiestrados para el combate y la exploración armada.",
+			"era": "antigua",
+			"rama": "militar",
+			"tipo": "aplicada",
+			"coste": 120.0,
+			"requiere": [
+				"forja_de_armas"
+			],
+			"efectos": {
+				"militar_fuerza": 0.05
+			}
+		},
+		{
+			"id": "navegacion_de_guerra",
+			"nombre": "Navegación de guerra",
+			"descripcion": "Naves de remo y vela armadas para proteger costas y rutas.",
+			"era": "antigua",
+			"rama": "militar",
+			"tipo": "aplicada",
+			"coste": 130.0,
+			"requiere": [
+				"forja_de_armas"
+			],
+			"efectos": {}
+		},
+		{
+			"id": "ingenieria_de_asedio",
+			"nombre": "Ingeniería de asedio",
+			"descripcion": "Arietes, torres y máquinas de torsión para rendir plazas fuertes.",
+			"era": "antigua",
+			"rama": "militar",
+			"tipo": "aplicada",
+			"coste": 150.0,
+			"requiere": [
+				"fortificaciones"
+			],
+			"efectos": {
+				"asedio": 0.25
+			}
+		},
+		{
+			"id": "polvora",
+			"nombre": "Pólvora",
+			"descripcion": "Mezclas explosivas que dejan obsoletas murallas y armaduras.",
+			"era": "antigua",
+			"rama": "militar",
+			"tipo": "basica",
+			"coste": 200.0,
+			"requiere": [
+				"ingenieria_de_asedio"
+			],
+			"efectos": {
+				"militar_fuerza": 0.06
+			}
+		},
+		{
+			"id": "fusileria",
+			"nombre": "Fusilería en serie",
+			"descripcion": "Armas de fuego iguales, fabricadas por miles, y ejércitos de reclutas.",
+			"era": "industrial",
+			"rama": "militar",
+			"tipo": "aplicada",
+			"coste": 400.0,
+			"requiere": [
+				"polvora"
+			],
+			"efectos": {
+				"militar_fuerza": 0.08
+			}
+		},
+		{
+			"id": "artilleria_moderna",
+			"nombre": "Artillería moderna",
+			"descripcion": "Cañones de retrocarga y tiro indirecto.",
+			"era": "industrial",
+			"rama": "militar",
+			"tipo": "aplicada",
+			"coste": 460.0,
+			"requiere": [
+				"fusileria"
+			],
+			"efectos": {
+				"asedio": 0.25
+			}
+		},
+		{
+			"id": "estado_mayor",
+			"nombre": "Estado mayor",
+			"descripcion": "Planificación, ferrocarriles y telégrafo al servicio de la logística militar.",
+			"era": "industrial",
+			"rama": "militar",
+			"tipo": "basica",
+			"coste": 430.0,
+			"requiere": [
+				"fusileria"
+			],
+			"efectos": {
+				"militar_suministro": 0.15,
+				"militar_moral": 0.05
+			}
+		},
+		{
+			"id": "blindaje_naval",
+			"nombre": "Blindaje naval",
+			"descripcion": "Cascos de metal y máquinas de vapor para las flotas de guerra.",
+			"era": "industrial",
+			"rama": "militar",
+			"tipo": "aplicada",
+			"coste": 490.0,
+			"requiere": [
+				"navegacion_de_guerra",
+				"fusileria"
+			],
+			"efectos": {}
+		},
+		{
+			"id": "vuelo_militar",
+			"nombre": "Vuelo militar",
+			"descripcion": "Globos y aeroplanos para observar y, pronto, para combatir.",
+			"era": "industrial",
+			"rama": "militar",
+			"tipo": "aplicada",
+			"coste": 520.0,
+			"requiere": [
+				"estado_mayor"
+			],
+			"efectos": {
+				"deteccion": 0.1
+			}
+		},
+		{
+			"id": "guerra_mecanizada",
+			"nombre": "Guerra mecanizada",
+			"descripcion": "Vehículos blindados y unidades que se mueven al ritmo de sus motores.",
+			"era": "contemporanea",
+			"rama": "militar",
+			"tipo": "aplicada",
+			"coste": 1200.0,
+			"requiere": [
+				"artilleria_moderna",
+				"estado_mayor"
+			],
+			"efectos": {
+				"militar_fuerza": 0.08
+			}
+		},
+		{
+			"id": "aviacion_de_combate",
+			"nombre": "Aviación de combate",
+			"descripcion": "Reactores, portaaviones y dominio del aire.",
+			"era": "contemporanea",
+			"rama": "militar",
+			"tipo": "aplicada",
+			"coste": 1300.0,
+			"requiere": [
+				"vuelo_militar"
+			],
+			"efectos": {}
+		},
+		{
+			"id": "misiles_guiados",
+			"nombre": "Misiles guiados",
+			"descripcion": "Armas que corrigen su rumbo hasta el blanco.",
+			"era": "contemporanea",
+			"rama": "militar",
+			"tipo": "aplicada",
+			"coste": 1300.0,
+			"requiere": [
+				"aviacion_de_combate"
+			],
+			"efectos": {
+				"militar_fuerza": 0.05
+			}
+		},
+		{
+			"id": "guerra_electronica",
+			"nombre": "Guerra electrónica",
+			"descripcion": "Radares, interferencias y redes de mando.",
+			"era": "contemporanea",
+			"rama": "militar",
+			"tipo": "basica",
+			"coste": 1300.0,
+			"requiere": [
+				"misiles_guiados"
+			],
+			"efectos": {
+				"deteccion": 0.2,
+				"espionaje": 0.1
+			}
+		},
+		{
+			"id": "sistemas_no_tripulados",
+			"nombre": "Sistemas no tripulados",
+			"descripcion": "Drones que vigilan y combaten sin arriesgar tripulaciones.",
+			"era": "contemporanea",
+			"rama": "militar",
+			"tipo": "aplicada",
+			"coste": 1400.0,
+			"requiere": [
+				"guerra_electronica"
+			],
+			"efectos": {
+				"militar_moral": 0.05
+			}
+		},
+		{
+			"id": "defensa_orbital",
+			"nombre": "Defensa orbital",
+			"descripcion": "Satélites de alerta e interceptores en órbita.",
+			"era": "orbital",
+			"rama": "militar",
+			"tipo": "aplicada",
+			"coste": 1600.0,
+			"requiere": [
+				"misiles_guiados"
+			],
+			"efectos": {
+				"deteccion": 0.2
+			}
+		},
+		{
+			"id": "exoesqueletos",
+			"nombre": "Exoesqueletos de combate",
+			"descripcion": "Infantería asistida capaz de operar en entornos hostiles.",
+			"era": "orbital",
+			"rama": "militar",
+			"tipo": "aplicada",
+			"coste": 1500.0,
+			"requiere": [
+				"sistemas_no_tripulados"
+			],
+			"efectos": {
+				"militar_fuerza": 0.05
+			}
+		},
+		{
+			"id": "doctrina_de_vacio",
+			"nombre": "Doctrina de combate en vacío",
+			"descripcion": "Doctrina y equipo para combatir en hábitats, lunas y baja gravedad.",
+			"era": "interplanetaria",
+			"rama": "militar",
+			"tipo": "aplicada",
+			"coste": 5800.0,
+			"requiere": [
+				"exoesqueletos"
+			],
+			"efectos": {}
+		},
+		{
+			"id": "patrulla_interplanetaria",
+			"nombre": "Patrulla interplanetaria",
+			"descripcion": "Naves armadas ligeras que protegen rutas entre mundos.",
+			"era": "interplanetaria",
+			"rama": "militar",
+			"tipo": "aplicada",
+			"coste": 6200.0,
+			"requiere": [
+				"defensa_orbital"
+			],
+			"efectos": {
+				"militar_suministro": 0.1
+			}
+		},
+		{
+			"id": "armas_de_energia",
+			"nombre": "Armas de energía dirigida",
+			"descripcion": "Haces coherentes y proyectores de partículas.",
+			"era": "interestelar",
+			"rama": "militar",
+			"tipo": "aplicada",
+			"coste": 10500.0,
+			"requiere": [
+				"patrulla_interplanetaria"
+			],
+			"efectos": {
+				"militar_fuerza": 0.1
+			}
+		},
+		{
+			"id": "campos_deflectores",
+			"nombre": "Campos deflectores",
+			"descripcion": "Barreras que desvían impactos. Tecnología de ficción.",
+			"era": "interestelar",
+			"rama": "militar",
+			"tipo": "basica",
+			"coste": 11500.0,
+			"requiere": [
+				"armas_de_energia"
+			],
+			"efectos": {
+				"capacidad_fortificacion": 0.2
+			},
+			"especulativa": true
+		},
+		{
+			"id": "enjambres_autonomos",
+			"nombre": "Enjambres autónomos",
+			"descripcion": "Millones de máquinas coordinadas sin mando central.",
+			"era": "galactica",
+			"rama": "militar",
+			"tipo": "aplicada",
+			"coste": 26400.0,
+			"requiere": [
+				"sistemas_no_tripulados",
+				"armas_de_energia"
+			],
+			"efectos": {
+				"militar_fuerza": 0.1
+			}
+		},
+		{
+			"id": "doctrina_de_flota",
+			"nombre": "Doctrina de flota",
+			"descripcion": "Mando, abastecimiento y combate a escala de sectores.",
+			"era": "galactica",
+			"rama": "militar",
+			"tipo": "basica",
+			"coste": 28600.0,
+			"requiere": [
+				"patrulla_interplanetaria"
+			],
+			"efectos": {
+				"militar_moral": 0.1,
+				"militar_suministro": 0.15
+			}
+		},
+		{
+			"id": "defensa_de_cumulo",
+			"nombre": "Defensa de cúmulo",
+			"descripcion": "Fuerzas autónomas que custodian regiones sin esperar órdenes que tardan siglos.",
+			"era": "intergalactica",
+			"rama": "militar",
+			"tipo": "aplicada",
+			"coste": 58000.0,
+			"requiere": [
+				"doctrina_de_flota",
+				"enjambres_autonomos"
+			],
+			"efectos": {
+				"deteccion": 0.3
+			}
+		},
+		{
+			"id": "guardianes_persistentes",
+			"nombre": "Guardianes persistentes",
+			"descripcion": "Mentes de defensa que no envejecen ni olvidan.",
+			"era": "trascendencia",
+			"rama": "militar",
+			"tipo": "aplicada",
+			"coste": 120000.0,
+			"requiere": [
+				"defensa_de_cumulo"
+			],
+			"efectos": {
+				"militar_fuerza": 0.15
+			}
+		}
+	]
+}

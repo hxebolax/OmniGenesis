@@ -1,0 +1,530 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Crear mods para OmniGénesis</title>
+<style>body{font-family:Segoe UI,Arial,sans-serif;font-size:1.1rem;line-height:1.6;max-width:52rem;margin:1rem auto;padding:0 1rem;color:#111;background:#fff}
+h1,h2,h3,h4{line-height:1.25}a{color:#0b3d91}a:focus{outline:3px solid #b35900}
+table{border-collapse:collapse;margin:1rem 0}th,td{border:1px solid #444;padding:.35rem .6rem;text-align:left;vertical-align:top}
+th{background:#e8e8e8}code{background:#eee;padding:0 .2rem}pre{background:#eee;padding:.6rem;overflow:auto}
+@media (prefers-color-scheme:dark){body{color:#f2f2f2;background:#121212}a{color:#9cc4ff}th{background:#333}code,pre{background:#2a2a2a}th,td{border-color:#aaa}}</style>
+</head>
+<body>
+<main>
+<h1>Crear mods para OmniGénesis</h1>
+<nav aria-label="Contenido">
+<h2 id="indice">Contenido</h2>
+<ul>
+<li><a href="#dos-formas-de-hacer-un-mod">Dos formas de hacer un mod</a></li>
+<li><a href="#donde-esta-un-mod">Dónde está un mod</a></li>
+<li><a href="#el-manifiesto">El manifiesto</a></li>
+<li><a href="#el-contenido">El contenido</a></li>
+<li><a href="#secciones-y-campos">Secciones y campos</a></li>
+<li><a href="#orden-de-carga">Orden de carga</a></li>
+<li><a href="#traducciones-del-mod">Traducciones del mod</a></li>
+<li><a href="#validacion">Validación</a></li>
+<li><a href="#instalar-y-compartir">Instalar y compartir</a></li>
+<li><a href="#el-juego-compilado-y-los-mods-escritos-a-mano">El juego compilado y los mods escritos a mano</a></li>
+<li><a href="#publicar-un-mod-como-componente">Publicar un mod como componente</a></li>
+</ul>
+</nav>
+<p>Un mod añade o cambia contenido del juego: leyes, eventos, tecnologías, edificios, especies, escenarios, nombres, traducciones. Un mod es solo datos: el juego nunca ejecuta código de un mod.</p>
+<h2 id="dos-formas-de-hacer-un-mod">Dos formas de hacer un mod</h2>
+<ul>
+<li>Con el editor de mods, que es accesible con lector de pantalla, comprueba el mod y lo guarda en el formato que admite el juego. Es la forma recomendada y la única que vale para el juego compilado. Tiene su propio manual: «Editor de mods».</li>
+<li>A mano, con un editor de texto, si usas el juego desde el código fuente. Sirve para aprender el formato y para depurar.</li>
+</ul>
+<h2 id="donde-esta-un-mod">Dónde está un mod</h2>
+<p>Cada mod es una carpeta dentro de <code>data/mods</code>, con el identificador del mod como nombre. Dentro tiene:</p>
+<ul>
+<li><code>mod.json</code>: el manifiesto.</li>
+<li><code>contenido</code>: lo que añade, en archivos con el mismo formato que los del juego.</li>
+<li><code>idiomas</code>: sus traducciones, una carpeta por idioma.</li>
+<li><code>sonidos</code> y <code>voces</code>: opcionales.</li>
+</ul>
+<p>El juego trae dos mods de ejemplo: <code>ejemplo_leyes</code>, el más sencillo, y <code>ejemplo_escenario</code>, que depende del anterior.</p>
+<h2 id="el-manifiesto">El manifiesto</h2>
+<p><code>mod.json</code> dice quién es el mod:</p>
+<pre><code>{
+	"id": "ejemplo_leyes",
+	"nombre": "Leyes de ejemplo",
+	"version": "1.0",
+	"autor": "Tu nombre",
+	"descripcion": "Cuatro leyes nuevas.",
+	"requiere_juego": "0.1.0",
+	"dependencias": [],
+	"conflictos": [],
+	"cargar_despues_de": []
+}</code></pre>
+<table>
+<thead><tr><th scope="col">Campo</th><th scope="col">Para qué sirve</th></tr></thead>
+<tbody>
+<tr><td><code>id</code></td><td>Identificador: minúsculas, cifras y guion bajo. Igual que el nombre de la carpeta</td></tr>
+<tr><td><code>nombre</code>, <code>autor</code>, <code>descripcion</code></td><td>Lo que se lee en la pantalla de mods</td></tr>
+<tr><td><code>version</code></td><td>Versión del mod</td></tr>
+<tr><td><code>requiere_juego</code></td><td>Versión mínima del juego</td></tr>
+<tr><td><code>dependencias</code></td><td>Mods que deben estar activos para que este se cargue</td></tr>
+<tr><td><code>conflictos</code></td><td>Mods con los que no puede convivir</td></tr>
+<tr><td><code>cargar_despues_de</code></td><td>Mods que, si están, deben cargarse antes</td></tr>
+</tbody>
+</table>
+<h2 id="el-contenido">El contenido</h2>
+<p>Cada archivo de la carpeta <code>contenido</code> declara una sección y una lista de elementos:</p>
+<pre><code>{
+	"formato": 1,
+	"seccion": "leyes",
+	"elementos": [
+		{
+			"id": "ejemplo_leyes.descanso_semanal",
+			"nombre": "Descanso semanal",
+			"descripcion": "Un día de cada siete no se trabaja.",
+			"ambito": "trabajo",
+			"era_minima": "antigua",
+			"efectos": {"bienestar": 0.06, "produccion_industria": -0.04},
+			"apoyos": {"trabajadores": 0.3, "industriales": -0.3},
+			"coste_legitimidad": 0.02
+		}
+	]
+}</code></pre>
+<h3 id="sustituir-o-anadir">Sustituir o añadir</h3>
+<ul>
+<li>Un elemento con el mismo <code>id</code> que uno del juego lo sustituye.</li>
+<li>Un elemento con un <code>id</code> nuevo se añade.</li>
+</ul>
+<p>Pon a tus identificadores el prefijo de tu mod seguido de un punto, como <code>ejemplo_leyes.descanso_semanal</code>. Así no chocan con el juego ni con otros mods.</p>
+<h3 id="parches-cambiar-solo-una-parte">Parches: cambiar solo una parte</h3>
+<p>Sustituir copia el elemento entero: si el juego lo cambia en una versión nueva, tu copia se queda con lo viejo. Para tocar solo un detalle, usa un <strong>parche</strong>. Un archivo de sección puede llevar, además de <code>elementos</code> o en su lugar, una lista <code>parches</code>:</p>
+<pre><code>{"formato": 1, "seccion": "eras", "parches": [
+	{"id": "antigua",
+	 "poner": {"anios_por_turno": 25},
+	 "anadir": {"condiciones": [{"ruta": "Mi ruta", "todas": [{"tipo": "gobierno_formado"}]}]},
+	 "fusionar": {"efectos": {"produccion_agricultura": 0.05}},
+	 "quitar": {"requiere": ["algo"]}}
+]}</code></pre>
+<ul>
+<li><code>poner</code> sustituye un campo.</li>
+<li><code>anadir</code> agrega al final de un campo que es una lista.</li>
+<li><code>fusionar</code> añade o cambia claves de un campo que es un mapa.</li>
+<li><code>quitar</code> retira valores de una lista o claves de un mapa.</li>
+</ul>
+<p>El elemento debe existir, en el juego o en un mod cargado antes, y el resultado debe seguir cumpliendo el esquema; si no, el mod se rechaza con la explicación. El mod Horizontes usa parches para añadir una ruta a la era antigua y para subir la frecuencia de los sucesos.</p>
+<h3 id="nombres-y-descripciones">Nombres y descripciones</h3>
+<p>Se escriben en español. La traducción se busca por el texto original.</p>
+<h3 id="claves-de-efectos">Claves de efectos</h3>
+<p>Los campos <code>efectos</code> de gobiernos, leyes, tecnologías, rasgos y megaestructuras suman modificadores a la civilización. Las claves más usadas son:</p>
+<ul>
+<li>Producción: <code>produccion_agricultura</code>, <code>produccion_extraccion</code>, <code>produccion_industria</code>, <code>produccion_energia</code>, <code>produccion_ciencia</code>, <code>produccion_servicios</code>, <code>produccion_comercio</code>.</li>
+<li>Gente: <code>crecimiento</code>, <code>mortalidad</code>, <code>salud</code>, <code>educacion</code>, <code>bienestar</code>, <code>desigualdad</code>, <code>natalidad</code>, <code>longevidad</code>.</li>
+<li>Ciencia: <code>investigacion</code>, <code>investigacion_basica</code>, <code>investigacion_aplicada</code>, <code>adopcion</code>.</li>
+<li>Gobierno: <code>impuestos_eficiencia</code>, <code>corrupcion</code>, <code>legitimidad</code>, <code>estabilidad</code>, <code>capacidad_administrativa</code>, <code>autonomia</code>.</li>
+<li>Economía y obras: <code>comercio_capacidad</code>, <code>logistica</code>, <code>construccion</code>, <code>mantenimiento</code>, <code>contaminacion</code>, <code>almacenamiento</code>.</li>
+<li>Defensa y relaciones: <code>militar_fuerza</code>, <code>militar_moral</code>, <code>militar_suministro</code>, <code>diplomacia</code>, <code>influencia</code>, <code>espionaje</code>.</li>
+<li>Espacio: <code>exploracion</code>, <code>soporte_vital</code>, <code>habitabilidad</code>, <code>terraformacion</code>, <code>velocidad_naves</code>, <code>alcance_naves</code>, <code>capacidad_lanzamiento</code>.</li>
+</ul>
+<p>Un valor de <code>0.06</code> significa un seis por ciento más; uno negativo, menos.</p>
+<p>Si escribes una clave que ningún sistema del juego conoce, el mod carga igual, pero esa clave no hace nada. El juego lo avisa en el menú «Mods», «Avisos de contenido», y el editor lo señala al comprobar (F5). En el editor, F4 sobre un campo de efectos ofrece las claves válidas.</p>
+<h2 id="secciones-y-campos">Secciones y campos</h2>
+<p>Estas son todas las secciones que un mod puede rellenar. En cada tabla, el tipo <code>ref</code> es el identificador de un elemento de otra sección, <code>refs</code> es una lista de identificadores y <code>mapa_ref</code> es una tabla de identificador y número.</p>
+<h3 id="eras">eras</h3>
+<table>
+<thead><tr><th scope="col">Campo</th><th scope="col">Tipo</th><th scope="col">Obligatorio</th></tr></thead>
+<tbody>
+<tr><td><code>id</code></td><td>texto</td><td>sí</td></tr>
+<tr><td><code>nombre</code></td><td>texto</td><td>sí</td></tr>
+<tr><td><code>descripcion</code></td><td>largo</td><td>no</td></tr>
+<tr><td><code>orden</code></td><td>entero</td><td>sí</td></tr>
+<tr><td><code>fase</code></td><td>opcion: biologica, social</td><td>sí</td></tr>
+<tr><td><code>anios_por_turno</code></td><td>entero</td><td>sí</td></tr>
+<tr><td><code>condiciones</code></td><td>lista</td><td>no</td></tr>
+<tr><td><code>retroceso</code></td><td>lista</td><td>no</td></tr>
+<tr><td><code>narracion</code></td><td>largo</td><td>no</td></tr>
+</tbody>
+</table>
+<h3 id="recursos">recursos</h3>
+<table>
+<thead><tr><th scope="col">Campo</th><th scope="col">Tipo</th><th scope="col">Obligatorio</th></tr></thead>
+<tbody>
+<tr><td><code>id</code></td><td>texto</td><td>sí</td></tr>
+<tr><td><code>nombre</code></td><td>texto</td><td>sí</td></tr>
+<tr><td><code>descripcion</code></td><td>largo</td><td>no</td></tr>
+<tr><td><code>categoria</code></td><td>opcion: primario, intermedio, consumo, servicio, energia, conocimiento, logistica, exotico</td><td>sí</td></tr>
+<tr><td><code>valor_base</code></td><td>decimal</td><td>sí</td></tr>
+<tr><td><code>era_minima</code></td><td>ref → eras</td><td>no</td></tr>
+<tr><td><code>perecedero</code></td><td>decimal</td><td>no</td></tr>
+<tr><td><code>almacenable</code></td><td>si_no</td><td>no</td></tr>
+<tr><td><code>sustituye_a</code></td><td>refs → recursos</td><td>no</td></tr>
+<tr><td><code>unidad</code></td><td>texto</td><td>no</td></tr>
+</tbody>
+</table>
+<h3 id="rasgos">rasgos</h3>
+<table>
+<thead><tr><th scope="col">Campo</th><th scope="col">Tipo</th><th scope="col">Obligatorio</th></tr></thead>
+<tbody>
+<tr><td><code>id</code></td><td>texto</td><td>sí</td></tr>
+<tr><td><code>nombre</code></td><td>texto</td><td>sí</td></tr>
+<tr><td><code>descripcion</code></td><td>largo</td><td>no</td></tr>
+<tr><td><code>grupo</code></td><td>texto</td><td>sí</td></tr>
+<tr><td><code>nivel_max</code></td><td>entero</td><td>no</td></tr>
+<tr><td><code>coste_variacion</code></td><td>decimal</td><td>sí</td></tr>
+<tr><td><code>coste_energia</code></td><td>decimal</td><td>no</td></tr>
+<tr><td><code>requiere</code></td><td>mapa_ref → rasgos</td><td>no</td></tr>
+<tr><td><code>incompatible</code></td><td>refs → rasgos</td><td>no</td></tr>
+<tr><td><code>efectos</code></td><td>mapa</td><td>no</td></tr>
+<tr><td><code>etapa</code></td><td>entero</td><td>no</td></tr>
+<tr><td><code>requiere_alguna</code></td><td>mapa_ref → rasgos</td><td>no</td></tr>
+</tbody>
+</table>
+<h3 id="habitats">habitats</h3>
+<table>
+<thead><tr><th scope="col">Campo</th><th scope="col">Tipo</th><th scope="col">Obligatorio</th></tr></thead>
+<tbody>
+<tr><td><code>id</code></td><td>texto</td><td>sí</td></tr>
+<tr><td><code>nombre</code></td><td>texto</td><td>sí</td></tr>
+<tr><td><code>descripcion</code></td><td>largo</td><td>no</td></tr>
+<tr><td><code>medio</code></td><td>opcion: acuatico, terrestre, aereo, subterraneo</td><td>sí</td></tr>
+<tr><td><code>temperatura</code></td><td>decimal</td><td>no</td></tr>
+<tr><td><code>luz</code></td><td>decimal</td><td>no</td></tr>
+<tr><td><code>quimica</code></td><td>decimal</td><td>no</td></tr>
+<tr><td><code>humedad</code></td><td>decimal</td><td>no</td></tr>
+<tr><td><code>nutrientes</code></td><td>decimal</td><td>no</td></tr>
+<tr><td><code>capacidad</code></td><td>decimal</td><td>no</td></tr>
+<tr><td><code>estabilidad</code></td><td>decimal</td><td>no</td></tr>
+<tr><td><code>yacimientos</code></td><td>mapa_ref → recursos</td><td>no</td></tr>
+<tr><td><code>terreno</code></td><td>texto</td><td>no</td></tr>
+<tr><td><code>ambiente</code></td><td>texto</td><td>no</td></tr>
+</tbody>
+</table>
+<h3 id="edificios">edificios</h3>
+<table>
+<thead><tr><th scope="col">Campo</th><th scope="col">Tipo</th><th scope="col">Obligatorio</th></tr></thead>
+<tbody>
+<tr><td><code>id</code></td><td>texto</td><td>sí</td></tr>
+<tr><td><code>nombre</code></td><td>texto</td><td>sí</td></tr>
+<tr><td><code>descripcion</code></td><td>largo</td><td>no</td></tr>
+<tr><td><code>categoria</code></td><td>texto</td><td>sí</td></tr>
+<tr><td><code>era_minima</code></td><td>ref → eras</td><td>sí</td></tr>
+<tr><td><code>requiere_tec</code></td><td>refs → tecnologias</td><td>no</td></tr>
+<tr><td><code>coste</code></td><td>mapa_ref → recursos</td><td>no</td></tr>
+<tr><td><code>turnos</code></td><td>entero</td><td>sí</td></tr>
+<tr><td><code>trabajadores</code></td><td>decimal</td><td>no</td></tr>
+<tr><td><code>entradas</code></td><td>mapa_ref → recursos</td><td>no</td></tr>
+<tr><td><code>salidas</code></td><td>mapa_ref → recursos</td><td>no</td></tr>
+<tr><td><code>mantenimiento</code></td><td>mapa_ref → recursos</td><td>no</td></tr>
+<tr><td><code>energia</code></td><td>decimal</td><td>no</td></tr>
+<tr><td><code>efectos</code></td><td>mapa</td><td>no</td></tr>
+<tr><td><code>requiere_yacimiento</code></td><td>ref → recursos</td><td>no</td></tr>
+<tr><td><code>contaminacion</code></td><td>decimal</td><td>no</td></tr>
+<tr><td><code>medio</code></td><td>texto</td><td>no</td></tr>
+<tr><td><code>unico</code></td><td>si_no</td><td>no</td></tr>
+<tr><td><code>obsoleto_por</code></td><td>ref → edificios</td><td>no</td></tr>
+</tbody>
+</table>
+<h3 id="tecnologias">tecnologias</h3>
+<table>
+<thead><tr><th scope="col">Campo</th><th scope="col">Tipo</th><th scope="col">Obligatorio</th></tr></thead>
+<tbody>
+<tr><td><code>id</code></td><td>texto</td><td>sí</td></tr>
+<tr><td><code>nombre</code></td><td>texto</td><td>sí</td></tr>
+<tr><td><code>descripcion</code></td><td>largo</td><td>no</td></tr>
+<tr><td><code>era</code></td><td>ref → eras</td><td>sí</td></tr>
+<tr><td><code>rama</code></td><td>texto</td><td>sí</td></tr>
+<tr><td><code>tipo</code></td><td>opcion: basica, aplicada</td><td>sí</td></tr>
+<tr><td><code>coste</code></td><td>decimal</td><td>sí</td></tr>
+<tr><td><code>requiere</code></td><td>refs → tecnologias</td><td>no</td></tr>
+<tr><td><code>requiere_alguna</code></td><td>refs → tecnologias</td><td>no</td></tr>
+<tr><td><code>requiere_edificio</code></td><td>ref → edificios</td><td>no</td></tr>
+<tr><td><code>prototipo</code></td><td>mapa_ref → recursos</td><td>no</td></tr>
+<tr><td><code>industria</code></td><td>decimal</td><td>no</td></tr>
+<tr><td><code>efectos</code></td><td>mapa</td><td>no</td></tr>
+<tr><td><code>excluye</code></td><td>refs → tecnologias</td><td>no</td></tr>
+<tr><td><code>especulativa</code></td><td>si_no</td><td>no</td></tr>
+<tr><td><code>obsoleta</code></td><td>refs → tecnologias</td><td>no</td></tr>
+</tbody>
+</table>
+<h3 id="gobiernos">gobiernos</h3>
+<table>
+<thead><tr><th scope="col">Campo</th><th scope="col">Tipo</th><th scope="col">Obligatorio</th></tr></thead>
+<tbody>
+<tr><td><code>id</code></td><td>texto</td><td>sí</td></tr>
+<tr><td><code>nombre</code></td><td>texto</td><td>sí</td></tr>
+<tr><td><code>descripcion</code></td><td>largo</td><td>no</td></tr>
+<tr><td><code>era_minima</code></td><td>ref → eras</td><td>sí</td></tr>
+<tr><td><code>requiere_tec</code></td><td>refs → tecnologias</td><td>no</td></tr>
+<tr><td><code>efectos</code></td><td>mapa</td><td>no</td></tr>
+<tr><td><code>sucesion</code></td><td>opcion: herencia, eleccion, consejo, fuerza, consenso, algoritmo</td><td>no</td></tr>
+<tr><td><code>tensiones</code></td><td>mapa</td><td>no</td></tr>
+<tr><td><code>periodo_electoral</code></td><td>entero</td><td>no</td></tr>
+</tbody>
+</table>
+<h3 id="leyes">leyes</h3>
+<table>
+<thead><tr><th scope="col">Campo</th><th scope="col">Tipo</th><th scope="col">Obligatorio</th></tr></thead>
+<tbody>
+<tr><td><code>id</code></td><td>texto</td><td>sí</td></tr>
+<tr><td><code>nombre</code></td><td>texto</td><td>sí</td></tr>
+<tr><td><code>descripcion</code></td><td>largo</td><td>no</td></tr>
+<tr><td><code>ambito</code></td><td>texto</td><td>sí</td></tr>
+<tr><td><code>era_minima</code></td><td>ref → eras</td><td>sí</td></tr>
+<tr><td><code>requiere_tec</code></td><td>refs → tecnologias</td><td>no</td></tr>
+<tr><td><code>efectos</code></td><td>mapa</td><td>no</td></tr>
+<tr><td><code>apoyos</code></td><td>mapa</td><td>no</td></tr>
+<tr><td><code>excluye</code></td><td>refs → leyes</td><td>no</td></tr>
+<tr><td><code>coste_legitimidad</code></td><td>decimal</td><td>no</td></tr>
+</tbody>
+</table>
+<h3 id="grupos">grupos</h3>
+<table>
+<thead><tr><th scope="col">Campo</th><th scope="col">Tipo</th><th scope="col">Obligatorio</th></tr></thead>
+<tbody>
+<tr><td><code>id</code></td><td>texto</td><td>sí</td></tr>
+<tr><td><code>nombre</code></td><td>texto</td><td>sí</td></tr>
+<tr><td><code>descripcion</code></td><td>largo</td><td>no</td></tr>
+<tr><td><code>era_minima</code></td><td>ref → eras</td><td>sí</td></tr>
+<tr><td><code>intereses</code></td><td>mapa</td><td>no</td></tr>
+<tr><td><code>peso_base</code></td><td>decimal</td><td>no</td></tr>
+</tbody>
+</table>
+<h3 id="componentes">componentes</h3>
+<table>
+<thead><tr><th scope="col">Campo</th><th scope="col">Tipo</th><th scope="col">Obligatorio</th></tr></thead>
+<tbody>
+<tr><td><code>id</code></td><td>texto</td><td>sí</td></tr>
+<tr><td><code>nombre</code></td><td>texto</td><td>sí</td></tr>
+<tr><td><code>descripcion</code></td><td>largo</td><td>no</td></tr>
+<tr><td><code>tipo</code></td><td>opcion: casco, propulsion, energia, combustible, sensores, comunicaciones, soporte_vital, carga, proteccion, ciencia, armamento, colonizacion, habitat</td><td>sí</td></tr>
+<tr><td><code>requiere_tec</code></td><td>refs → tecnologias</td><td>no</td></tr>
+<tr><td><code>masa</code></td><td>decimal</td><td>sí</td></tr>
+<tr><td><code>volumen</code></td><td>decimal</td><td>no</td></tr>
+<tr><td><code>potencia</code></td><td>decimal</td><td>no</td></tr>
+<tr><td><code>calor</code></td><td>decimal</td><td>no</td></tr>
+<tr><td><code>coste</code></td><td>mapa_ref → recursos</td><td>no</td></tr>
+<tr><td><code>tripulacion</code></td><td>decimal</td><td>no</td></tr>
+<tr><td><code>atributos</code></td><td>mapa</td><td>no</td></tr>
+<tr><td><code>fisica</code></td><td>opcion: clasica, simplificada, ficcion</td><td>no</td></tr>
+</tbody>
+</table>
+<h3 id="unidades">unidades</h3>
+<table>
+<thead><tr><th scope="col">Campo</th><th scope="col">Tipo</th><th scope="col">Obligatorio</th></tr></thead>
+<tbody>
+<tr><td><code>id</code></td><td>texto</td><td>sí</td></tr>
+<tr><td><code>nombre</code></td><td>texto</td><td>sí</td></tr>
+<tr><td><code>descripcion</code></td><td>largo</td><td>no</td></tr>
+<tr><td><code>dominio</code></td><td>opcion: tierra, mar, aire, espacio</td><td>sí</td></tr>
+<tr><td><code>era_minima</code></td><td>ref → eras</td><td>sí</td></tr>
+<tr><td><code>requiere_tec</code></td><td>refs → tecnologias</td><td>no</td></tr>
+<tr><td><code>coste</code></td><td>mapa_ref → recursos</td><td>no</td></tr>
+<tr><td><code>fuerza</code></td><td>decimal</td><td>sí</td></tr>
+<tr><td><code>defensa</code></td><td>decimal</td><td>no</td></tr>
+<tr><td><code>suministro</code></td><td>mapa_ref → recursos</td><td>no</td></tr>
+<tr><td><code>personal</code></td><td>decimal</td><td>no</td></tr>
+<tr><td><code>turnos</code></td><td>entero</td><td>no</td></tr>
+</tbody>
+</table>
+<h3 id="megaestructuras">megaestructuras</h3>
+<table>
+<thead><tr><th scope="col">Campo</th><th scope="col">Tipo</th><th scope="col">Obligatorio</th></tr></thead>
+<tbody>
+<tr><td><code>id</code></td><td>texto</td><td>sí</td></tr>
+<tr><td><code>nombre</code></td><td>texto</td><td>sí</td></tr>
+<tr><td><code>descripcion</code></td><td>largo</td><td>no</td></tr>
+<tr><td><code>era_minima</code></td><td>ref → eras</td><td>sí</td></tr>
+<tr><td><code>requiere_tec</code></td><td>refs → tecnologias</td><td>no</td></tr>
+<tr><td><code>fases</code></td><td>lista</td><td>sí</td></tr>
+<tr><td><code>mantenimiento</code></td><td>mapa_ref → recursos</td><td>no</td></tr>
+<tr><td><code>efectos</code></td><td>mapa</td><td>no</td></tr>
+<tr><td><code>riesgo</code></td><td>decimal</td><td>no</td></tr>
+<tr><td><code>especulativa</code></td><td>si_no</td><td>no</td></tr>
+<tr><td><code>ambito</code></td><td>opcion: cuerpo, sistema, galaxia, universo</td><td>no</td></tr>
+<tr><td><code>sonido</code></td><td>texto</td><td>no</td></tr>
+</tbody>
+</table>
+<h3 id="crisis">crisis</h3>
+<table>
+<thead><tr><th scope="col">Campo</th><th scope="col">Tipo</th><th scope="col">Obligatorio</th></tr></thead>
+<tbody>
+<tr><td><code>id</code></td><td>texto</td><td>sí</td></tr>
+<tr><td><code>nombre</code></td><td>texto</td><td>sí</td></tr>
+<tr><td><code>descripcion</code></td><td>largo</td><td>no</td></tr>
+<tr><td><code>era_minima</code></td><td>ref → eras</td><td>sí</td></tr>
+<tr><td><code>era_maxima</code></td><td>ref → eras</td><td>no</td></tr>
+<tr><td><code>ambito</code></td><td>texto</td><td>sí</td></tr>
+<tr><td><code>condiciones</code></td><td>lista</td><td>no</td></tr>
+<tr><td><code>probabilidad</code></td><td>decimal</td><td>no</td></tr>
+<tr><td><code>avisos</code></td><td>entero</td><td>no</td></tr>
+<tr><td><code>duracion</code></td><td>entero</td><td>no</td></tr>
+<tr><td><code>efectos</code></td><td>mapa</td><td>no</td></tr>
+<tr><td><code>respuestas</code></td><td>lista</td><td>no</td></tr>
+<tr><td><code>senal</code></td><td>largo</td><td>no</td></tr>
+<tr><td><code>fin_de_era</code></td><td>si_no</td><td>no</td></tr>
+<tr><td><code>sonido</code></td><td>texto</td><td>no</td></tr>
+<tr><td><code>musica</code></td><td>texto</td><td>no</td></tr>
+</tbody>
+</table>
+<h3 id="eventos">eventos</h3>
+<table>
+<thead><tr><th scope="col">Campo</th><th scope="col">Tipo</th><th scope="col">Obligatorio</th></tr></thead>
+<tbody>
+<tr><td><code>id</code></td><td>texto</td><td>sí</td></tr>
+<tr><td><code>nombre</code></td><td>texto</td><td>sí</td></tr>
+<tr><td><code>descripcion</code></td><td>largo</td><td>no</td></tr>
+<tr><td><code>era_minima</code></td><td>ref → eras</td><td>no</td></tr>
+<tr><td><code>era_maxima</code></td><td>ref → eras</td><td>no</td></tr>
+<tr><td><code>condiciones</code></td><td>lista</td><td>no</td></tr>
+<tr><td><code>peso</code></td><td>decimal</td><td>no</td></tr>
+<tr><td><code>opciones</code></td><td>lista</td><td>no</td></tr>
+<tr><td><code>unico</code></td><td>si_no</td><td>no</td></tr>
+<tr><td><code>ambito</code></td><td>texto</td><td>no</td></tr>
+<tr><td><code>sonido</code></td><td>texto</td><td>no</td></tr>
+</tbody>
+</table>
+<h3 id="anomalias">anomalias</h3>
+<table>
+<thead><tr><th scope="col">Campo</th><th scope="col">Tipo</th><th scope="col">Obligatorio</th></tr></thead>
+<tbody>
+<tr><td><code>id</code></td><td>texto</td><td>sí</td></tr>
+<tr><td><code>nombre</code></td><td>texto</td><td>sí</td></tr>
+<tr><td><code>descripcion</code></td><td>largo</td><td>no</td></tr>
+<tr><td><code>era_minima</code></td><td>ref → eras</td><td>no</td></tr>
+<tr><td><code>donde</code></td><td>texto</td><td>no</td></tr>
+<tr><td><code>peso</code></td><td>decimal</td><td>no</td></tr>
+<tr><td><code>riesgo</code></td><td>decimal</td><td>no</td></tr>
+<tr><td><code>recompensas</code></td><td>mapa</td><td>no</td></tr>
+<tr><td><code>falso_positivo</code></td><td>decimal</td><td>no</td></tr>
+<tr><td><code>estudio</code></td><td>decimal</td><td>no</td></tr>
+<tr><td><code>sonido</code></td><td>texto</td><td>no</td></tr>
+</tbody>
+</table>
+<h3 id="escenarios">escenarios</h3>
+<table>
+<thead><tr><th scope="col">Campo</th><th scope="col">Tipo</th><th scope="col">Obligatorio</th></tr></thead>
+<tbody>
+<tr><td><code>id</code></td><td>texto</td><td>sí</td></tr>
+<tr><td><code>nombre</code></td><td>texto</td><td>sí</td></tr>
+<tr><td><code>descripcion</code></td><td>largo</td><td>no</td></tr>
+<tr><td><code>era</code></td><td>ref → eras</td><td>sí</td></tr>
+<tr><td><code>semilla</code></td><td>entero</td><td>no</td></tr>
+<tr><td><code>ajustes</code></td><td>objeto</td><td>no</td></tr>
+<tr><td><code>inicio</code></td><td>objeto</td><td>no</td></tr>
+<tr><td><code>objetivos</code></td><td>lista</td><td>no</td></tr>
+<tr><td><code>prueba</code></td><td>si_no</td><td>no</td></tr>
+<tr><td><code>narracion</code></td><td>ref → narracion</td><td>no</td></tr>
+<tr><td><code>musica</code></td><td>texto</td><td>no</td></tr>
+<tr><td><code>sonido</code></td><td>texto</td><td>no</td></tr>
+</tbody>
+</table>
+<h3 id="especies">especies</h3>
+<table>
+<thead><tr><th scope="col">Campo</th><th scope="col">Tipo</th><th scope="col">Obligatorio</th></tr></thead>
+<tbody>
+<tr><td><code>id</code></td><td>texto</td><td>sí</td></tr>
+<tr><td><code>nombre</code></td><td>texto</td><td>sí</td></tr>
+<tr><td><code>descripcion</code></td><td>largo</td><td>no</td></tr>
+<tr><td><code>rasgos</code></td><td>mapa_ref → rasgos</td><td>sí</td></tr>
+<tr><td><code>medio</code></td><td>texto</td><td>no</td></tr>
+<tr><td><code>tipo</code></td><td>opcion: biologica, sintetica, exotica</td><td>no</td></tr>
+</tbody>
+</table>
+<h3 id="perfiles-ia">perfiles_ia</h3>
+<table>
+<thead><tr><th scope="col">Campo</th><th scope="col">Tipo</th><th scope="col">Obligatorio</th></tr></thead>
+<tbody>
+<tr><td><code>id</code></td><td>texto</td><td>sí</td></tr>
+<tr><td><code>nombre</code></td><td>texto</td><td>sí</td></tr>
+<tr><td><code>descripcion</code></td><td>largo</td><td>no</td></tr>
+<tr><td><code>pesos</code></td><td>mapa</td><td>sí</td></tr>
+<tr><td><code>rasgos</code></td><td>textos</td><td>no</td></tr>
+</tbody>
+</table>
+<h3 id="nombres">nombres</h3>
+<table>
+<thead><tr><th scope="col">Campo</th><th scope="col">Tipo</th><th scope="col">Obligatorio</th></tr></thead>
+<tbody>
+<tr><td><code>id</code></td><td>texto</td><td>sí</td></tr>
+<tr><td><code>silabas</code></td><td>textos</td><td>no</td></tr>
+<tr><td><code>patrones</code></td><td>textos</td><td>no</td></tr>
+<tr><td><code>lista</code></td><td>textos</td><td>no</td></tr>
+</tbody>
+</table>
+<h3 id="ajustes">ajustes</h3>
+<table>
+<thead><tr><th scope="col">Campo</th><th scope="col">Tipo</th><th scope="col">Obligatorio</th></tr></thead>
+<tbody>
+<tr><td><code>id</code></td><td>texto</td><td>sí</td></tr>
+<tr><td><code>valores</code></td><td>objeto</td><td>sí</td></tr>
+</tbody>
+</table>
+<h3 id="tutorial">tutorial</h3>
+<table>
+<thead><tr><th scope="col">Campo</th><th scope="col">Tipo</th><th scope="col">Obligatorio</th></tr></thead>
+<tbody>
+<tr><td><code>id</code></td><td>texto</td><td>sí</td></tr>
+<tr><td><code>nombre</code></td><td>texto</td><td>sí</td></tr>
+<tr><td><code>descripcion</code></td><td>largo</td><td>no</td></tr>
+<tr><td><code>era</code></td><td>ref → eras</td><td>no</td></tr>
+<tr><td><code>pasos</code></td><td>lista</td><td>sí</td></tr>
+</tbody>
+</table>
+<h3 id="narracion">narracion</h3>
+<table>
+<thead><tr><th scope="col">Campo</th><th scope="col">Tipo</th><th scope="col">Obligatorio</th></tr></thead>
+<tbody>
+<tr><td><code>id</code></td><td>texto</td><td>sí</td></tr>
+<tr><td><code>texto</code></td><td>largo</td><td>sí</td></tr>
+<tr><td><code>voz</code></td><td>texto</td><td>no</td></tr>
+<tr><td><code>grupo</code></td><td>texto</td><td>no</td></tr>
+<tr><td><code>prioridad</code></td><td>entero</td><td>no</td></tr>
+<tr><td><code>una_vez</code></td><td>si_no</td><td>no</td></tr>
+<tr><td><code>hito</code></td><td>objeto</td><td>no</td></tr>
+</tbody>
+</table>
+<h3 id="victorias">victorias</h3>
+<table>
+<thead><tr><th scope="col">Campo</th><th scope="col">Tipo</th><th scope="col">Obligatorio</th></tr></thead>
+<tbody>
+<tr><td><code>id</code></td><td>texto</td><td>sí</td></tr>
+<tr><td><code>nombre</code></td><td>texto</td><td>sí</td></tr>
+<tr><td><code>descripcion</code></td><td>largo</td><td>no</td></tr>
+<tr><td><code>condiciones</code></td><td>lista</td><td>sí</td></tr>
+</tbody>
+</table>
+<h2 id="orden-de-carga">Orden de carga</h2>
+<ol>
+<li>Primero se carga el contenido del juego.</li>
+<li>Después, los mods activos: antes los que otros necesitan y, entre iguales, por orden alfabético.</li>
+<li>Si dos mods cambian el mismo elemento, gana el que se carga después.</li>
+<li>Ese orden lo puedes cambiar en la pantalla «Mods» con «Cargar antes» y «Cargar después». Un mod nunca queda por delante de otro del que depende; si lo intentas, el juego te dice por qué no se puede.</li>
+</ol>
+<h2 id="traducciones-del-mod">Traducciones del mod</h2>
+<p>En <code>idiomas/en/textos.json</code> van las traducciones al inglés de los textos de tu mod:</p>
+<pre><code>{
+	"textos": {
+		"Descanso semanal": "Weekly rest"
+	}
+}</code></pre>
+<p>Para otro idioma, crea otra carpeta con su código. Las traducciones de un mod nunca pisan las del juego.</p>
+<h2 id="validacion">Validación</h2>
+<p>El juego comprueba cada mod al cargarlo:</p>
+<ul>
+<li>Que cada elemento tenga sus campos obligatorios y que los tipos sean correctos.</li>
+<li>Que los identificadores sean válidos y no se repitan.</li>
+<li>Que todas las referencias existan.</li>
+<li>Que estén sus dependencias y no haya conflictos.</li>
+</ul>
+<p>Un mod con cualquier error se rechaza entero y el juego sigue sin él. En el menú «Mods», la explicación de cada mod dice qué ha fallado. En el editor, F5 hace la misma comprobación y lleva al elemento que falla.</p>
+<h2 id="instalar-y-compartir">Instalar y compartir</h2>
+<ol>
+<li>En el juego, abre «Mods».</li>
+<li>Abre las acciones generales y elige «Instalar un mod desde un archivo ZIP».</li>
+<li>Escribe o pega la ruta del archivo.</li>
+</ol>
+<p>Para compartir el tuyo, usa la acción «Exportar a un ZIP».</p>
+<h2 id="el-juego-compilado-y-los-mods-escritos-a-mano">El juego compilado y los mods escritos a mano</h2>
+<p>En el juego compilado solo se cargan mods en formato protegido, que es el que escribe el editor. Si un mod está escrito a mano, ábrelo con el editor y guárdalo.</p>
+<p>La protección evita la edición casual y detecta archivos dañados. No es un cifrado fuerte.</p>
+<h2 id="publicar-un-mod-como-componente">Publicar un mod como componente</h2>
+<p>Los mods que el autor del juego publica como componentes aparecen en «Componentes y actualizaciones» y se instalan desde ahí. Si quieres que el tuyo se publique, envíalo por la página del proyecto. El procedimiento técnico está en la documentación de desarrollo, en <code>docs/desarrollo/PUBLICAR.md</code>.</p>
+</main>
+</body>
+</html>

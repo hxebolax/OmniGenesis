@@ -1,0 +1,113 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Editor de mods de OmniGénesis</title>
+<style>body{font-family:Segoe UI,Arial,sans-serif;font-size:1.1rem;line-height:1.6;max-width:52rem;margin:1rem auto;padding:0 1rem;color:#111;background:#fff}
+h1,h2,h3,h4{line-height:1.25}a{color:#0b3d91}a:focus{outline:3px solid #b35900}
+table{border-collapse:collapse;margin:1rem 0}th,td{border:1px solid #444;padding:.35rem .6rem;text-align:left;vertical-align:top}
+th{background:#e8e8e8}code{background:#eee;padding:0 .2rem}pre{background:#eee;padding:.6rem;overflow:auto}
+@media (prefers-color-scheme:dark){body{color:#f2f2f2;background:#121212}a{color:#9cc4ff}th{background:#333}code,pre{background:#2a2a2a}th,td{border-color:#aaa}}</style>
+</head>
+<body>
+<main>
+<h1>Editor de mods de OmniGénesis</h1>
+<nav aria-label="Contenido">
+<h2 id="indice">Contenido</h2>
+<ul>
+<li><a href="#abrir-el-editor">Abrir el editor</a></li>
+<li><a href="#la-ventana">La ventana</a></li>
+<li><a href="#crear-un-mod">Crear un mod</a></li>
+<li><a href="#los-campos">Los campos</a></li>
+<li><a href="#copiar-del-juego-original">Copiar del juego original</a></li>
+<li><a href="#comprobar-el-mod">Comprobar el mod</a></li>
+<li><a href="#traducciones">Traducciones</a></li>
+<li><a href="#voces-y-sonidos">Voces y sonidos</a></li>
+<li><a href="#probar-en-el-juego">Probar en el juego</a></li>
+<li><a href="#guardar-y-formato-protegido">Guardar y formato protegido</a></li>
+<li><a href="#editar-el-contenido-del-juego">Editar el contenido del juego</a></li>
+<li><a href="#activar-y-desactivar-mods">Activar y desactivar mods</a></li>
+<li><a href="#exportar">Exportar</a></li>
+<li><a href="#parches-de-elementos-del-juego">Parches de elementos del juego</a></li>
+</ul>
+</nav>
+<p>El editor sirve para crear y modificar mods y escenarios sin escribir archivos a mano. Es un programa aparte del juego, con ventanas de Windows que lee tu lector de pantalla.</p>
+<h2 id="abrir-el-editor">Abrir el editor</h2>
+<ul>
+<li>Desde el juego: en «Mods», abre las acciones generales y elige «Abrir el editor de mods».</li>
+<li>Desde la carpeta del juego: ejecuta <code>EditorOmniGenesis.exe</code>.</li>
+<li>Desde el código fuente: ejecuta <code>editor.bat</code>.</li>
+</ul>
+<h2 id="la-ventana">La ventana</h2>
+<p>La ventana tiene tres partes, que se recorren con Tabulador:</p>
+<ol>
+<li>La lista de secciones: leyes, tecnologías, edificios, eventos y las demás.</li>
+<li>La lista de elementos de la sección elegida.</li>
+<li>El formulario del elemento elegido, con un campo por cada dato.</li>
+</ol>
+<p>Cada campo tiene su etiqueta y una letra de acceso. Ctrl+H dice para qué sirve el campo enfocado.</p>
+<h2 id="crear-un-mod">Crear un mod</h2>
+<ol>
+<li>En el menú «Archivo», elige «Nuevo mod», o pulsa Ctrl+Mayús+N.</li>
+<li>Escribe su identificador, con minúsculas, cifras y guion bajo, y su nombre.</li>
+<li>Pulsa Ctrl+D para completar los datos del mod: versión, autor, descripción y de qué otros mods depende.</li>
+<li>Elige una sección en la lista de secciones.</li>
+<li>Pulsa Ctrl+N para crear un elemento y rellena su formulario.</li>
+<li>Pulsa Ctrl+S para guardar.</li>
+</ol>
+<h2 id="los-campos">Los campos</h2>
+<table>
+<thead><tr><th scope="col">Clase de campo</th><th scope="col">Cómo se rellena</th></tr></thead>
+<tbody>
+<tr><td>Texto</td><td>Se escribe</td></tr>
+<tr><td>Número</td><td>Se escribe; el editor avisa si no es un número</td></tr>
+<tr><td>Sí o no</td><td>Casilla</td></tr>
+<tr><td>Opción</td><td>Lista desplegable</td></tr>
+<tr><td>Referencia</td><td>Lista desplegable con todo lo que existe: del juego, de otros mods y del tuyo</td></tr>
+<tr><td>Varias referencias</td><td>Lista de casillas</td></tr>
+<tr><td>Tabla de nombre y número</td><td>Una línea por entrada, con la forma <code>clave = número</code>; F4 añade una entrada eligiéndola de una lista</td></tr>
+<tr><td>Lista de textos</td><td>Uno por línea</td></tr>
+<tr><td>Listas de objetos</td><td>Un botón abre su propio editor; donde no hay formulario específico, un cuadro de texto en JSON con mensajes de error claros</td></tr>
+</tbody>
+</table>
+<p>Los datos que el formulario no conoce se conservan en «Otros campos, en JSON».</p>
+<h2 id="copiar-del-juego-original">Copiar del juego original</h2>
+<p>Para cambiar algo del juego, tráelo a tu mod:</p>
+<ol>
+<li>En el menú «Elemento», elige «Copiar del juego original», o pulsa Ctrl+J.</li>
+<li>Elige el elemento.</li>
+<li>Si conservas su identificador, tu versión sustituye a la del juego. Si le pones otro, se añade como elemento nuevo.</li>
+</ol>
+<h2 id="comprobar-el-mod">Comprobar el mod</h2>
+<p>F5 revisa todo el mod: campos obligatorios, tipos, identificadores repetidos y referencias a cosas que no existen. Los problemas salen en una lista; Intro sobre uno lleva al elemento que falla.</p>
+<h2 id="traducciones">Traducciones</h2>
+<p>Ctrl+T abre las traducciones del mod. El editor reúne los textos traducibles, que son los nombres, las descripciones y los textos de eventos, y te deja escribir su traducción para cada idioma.</p>
+<h2 id="voces-y-sonidos">Voces y sonidos</h2>
+<ul>
+<li>Ctrl+G exporta el guion de las frases narradas del mod, para generar sus voces.</li>
+<li>Ctrl+Mayús+A añade un sonido al mod.</li>
+</ul>
+<h2 id="probar-en-el-juego">Probar en el juego</h2>
+<p>F9 guarda el mod, lo comprueba y abre el juego con él.</p>
+<h2 id="guardar-y-formato-protegido">Guardar y formato protegido</h2>
+<p>El editor guarda siempre en el formato protegido que usa el juego compilado. Puedes pedir además una copia legible para depurar. Si abres un mod escrito a mano, al guardarlo se convierte y el original se aparta con la extensión <code>.json.original</code>.</p>
+<p>El guardado es atómico: si algo falla a medias, el mod anterior queda intacto. Si el mod tiene errores graves, el editor pregunta antes de guardar.</p>
+<h2 id="editar-el-contenido-del-juego">Editar el contenido del juego</h2>
+<p>El editor puede abrir también el contenido de serie del juego, en el modo «Editar el juego base», y avisa con claridad de que estás cambiando el juego y no un mod. Lo recomendable es no usarlo: un mod que sustituye elementos consigue lo mismo y se puede desactivar.</p>
+<h2 id="activar-y-desactivar-mods">Activar y desactivar mods</h2>
+<p>Ctrl+M abre la lista de mods instalados para activarlos o desactivarlos sin borrar nada.</p>
+<h2 id="exportar">Exportar</h2>
+<p>En el menú «Archivo», «Exportar a ZIP», o Ctrl+E, crea un archivo para compartir el mod.</p>
+<h2 id="parches-de-elementos-del-juego">Parches de elementos del juego</h2>
+<p>Un parche cambia solo unos campos de un elemento del juego, sin copiarlo entero: el resto sigue siendo el del juego aunque cambie en una versión nueva.</p>
+<ol>
+<li>Elige la sección y, en el menú «Elemento», «Crear parche de un elemento del juego», o pulsa Ctrl+P.</li>
+<li>Elige el elemento. Se abre el editor de parches de la sección, en JSON.</li>
+<li>Rellena las operaciones que necesites: <code>poner</code>, <code>anadir</code>, <code>fusionar</code> y <code>quitar</code>. Las que dejes vacías no se guardan.</li>
+<li>Acepta. Si un parche no se puede aplicar, el editor dice por qué y no lo guarda.</li>
+</ol>
+<p>«Editar los parches de esta sección», o Ctrl+Mayús+P, vuelve a abrirlos. «Comprobar» (F5) revisa también los parches y las claves de efectos que el juego no conoce.</p>
+</main>
+</body>
+</html>

@@ -1,0 +1,37 @@
+{
+	"formato": 1,
+	"seccion": "tutorial",
+	"elementos": [
+		{
+			"id": "primeros_pasos",
+			"nombre": "Primeros pasos: del caldo primordial a la vida",
+			"descripcion": "Guía para los primeros turnos de la campaña: elegir dónde nace la vida, darle sus primeros rasgos y extenderla.",
+			"era": "cosmogenesis",
+			"pasos": [
+				{"texto": "Estás en el centro de mando. Es un menú: con las flechas te mueves, con Intro entras y con Escape vuelves. F1 explica siempre la opción en la que estás."},
+				{"texto": "Abre la sección Hábitats. Cada fila es una región de tu mundo. Con Tabulador oyes su explicación completa: temperatura, luz, energía química y nutrientes."},
+				{"texto": "Elige un hábitat con energía, pulsa Intro y usa Elegir cuna. Ahí empezará la química de la vida. Las fumarolas dan energía química; las charcas y costas, luz.", "condicion": [{"tipo": "bandera", "clave": "cuna", "de": "partida", "texto": "Elegir la cuna de la vida"}]},
+				{"texto": "Vuelve al centro de mando y pasa turnos con F5. Cada turno son millones de años. La química prebiótica avanza sola hasta que aparecen los primeros replicadores.", "condicion": [{"tipo": "etapa_prebiotica_min", "valor": 1.0}]},
+				{"texto": "Ya hay vida. Abre Linaje y rasgos. Tu linaje acumula variación genética con el tiempo y la gasta en adoptar rasgos. Cada rasgo tiene un coste y una compensación: F1 lo explica.", "condicion": [{"tipo": "rasgo_min", "rasgo": "replicacion", "valor": 1}]},
+				{"texto": "Adopta una membrana y un metabolismo: quimiosíntesis si vives de la energía química, fotosíntesis si tienes luz. Sin metabolismo propio tu linaje depende de lo que encuentre.", "condicion": [{"tipo": "rasgo_min", "rasgo": "membrana", "valor": 1}, {"tipo": "suma_rasgos_min", "rasgos": ["quimiosintesis", "fotosintesis", "fermentacion", "heterotrofia"], "valor": 1, "texto": "Un metabolismo propio"}]},
+				{"texto": "Extiende tu linaje: en Hábitats, elige un vecino y usa Migrar. Vivir en varios hábitats protege de una catástrofe local y hace crecer la población.", "condicion": [{"tipo": "habitats_ocupados_min", "valor": 2}]},
+				{"texto": "Pulsa F7 cuando quieras: dice qué falta para la era siguiente, condición a condición. Y F8 te aconseja qué hacer ahora. Con eso ya sabes lo esencial: el resto lo irás descubriendo."}
+			]
+		},
+		{
+			"id": "primeros_clanes",
+			"nombre": "Los primeros clanes",
+			"descripcion": "Guía para los primeros turnos de una sociedad: trabajo, obras, ciencia, un segundo asentamiento y la primera ley.",
+			"era": "primitiva",
+			"pasos": [
+				{"texto": "Tu especie ya forma un pueblo. El centro de mando tiene ahora áreas: asentamientos y economía, ciencia, gobierno, diplomacia y más. Empieza por Asentamientos y economía.", "condicion": [{"tipo": "asentamientos_min", "valor": 1}]},
+				{"texto": "En Asentamientos, Tabulador te cuenta cómo está tu campamento: población, comida, agua y lo que le falta. Si hay carencias, la explicación dice la causa."},
+				{"texto": "Elige tu asentamiento, pulsa Intro y usa Construir. La lista dice qué puedes levantar y qué te falta para lo demás. Un campo de cultivo o un secadero aseguran la comida.", "condicion": [{"tipo": "categoria_edificios_min", "categoria": "agricultura", "valor": 1, "texto": "Un edificio que dé alimento"}]},
+				{"texto": "Abre Ciencia y tecnología y pon algo a investigar. Una tecnología pasa por cuatro pasos: conocerla, hacer el prototipo, producirla y que la gente la adopte."},
+				{"texto": "Cuando tu campamento crezca, funda otro: en Asentamientos, Fundar desde aquí. Los colonos y sus provisiones salen del asentamiento de origen.", "condicion": [{"tipo": "asentamientos_min", "valor": 2}]},
+				{"texto": "En Gobierno y sociedad puedes promulgar tu primera ley. Cada ley gusta a unos grupos y molesta a otros: mira los apoyos antes de decidir.", "condicion": [{"tipo": "leyes_min", "valor": 1}]},
+				{"texto": "Ya sabes mover una sociedad. F7 te dirá qué falta para la era antigua: hay varias rutas, y basta con cumplir una."}
+			]
+		}
+	]
+}

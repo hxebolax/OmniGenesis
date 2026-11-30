@@ -1,0 +1,85 @@
+{
+	"formato": 1,
+	"seccion": "ajustes",
+	"elementos": [
+		{
+			"id": "poblacion",
+			"valores": {
+				"natalidad_base": 0.09,
+				"mortalidad_jovenes": 0.012,
+				"mortalidad_adultos": 0.008,
+				"mortalidad_mayores": 0.06,
+				"paso_a_adultos": 0.06,
+				"paso_a_mayores": 0.025,
+				"freno_educacion": 0.55,
+				"vivienda_base": 150.0,
+				"desigualdad_base": 0.25,
+				"tasa_migracion": 0.03,
+				"colonos_minimos": 20.0
+			}
+		},
+		{
+			"id": "economia",
+			"valores": {
+				"participacion": 0.85,
+				"reserva_turnos": 3.0,
+				"reserva_materiales": 25.0,
+				"saturacion_subsistencia": 0.15,
+				"fraccion_recogida": 0.5,
+				"escala_yacimiento": 200.0,
+				"escala_renovable": 20.0,
+				"escala_agua": 500.0,
+				"tope_recogida": 2.0,
+				"rendimiento_sin_auxiliares": 0.5,
+				"mano_minima_obra": 4.0,
+				"almacen_base": 2000.0,
+				"almacen_por_habitante": 20.0,
+				"reserva_precio": 4.0,
+				"penalizacion_obsoleto": 0.85,
+				"escala_contaminacion": 0.0005,
+				"gasto_referencia": 0.04,
+				"mantenimiento_monetario": 0.002,
+				"interes_base": 0.02,
+				"amortiguacion_inflacion": 0.9,
+				"inflacion_por_emision": 0.5,
+				"credito_minimo": 100.0,
+				"credito_turnos": 6.0,
+				"peso_privado": 0.5,
+				"peso_cooperativo": 0.15,
+				"tasa_inversion": 0.04
+			}
+		},
+		{
+			"id": "infraestructura",
+			"valores": {
+				"obras_maximas": 8,
+				"cantidad_maxima_obra": 1000,
+				"recuperacion_desmantelar": 0.5,
+				"recuperacion_cancelar": 0.8,
+				"recuperacion_mantenido": 0.02,
+				"desgaste_sin_mantener": 0.03,
+				"desgaste_base": 0.003,
+				"conservacion": 0.002,
+				"condicion_ruina": 0.12,
+				"coste_reparacion": 0.3,
+				"riesgo_averia": 0.03,
+				"porteadores": 0.3
+			}
+		},
+		{
+			"id": "logistica",
+			"valores": {
+				"reserva_destino": 4.0,
+				"reserva_origen": 6.0,
+				"ua_por_turno": 4.0,
+				"al_por_turno": 2.0,
+				"coste_terrestre": 0.01,
+				"coste_maritima": 0.005,
+				"coste_aerea": 0.03,
+				"coste_orbital": 0.05,
+				"coste_interplanetaria": 0.08,
+				"coste_interestelar": 0.15
+			}
+		}
+	]
+}

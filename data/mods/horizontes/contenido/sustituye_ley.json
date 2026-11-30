@@ -1,0 +1,23 @@
+{
+	"formato": 1,
+	"seccion": "leyes",
+	"elementos": [
+		{
+			"id": "costumbre_hospitalidad",
+			"nombre": "Ley de hospitalidad",
+			"descripcion": "El forastero recibe techo, comida y un sitio en el trueque.",
+			"ambito": "derechos",
+			"era_minima": "primitiva",
+			"efectos": {
+				"diplomacia": 0.06,
+				"consumo_alimento": 0.02,
+				"comercio_capacidad": 0.03
+			},
+			"apoyos": {
+				"ancianos": 0.05,
+				"mercaderes": 0.04
+			},
+			"coste_legitimidad": 0.03
+		}
+	]
+}

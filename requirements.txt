@@ -1,0 +1,7 @@
+pygame-ce>=2.5.8
+wxPython>=4.3.2
+numpy>=2.5
+sounddevice>=0.5.6
+soundfile>=0.14
+accessible-output2>=0.17
+ptts>=0.8.0

@@ -1,0 +1,16 @@
+{
+	"id": "voces-neuronal",
+	"tipo": "voces",
+	"nombre": "Motor de voz neuronal (Phonon)",
+	"nombres": {"en": "Neural voice engine (Phonon)"},
+	"descripcion": "El modelo de voz que permite al narrador decir frases nuevas y personalizadas con tu nombre, en español y en inglés. Sin él, el narrador usa solo las frases ya grabadas y tu lector de pantalla dice el resto. Ocupa unos 95 MB y pide un procesador con AVX2. Uso no comercial.",
+	"descripciones": {"en": "The voice model that lets the narrator speak new and personalized lines with your name, in Spanish and English. Without it, the narrator uses only the prerecorded lines and your screen reader says the rest. It takes about 95 MB and needs a processor with AVX2. Non-commercial use."},
+	"autor": "Gradium (phonon-40m-multilingual)",
+	"licencia": "CC BY-NC 4.0",
+	"requiere_juego": "0.1.0",
+	"archivos": [
+		{"origen": "../../data/phonon/model.q8.gguf", "destino": "data/phonon/model.q8.gguf"},
+		{"origen": "../../data/phonon/LICENCIA.txt", "destino": "data/phonon/LICENCIA.txt"}
+	],
+	"borra": []
+}

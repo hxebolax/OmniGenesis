@@ -1,0 +1,92 @@
+{
+	"formato": 1,
+	"seccion": "leyes",
+	"elementos": [
+		{
+			"id": "ejemplo_leyes.descanso_semanal",
+			"nombre": "Descanso semanal",
+			"descripcion": "Un día de cada siete no se trabaja. La gente vive mejor, pero se produce algo menos.",
+			"ambito": "trabajo",
+			"era_minima": "antigua",
+			"efectos": {
+				"bienestar": 0.06,
+				"salud": 0.02,
+				"produccion_industria": -0.04,
+				"produccion_extraccion": -0.03
+			},
+			"apoyos": {
+				"trabajadores": 0.3,
+				"campesinos": 0.2,
+				"artesanos": 0.1,
+				"industriales": -0.3,
+				"mercaderes": -0.1
+			},
+			"coste_legitimidad": 0.02
+		},
+		{
+			"id": "ejemplo_leyes.bosques_comunales",
+			"nombre": "Bosques comunales",
+			"descripcion": "Los bosques son de todos y se talan con turnos. Menos madera hoy, bosques sanos mañana.",
+			"ambito": "ecologia",
+			"era_minima": "primitiva",
+			"efectos": {
+				"restauracion": 0.1,
+				"contaminacion": -0.05,
+				"produccion_extraccion": -0.05,
+				"estabilidad": 0.02
+			},
+			"apoyos": {
+				"ancianos": 0.2,
+				"campesinos": 0.2,
+				"ecologistas": 0.4,
+				"industriales": -0.3
+			},
+			"excluye": [
+				"ejemplo_leyes.tala_libre"
+			],
+			"coste_legitimidad": 0.01
+		},
+		{
+			"id": "ejemplo_leyes.tala_libre",
+			"nombre": "Tala libre",
+			"descripcion": "Cualquiera puede talar donde quiera. Mucha madera ahora y bosques que se agotan.",
+			"ambito": "ecologia",
+			"era_minima": "primitiva",
+			"efectos": {
+				"produccion_extraccion": 0.08,
+				"contaminacion": 0.04,
+				"restauracion": -0.1
+			},
+			"apoyos": {
+				"artesanos": 0.2,
+				"industriales": 0.3,
+				"mercaderes": 0.1,
+				"ecologistas": -0.5,
+				"ancianos": -0.1
+			},
+			"excluye": [
+				"ejemplo_leyes.bosques_comunales"
+			],
+			"coste_legitimidad": 0.01
+		},
+		{
+			"id": "ejemplo_leyes.escuelas_itinerantes",
+			"nombre": "Escuelas itinerantes",
+			"descripcion": "Maestros que viajan de asentamiento en asentamiento. Enseñan a más gente con pocos medios.",
+			"ambito": "educacion",
+			"era_minima": "antigua",
+			"efectos": {
+				"educacion": 0.08,
+				"adopcion": 0.05,
+				"mantenimiento": 0.03
+			},
+			"apoyos": {
+				"intelectuales": 0.4,
+				"campesinos": 0.1,
+				"sacerdotes": -0.2,
+				"nobleza": -0.1
+			},
+			"coste_legitimidad": 0.02
+		}
+	]
+}

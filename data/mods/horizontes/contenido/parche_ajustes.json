@@ -1,0 +1,14 @@
+{
+	"formato": 1,
+	"seccion": "ajustes",
+	"parches": [
+		{
+			"id": "eventos",
+			"fusionar": {
+				"valores": {
+					"frecuencia": 0.345
+				}
+			}
+		}
+	]
+}

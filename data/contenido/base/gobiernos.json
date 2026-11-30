@@ -1,0 +1,571 @@
+{
+	"formato": 1,
+	"seccion": "gobiernos",
+	"elementos": [
+		{
+			"id": "jefatura_tribal",
+			"nombre": "Jefatura tribal",
+			"descripcion": "Un jefe y su linaje mandan sobre los clanes. Sencilla y rápida, pero no llega lejos.",
+			"era_minima": "primitiva",
+			"sucesion": "herencia",
+			"efectos": {
+				"militar_moral": 0.05,
+				"capacidad_administrativa": -1.0,
+				"legitimidad": 0.03
+			},
+			"tensiones": {
+				"tamano": 0.3,
+				"educacion": 0.1
+			},
+			"afinidad": {
+				"guerreros": 0.08,
+				"ancianos": -0.03
+			}
+		},
+		{
+			"id": "consejo_ancianos",
+			"nombre": "Consejo de ancianos",
+			"descripcion": "Deciden quienes más han vivido. Estable y prudente; lenta ante lo nuevo y ante la guerra.",
+			"era_minima": "primitiva",
+			"sucesion": "consejo",
+			"efectos": {
+				"estabilidad": 0.05,
+				"educacion": 0.02,
+				"adopcion": -0.1
+			},
+			"tensiones": {
+				"tamano": 0.25,
+				"guerra": 0.08
+			},
+			"afinidad": {
+				"ancianos": 0.1,
+				"guerreros": -0.05
+			}
+		},
+		{
+			"id": "jefatura_guerrera",
+			"nombre": "Jefatura guerrera",
+			"descripcion": "Manda quien gana. Temible, y siempre a un duelo de cambiar de manos.",
+			"era_minima": "primitiva",
+			"sucesion": "fuerza",
+			"efectos": {
+				"militar_fuerza": 0.1,
+				"militar_moral": 0.08,
+				"bienestar": -0.03,
+				"diplomacia": -0.05
+			},
+			"tensiones": {
+				"tamano": 0.3,
+				"descontento": 0.15
+			},
+			"afinidad": {
+				"guerreros": 0.12,
+				"campesinos": -0.05,
+				"sacerdotes": -0.03
+			}
+		},
+		{
+			"id": "ciudad_estado",
+			"nombre": "Ciudad-estado",
+			"descripcion": "Una ciudad que se gobierna a sí misma. Brillante mientras sea pequeña.",
+			"era_minima": "antigua",
+			"sucesion": "consejo",
+			"efectos": {
+				"produccion_comercio": 0.1,
+				"investigacion": 0.05,
+				"capacidad_administrativa": -1.5,
+				"influencia": 0.05
+			},
+			"tensiones": {
+				"tamano": 0.45
+			},
+			"afinidad": {
+				"mercaderes": 0.08,
+				"artesanos": 0.06,
+				"nobleza": -0.03
+			},
+			"requiere_tec": [
+				"codigo_legal"
+			]
+		},
+		{
+			"id": "monarquia",
+			"nombre": "Monarquía",
+			"descripcion": "Una corona hereditaria. Continuidad, hasta que la herencia se disputa.",
+			"era_minima": "antigua",
+			"sucesion": "herencia",
+			"efectos": {
+				"legitimidad": 0.06,
+				"estabilidad": 0.04,
+				"capacidad_administrativa": 1.0,
+				"investigacion": -0.03
+			},
+			"tensiones": {
+				"educacion": 0.15,
+				"desigualdad": 0.08
+			},
+			"afinidad": {
+				"nobleza": 0.1,
+				"sacerdotes": 0.04,
+				"intelectuales": -0.04
+			},
+			"requiere_tec": [
+				"codigo_legal"
+			]
+		},
+		{
+			"id": "republica_aristocratica",
+			"nombre": "República aristocrática",
+			"descripcion": "Votan las familias que cuentan. Equilibrio entre los poderosos, a espaldas del resto.",
+			"era_minima": "antigua",
+			"sucesion": "eleccion",
+			"efectos": {
+				"corrupcion": -0.03,
+				"produccion_comercio": 0.06,
+				"diplomacia": 0.05,
+				"desigualdad": 0.04
+			},
+			"tensiones": {
+				"desigualdad": 0.2,
+				"tamano": 0.15
+			},
+			"afinidad": {
+				"nobleza": 0.06,
+				"mercaderes": 0.08,
+				"campesinos": -0.05
+			},
+			"requiere_tec": [
+				"ciudadania"
+			],
+			"periodo_electoral": 6
+		},
+		{
+			"id": "teocracia",
+			"nombre": "Teocracia",
+			"descripcion": "Gobierna el clero en nombre de lo sagrado. Unida y poco amiga de las preguntas.",
+			"era_minima": "antigua",
+			"sucesion": "consejo",
+			"efectos": {
+				"legitimidad": 0.1,
+				"estabilidad": 0.06,
+				"investigacion_basica": -0.12,
+				"adopcion": -0.1,
+				"bienestar": 0.02
+			},
+			"tensiones": {
+				"educacion": 0.25
+			},
+			"afinidad": {
+				"sacerdotes": 0.15,
+				"intelectuales": -0.08,
+				"mercaderes": -0.02
+			},
+			"requiere_tec": [
+				"religion_organizada"
+			]
+		},
+		{
+			"id": "imperio",
+			"nombre": "Imperio",
+			"descripcion": "Muchos pueblos bajo un solo trono. Abarca mucho y se pudre por dentro si no se vigila.",
+			"era_minima": "antigua",
+			"sucesion": "herencia",
+			"efectos": {
+				"capacidad_administrativa": 4.0,
+				"militar_fuerza": 0.08,
+				"impuestos_eficiencia": 0.05,
+				"corrupcion": 0.05,
+				"autonomia": -0.05
+			},
+			"tensiones": {
+				"tamano": 0.12,
+				"autonomia": 0.2,
+				"corrupcion": 0.2
+			},
+			"afinidad": {
+				"nobleza": 0.05,
+				"militares": 0.08,
+				"burocratas": 0.08,
+				"guerreros": 0.05
+			},
+			"requiere_tec": [
+				"burocracia"
+			]
+		},
+		{
+			"id": "feudalismo",
+			"nombre": "Feudalismo",
+			"descripcion": "El poder repartido en señores con sus tierras. Resistente y pobre para la corona.",
+			"era_minima": "antigua",
+			"sucesion": "herencia",
+			"efectos": {
+				"autonomia": 0.15,
+				"militar_suministro": 0.08,
+				"impuestos_eficiencia": -0.15,
+				"capacidad_administrativa": 3.0,
+				"produccion_comercio": -0.05
+			},
+			"tensiones": {
+				"desigualdad": 0.15,
+				"educacion": 0.1
+			},
+			"afinidad": {
+				"nobleza": 0.14,
+				"campesinos": -0.08,
+				"mercaderes": -0.05
+			}
+		},
+		{
+			"id": "caudillaje",
+			"nombre": "Caudillaje",
+			"descripcion": "Un hombre fuerte y su ejército. Orden inmediato, legitimidad prestada.",
+			"era_minima": "antigua",
+			"sucesion": "fuerza",
+			"efectos": {
+				"militar_fuerza": 0.12,
+				"estabilidad": 0.03,
+				"corrupcion": 0.06,
+				"legitimidad": -0.05,
+				"diplomacia": -0.06
+			},
+			"tensiones": {
+				"educacion": 0.2,
+				"descontento": 0.2
+			},
+			"afinidad": {
+				"militares": 0.12,
+				"guerreros": 0.1,
+				"intelectuales": -0.08,
+				"mercaderes": -0.03
+			}
+		},
+		{
+			"id": "monarquia_parlamentaria",
+			"nombre": "Monarquía parlamentaria",
+			"descripcion": "La corona reina y un parlamento gobierna. Tradición y reforma, a paso corto.",
+			"era_minima": "industrial",
+			"sucesion": "eleccion",
+			"efectos": {
+				"legitimidad": 0.08,
+				"estabilidad": 0.06,
+				"corrupcion": -0.03,
+				"adopcion": 0.03
+			},
+			"tensiones": {
+				"desigualdad": 0.12
+			},
+			"afinidad": {
+				"nobleza": 0.03,
+				"industriales": 0.05,
+				"intelectuales": 0.04,
+				"trabajadores": 0.02
+			},
+			"requiere_tec": [
+				"constitucionalismo"
+			],
+			"periodo_electoral": 5
+		},
+		{
+			"id": "democracia_liberal",
+			"nombre": "Democracia liberal",
+			"descripcion": "Elecciones libres, prensa y tribunales. Innovadora y discutidora; sufre con la desigualdad y las guerras largas.",
+			"era_minima": "industrial",
+			"sucesion": "eleccion",
+			"efectos": {
+				"investigacion": 0.08,
+				"adopcion": 0.1,
+				"corrupcion": -0.05,
+				"bienestar": 0.03,
+				"militar_moral": -0.04,
+				"libertad": 0.2
+			},
+			"tensiones": {
+				"desigualdad": 0.25,
+				"guerra": 0.08
+			},
+			"afinidad": {
+				"intelectuales": 0.08,
+				"industriales": 0.05,
+				"mercaderes": 0.05,
+				"militares": -0.04
+			},
+			"requiere_tec": [
+				"constitucionalismo",
+				"prensa_masas"
+			],
+			"periodo_electoral": 4
+		},
+		{
+			"id": "estado_socialista",
+			"nombre": "Estado socialista",
+			"descripcion": "El Estado planifica y reparte. Iguala e industrializa deprisa; se anquilosa si nadie puede criticarlo.",
+			"era_minima": "industrial",
+			"sucesion": "consejo",
+			"efectos": {
+				"desigualdad": -0.12,
+				"produccion_industria": 0.08,
+				"educacion": 0.06,
+				"produccion_comercio": -0.1,
+				"corrupcion": 0.04,
+				"libertad": -0.1
+			},
+			"tensiones": {
+				"corrupcion": 0.25,
+				"educacion": 0.08
+			},
+			"afinidad": {
+				"trabajadores": 0.14,
+				"industriales": -0.12,
+				"mercaderes": -0.1,
+				"burocratas": 0.06
+			},
+			"requiere_tec": [
+				"sindicalismo",
+				"administracion_cientifica"
+			]
+		},
+		{
+			"id": "autocracia",
+			"nombre": "Autocracia",
+			"descripcion": "Un poder sin contrapesos. Decide rápido, construye mucho y no escucha.",
+			"era_minima": "industrial",
+			"sucesion": "fuerza",
+			"efectos": {
+				"militar_fuerza": 0.1,
+				"construccion": 0.08,
+				"estabilidad": 0.04,
+				"investigacion": -0.05,
+				"corrupcion": 0.08,
+				"libertad": -0.25
+			},
+			"tensiones": {
+				"educacion": 0.3,
+				"descontento": 0.25
+			},
+			"afinidad": {
+				"militares": 0.12,
+				"intelectuales": -0.12,
+				"trabajadores": -0.04
+			},
+			"requiere_tec": [
+				"prensa_masas"
+			]
+		},
+		{
+			"id": "corporatocracia",
+			"nombre": "Corporatocracia",
+			"descripcion": "Las grandes empresas escriben las leyes. Rica, eficiente y cada vez más desigual.",
+			"era_minima": "contemporanea",
+			"sucesion": "consejo",
+			"efectos": {
+				"produccion_industria": 0.1,
+				"produccion_comercio": 0.12,
+				"impuestos_eficiencia": -0.08,
+				"desigualdad": 0.1,
+				"contaminacion": 0.05
+			},
+			"tensiones": {
+				"desigualdad": 0.3,
+				"descontento": 0.1
+			},
+			"afinidad": {
+				"industriales": 0.15,
+				"mercaderes": 0.1,
+				"trabajadores": -0.1,
+				"ecologistas": -0.1
+			},
+			"requiere_tec": [
+				"economia_politica",
+				"redes_globales"
+			]
+		},
+		{
+			"id": "tecnocracia",
+			"nombre": "Tecnocracia",
+			"descripcion": "Gobiernan los expertos. Competente; distante de quien no entiende sus gráficas.",
+			"era_minima": "contemporanea",
+			"sucesion": "consejo",
+			"efectos": {
+				"investigacion": 0.12,
+				"capacidad_administrativa": 3.0,
+				"corrupcion": -0.04,
+				"legitimidad": -0.05,
+				"adopcion": 0.08
+			},
+			"tensiones": {
+				"descontento": 0.2,
+				"desigualdad": 0.1
+			},
+			"afinidad": {
+				"tecnologos": 0.14,
+				"intelectuales": 0.08,
+				"burocratas": 0.05,
+				"sacerdotes": -0.06
+			},
+			"requiere_tec": [
+				"administracion_cientifica",
+				"ciencia_computacion"
+			]
+		},
+		{
+			"id": "democracia_digital",
+			"nombre": "Democracia directa digital",
+			"descripcion": "Cada ley se vota en la red. Muy legítima y muy voluble.",
+			"era_minima": "contemporanea",
+			"sucesion": "eleccion",
+			"efectos": {
+				"legitimidad": 0.1,
+				"corrupcion": -0.08,
+				"adopcion": 0.1,
+				"estabilidad": -0.04,
+				"libertad": 0.25
+			},
+			"tensiones": {
+				"desigualdad": 0.2,
+				"guerra": 0.12,
+				"tamano": 0.1
+			},
+			"afinidad": {
+				"intelectuales": 0.06,
+				"tecnologos": 0.06,
+				"ecologistas": 0.05,
+				"militares": -0.06
+			},
+			"requiere_tec": [
+				"redes_globales",
+				"derechos_universales"
+			],
+			"periodo_electoral": 2
+		},
+		{
+			"id": "federacion",
+			"nombre": "Federación",
+			"descripcion": "Territorios con gobierno propio y un pacto común. Hecha para crecer sin romperse.",
+			"era_minima": "contemporanea",
+			"sucesion": "eleccion",
+			"efectos": {
+				"capacidad_administrativa": 6.0,
+				"autonomia": 0.1,
+				"diplomacia": 0.08,
+				"impuestos_eficiencia": -0.05,
+				"libertad": 0.1
+			},
+			"tensiones": {
+				"desigualdad": 0.12,
+				"guerra": 0.05
+			},
+			"afinidad": {
+				"colonos": 0.08,
+				"mercaderes": 0.04,
+				"burocratas": 0.04
+			},
+			"requiere_tec": [
+				"gobernanza_global"
+			],
+			"periodo_electoral": 5
+		},
+		{
+			"id": "confederacion_colonial",
+			"nombre": "Confederación de colonias",
+			"descripcion": "Mundos casi independientes que cooperan cuando les conviene.",
+			"era_minima": "interplanetaria",
+			"sucesion": "consejo",
+			"efectos": {
+				"autonomia": 0.25,
+				"capacidad_administrativa": 10.0,
+				"impuestos_eficiencia": -0.15,
+				"militar_fuerza": -0.05,
+				"exploracion": 0.1
+			},
+			"tensiones": {
+				"guerra": 0.2,
+				"autonomia": 0.1
+			},
+			"afinidad": {
+				"colonos": 0.15,
+				"burocratas": -0.06,
+				"militares": -0.05
+			},
+			"requiere_tec": [
+				"gobierno_distribuido"
+			]
+		},
+		{
+			"id": "gobierno_algoritmico",
+			"nombre": "Gobierno algorítmico",
+			"descripcion": "Las decisiones las toma un sistema de inteligencia artificial auditado. Incorruptible; nadie lo eligió.",
+			"era_minima": "interplanetaria",
+			"sucesion": "algoritmo",
+			"efectos": {
+				"capacidad_administrativa": 12.0,
+				"corrupcion": -0.12,
+				"impuestos_eficiencia": 0.12,
+				"legitimidad": -0.06,
+				"libertad": -0.05
+			},
+			"tensiones": {
+				"descontento": 0.3,
+				"educacion": 0.05
+			},
+			"afinidad": {
+				"tecnologos": 0.12,
+				"sinteticos": 0.1,
+				"intelectuales": -0.05,
+				"sacerdotes": -0.08
+			},
+			"requiere_tec": [
+				"ia_general"
+			]
+		},
+		{
+			"id": "mente_colectiva",
+			"nombre": "Mente colectiva",
+			"descripcion": "Las mentes enlazadas deciden como una sola. Sin disidencia interna; incomprensible para los demás.",
+			"era_minima": "interestelar",
+			"sucesion": "consenso",
+			"efectos": {
+				"estabilidad": 0.15,
+				"desigualdad": -0.15,
+				"investigacion": 0.1,
+				"diplomacia": -0.1,
+				"adopcion": 0.15,
+				"libertad": -0.2
+			},
+			"tensiones": {
+				"autonomia": 0.35
+			},
+			"afinidad": {
+				"sinteticos": 0.12,
+				"colonos": -0.08,
+				"mercaderes": -0.06
+			},
+			"requiere_tec": [
+				"emulacion_mental"
+			]
+		},
+		{
+			"id": "consenso_posbiologico",
+			"nombre": "Consenso posbiológico",
+			"descripcion": "Mentes de muchas formas que acuerdan sin prisa. Pensado para durar eones.",
+			"era_minima": "trascendencia",
+			"sucesion": "consenso",
+			"efectos": {
+				"estabilidad": 0.1,
+				"investigacion": 0.2,
+				"capacidad_administrativa": 50.0,
+				"bienestar": 0.08,
+				"crecimiento": -0.05
+			},
+			"tensiones": {
+				"autonomia": 0.15
+			},
+			"afinidad": {
+				"sinteticos": 0.1,
+				"tecnologos": 0.06
+			},
+			"requiere_tec": [
+				"filosofia_posbiologica"
+			]
+		}
+	]
+}

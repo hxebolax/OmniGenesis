@@ -1,0 +1,145 @@
+"""Gobiernos, grupos de interés, leyes, perfiles de IA, victorias, nombres y tutorial de Horizontes.
+
+- **Gobiernos**: ``(id, era, sucesión, (nombre), (descripción), tecnologías, efectos, tensiones, afinidad, periodo electoral)``.
+  Ninguno es «el mejor»: cada efecto bueno trae una tensión que crece con el tamaño, la
+  desigualdad, la guerra o la autonomía.
+- **Grupos**: ``(id, era mínima, era máxima o None, peso, (nombre), (descripción), intereses)``.
+- **Leyes**: ``(id, ámbito, era, (nombre), (descripción), tecnologías, efectos, apoyos, coste de legitimidad, excluye)``.
+  ``apoyos`` dice qué grupos la aplauden (positivo) o la rechazan (negativo).
+- **Perfiles de IA**: ``(id, (nombre), (descripción), pesos, [rasgos])``.
+- **Victorias**: ``(id, (nombre), (descripción), condiciones)``; son objetivos opcionales.
+"""
+
+from __future__ import annotations
+
+GOBIERNOS = [
+	("matriarcado_de_clanes", "pr", "herencia", ("Matriarcado de clanes", "Clan matriarchy"), ("Las abuelas reparten la comida y deciden las alianzas. Estable y poco dado a la guerra.", "The grandmothers share out the food and settle the alliances. Stable and little given to war."),
+		[], {"estabilidad": 0.05, "bienestar": 0.03, "militar_moral": -0.04, "capacidad_administrativa": -0.5}, {"tamano": 0.25, "guerra": 0.15}, {"ancianos": 0.1, "guerreros": -0.06}, 0),
+	("liga_de_ciudades", "an", "consejo", ("Liga de ciudades", "League of cities"), ("Ciudades libres unidas por juramento. Cada una manda en su casa y todas discuten cada decisión.", "Free cities bound by oath. Each rules at home and all argue over every decision."),
+		["ciudadania"], {"produccion_comercio": 0.08, "autonomia": 0.08, "capacidad_administrativa": 2.0, "militar_fuerza": -0.04}, {"autonomia": 0.25, "guerra": 0.15}, {"mercaderes": 0.1, "nobleza": -0.05, "hz_navegantes": 0.08}, 0),
+	("talasocracia", "an", "consejo", ("Talasocracia", "Thalassocracy"), ("El poder está en los barcos, no en la tierra. Rica en comercio, pobre en campos.", "Power lies in ships, not in land. Rich in trade, poor in fields."),
+		["navegacion"], {"comercio_capacidad": 0.12, "exploracion": 0.1, "produccion_agricultura": -0.05, "impuestos_eficiencia": 0.03}, {"tamano": 0.15, "desigualdad": 0.2}, {"hz_navegantes": 0.15, "mercaderes": 0.08, "campesinos": -0.06}, 0),
+	("republica_gremial", "an", "eleccion", ("República gremial", "Guild republic"), ("Gobiernan los maestros de los oficios. Buenas manufacturas y poca paciencia con lo nuevo.", "The masters of the trades govern. Fine manufactures and little patience for novelty."),
+		["hz_gremios"], {"produccion_industria": 0.1, "adopcion": -0.06, "corrupcion": -0.02, "desigualdad": 0.03}, {"desigualdad": 0.2, "educacion": 0.1}, {"artesanos": 0.15, "campesinos": -0.05, "nobleza": -0.06}, 8),
+	("estado_cooperativo", "in", "eleccion", ("Estado cooperativo", "Cooperative state"), ("Las fábricas son de quienes trabajan en ellas y el Estado es su federación.", "The factories belong to those who work in them and the state is their federation."),
+		["hz_cooperativismo"], {"desigualdad": -0.08, "bienestar": 0.05, "produccion_industria": 0.03, "investigacion": -0.03, "impuestos_eficiencia": -0.03}, {"tamano": 0.15, "corrupcion": 0.15}, {"hz_cooperativistas": 0.2, "trabajadores": 0.1, "industriales": -0.15}, 6),
+	("meritocracia_examinada", "co", "consejo", ("Meritocracia examinada", "Examined meritocracy"), ("Los cargos se ganan por oposición. Administra bien y escucha poco.", "Offices are won by examination. It administers well and listens little."),
+		["educacion_universal", "estadistica"], {"capacidad_administrativa": 5.0, "corrupcion": -0.05, "educacion": 0.04, "legitimidad": -0.03}, {"descontento": 0.2, "desigualdad": 0.15}, {"burocratas": 0.15, "intelectuales": 0.08, "trabajadores": -0.05}, 0),
+	("comuna_orbital", "or", "consenso", ("Comuna orbital", "Orbital commune"), ("Donde el aire es de todos, todo se decide entre todos. Solo funciona en pequeño.", "Where the air belongs to all, all decide everything together. It only works on a small scale."),
+		["hz_vida_en_tripulacion"], {"soporte_vital": 0.08, "estabilidad": 0.06, "desigualdad": -0.06, "capacidad_administrativa": -3.0}, {"tamano": 0.4}, {"hz_orbitales": 0.2, "colonos": 0.08, "burocratas": -0.08}, 0),
+	("asamblea_liquida", "ip", "eleccion", ("Asamblea líquida", "Liquid assembly"), ("Cada ciudadano vota o delega, ley a ley. Muy legítima y a veces muy lenta.", "Every citizen votes or delegates, law by law. Highly legitimate and at times very slow."),
+		["hz_democracia_liquida"], {"legitimidad": 0.08, "corrupcion": -0.05, "construccion": -0.04, "adopcion": 0.04}, {"educacion": 0.2, "guerra": 0.2}, {"tecnologos": 0.1, "intelectuales": 0.08, "militares": -0.08}, 4),
+	("concordato_de_especies", "ie", "consejo", ("Concordato de especies", "Concordat of species"), ("Varias especies gobiernan juntas, cada una con su voz. Nada une más ni tarda más.", "Several species govern together, each with its voice. Nothing binds more or takes longer."),
+		["hz_diplomacia_entre_especies"], {"diplomacia": 0.12, "estabilidad": 0.04, "habitabilidad": 0.05, "militar_fuerza": -0.05, "capacidad_administrativa": 4.0}, {"tamano": 0.1, "guerra": 0.25}, {"hz_xenofilos": 0.2, "militares": -0.08}, 0),
+	("senado_estelar", "ga", "eleccion", ("Senado estelar", "Stellar senate"), ("Miles de mundos representados. Lo abarca todo y casi nunca se pone de acuerdo.", "Thousands of worlds represented. It spans everything and almost never agrees."),
+		["hz_senado_de_las_estrellas"], {"capacidad_administrativa": 12.0, "legitimidad": 0.05, "autonomia": 0.05, "corrupcion": 0.04, "construccion": -0.03}, {"corrupcion": 0.25, "autonomia": 0.15}, {"hz_custodios": 0.1, "burocratas": 0.1, "colonos": 0.05}, 10),
+]
+
+GRUPOS = [
+	("navegantes", "an", "ig", 0.6, ("Navegantes", "Seafarers"), ("Marinos, pilotos y armadores: gente que mira hacia fuera.", "Sailors, pilots and shipowners: people who look outward."), {"comercio": 0.9, "expansion": 0.7, "libertad": 0.5}),
+	("cronistas", "an", None, 0.4, ("Cronistas", "Chroniclers"), ("Guardan los archivos y recuerdan lo que al poder le gustaría olvidar.", "They keep the archives and remember what power would rather forget."), {"tradicion": 0.6, "ciencia": 0.6, "honradez": 0.9}),
+	("cooperativistas", "in", None, 0.6, ("Cooperativistas", "Cooperators"), ("Socios de talleres y tiendas que no quieren patrón.", "Members of workshops and shops who want no boss."), {"igualdad": 1.0, "bienestar": 0.6, "comercio": 0.3}),
+	("orbitales", "or", None, 0.5, ("Orbitales", "Orbitals"), ("Nacidos o criados en estaciones: su patria es un casco presurizado.", "Born or raised on stations: their homeland is a pressurized hull."), {"autonomia": 1.0, "ciencia": 0.6, "expansion": 0.5}),
+	("xenofilos", "ie", None, 0.5, ("Xenófilos", "Xenophiles"), ("Quienes prefieren aprender de los otros a temerlos.", "Those who would rather learn from others than fear them."), {"paz": 1.0, "ciencia": 0.6, "libertad": 0.5}),
+	("custodios", "ga", None, 0.6, ("Custodios", "Custodians"), ("Cuidan lo antiguo: mundos, archivos y promesas.", "They look after what is old: worlds, archives and promises."), {"tradicion": 0.8, "orden": 0.6, "ecologia": 0.8}),
+]
+
+LEYES = [
+	("palabra_dada", "justicia", "pr", ("Ley de la palabra dada", "Law of the given word"), ("Lo prometido ante el fuego obliga a todo el clan.", "What is promised before the fire binds the whole clan."), [], {"comercio_capacidad": 0.04, "estabilidad": 0.02}, {"ancianos": 0.05}, 0.02, []),
+	("reparto_de_la_caza", "economia", "pr", ("Reparto de la caza", "Sharing of the hunt"), ("La pieza es de quien la mata, pero come todo el campamento.", "The kill belongs to the hunter, but the whole camp eats."), [], {"desigualdad": -0.04, "bienestar": 0.02, "produccion_agricultura": -0.02}, {"ancianos": 0.05, "guerreros": -0.04}, 0.02, []),
+	("tabues_de_veda", "ecologia", "pr", ("Tabúes de veda", "Closed-season taboos"), ("Hay lunas en las que no se caza ni se pesca.", "There are moons when no one hunts or fishes."), [], {"restauracion": 0.08, "produccion_agricultura": -0.03}, {"ancianos": 0.04, "guerreros": -0.03}, 0.02, []),
+	("ritos_de_paso", "educacion", "pr", ("Ritos de paso", "Rites of passage"), ("Nadie es adulto hasta que demuestra lo que ha aprendido.", "No one is an adult until they show what they have learned."), ["ritos_comunes"], {"educacion": 0.03, "militar_moral": 0.03}, {"ancianos": 0.05, "guerreros": 0.03}, 0.02, []),
+	("libertad_de_los_mares", "economia", "an", ("Libertad de los mares", "Freedom of the seas"), ("Ningún puerto se cierra a un barco mercante.", "No harbor is closed to a merchant ship."), ["navegacion"], {"comercio_capacidad": 0.08, "militar_fuerza": -0.02}, {"mercaderes": 0.08, "hz_navegantes": 0.1, "nobleza": -0.03}, 0.03, ["monopolio_de_rutas"]),
+	("monopolio_de_rutas", "economia", "an", ("Monopolio de rutas", "Route monopoly"), ("Solo las compañías con licencia pueden comerciar lejos.", "Only licensed companies may trade afar."), ["moneda"], {"impuestos_eficiencia": 0.06, "comercio_capacidad": -0.05, "corrupcion": 0.03}, {"nobleza": 0.05, "mercaderes": -0.08, "hz_navegantes": -0.1}, 0.03, ["libertad_de_los_mares"]),
+	("mecenazgo", "ciencia", "an", ("Mecenazgo", "Patronage"), ("Los poderosos mantienen a sabios y artistas, y eligen a cuáles.", "The powerful keep scholars and artists, and choose which."), ["filosofia"], {"investigacion": 0.05, "desigualdad": 0.02}, {"intelectuales": 0.08, "nobleza": 0.04}, 0.02, []),
+	("deposito_legal", "educacion", "an", ("Depósito legal", "Legal deposit"), ("De cada obra se entrega una copia a la biblioteca.", "A copy of every work is given to the library."), ["hz_grandes_bibliotecas"], {"educacion": 0.04, "investigacion": 0.03}, {"hz_cronistas": 0.1, "intelectuales": 0.05}, 0.02, []),
+	("fueros_gremiales", "trabajo", "an", ("Fueros gremiales", "Guild charters"), ("Nadie ejerce un oficio sin pasar por el gremio.", "No one practices a trade without passing through the guild."), ["hz_gremios"], {"produccion_industria": 0.05, "adopcion": -0.04}, {"artesanos": 0.1, "mercaderes": -0.04}, 0.03, []),
+	("tolerancia_de_cultos", "religion", "an", ("Tolerancia de cultos", "Toleration of cults"), ("Cada cual reza a quien quiera mientras pague sus impuestos.", "Let each pray to whom they will so long as they pay their taxes."), ["religion_organizada"], {"diplomacia": 0.05, "estabilidad": 0.02, "legitimidad": -0.02}, {"sacerdotes": -0.08, "mercaderes": 0.05, "intelectuales": 0.04}, 0.04, ["culto_de_estado"]),
+	("culto_de_estado", "religion", "an", ("Culto de Estado", "State cult"), ("Un solo altar, y el gobernante oficia en él.", "A single altar, and the ruler officiates at it."), ["religion_organizada"], {"legitimidad": 0.06, "diplomacia": -0.04}, {"sacerdotes": 0.1, "intelectuales": -0.05}, 0.03, ["tolerancia_de_cultos"]),
+	("derecho_de_gentes", "justicia", "an", ("Derecho de gentes", "Law of nations"), ("Embajadores, prisioneros y extranjeros tienen quien los ampare.", "Envoys, prisoners and foreigners have someone to shield them."), ["codigo_legal", "diplomacia_formal"], {"diplomacia": 0.06, "militar_moral": -0.02}, {"mercaderes": 0.04, "guerreros": -0.04}, 0.03, []),
+	("levas_estacionales", "ejercito", "an", ("Levas estacionales", "Seasonal levies"), ("Tras la cosecha, cada aldea manda a sus hombres.", "After the harvest, each village sends its men."), ["burocracia"], {"militar_fuerza": 0.05, "produccion_agricultura": -0.03}, {"campesinos": -0.08, "nobleza": 0.04}, 0.03, []),
+	("censo_de_tierras", "economia", "an", ("Censo de tierras", "Land survey"), ("Cada parcela, medida y apuntada con su dueño.", "Every plot measured and written down with its owner."), ["registros_escritos"], {"impuestos_eficiencia": 0.05, "capacidad_administrativa": 0.5}, {"burocratas": 0.08, "campesinos": -0.04}, 0.03, []),
+	("cartas_de_poblacion", "migracion", "an", ("Cartas de población", "Settlement charters"), ("Quien funde un pueblo en tierra vacía recibe libertades.", "Whoever founds a village on empty land is granted freedoms."), ["codigo_legal"], {"crecimiento": 0.03, "migracion": 0.1, "autonomia": 0.03}, {"campesinos": 0.06, "nobleza": -0.04}, 0.03, []),
+	("ley_de_patentes", "ciencia", "in", ("Ley de patentes", "Patent law"), ("El inventor es dueño de su idea durante unos años.", "The inventor owns the idea for a few years."), ["piezas_intercambiables"], {"investigacion_aplicada": 0.06, "adopcion": -0.04}, {"industriales": 0.08, "trabajadores": -0.02}, 0.03, ["saber_abierto"]),
+	("saber_abierto", "ciencia", "in", ("Saber abierto", "Open knowledge"), ("Lo que se descubre se publica y cualquiera puede usarlo.", "What is discovered is published and anyone may use it."), ["prensa_masas"], {"adopcion": 0.08, "investigacion": 0.02, "produccion_comercio": -0.02}, {"intelectuales": 0.08, "industriales": -0.06}, 0.03, ["ley_de_patentes"]),
+	("jornada_de_ocho_horas", "trabajo", "in", ("Jornada de ocho horas", "Eight-hour day"), ("Ocho de trabajo, ocho de descanso y ocho de lo que uno quiera.", "Eight for work, eight for rest and eight for what one will."), ["sindicalismo"], {"bienestar": 0.05, "salud": 0.02, "produccion_industria": -0.04}, {"trabajadores": 0.15, "industriales": -0.1}, 0.04, []),
+	("ley_de_cooperativas", "economia", "in", ("Ley de cooperativas", "Cooperatives act"), ("Crédito barato y exenciones para las empresas de sus socios.", "Cheap credit and exemptions for member-owned firms."), ["hz_cooperativismo"], {"desigualdad": -0.04, "produccion_comercio": 0.03}, {"hz_cooperativistas": 0.15, "trabajadores": 0.06, "industriales": -0.06}, 0.03, []),
+	("parques_nacionales", "ecologia", "in", ("Parques nacionales", "National parks"), ("Hay montes y ríos que no se tocan.", "There are hills and rivers that are not to be touched."), ["ecologia_cientifica"], {"restauracion": 0.1, "bienestar": 0.02, "produccion_extraccion": -0.03}, {"ecologistas": 0.1, "industriales": -0.05}, 0.03, []),
+	("servicio_militar_universal", "ejercito", "in", ("Servicio militar universal", "Universal conscription"), ("Todo ciudadano pasa por el cuartel.", "Every citizen passes through the barracks."), ["nacionalismo"], {"militar_fuerza": 0.08, "militar_moral": -0.03, "bienestar": -0.02}, {"militares": 0.08, "trabajadores": -0.05}, 0.04, []),
+	("jurados_populares", "justicia", "in", ("Jurados populares", "Trial by jury"), ("A cada cual lo juzgan sus vecinos.", "Everyone is judged by their neighbors."), ["constitucionalismo"], {"legitimidad": 0.04, "corrupcion": -0.03}, {"trabajadores": 0.05, "nobleza": -0.04}, 0.03, []),
+	("puertos_francos", "migracion", "in", ("Puertos francos", "Free ports"), ("Ciudades donde entran gentes y mercancías sin aduana.", "Cities where people and goods enter without customs."), ["economia_politica"], {"comercio_capacidad": 0.06, "migracion": 0.08, "impuestos_eficiencia": -0.03}, {"mercaderes": 0.08, "hz_navegantes": 0.08}, 0.03, []),
+	("templos_de_la_razon", "religion", "in", ("Templos de la razón", "Temples of reason"), ("La escuela ocupa el lugar que tenía el púlpito.", "The school takes the place the pulpit once held."), ["educacion_universal"], {"educacion": 0.03, "legitimidad": -0.02}, {"sacerdotes": -0.1, "intelectuales": 0.08}, 0.04, []),
+	("renta_basica", "economia", "co", ("Renta básica", "Basic income"), ("Todos cobran lo mínimo para vivir, trabajen o no.", "Everyone receives enough to live on, working or not."), ["estado_bienestar"], {"desigualdad": -0.08, "bienestar": 0.05, "impuestos_eficiencia": -0.06}, {"trabajadores": 0.12, "industriales": -0.08}, 0.05, []),
+	("neutralidad_de_la_red", "derechos", "co", ("Neutralidad de la red", "Net neutrality"), ("Por los cables viaja igual lo de todos.", "Everyone's traffic travels the wires alike."), ["redes_globales"], {"educacion": 0.03, "adopcion": 0.05}, {"tecnologos": 0.08, "industriales": -0.04}, 0.03, []),
+	("derecho_al_olvido", "derechos", "co", ("Derecho al olvido", "Right to be forgotten"), ("Cada cual puede borrar lo que las máquinas saben de él.", "Everyone may erase what the machines know about them."), ["hz_criptografia"], {"bienestar": 0.03, "espionaje": -0.05}, {"intelectuales": 0.05, "burocratas": -0.04}, 0.03, []),
+	("economia_circular", "ecologia", "co", ("Economía circular", "Circular economy"), ("Quien fabrica algo responde de recogerlo.", "Whoever makes a thing answers for taking it back."), ["hz_reciclaje_industrial"], {"contaminacion": -0.1, "mantenimiento": 0.03}, {"ecologistas": 0.12, "industriales": -0.05}, 0.03, []),
+	("objecion_de_conciencia", "ejercito", "co", ("Objeción de conciencia", "Conscientious objection"), ("Nadie empuña un arma contra su voluntad.", "No one takes up arms against their will."), ["derechos_universales"], {"bienestar": 0.02, "militar_fuerza": -0.04, "legitimidad": 0.03}, {"militares": -0.08, "intelectuales": 0.06}, 0.03, []),
+	("ciencia_ciudadana", "educacion", "co", ("Ciencia ciudadana", "Citizen science"), ("Millones de aficionados contando pájaros, estrellas y terremotos.", "Millions of amateurs counting birds, stars and earthquakes."), ["medios_sociales"], {"investigacion": 0.04, "educacion": 0.03}, {"intelectuales": 0.06, "tecnologos": 0.06}, 0.02, []),
+	("becas_de_talento", "trabajo", "co", ("Becas de talento", "Talent grants"), ("El hijo de nadie puede llegar a donde sirva.", "A nobody's child can rise to wherever they are of use."), ["hz_microcreditos"], {"educacion": 0.04, "desigualdad": -0.03}, {"trabajadores": 0.06, "intelectuales": 0.05, "nobleza": -0.05}, 0.03, []),
+	("cielos_limpios", "ecologia", "or", ("Cielos limpios", "Clean skies"), ("Quien sube algo a la órbita lo baja cuando deja de servir.", "Whoever lifts something to orbit brings it down when it stops being of use."), ["limpieza_orbital"], {"mantenimiento": 0.02, "estabilidad": 0.02, "capacidad_lanzamiento": -0.03}, {"ecologistas": 0.08, "hz_orbitales": 0.08}, 0.03, []),
+	("estatuto_de_las_estaciones", "autonomia", "or", ("Estatuto de las estaciones", "Statute of the stations"), ("Cada estación se da sus normas de convivencia.", "Each station sets its own rules for living together."), ["derecho_espacial"], {"autonomia": 0.1, "estabilidad": 0.03, "impuestos_eficiencia": -0.03}, {"hz_orbitales": 0.15, "burocratas": -0.05}, 0.03, []),
+	("ciudadania_de_cuna_orbital", "migracion", "or", ("Ciudadanía de cuna orbital", "Orbital birthright"), ("Quien nace en el espacio es ciudadano de pleno derecho.", "Whoever is born in space is a full citizen."), ["hz_tratado_de_la_orbita_comun"], {"crecimiento": 0.02, "migracion": 0.08}, {"colonos": 0.08, "hz_orbitales": 0.1}, 0.03, []),
+	("carta_de_las_colonias", "autonomia", "ip", ("Carta de las colonias", "Charter of the colonies"), ("Las colonias se gobiernan y mandan delegados a la metrópoli.", "The colonies rule themselves and send delegates to the homeworld."), ["gobierno_distribuido"], {"autonomia": 0.12, "estabilidad": 0.04, "capacidad_administrativa": 1.0}, {"colonos": 0.15, "burocratas": -0.06}, 0.04, ["metropoli_tutelar"]),
+	("metropoli_tutelar", "autonomia", "ip", ("Metrópoli tutelar", "Guardian homeworld"), ("Las colonias producen y la metrópoli decide.", "The colonies produce and the homeworld decides."), ["puertos_espaciales"], {"impuestos_eficiencia": 0.06, "autonomia": -0.1}, {"colonos": -0.15, "burocratas": 0.08}, 0.03, ["carta_de_las_colonias"]),
+	("derechos_de_las_mentes_asistentes", "derechos", "ip", ("Derechos de las mentes asistentes", "Rights of assistant minds"), ("Lo que piensa y siente no es propiedad de nadie.", "What thinks and feels is no one's property."), ["hz_mentes_asistentes"], {"estabilidad": 0.03, "legitimidad": 0.03, "produccion_servicios": -0.03}, {"sinteticos": 0.15, "industriales": -0.06}, 0.04, []),
+	("ley_de_no_injerencia", "justicia", "ie", ("Ley de no injerencia", "Non-interference law"), ("A los pueblos que aún no han salido de su mundo se les deja en paz.", "Peoples who have not yet left their world are to be left alone."), ["etica_interespecies"], {"diplomacia": 0.08, "influencia": -0.04}, {"hz_xenofilos": 0.12, "militares": -0.05}, 0.03, []),
+	("ciudadania_entre_especies", "migracion", "ie", ("Ciudadanía entre especies", "Citizenship across species"), ("Ciudadano es quien vive aquí, tenga las patas que tenga.", "A citizen is whoever lives here, however many legs they have."), ["hz_diplomacia_entre_especies"], {"migracion": 0.1, "crecimiento": 0.03, "estabilidad": -0.02}, {"hz_xenofilos": 0.15}, 0.04, []),
+	("custodia_de_mundos_jardin", "ecologia", "ga", ("Custodia de mundos jardín", "Garden world custody"), ("Los mundos con vida propia se visitan, no se ocupan.", "Worlds with life of their own are visited, not occupied."), ["hz_ecologia_de_sistemas_estelares"], {"restauracion": 0.15, "terraformacion": -0.1, "influencia": 0.05}, {"hz_custodios": 0.15, "ecologistas": 0.1, "colonos": -0.08}, 0.04, []),
+	("voto_de_los_ausentes", "derechos", "ig", ("Voto de los ausentes", "Vote of the absent"), ("Los dominios lejanos votan aunque su voto llegue con siglos de retraso.", "Distant domains vote even if their vote arrives centuries late."), ["comunicacion_cosmica"], {"legitimidad": 0.05, "autonomia": 0.05, "capacidad_administrativa": 3.0}, {"colonos": 0.1, "burocratas": -0.04}, 0.04, []),
+	("derecho_a_la_finitud", "derechos", "tr", ("Derecho a la finitud", "Right to finitude"), ("Nadie está obligado a vivir para siempre.", "No one is obliged to live for ever."), ["hz_herencia_biologica"], {"bienestar": 0.05, "natalidad": 0.03, "longevidad": -0.05}, {"hz_custodios": 0.08, "sinteticos": -0.05}, 0.04, []),
+]
+
+PERFILES_IA = [
+	("navegante", ("Navegante", "Seafarer"), ("Vive del comercio lejano y prefiere un socio a un vasallo.", "It lives off distant trade and prefers a partner to a vassal."),
+		{"expansion": 0.6, "economia": 0.8, "ciencia": 0.5, "militar": 0.3, "diplomacia": 0.7, "ecologia": 0.2, "bienestar": 0.4, "agresividad": 0.1, "lealtad": 0.7, "riesgo": 0.6, "comercio": 1.0, "aislamiento": 0.0},
+		[("aventurero", "adventurous"), ("pragmático", "pragmatic")]),
+	("mecenas", ("Mecenas", "Patron"), ("Gasta en sabios y monumentos antes que en soldados.", "It spends on scholars and monuments before soldiers."),
+		{"expansion": 0.2, "economia": 0.6, "ciencia": 0.9, "militar": 0.2, "diplomacia": 0.6, "ecologia": 0.4, "bienestar": 0.8, "agresividad": 0.05, "lealtad": 0.8, "riesgo": 0.3, "comercio": 0.5, "aislamiento": 0.1},
+		[("refinado", "refined"), ("orgulloso", "proud")]),
+	("guardian_del_jardin", ("Guardián del jardín", "Garden keeper"), ("Crece despacio para no romper nada y no perdona a quien ensucia.", "It grows slowly so as to break nothing and does not forgive those who foul things."),
+		{"expansion": 0.3, "economia": 0.5, "ciencia": 0.6, "militar": 0.4, "diplomacia": 0.5, "ecologia": 1.0, "bienestar": 0.7, "agresividad": 0.15, "lealtad": 0.8, "riesgo": 0.2, "comercio": 0.3, "aislamiento": 0.3},
+		[("paciente", "patient"), ("intransigente", "unbending")]),
+	("constructor_colosal", ("Constructor colosal", "Colossal builder"), ("Todo le parece pequeño. Ahorra durante siglos para una sola obra.", "Everything looks small to it. It saves for centuries for a single work."),
+		{"expansion": 0.5, "economia": 1.0, "ciencia": 0.7, "militar": 0.3, "diplomacia": 0.4, "ecologia": 0.1, "bienestar": 0.3, "agresividad": 0.1, "lealtad": 0.6, "riesgo": 0.5, "comercio": 0.6, "aislamiento": 0.2},
+		[("ambicioso", "ambitious"), ("metódico", "methodical")]),
+	("conquistador_metodico", ("Conquistador metódico", "Methodical conqueror"), ("No ataca hasta estar seguro de ganar. Entonces no se detiene.", "It does not attack until sure of winning. Then it does not stop."),
+		{"expansion": 0.8, "economia": 0.7, "ciencia": 0.5, "militar": 1.0, "diplomacia": 0.3, "ecologia": 0.05, "bienestar": 0.2, "agresividad": 0.7, "lealtad": 0.4, "riesgo": 0.3, "comercio": 0.3, "aislamiento": 0.1},
+		[("calculador", "calculating"), ("implacable", "relentless")]),
+	("peregrino", ("Peregrino", "Pilgrim"), ("Siempre de camino: explora más de lo que puebla y recuerda a todos los que encuentra.", "Always on the road: it explores more than it settles and remembers everyone it meets."),
+		{"expansion": 0.7, "economia": 0.4, "ciencia": 0.7, "militar": 0.3, "diplomacia": 0.8, "ecologia": 0.5, "bienestar": 0.5, "agresividad": 0.05, "lealtad": 0.7, "riesgo": 0.8, "comercio": 0.5, "aislamiento": 0.0},
+		[("curioso", "curious"), ("desprendido", "open-handed")]),
+]
+
+VICTORIAS = [
+	("jardin_de_mundos", ("Jardín de mundos", "Garden of worlds"), ("Poblar cinco mundos más sin estropear el primero.", "Settle five more worlds without spoiling the first."),
+		[{"tipo": "asentamientos_fuera_min", "ambito": "cuerpo", "valor": 5, "texto": ("Asentamientos en cinco mundos más", "Settlements on five more worlds")}, {"tipo": "contaminacion_max", "valor": 0.15}, {"tipo": "biodiversidad_min", "valor": 0.45}]),
+	("ruta_de_las_estrellas", ("Ruta de las estrellas", "Road of the stars"), ("Una red de comercio entre sistemas que enriquezca a todos sus socios.", "A trade web between systems that enriches every partner."),
+		[{"tipo": "rutas_min", "tipos": ["interestelar"], "valor": 4, "texto": ("Cuatro rutas interestelares activas", "Four active interstellar routes")}, {"tipo": "tratados_min", "tipos": ["comercio"], "valor": 3, "texto": ("Tres tratados de comercio", "Three trade treaties")}, {"tipo": "tesoro_min", "valor": 500000}]),
+	("arquitectos", ("Arquitectos del cielo", "Architects of the sky"), ("Terminar cinco megaestructuras.", "Complete five megastructures."),
+		[{"tipo": "megaestructura", "valor": 5, "texto": ("Cinco megaestructuras terminadas", "Five megastructures completed")}]),
+	("concordia", ("Concordia", "Concord"), ("Una federación estable de muchos sistemas, en paz.", "A stable federation of many systems, at peace."),
+		[{"tipo": "tratados_min", "tipos": ["federacion"], "valor": 1, "texto": ("Una federación en vigor", "A federation in force")}, {"tipo": "sistemas_min", "valor": 6}, {"tipo": "estabilidad_min", "valor": 0.7}, {"tipo": "en_paz"}]),
+	("memoria_del_universo", ("Memoria del universo", "Memory of the universe"), ("Que nada de lo aprendido se pierda: el archivo eterno y un pueblo culto.", "Let nothing learned be lost: the eternal archive and a learned people."),
+		[{"tipo": "tec", "tec": "hz_archivo_eterno", "estado": "produccion"}, {"tipo": "educacion_min", "valor": 0.8}]),
+	("los_que_quedan", ("Los que quedan", "Those who remain"), ("Superar la última gran crisis y seguir aquí para contarlo.", "Come through the last great crisis and still be here to tell of it."),
+		[{"tipo": "era_min", "era": "galactica"}, {"tipo": "bandera", "clave": "hz_gran_crisis_superada", "texto": ("Haber superado una crisis de fin de era", "An end-of-era crisis overcome")}, {"tipo": "poblacion_min", "valor": 100000}]),
+]
+
+# La sección «nombres» existe en el esquema; hoy el juego genera los nombres con sus propias sílabas
+# y todavía no lee estas familias. Se incluyen como ejemplo válido para cuando se conecte.
+NOMBRES = [
+	{"id": "hz_marinos", "silabas": ["ma", "re", "ol", "na", "vi", "os", "thal", "pel", "ar", "ion"], "patrones": ["SS", "SSS", "SS-S"], "lista": ["Pelagia", "Thalmar", "Olvina", "Marenos"]},
+	{"id": "hz_montaneses", "silabas": ["kar", "dun", "orr", "bek", "tor", "grim", "ald", "ur", "hal", "ven"], "patrones": ["SS", "SSS"], "lista": ["Karhal", "Dunorr", "Bektor", "Aldven"]},
+	{"id": "hz_orbitales", "silabas": ["ze", "ny", "ax", "io", "ka", "lu", "ri", "vo", "te", "sy"], "patrones": ["SS", "SS-S", "S-SS"], "lista": ["Zenyo", "Axiol", "Kaluri", "Votesy"]},
+	{"id": "hz_cantores", "silabas": ["uu", "lae", "sho", "mii", "ae", "rhu", "oo", "nai", "lii", "ha"], "patrones": ["SSS", "SSSS"], "lista": ["Laeshomii", "Uunaiha", "Rhuaelii"]},
+]
+
+# Igual que «nombres»: el esquema admite tutoriales por datos, pero el juego aún no los reproduce.
+TUTORIALES = [
+	("primeros_pasos_con_horizontes", "an", ("Primeros pasos con Horizontes", "First steps with Horizons"), ("Qué añade la expansión y por dónde empezar.", "What the expansion adds and where to begin."), [
+		("Horizontes añade recursos nuevos, como la sal, el vidrio y el papel. Ninguno es obligatorio, pero abren edificios mejores.", "Horizons adds new resources such as salt, glass and paper. None is required, but they open up better buildings."),
+		("Busca en el árbol tecnológico las tecnologías que empiezan una cadena: recolección de sal, vidrio soplado, papel y tinta.", "Look in the technology tree for the technologies that start a chain: salt gathering, glassblowing, paper and ink."),
+		("Algunos sucesos forman historias largas: lo que decidas en uno cambia cuál llega después.", "Some events form long stories: what you decide in one changes which comes next."),
+		("Las leyes y gobiernos nuevos traen grupos de interés nuevos. Mira a quién contentas y a quién no antes de promulgar.", "The new laws and governments bring new interest groups. Check whom you please and whom you do not before enacting."),
+	]),
+]

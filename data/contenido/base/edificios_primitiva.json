@@ -1,0 +1,366 @@
+{
+	"formato": 1,
+	"seccion": "edificios",
+	"elementos": [
+		{
+			"id": "choza",
+			"nombre": "Choza",
+			"descripcion": "Refugio de ramas y pieles para unas pocas familias.",
+			"categoria": "vivienda",
+			"era_minima": "primitiva",
+			"coste": {
+				"madera": 15,
+				"fibras": 8
+			},
+			"turnos": 3,
+			"trabajadores": 0,
+			"efectos": {
+				"vivienda": 40
+			}
+		},
+		{
+			"id": "hoguera_comunal",
+			"nombre": "Hoguera comunal",
+			"descripcion": "Fuego siempre encendido: calor, comida cocinada y reunión.",
+			"categoria": "servicios",
+			"era_minima": "primitiva",
+			"coste": {
+				"madera": 5,
+				"piedra": 5
+			},
+			"turnos": 1,
+			"trabajadores": 1,
+			"requiere_tec": [
+				"fuego"
+			],
+			"entradas": {
+				"madera": 1
+			},
+			"efectos": {
+				"salud": 15,
+				"bienestar": 15
+			},
+			"unico": true
+		},
+		{
+			"id": "taller_silex",
+			"nombre": "Taller de sílex",
+			"descripcion": "Talla piedra y madera para hacer herramientas.",
+			"categoria": "industria",
+			"era_minima": "primitiva",
+			"coste": {
+				"madera": 10,
+				"piedra": 15
+			},
+			"turnos": 3,
+			"trabajadores": 6,
+			"requiere_tec": [
+				"talla_piedra"
+			],
+			"entradas": {
+				"piedra": 3,
+				"madera": 2
+			},
+			"salidas": {
+				"herramientas": 4
+			}
+		},
+		{
+			"id": "campamento_caza",
+			"nombre": "Campamento de caza",
+			"descripcion": "Partidas organizadas que cazan en la región.",
+			"categoria": "agricultura",
+			"era_minima": "primitiva",
+			"coste": {
+				"madera": 12,
+				"fibras": 6
+			},
+			"turnos": 3,
+			"trabajadores": 8,
+			"requiere_tec": [
+				"caza_organizada"
+			],
+			"entradas": {
+				"herramientas": 0.1
+			},
+			"salidas": {
+				"alimento": 17
+			},
+			"requiere_yacimiento": "alimento"
+		},
+		{
+			"id": "pesqueria",
+			"nombre": "Pesquería",
+			"descripcion": "Redes, anzuelos y nasas en la orilla.",
+			"categoria": "agricultura",
+			"era_minima": "primitiva",
+			"coste": {
+				"madera": 12,
+				"fibras": 10
+			},
+			"turnos": 3,
+			"trabajadores": 8,
+			"requiere_tec": [
+				"pesca"
+			],
+			"entradas": {
+				"fibras": 0.5
+			},
+			"salidas": {
+				"alimento": 16
+			},
+			"requiere_yacimiento": "alimento",
+			"medio": "acuatico"
+		},
+		{
+			"id": "campo_cultivo",
+			"nombre": "Campo de cultivo",
+			"descripcion": "Parcela sembrada a mano. Rinde más que recolectar.",
+			"categoria": "agricultura",
+			"era_minima": "primitiva",
+			"coste": {
+				"madera": 8,
+				"piedra": 6
+			},
+			"turnos": 4,
+			"trabajadores": 10,
+			"requiere_tec": [
+				"agricultura"
+			],
+			"entradas": {
+				"herramientas": 0.05
+			},
+			"salidas": {
+				"alimento": 23
+			},
+			"obsoleto_por": "granja"
+		},
+		{
+			"id": "corral",
+			"nombre": "Corral",
+			"descripcion": "Animales domesticados: carne, leche, lana y pieles.",
+			"categoria": "agricultura",
+			"era_minima": "primitiva",
+			"coste": {
+				"madera": 20,
+				"fibras": 5
+			},
+			"turnos": 3,
+			"trabajadores": 6,
+			"requiere_tec": [
+				"domesticacion"
+			],
+			"entradas": {
+				"alimento": 3
+			},
+			"salidas": {
+				"alimento": 12,
+				"fibras": 5
+			}
+		},
+		{
+			"id": "curtiduria",
+			"nombre": "Curtiduría",
+			"descripcion": "Convierte pieles y fibras en ropa de abrigo.",
+			"categoria": "industria",
+			"era_minima": "primitiva",
+			"coste": {
+				"madera": 10,
+				"piedra": 5
+			},
+			"turnos": 3,
+			"trabajadores": 4,
+			"requiere_tec": [
+				"curtido"
+			],
+			"entradas": {
+				"fibras": 4
+			},
+			"salidas": {
+				"ropa": 3
+			},
+			"obsoleto_por": "telar"
+		},
+		{
+			"id": "alfar",
+			"nombre": "Alfar",
+			"descripcion": "Cuece vasijas para guardar y cocinar.",
+			"categoria": "industria",
+			"era_minima": "primitiva",
+			"coste": {
+				"arcilla": 15,
+				"piedra": 10
+			},
+			"turnos": 3,
+			"trabajadores": 4,
+			"requiere_tec": [
+				"alfareria"
+			],
+			"entradas": {
+				"arcilla": 4,
+				"madera": 1
+			},
+			"salidas": {
+				"bienes": 2
+			},
+			"efectos": {
+				"almacenamiento": 200
+			}
+		},
+		{
+			"id": "granero",
+			"nombre": "Granero",
+			"descripcion": "Guarda la cosecha en alto, a salvo de la humedad.",
+			"categoria": "comercio",
+			"era_minima": "primitiva",
+			"coste": {
+				"madera": 20,
+				"fibras": 10
+			},
+			"turnos": 3,
+			"trabajadores": 1,
+			"requiere_tec": [
+				"cesteria"
+			],
+			"efectos": {
+				"almacenamiento": 1500
+			}
+		},
+		{
+			"id": "pozo",
+			"nombre": "Pozo",
+			"descripcion": "Agua de la capa freática sin depender del acarreo.",
+			"categoria": "extraccion",
+			"era_minima": "primitiva",
+			"coste": {
+				"piedra": 20,
+				"madera": 5
+			},
+			"turnos": 3,
+			"trabajadores": 2,
+			"requiere_tec": [
+				"pozos"
+			],
+			"salidas": {
+				"agua": 35
+			},
+			"requiere_yacimiento": "agua"
+		},
+		{
+			"id": "campamento_lenadores",
+			"nombre": "Campamento de leñadores",
+			"descripcion": "Tala organizada en los bosques de la región.",
+			"categoria": "extraccion",
+			"era_minima": "primitiva",
+			"coste": {
+				"madera": 8,
+				"piedra": 4
+			},
+			"turnos": 3,
+			"trabajadores": 6,
+			"requiere_tec": [
+				"talla_piedra"
+			],
+			"entradas": {
+				"herramientas": 0.05
+			},
+			"salidas": {
+				"madera": 13
+			},
+			"requiere_yacimiento": "madera",
+			"obsoleto_por": "aserradero"
+		},
+		{
+			"id": "circulo_ancianos",
+			"nombre": "Círculo de ancianos",
+			"descripcion": "Quienes recuerdan enseñan a quienes llegan.",
+			"categoria": "ciencia",
+			"era_minima": "primitiva",
+			"coste": {
+				"madera": 10,
+				"piedra": 10
+			},
+			"turnos": 3,
+			"trabajadores": 3,
+			"requiere_tec": [
+				"tradicion_oral"
+			],
+			"salidas": {
+				"conocimiento": 3
+			},
+			"efectos": {
+				"educacion": 25
+			}
+		},
+		{
+			"id": "casa_consejo",
+			"nombre": "Casa del consejo",
+			"descripcion": "Donde el clan decide. Permite gobernar más asentamientos.",
+			"categoria": "gobierno",
+			"era_minima": "primitiva",
+			"coste": {
+				"madera": 25,
+				"piedra": 15
+			},
+			"turnos": 3,
+			"trabajadores": 2,
+			"efectos": {
+				"capacidad_administrativa": 2
+			},
+			"unico": true
+		},
+		{
+			"id": "empalizada",
+			"nombre": "Empalizada",
+			"descripcion": "Cerca de troncos que protege el asentamiento.",
+			"categoria": "militar",
+			"era_minima": "primitiva",
+			"coste": {
+				"madera": 40
+			},
+			"turnos": 3,
+			"trabajadores": 0,
+			"efectos": {
+				"fortificacion": 0.2
+			},
+			"unico": true,
+			"obsoleto_por": "muralla"
+		},
+		{
+			"id": "casa_adobe",
+			"nombre": "Casa de adobe",
+			"descripcion": "Vivienda sólida de barro y paja.",
+			"categoria": "vivienda",
+			"era_minima": "primitiva",
+			"coste": {
+				"arcilla": 20,
+				"madera": 10
+			},
+			"turnos": 3,
+			"trabajadores": 0,
+			"requiere_tec": [
+				"alfareria"
+			],
+			"efectos": {
+				"vivienda": 80
+			}
+		},
+		{
+			"id": "sendero",
+			"nombre": "Sendero",
+			"descripcion": "Camino pisado y señalado hacia los asentamientos vecinos.",
+			"categoria": "transporte",
+			"era_minima": "primitiva",
+			"coste": {
+				"piedra": 10,
+				"madera": 5
+			},
+			"turnos": 2,
+			"trabajadores": 0,
+			"efectos": {
+				"transporte_terrestre": 25
+			},
+			"unico": true
+		}
+	]
+}

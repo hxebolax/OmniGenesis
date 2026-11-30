@@ -1,0 +1,656 @@
+{
+	"formato": 1,
+	"seccion": "edificios",
+	"elementos": [
+		{
+			"id": "granja",
+			"nombre": "Granja",
+			"descripcion": "Campos arados con animales de tiro.",
+			"categoria": "agricultura",
+			"era_minima": "antigua",
+			"coste": {
+				"madera": 30,
+				"herramientas": 10
+			},
+			"turnos": 5,
+			"trabajadores": 25,
+			"requiere_tec": [
+				"arado"
+			],
+			"entradas": {
+				"herramientas": 0.2
+			},
+			"salidas": {
+				"alimento": 78
+			},
+			"obsoleto_por": "granja_mecanizada"
+		},
+		{
+			"id": "huerta_regadio",
+			"nombre": "Huerta de regadío",
+			"descripcion": "Acequias que llevan agua a los cultivos.",
+			"categoria": "agricultura",
+			"era_minima": "antigua",
+			"coste": {
+				"piedra": 30,
+				"herramientas": 10,
+				"madera": 10
+			},
+			"turnos": 5,
+			"trabajadores": 25,
+			"requiere_tec": [
+				"irrigacion"
+			],
+			"entradas": {
+				"agua": 15,
+				"herramientas": 0.2
+			},
+			"salidas": {
+				"alimento": 105
+			}
+		},
+		{
+			"id": "plantacion_fibras",
+			"nombre": "Plantación de lino y rebaños de lana",
+			"descripcion": "Cultivos y ganado dedicados a dar fibra para los telares.",
+			"categoria": "agricultura",
+			"era_minima": "antigua",
+			"coste": {
+				"madera": 25,
+				"herramientas": 8
+			},
+			"turnos": 5,
+			"trabajadores": 20,
+			"requiere_tec": [
+				"tejido"
+			],
+			"entradas": {
+				"herramientas": 0.1
+			},
+			"salidas": {
+				"fibras": 60
+			}
+		},
+		{
+			"id": "silo",
+			"nombre": "Silo",
+			"descripcion": "Gran almacén de obra para grano y mercancías.",
+			"categoria": "comercio",
+			"era_minima": "antigua",
+			"coste": {
+				"materiales": 30,
+				"madera": 20
+			},
+			"turnos": 5,
+			"trabajadores": 2,
+			"requiere_tec": [
+				"albanileria"
+			],
+			"efectos": {
+				"almacenamiento": 8000
+			}
+		},
+		{
+			"id": "mina",
+			"nombre": "Mina",
+			"descripcion": "Galerías excavadas a pico en busca de mena.",
+			"categoria": "extraccion",
+			"era_minima": "antigua",
+			"coste": {
+				"madera": 40,
+				"herramientas": 15
+			},
+			"turnos": 5,
+			"trabajadores": 25,
+			"requiere_tec": [
+				"mineria"
+			],
+			"entradas": {
+				"herramientas": 0.3
+			},
+			"salidas": {
+				"mineral": 32
+			},
+			"requiere_yacimiento": "mineral",
+			"obsoleto_por": "mina_profunda"
+		},
+		{
+			"id": "cantera",
+			"nombre": "Cantera",
+			"descripcion": "Corta bloques de piedra.",
+			"categoria": "extraccion",
+			"era_minima": "antigua",
+			"coste": {
+				"madera": 25,
+				"herramientas": 10
+			},
+			"turnos": 5,
+			"trabajadores": 20,
+			"requiere_tec": [
+				"mineria"
+			],
+			"entradas": {
+				"herramientas": 0.2
+			},
+			"salidas": {
+				"piedra": 45
+			},
+			"requiere_yacimiento": "piedra"
+		},
+		{
+			"id": "aserradero",
+			"nombre": "Aserradero",
+			"descripcion": "Tala y sierra madera en cantidad.",
+			"categoria": "extraccion",
+			"era_minima": "antigua",
+			"coste": {
+				"madera": 20,
+				"herramientas": 8
+			},
+			"turnos": 5,
+			"trabajadores": 15,
+			"requiere_tec": [
+				"rueda"
+			],
+			"entradas": {
+				"herramientas": 0.1
+			},
+			"salidas": {
+				"madera": 42
+			},
+			"requiere_yacimiento": "madera"
+		},
+		{
+			"id": "barrero",
+			"nombre": "Barrero",
+			"descripcion": "Extrae arcilla de la ribera.",
+			"categoria": "extraccion",
+			"era_minima": "antigua",
+			"coste": {
+				"madera": 15,
+				"herramientas": 4
+			},
+			"turnos": 5,
+			"trabajadores": 10,
+			"requiere_tec": [
+				"albanileria"
+			],
+			"salidas": {
+				"arcilla": 28
+			},
+			"requiere_yacimiento": "arcilla"
+		},
+		{
+			"id": "carbonera",
+			"nombre": "Carbonera",
+			"descripcion": "Quema leña despacio para hacer carbón vegetal.",
+			"categoria": "industria",
+			"era_minima": "antigua",
+			"coste": {
+				"madera": 15,
+				"piedra": 10
+			},
+			"turnos": 5,
+			"trabajadores": 8,
+			"requiere_tec": [
+				"metalurgia"
+			],
+			"entradas": {
+				"madera": 10
+			},
+			"salidas": {
+				"carbon": 6
+			}
+		},
+		{
+			"id": "fundicion",
+			"nombre": "Fundición",
+			"descripcion": "Hornos que sacan metal de la mena.",
+			"categoria": "industria",
+			"era_minima": "antigua",
+			"coste": {
+				"piedra": 40,
+				"arcilla": 30,
+				"madera": 20
+			},
+			"turnos": 5,
+			"trabajadores": 15,
+			"requiere_tec": [
+				"metalurgia"
+			],
+			"entradas": {
+				"mineral": 12,
+				"madera": 6
+			},
+			"salidas": {
+				"metales": 8
+			},
+			"contaminacion": 0.5,
+			"obsoleto_por": "alto_horno"
+		},
+		{
+			"id": "herreria",
+			"nombre": "Herrería",
+			"descripcion": "Forja herramientas de metal, mucho mejores que las de piedra.",
+			"categoria": "industria",
+			"era_minima": "antigua",
+			"coste": {
+				"piedra": 25,
+				"madera": 20
+			},
+			"turnos": 5,
+			"trabajadores": 10,
+			"requiere_tec": [
+				"metalurgia"
+			],
+			"entradas": {
+				"metales": 4,
+				"madera": 2
+			},
+			"salidas": {
+				"herramientas": 9
+			},
+			"obsoleto_por": "fabrica_herramientas"
+		},
+		{
+			"id": "ladrillar",
+			"nombre": "Ladrillar",
+			"descripcion": "Cuece ladrillos y tejas.",
+			"categoria": "industria",
+			"era_minima": "antigua",
+			"coste": {
+				"madera": 20,
+				"piedra": 20,
+				"arcilla": 20
+			},
+			"turnos": 5,
+			"trabajadores": 12,
+			"requiere_tec": [
+				"albanileria"
+			],
+			"entradas": {
+				"arcilla": 12,
+				"madera": 4
+			},
+			"salidas": {
+				"materiales": 13
+			},
+			"obsoleto_por": "cementera"
+		},
+		{
+			"id": "taller_cantero",
+			"nombre": "Taller de cantería",
+			"descripcion": "Labra sillares y losas.",
+			"categoria": "industria",
+			"era_minima": "antigua",
+			"coste": {
+				"madera": 20,
+				"piedra": 20
+			},
+			"turnos": 5,
+			"trabajadores": 10,
+			"requiere_tec": [
+				"albanileria"
+			],
+			"entradas": {
+				"piedra": 12,
+				"herramientas": 0.5
+			},
+			"salidas": {
+				"materiales": 11
+			}
+		},
+		{
+			"id": "telar",
+			"nombre": "Telar",
+			"descripcion": "Teje paños de lana y lino.",
+			"categoria": "industria",
+			"era_minima": "antigua",
+			"coste": {
+				"madera": 30,
+				"herramientas": 5
+			},
+			"turnos": 5,
+			"trabajadores": 12,
+			"requiere_tec": [
+				"tejido"
+			],
+			"entradas": {
+				"fibras": 12
+			},
+			"salidas": {
+				"ropa": 11
+			},
+			"obsoleto_por": "fabrica_textil"
+		},
+		{
+			"id": "taller_artesano",
+			"nombre": "Taller de artesanos",
+			"descripcion": "Muebles, cerámica fina y utensilios de metal.",
+			"categoria": "industria",
+			"era_minima": "antigua",
+			"coste": {
+				"madera": 30,
+				"materiales": 10,
+				"herramientas": 6
+			},
+			"turnos": 5,
+			"trabajadores": 12,
+			"requiere_tec": [
+				"rueda"
+			],
+			"entradas": {
+				"madera": 6,
+				"metales": 2,
+				"arcilla": 2
+			},
+			"salidas": {
+				"bienes": 11
+			},
+			"obsoleto_por": "fabrica_bienes"
+		},
+		{
+			"id": "orfebreria",
+			"nombre": "Orfebrería",
+			"descripcion": "Joyas y objetos preciosos.",
+			"categoria": "industria",
+			"era_minima": "antigua",
+			"coste": {
+				"materiales": 20,
+				"herramientas": 8
+			},
+			"turnos": 5,
+			"trabajadores": 6,
+			"requiere_tec": [
+				"moneda"
+			],
+			"entradas": {
+				"metales": 3
+			},
+			"salidas": {
+				"lujos": 2
+			}
+		},
+		{
+			"id": "casa_curacion",
+			"nombre": "Casa de curación",
+			"descripcion": "Sanadores, hierbas y reposo.",
+			"categoria": "servicios",
+			"era_minima": "antigua",
+			"coste": {
+				"madera": 25,
+				"materiales": 15
+			},
+			"turnos": 5,
+			"trabajadores": 6,
+			"requiere_tec": [
+				"herboristeria"
+			],
+			"entradas": {
+				"fibras": 2
+			},
+			"salidas": {
+				"medicinas": 2,
+				"servicios": 2
+			},
+			"efectos": {
+				"salud": 80
+			}
+		},
+		{
+			"id": "mercado",
+			"nombre": "Mercado",
+			"descripcion": "Plaza de trueque y compraventa.",
+			"categoria": "comercio",
+			"era_minima": "antigua",
+			"coste": {
+				"madera": 30,
+				"materiales": 20
+			},
+			"turnos": 5,
+			"trabajadores": 10,
+			"requiere_tec": [
+				"moneda"
+			],
+			"salidas": {
+				"servicios": 9
+			},
+			"efectos": {
+				"ingresos": 12
+			}
+		},
+		{
+			"id": "templo",
+			"nombre": "Templo",
+			"descripcion": "Lugar de culto, fiesta y consuelo.",
+			"categoria": "servicios",
+			"era_minima": "antigua",
+			"coste": {
+				"piedra": 60,
+				"materiales": 30
+			},
+			"turnos": 8,
+			"trabajadores": 8,
+			"salidas": {
+				"servicios": 7
+			},
+			"efectos": {
+				"bienestar": 90
+			}
+		},
+		{
+			"id": "escuela_escribas",
+			"nombre": "Escuela de escribas",
+			"descripcion": "Enseña a leer, contar y llevar registros.",
+			"categoria": "ciencia",
+			"era_minima": "antigua",
+			"coste": {
+				"madera": 30,
+				"materiales": 20
+			},
+			"turnos": 5,
+			"trabajadores": 8,
+			"requiere_tec": [
+				"registros_escritos"
+			],
+			"salidas": {
+				"conocimiento": 10
+			},
+			"efectos": {
+				"educacion": 180
+			}
+		},
+		{
+			"id": "biblioteca",
+			"nombre": "Biblioteca",
+			"descripcion": "Reúne y copia el saber escrito.",
+			"categoria": "ciencia",
+			"era_minima": "antigua",
+			"coste": {
+				"materiales": 60,
+				"madera": 30
+			},
+			"turnos": 8,
+			"trabajadores": 10,
+			"requiere_tec": [
+				"registros_escritos"
+			],
+			"salidas": {
+				"conocimiento": 20
+			},
+			"efectos": {
+				"educacion": 250
+			},
+			"unico": true
+		},
+		{
+			"id": "casa_piedra",
+			"nombre": "Casas de piedra",
+			"descripcion": "Barrio de viviendas de obra.",
+			"categoria": "vivienda",
+			"era_minima": "antigua",
+			"coste": {
+				"materiales": 25,
+				"madera": 10
+			},
+			"turnos": 5,
+			"trabajadores": 0,
+			"requiere_tec": [
+				"albanileria"
+			],
+			"efectos": {
+				"vivienda": 200
+			}
+		},
+		{
+			"id": "acueducto",
+			"nombre": "Acueducto",
+			"descripcion": "Trae agua limpia desde lejos.",
+			"categoria": "soporte",
+			"era_minima": "antigua",
+			"coste": {
+				"piedra": 80,
+				"materiales": 40
+			},
+			"turnos": 8,
+			"trabajadores": 6,
+			"requiere_tec": [
+				"irrigacion",
+				"albanileria"
+			],
+			"salidas": {
+				"agua": 180
+			},
+			"efectos": {
+				"salud": 60
+			},
+			"requiere_yacimiento": "agua"
+		},
+		{
+			"id": "calzada",
+			"nombre": "Calzada",
+			"descripcion": "Camino empedrado para carros.",
+			"categoria": "transporte",
+			"era_minima": "antigua",
+			"coste": {
+				"piedra": 50,
+				"materiales": 20
+			},
+			"turnos": 5,
+			"trabajadores": 0,
+			"requiere_tec": [
+				"caminos"
+			],
+			"mantenimiento": {
+				"piedra": 0.3
+			},
+			"efectos": {
+				"transporte_terrestre": 200
+			},
+			"unico": true
+		},
+		{
+			"id": "puerto",
+			"nombre": "Puerto",
+			"descripcion": "Muelles para barcos mercantes.",
+			"categoria": "transporte",
+			"era_minima": "antigua",
+			"coste": {
+				"madera": 80,
+				"materiales": 30
+			},
+			"turnos": 5,
+			"trabajadores": 10,
+			"requiere_tec": [
+				"navegacion"
+			],
+			"efectos": {
+				"transporte_maritima": 400,
+				"ingresos": 10
+			},
+			"medio": "acuatico",
+			"unico": true,
+			"obsoleto_por": "puerto_vapor"
+		},
+		{
+			"id": "palacio",
+			"nombre": "Palacio",
+			"descripcion": "Sede del gobierno y de su administración.",
+			"categoria": "gobierno",
+			"era_minima": "antigua",
+			"coste": {
+				"materiales": 120,
+				"piedra": 100,
+				"madera": 40
+			},
+			"turnos": 10,
+			"trabajadores": 15,
+			"efectos": {
+				"capacidad_administrativa": 5
+			},
+			"unico": true
+		},
+		{
+			"id": "muralla",
+			"nombre": "Muralla",
+			"descripcion": "Muros de piedra con torres y puertas.",
+			"categoria": "militar",
+			"era_minima": "antigua",
+			"coste": {
+				"piedra": 200,
+				"materiales": 60
+			},
+			"turnos": 10,
+			"trabajadores": 0,
+			"requiere_tec": [
+				"albanileria"
+			],
+			"efectos": {
+				"fortificacion": 0.5
+			},
+			"unico": true
+		},
+		{
+			"id": "cuartel",
+			"nombre": "Cuartel",
+			"descripcion": "Aloja y entrena a la guarnición.",
+			"categoria": "militar",
+			"era_minima": "antigua",
+			"coste": {
+				"madera": 40,
+				"materiales": 30
+			},
+			"turnos": 5,
+			"trabajadores": 10,
+			"requiere_tec": [
+				"metalurgia"
+			],
+			"efectos": {
+				"capacidad_militar": 100
+			}
+		},
+		{
+			"id": "observatorio",
+			"nombre": "Observatorio",
+			"descripcion": "Torre desde la que se sigue el cielo noche tras noche. Permite detectar otros mundos y señales lejanas.",
+			"categoria": "ciencia",
+			"era_minima": "antigua",
+			"coste": {
+				"materiales": 40,
+				"piedra": 30
+			},
+			"turnos": 8,
+			"trabajadores": 6,
+			"requiere_tec": [
+				"astronomia"
+			],
+			"salidas": {
+				"conocimiento": 6
+			},
+			"efectos": {
+				"capacidad_observacion": 2
+			},
+			"unico": true
+		}
+	]
+}

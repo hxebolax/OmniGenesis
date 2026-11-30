@@ -1,0 +1,47 @@
+{
+	"formato": 1,
+	"seccion": "escenarios",
+	"elementos": [
+		{
+			"id": "ejemplo_escenario.pueblos_del_delta",
+			"nombre": "Los pueblos del delta",
+			"descripcion": "Tres aldeas en un delta fértil y un río que cada vez baja con menos agua. Un comienzo tranquilo para aprender a legislar y a cuidar la tierra.",
+			"era": "antigua",
+			"semilla": 240319,
+			"ajustes": {
+				"dificultad": "facil",
+				"num_rivales": 2,
+				"crisis": "pocas"
+			},
+			"inicio": {
+				"asentamientos": 3,
+				"poblacion": 2400,
+				"inventario": {
+					"alimento": 600,
+					"agua": 400,
+					"madera": 300,
+					"piedra": 150,
+					"herramientas": 40
+				},
+				"leyes": [
+					"ejemplo_leyes.bosques_comunales"
+				],
+				"nombres": "ejemplo_escenario.nombres_del_delta"
+			},
+			"objetivos": [
+				{
+					"tipo": "poblacion_min",
+					"valor": 8000
+				},
+				{
+					"tipo": "leyes_min",
+					"valor": 4
+				},
+				{
+					"tipo": "contaminacion_max",
+					"valor": 0.2
+				}
+			]
+		}
+	]
+}

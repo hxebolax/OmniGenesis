@@ -1,0 +1,10 @@
+First public release of OmniGenesis.
+
+- A simulator of evolution and civilizations across twelve eras, from cosmogenesis to transcendence, in a single game and with no time limit.
+- Two interfaces to choose from: spoken (with its own voice, sounds and music) and native (Windows controls for your screen reader and braille display).
+- Complete Spanish and English, with a narrator in both languages.
+- Declarative mods with their own editor, two example mods and the great Horizons expansion (off by default; turn it on under Mods).
+- Downloadable components by section and signed automatic updates. The game works offline.
+- Manual, key list and guides inside the game with F1.
+
+The neural voice engine (95 MB) is installed from Components, Voices.

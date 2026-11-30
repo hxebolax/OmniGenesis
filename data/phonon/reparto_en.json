@@ -1,0 +1,5 @@
+{
+	"idioma": "en",
+	"papeles": {"narrador": "narrador", "cronista": "cronista", "cientifico": "cientifico", "militar": "militar", "diplomatico": "diplomatico", "tutorial": "tutorial"},
+	"descripcion": {"narrador": "Male voice", "cronista": "Female voice", "cientifico": "Female voice", "militar": "Male voice", "diplomatico": "Female voice", "tutorial": "Young female voice"}
+}

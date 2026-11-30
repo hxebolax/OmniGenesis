@@ -1,0 +1,32 @@
+IDIOMAS DE OMNIGÉNESIS
+
+Cada carpeta de aquí es un idioma. Añadir un idioma es crear su carpeta: no hay que
+tocar el código del juego.
+
+Qué hay en la carpeta de un idioma
+  idioma.json     Nombre del idioma en ese idioma y su código. Ejemplo:
+                  {"nombre": "English", "codigo": "en"}
+  textos/         Uno o varios archivos JSON con esta forma:
+                  {"textos": {"texto en español": "traducción"}}
+  mods/           Opcional. Traducciones que aporta cada mod, con la misma forma.
+
+Cómo funciona
+  El español es el idioma de origen: el texto en español es la clave. Si falta una
+  traducción, el juego dice el texto en español.
+  Los huecos entre llaves, como {nombre} o {n}, se copian tal cual en la traducción.
+  Las marcas de género, como Bienvenid[o|a|e], pueden quitarse si el idioma no las
+  necesita.
+
+Cómo añadir un idioma (desde el código fuente)
+  1. python herramientas/i18n/nuevo_idioma.py fr Français
+  2. Traduce los lotes de traduccion/fr/pendientes y deja el resultado en
+     traduccion/fr/hechos.
+  3. python herramientas/i18n/lotes.py fr juntar
+  4. python herramientas/i18n/fusionar.py fr --instalar
+  El idioma aparece en Opciones, General, Idioma.
+
+Las voces grabadas de cada idioma están en data/voces/<código> y los manuales en
+data/docs/<código>. Si un idioma no los tiene, el juego usa la voz del lector de
+pantalla y los manuales en español.
+
+La guía completa está en docs/desarrollo/TRADUCCION.md.

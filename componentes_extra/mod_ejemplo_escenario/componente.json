@@ -1,0 +1,13 @@
+{
+	"id": "escenario-pueblos_del_delta",
+	"tipo": "escenario",
+	"nombre": "Los pueblos del delta",
+	"nombres": {"en": "The delta villages"},
+	"descripcion": "Escenario de comienzo tranquilo. Necesita el mod «Leyes de ejemplo».",
+	"descripciones": {"en": "A scenario with a calm start. It needs the \"Example laws\" mod."},
+	"autor": "Héctor J. Benítez Corredera",
+	"licencia": "MIT",
+	"requiere_juego": "0.1.0",
+	"archivos": [{"origen": "../../data/mods/ejemplo_escenario", "destino": "data/mods/ejemplo_escenario"}],
+	"borra": []
+}

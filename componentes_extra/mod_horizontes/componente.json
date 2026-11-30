@@ -1,0 +1,13 @@
+{
+	"id": "mod-horizontes",
+	"tipo": "mod",
+	"nombre": "Horizontes: la gran expansión",
+	"nombres": {"en": "Horizons: the great expansion"},
+	"descripcion": "Una gran expansión para todas las eras: más de cien tecnologías y edificios, doce recursos y sus cadenas productivas, especies, gobiernos, leyes, crisis, megaestructuras, escenarios y doce historias largas que cruzan las eras. También es el mod de referencia para aprender a hacer mods.",
+	"descripciones": {"en": "A great expansion for every era: over a hundred technologies and buildings, twelve resources and their production chains, species, governments, laws, crises, megastructures, scenarios and twelve long stories that cross the eras. It is also the reference mod for learning to make mods."},
+	"autor": "Héctor J. Benítez Corredera",
+	"licencia": "MIT",
+	"requiere_juego": "0.1.0",
+	"archivos": [{"origen": "../../data/mods/horizontes", "destino": "data/mods/horizontes"}],
+	"borra": []
+}

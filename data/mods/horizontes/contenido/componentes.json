@@ -1,0 +1,1410 @@
+{
+	"formato": 1,
+	"seccion": "componentes",
+	"elementos": [
+		{
+			"id": "hz_casco_de_globo",
+			"nombre": "Casco de globo estratosférico",
+			"descripcion": "Una góndola bajo un globo: barato, lento y suficiente para instrumentos.",
+			"tipo": "casco",
+			"requiere_tec": [
+				"hz_dirigibles",
+				"coheteria"
+			],
+			"masa": 0.3,
+			"volumen": 0,
+			"potencia": 0,
+			"calor": 0,
+			"coste": {
+				"plasticos": 2.0
+			},
+			"tripulacion": 0,
+			"atributos": {
+				"volumen_casco": 12,
+				"disipacion": 8,
+				"integridad": 2
+			},
+			"fisica": "clasica"
+		},
+		{
+			"id": "hz_casco_modular",
+			"nombre": "Casco modular",
+			"descripcion": "Módulos estándar que se acoplan en órbita.",
+			"tipo": "casco",
+			"requiere_tec": [
+				"acoplamiento_orbital"
+			],
+			"masa": 6,
+			"volumen": 0,
+			"potencia": 0,
+			"calor": 0,
+			"coste": {
+				"aleaciones": 20.0,
+				"componentes": 4.0
+			},
+			"tripulacion": 0,
+			"atributos": {
+				"volumen_casco": 220,
+				"disipacion": 60,
+				"integridad": 40
+			},
+			"fisica": "clasica"
+		},
+		{
+			"id": "hz_casco_biologico",
+			"nombre": "Casco de biomateriales",
+			"descripcion": "Ligero y capaz de cerrar solo sus grietas.",
+			"tipo": "casco",
+			"requiere_tec": [
+				"hz_cultivo_de_biomateriales"
+			],
+			"masa": 4,
+			"volumen": 0,
+			"potencia": 0,
+			"calor": 0,
+			"coste": {
+				"hz_biomateriales": 8.0,
+				"aleaciones": 8.0
+			},
+			"tripulacion": 0,
+			"atributos": {
+				"volumen_casco": 260,
+				"disipacion": 50,
+				"integridad": 55
+			},
+			"fisica": "clasica"
+		},
+		{
+			"id": "hz_casco_de_asteroide",
+			"nombre": "Casco de asteroide vaciado",
+			"descripcion": "Una montaña con motores: enorme, pesada y casi indestructible.",
+			"tipo": "casco",
+			"requiere_tec": [
+				"mineria_espacial",
+				"habitats_rotatorios"
+			],
+			"masa": 900,
+			"volumen": 0,
+			"potencia": 0,
+			"calor": 0,
+			"coste": {
+				"aleaciones": 300,
+				"componentes": 60.0
+			},
+			"tripulacion": 0,
+			"atributos": {
+				"volumen_casco": 9000,
+				"disipacion": 700,
+				"integridad": 1200
+			},
+			"fisica": "clasica"
+		},
+		{
+			"id": "hz_casco_arca",
+			"nombre": "Casco de arca",
+			"descripcion": "Para llevar una biosfera dormida durante siglos.",
+			"tipo": "casco",
+			"requiere_tec": [
+				"hz_arcas_semilla"
+			],
+			"masa": 320,
+			"volumen": 0,
+			"potencia": 0,
+			"calor": 0,
+			"coste": {
+				"aleaciones": 600,
+				"nanomateriales": 120
+			},
+			"tripulacion": 0,
+			"atributos": {
+				"volumen_casco": 8000,
+				"disipacion": 900,
+				"integridad": 700
+			},
+			"fisica": "clasica"
+		},
+		{
+			"id": "hz_casco_de_campo",
+			"nombre": "Casco de campo",
+			"descripcion": "No tiene paredes: un campo sostiene el aire. Ciencia ficción.",
+			"tipo": "casco",
+			"requiere_tec": [
+				"hz_corazas_de_campo",
+				"fisica_exotica"
+			],
+			"masa": 40,
+			"volumen": 0,
+			"potencia": -300,
+			"calor": 100,
+			"coste": {
+				"nanomateriales": 200,
+				"materia_exotica": 1.0
+			},
+			"tripulacion": 0,
+			"atributos": {
+				"volumen_casco": 6000,
+				"disipacion": 1500,
+				"integridad": 900
+			},
+			"fisica": "ficcion"
+		},
+		{
+			"id": "hz_motor_de_peroxido",
+			"nombre": "Motor de peróxido",
+			"descripcion": "Sencillo y poco eficiente: bueno para empezar.",
+			"tipo": "propulsion",
+			"requiere_tec": [
+				"coheteria"
+			],
+			"masa": 0.6,
+			"volumen": 2,
+			"potencia": 0,
+			"calor": 20,
+			"coste": {
+				"aleaciones": 4.0,
+				"quimicos": 4.0
+			},
+			"tripulacion": 0,
+			"atributos": {
+				"empuje": 30,
+				"ve": 1.6
+			},
+			"fisica": "clasica"
+		},
+		{
+			"id": "hz_motor_hibrido",
+			"nombre": "Motor híbrido",
+			"descripcion": "Combustible sólido con oxidante líquido: se puede apagar y volver a encender.",
+			"tipo": "propulsion",
+			"requiere_tec": [
+				"cohetes_reutilizables"
+			],
+			"masa": 1.5,
+			"volumen": 5,
+			"potencia": 0,
+			"calor": 60,
+			"coste": {
+				"aleaciones": 10.0,
+				"hz_caucho": 4.0
+			},
+			"tripulacion": 0,
+			"atributos": {
+				"empuje": 120,
+				"ve": 3.0
+			},
+			"fisica": "clasica"
+		},
+		{
+			"id": "hz_vela_magnetica",
+			"nombre": "Vela magnética",
+			"descripcion": "Un lazo superconductor que se apoya en el viento de la estrella.",
+			"tipo": "propulsion",
+			"requiere_tec": [
+				"hz_superconductores_a_medida"
+			],
+			"masa": 8,
+			"volumen": 20,
+			"potencia": -50,
+			"calor": 5,
+			"coste": {
+				"hz_superconductores": 6.0,
+				"aleaciones": 10.0
+			},
+			"tripulacion": 0,
+			"atributos": {
+				"empuje": 2,
+				"ve": 400,
+				"dv_gratis": 30,
+				"solo_ligera": 1
+			},
+			"fisica": "clasica"
+		},
+		{
+			"id": "hz_motor_de_helio3",
+			"nombre": "Motor de fusión de helio-3",
+			"descripcion": "Empuje sostenido durante meses.",
+			"tipo": "propulsion",
+			"requiere_tec": [
+				"hz_reactores_de_helio3",
+				"fusion_propulsion"
+			],
+			"masa": 90,
+			"volumen": 250,
+			"potencia": 0,
+			"calor": 1500,
+			"coste": {
+				"aleaciones": 150,
+				"componentes": 80.0,
+				"hz_superconductores": 10.0
+			},
+			"tripulacion": 0,
+			"atributos": {
+				"empuje": 4000,
+				"ve": 900,
+				"crucero_c": 0.05
+			},
+			"fisica": "clasica"
+		},
+		{
+			"id": "hz_motor_de_impulsos",
+			"nombre": "Motor de impulsos",
+			"descripcion": "Pequeñas explosiones detrás de una placa. Tosco y potente.",
+			"tipo": "propulsion",
+			"requiere_tec": [
+				"propulsion_nuclear"
+			],
+			"masa": 200,
+			"volumen": 300,
+			"potencia": 0,
+			"calor": 2000,
+			"coste": {
+				"aleaciones": 200,
+				"uranio": 40.0
+			},
+			"tripulacion": 0,
+			"atributos": {
+				"empuje": 9000,
+				"ve": 300
+			},
+			"fisica": "simplificada"
+		},
+		{
+			"id": "hz_motor_de_salto",
+			"nombre": "Motor de salto",
+			"descripcion": "Desaparece aquí y aparece allí. Ciencia ficción.",
+			"tipo": "propulsion",
+			"requiere_tec": [
+				"hz_motores_de_salto"
+			],
+			"masa": 250,
+			"volumen": 500,
+			"potencia": -3000,
+			"calor": 3000,
+			"coste": {
+				"nanomateriales": 300,
+				"materia_exotica": 4.0
+			},
+			"tripulacion": 0,
+			"atributos": {
+				"empuje": 500,
+				"ve": 100,
+				"ftl": 1,
+				"crucero_c": 30
+			},
+			"fisica": "ficcion"
+		},
+		{
+			"id": "hz_motor_de_puente",
+			"nombre": "Motor de puente",
+			"descripcion": "Abre un atajo entre galaxias. Ciencia ficción.",
+			"tipo": "propulsion",
+			"requiere_tec": [
+				"hz_puentes_del_vacio"
+			],
+			"masa": 800,
+			"volumen": 1500,
+			"potencia": -20000,
+			"calor": 9000,
+			"coste": {
+				"computronio": 80.0,
+				"materia_exotica": 20.0
+			},
+			"tripulacion": 0,
+			"atributos": {
+				"empuje": 800,
+				"ve": 100,
+				"ftl": 1,
+				"intergalactico": 1,
+				"crucero_c": 5000
+			},
+			"fisica": "ficcion"
+		},
+		{
+			"id": "hz_pilas_de_combustible",
+			"nombre": "Pilas de combustible",
+			"descripcion": "Electricidad y agua a partir de hidrógeno y oxígeno.",
+			"tipo": "energia",
+			"requiere_tec": [
+				"vuelo_tripulado"
+			],
+			"masa": 0.8,
+			"volumen": 2,
+			"potencia": 30,
+			"calor": 10,
+			"coste": {
+				"aleaciones": 4.0,
+				"quimicos": 3.0
+			},
+			"tripulacion": 0,
+			"atributos": {},
+			"fisica": "clasica"
+		},
+		{
+			"id": "hz_paneles_enrollables",
+			"nombre": "Paneles enrollables",
+			"descripcion": "Láminas solares finísimas que se despliegan como una persiana.",
+			"tipo": "energia",
+			"requiere_tec": [
+				"paneles_solares_espaciales"
+			],
+			"masa": 0.6,
+			"volumen": 2,
+			"potencia": 80,
+			"calor": 5,
+			"coste": {
+				"plasticos": 4.0,
+				"electronica": 6.0
+			},
+			"tripulacion": 0,
+			"atributos": {
+				"solar": 1
+			},
+			"fisica": "clasica"
+		},
+		{
+			"id": "hz_reactor_de_helio3_naval",
+			"nombre": "Reactor naval de helio-3",
+			"descripcion": "Fusión compacta y limpia para naves grandes.",
+			"tipo": "energia",
+			"requiere_tec": [
+				"hz_reactores_de_helio3"
+			],
+			"masa": 60,
+			"volumen": 120,
+			"potencia": 6000,
+			"calor": 900,
+			"coste": {
+				"aleaciones": 100,
+				"componentes": 60.0,
+				"hz_superconductores": 8.0
+			},
+			"tripulacion": 1,
+			"atributos": {},
+			"fisica": "clasica"
+		},
+		{
+			"id": "hz_acumulador_superconductor",
+			"nombre": "Acumulador superconductor",
+			"descripcion": "Guarda energía para los picos de consumo.",
+			"tipo": "energia",
+			"requiere_tec": [
+				"hz_superconductores_a_medida"
+			],
+			"masa": 10,
+			"volumen": 20,
+			"potencia": 400,
+			"calor": 20,
+			"coste": {
+				"hz_superconductores": 6.0
+			},
+			"tripulacion": 0,
+			"atributos": {},
+			"fisica": "clasica"
+		},
+		{
+			"id": "hz_nucleo_degenerado",
+			"nombre": "Núcleo de materia degenerada",
+			"descripcion": "Una pizca de estrella muerta dando energía sin descanso.",
+			"tipo": "energia",
+			"requiere_tec": [
+				"hz_forja_de_materia_degenerada"
+			],
+			"masa": 300,
+			"volumen": 80,
+			"potencia": 200000,
+			"calor": 8000,
+			"coste": {
+				"hz_materia_degenerada": 1.0,
+				"nanomateriales": 200
+			},
+			"tripulacion": 0,
+			"atributos": {},
+			"fisica": "simplificada"
+		},
+		{
+			"id": "hz_tanque_de_caucho",
+			"nombre": "Depósito flexible",
+			"descripcion": "Vejigas de caucho que se pliegan cuando se vacían.",
+			"tipo": "combustible",
+			"requiere_tec": [
+				"coheteria",
+				"hz_caucho_vulcanizado"
+			],
+			"masa": 0.3,
+			"volumen": 6,
+			"potencia": 0,
+			"calor": 0,
+			"coste": {
+				"hz_caucho": 3.0
+			},
+			"tripulacion": 0,
+			"atributos": {
+				"capacidad_combustible": 18
+			},
+			"fisica": "clasica"
+		},
+		{
+			"id": "hz_tanque_criogenico_mayor",
+			"nombre": "Gran depósito criogénico",
+			"descripcion": "Para estancias largas sin que el combustible se evapore.",
+			"tipo": "combustible",
+			"requiere_tec": [
+				"estaciones_orbitales"
+			],
+			"masa": 5,
+			"volumen": 60,
+			"potencia": -5,
+			"calor": 0,
+			"coste": {
+				"aleaciones": 16.0,
+				"plasticos": 6.0
+			},
+			"tripulacion": 0,
+			"atributos": {
+				"capacidad_combustible": 240
+			},
+			"fisica": "clasica"
+		},
+		{
+			"id": "hz_deposito_de_helio3",
+			"nombre": "Depósito de helio-3",
+			"descripcion": "Poco volumen y muchísima energía.",
+			"tipo": "combustible",
+			"requiere_tec": [
+				"hz_reactores_de_helio3"
+			],
+			"masa": 15,
+			"volumen": 80,
+			"potencia": -10,
+			"calor": 0,
+			"coste": {
+				"aleaciones": 40.0,
+				"hz_superconductores": 2.0
+			},
+			"tripulacion": 0,
+			"atributos": {
+				"capacidad_combustible": 2500
+			},
+			"fisica": "clasica"
+		},
+		{
+			"id": "hz_recolector_de_hidrogeno",
+			"nombre": "Recolector de hidrógeno",
+			"descripcion": "Recoge combustible al pasar por la alta atmósfera de un gigante.",
+			"tipo": "combustible",
+			"requiere_tec": [
+				"hz_mineria_cometaria"
+			],
+			"masa": 25,
+			"volumen": 100,
+			"potencia": -60,
+			"calor": 30,
+			"coste": {
+				"aleaciones": 60.0,
+				"componentes": 20.0
+			},
+			"tripulacion": 0,
+			"atributos": {
+				"capacidad_combustible": 600,
+				"dv_gratis": 5
+			},
+			"fisica": "clasica"
+		},
+		{
+			"id": "hz_camara_de_placas",
+			"nombre": "Cámara de placas",
+			"descripcion": "Fotografía desde lo alto: hay que recuperar la película.",
+			"tipo": "sensores",
+			"requiere_tec": [
+				"hz_fotografia",
+				"coheteria"
+			],
+			"masa": 0.2,
+			"volumen": 1,
+			"potencia": -2,
+			"calor": 1,
+			"coste": {
+				"hz_vidrio": 1.0,
+				"electronica": 1.0
+			},
+			"tripulacion": 0,
+			"atributos": {
+				"sensores": 3
+			},
+			"fisica": "clasica"
+		},
+		{
+			"id": "hz_radar_de_apertura",
+			"nombre": "Radar de apertura sintética",
+			"descripcion": "Ve el suelo a través de las nubes y de noche.",
+			"tipo": "sensores",
+			"requiere_tec": [
+				"hz_teledeteccion"
+			],
+			"masa": 1.5,
+			"volumen": 4,
+			"potencia": -40,
+			"calor": 10,
+			"coste": {
+				"electronica": 10.0,
+				"aleaciones": 4.0
+			},
+			"tripulacion": 0,
+			"atributos": {
+				"sensores": 25,
+				"ciencia": 4
+			},
+			"fisica": "clasica"
+		},
+		{
+			"id": "hz_espectrografo",
+			"nombre": "Espectrógrafo",
+			"descripcion": "Lee de qué está hecho un mundo en la luz que refleja.",
+			"tipo": "sensores",
+			"requiere_tec": [
+				"sondas_planetarias",
+				"hz_optica"
+			],
+			"masa": 0.8,
+			"volumen": 3,
+			"potencia": -15,
+			"calor": 4,
+			"coste": {
+				"hz_vidrio": 3.0,
+				"electronica": 6.0
+			},
+			"tripulacion": 0,
+			"atributos": {
+				"sensores": 12,
+				"ciencia": 8
+			},
+			"fisica": "clasica"
+		},
+		{
+			"id": "hz_interferometro",
+			"nombre": "Interferómetro de base larga",
+			"descripcion": "Varias naves mirando como un solo telescopio gigante.",
+			"tipo": "sensores",
+			"requiere_tec": [
+				"telescopios_espaciales",
+				"hz_simulacion_cuantica"
+			],
+			"masa": 6,
+			"volumen": 20,
+			"potencia": -120,
+			"calor": 20,
+			"coste": {
+				"componentes": 16.0,
+				"hz_vidrio": 6.0
+			},
+			"tripulacion": 0,
+			"atributos": {
+				"sensores": 90,
+				"ciencia": 15
+			},
+			"fisica": "clasica"
+		},
+		{
+			"id": "hz_detector_de_materia_oscura",
+			"nombre": "Detector de materia oscura",
+			"descripcion": "Dibuja el mapa de lo que no brilla.",
+			"tipo": "sensores",
+			"requiere_tec": [
+				"hz_cartografia_de_la_materia_oscura"
+			],
+			"masa": 60,
+			"volumen": 150,
+			"potencia": -2500,
+			"calor": 200,
+			"coste": {
+				"computronio": 10.0,
+				"nanomateriales": 80.0
+			},
+			"tripulacion": 0,
+			"atributos": {
+				"sensores": 900,
+				"ciencia": 200
+			},
+			"fisica": "simplificada"
+		},
+		{
+			"id": "hz_heliografo",
+			"nombre": "Heliógrafo orbital",
+			"descripcion": "Un espejo que hace señales con la luz del sol. Funciona sin electricidad.",
+			"tipo": "comunicaciones",
+			"requiere_tec": [
+				"coheteria",
+				"hz_optica"
+			],
+			"masa": 0.1,
+			"volumen": 1,
+			"potencia": 0,
+			"calor": 0,
+			"coste": {
+				"hz_vidrio": 2.0
+			},
+			"tripulacion": 0,
+			"atributos": {
+				"comunicaciones": 2
+			},
+			"fisica": "clasica"
+		},
+		{
+			"id": "hz_enlace_laser",
+			"nombre": "Enlace láser",
+			"descripcion": "Un hilo de luz entre dos naves: mucho ancho de banda y nada que interceptar.",
+			"tipo": "comunicaciones",
+			"requiere_tec": [
+				"hz_red_orbital_de_datos"
+			],
+			"masa": 1.0,
+			"volumen": 3,
+			"potencia": -30,
+			"calor": 8,
+			"coste": {
+				"electronica": 8.0,
+				"hz_vidrio": 2.0
+			},
+			"tripulacion": 0,
+			"atributos": {
+				"comunicaciones": 30
+			},
+			"fisica": "clasica"
+		},
+		{
+			"id": "hz_archivo_de_a_bordo",
+			"nombre": "Archivo cristalino de a bordo",
+			"descripcion": "La nave lleva consigo todo lo que su pueblo sabe.",
+			"tipo": "comunicaciones",
+			"requiere_tec": [
+				"hz_memoria_cristalina"
+			],
+			"masa": 4,
+			"volumen": 10,
+			"potencia": -40,
+			"calor": 5,
+			"coste": {
+				"hz_cristales_datos": 2.0,
+				"componentes": 20.0
+			},
+			"tripulacion": 0,
+			"atributos": {
+				"comunicaciones": 60,
+				"archivo": 1
+			},
+			"fisica": "clasica"
+		},
+		{
+			"id": "hz_eco_de_vacio",
+			"nombre": "Eco de vacío",
+			"descripcion": "Mensajes al instante entre galaxias. Ciencia ficción.",
+			"tipo": "comunicaciones",
+			"requiere_tec": [
+				"hz_puentes_del_vacio",
+				"comunicacion_cosmica"
+			],
+			"masa": 120,
+			"volumen": 200,
+			"potencia": -6000,
+			"calor": 400,
+			"coste": {
+				"computronio": 30.0,
+				"materia_exotica": 5.0
+			},
+			"tripulacion": 0,
+			"atributos": {
+				"comunicaciones": 5000,
+				"instantaneo": 1
+			},
+			"fisica": "ficcion"
+		},
+		{
+			"id": "hz_huerto_de_a_bordo",
+			"nombre": "Huerto de a bordo",
+			"descripcion": "Verdura fresca y algo que cuidar durante el viaje.",
+			"tipo": "soporte_vital",
+			"requiere_tec": [
+				"hz_agricultura_en_microgravedad"
+			],
+			"masa": 3,
+			"volumen": 25,
+			"potencia": -30,
+			"calor": 5,
+			"coste": {
+				"aleaciones": 6.0,
+				"plasticos": 6.0
+			},
+			"tripulacion": 0,
+			"atributos": {
+				"soporte": 4,
+				"viveres": 30,
+				"reciclado": 0.3
+			},
+			"fisica": "clasica"
+		},
+		{
+			"id": "hz_biorreciclador",
+			"nombre": "Biorreciclador",
+			"descripcion": "Bacterias y algas que devuelven el aire y el agua.",
+			"tipo": "soporte_vital",
+			"requiere_tec": [
+				"hz_cultivo_de_biomateriales",
+				"soporte_vital_cerrado"
+			],
+			"masa": 5,
+			"volumen": 30,
+			"potencia": -50,
+			"calor": 10,
+			"coste": {
+				"hz_biomateriales": 4.0,
+				"componentes": 8.0
+			},
+			"tripulacion": 0,
+			"atributos": {
+				"soporte": 20,
+				"viveres": 60,
+				"reciclado": 0.85
+			},
+			"fisica": "clasica"
+		},
+		{
+			"id": "hz_jardin_rotatorio",
+			"nombre": "Jardín rotatorio",
+			"descripcion": "Un anillo con gravedad, árboles y un arroyo.",
+			"tipo": "soporte_vital",
+			"requiere_tec": [
+				"hz_jardines_bajo_cupula",
+				"habitats_rotatorios"
+			],
+			"masa": 120,
+			"volumen": 900,
+			"potencia": -300,
+			"calor": 60,
+			"coste": {
+				"aleaciones": 200,
+				"hz_vidrio": 60.0
+			},
+			"tripulacion": 2,
+			"atributos": {
+				"soporte": 300,
+				"viveres": 2000,
+				"reciclado": 0.97
+			},
+			"fisica": "clasica"
+		},
+		{
+			"id": "hz_criptas_de_sueno",
+			"nombre": "Criptas de sueño",
+			"descripcion": "Miles de pasajeros dormidos que casi no gastan nada.",
+			"tipo": "soporte_vital",
+			"requiere_tec": [
+				"hibernacion",
+				"hz_arcas_semilla"
+			],
+			"masa": 80,
+			"volumen": 500,
+			"potencia": -200,
+			"calor": 40,
+			"coste": {
+				"aleaciones": 150,
+				"nanomateriales": 40.0
+			},
+			"tripulacion": 1,
+			"atributos": {
+				"soporte": 2000,
+				"viveres": 8000,
+				"hibernacion": 1,
+				"reciclado": 0.99
+			},
+			"fisica": "clasica"
+		},
+		{
+			"id": "hz_bodega_refrigerada",
+			"nombre": "Bodega refrigerada",
+			"descripcion": "Para lo que se estropea por el camino.",
+			"tipo": "carga",
+			"requiere_tec": [
+				"estaciones_orbitales"
+			],
+			"masa": 1.0,
+			"volumen": 12,
+			"potencia": -10,
+			"calor": 5,
+			"coste": {
+				"aleaciones": 4.0,
+				"plasticos": 3.0
+			},
+			"tripulacion": 0,
+			"atributos": {
+				"capacidad_carga": 8
+			},
+			"fisica": "clasica"
+		},
+		{
+			"id": "hz_contenedores_orbitales",
+			"nombre": "Contenedores orbitales",
+			"descripcion": "Cajas estándar que pasan de nave a nave sin abrirse.",
+			"tipo": "carga",
+			"requiere_tec": [
+				"hz_remolcadores_orbitales"
+			],
+			"masa": 3,
+			"volumen": 60,
+			"potencia": 0,
+			"calor": 0,
+			"coste": {
+				"aleaciones": 12.0
+			},
+			"tripulacion": 0,
+			"atributos": {
+				"capacidad_carga": 55
+			},
+			"fisica": "clasica"
+		},
+		{
+			"id": "hz_camarotes_de_lujo",
+			"nombre": "Camarotes con vistas",
+			"descripcion": "Para quien paga por mirar.",
+			"tipo": "carga",
+			"requiere_tec": [
+				"hz_turismo_orbital"
+			],
+			"masa": 4,
+			"volumen": 40,
+			"potencia": -15,
+			"calor": 5,
+			"coste": {
+				"aleaciones": 10.0,
+				"hz_vidrio": 6.0,
+				"lujos": 2.0
+			},
+			"tripulacion": 1,
+			"atributos": {
+				"pasajeros": 6
+			},
+			"fisica": "clasica"
+		},
+		{
+			"id": "hz_taladro_cometario",
+			"nombre": "Taladro cometario",
+			"descripcion": "Arranca hielo y gas de un cometa en marcha.",
+			"tipo": "carga",
+			"requiere_tec": [
+				"hz_mineria_cometaria"
+			],
+			"masa": 30,
+			"volumen": 80,
+			"potencia": -200,
+			"calor": 60,
+			"coste": {
+				"aleaciones": 60.0,
+				"maquinaria": 30.0
+			},
+			"tripulacion": 1,
+			"atributos": {
+				"mineria": 40,
+				"capacidad_carga": 60
+			},
+			"fisica": "clasica"
+		},
+		{
+			"id": "hz_bodega_de_semillas",
+			"nombre": "Bodega de semillas",
+			"descripcion": "Un millón de especies en frío, por si hacen falta.",
+			"tipo": "carga",
+			"requiere_tec": [
+				"hz_arcas_semilla"
+			],
+			"masa": 20,
+			"volumen": 100,
+			"potencia": -80,
+			"calor": 10,
+			"coste": {
+				"nanomateriales": 20.0,
+				"hz_biomateriales": 20.0
+			},
+			"tripulacion": 0,
+			"atributos": {
+				"capacidad_carga": 40,
+				"kit_biosfera": 1
+			},
+			"fisica": "clasica"
+		},
+		{
+			"id": "hz_escudo_de_capas",
+			"nombre": "Escudo de capas",
+			"descripcion": "Láminas separadas que deshacen el polvo antes de que llegue al casco.",
+			"tipo": "proteccion",
+			"requiere_tec": [
+				"hz_escudos_whipple"
+			],
+			"masa": 2,
+			"volumen": 6,
+			"potencia": 0,
+			"calor": 0,
+			"coste": {
+				"aleaciones": 8.0,
+				"plasticos": 4.0
+			},
+			"tripulacion": 0,
+			"atributos": {
+				"defensa": 6,
+				"antibasura": 1
+			},
+			"fisica": "clasica"
+		},
+		{
+			"id": "hz_refugio_de_agua",
+			"nombre": "Refugio de agua",
+			"descripcion": "Los depósitos de agua rodean el camarote: la mejor defensa contra la radiación.",
+			"tipo": "proteccion",
+			"requiere_tec": [
+				"blindaje_radiacion"
+			],
+			"masa": 12,
+			"volumen": 20,
+			"potencia": 0,
+			"calor": 0,
+			"coste": {
+				"aleaciones": 10.0,
+				"plasticos": 6.0
+			},
+			"tripulacion": 0,
+			"atributos": {
+				"defensa": 4,
+				"antirradiacion": 1
+			},
+			"fisica": "clasica"
+		},
+		{
+			"id": "hz_escudo_de_hielo",
+			"nombre": "Escudo de hielo",
+			"descripcion": "Un bloque de hielo por delante para viajar deprisa entre estrellas.",
+			"tipo": "proteccion",
+			"requiere_tec": [
+				"vela_laser",
+				"hz_mineria_cometaria"
+			],
+			"masa": 150,
+			"volumen": 200,
+			"potencia": 0,
+			"calor": 0,
+			"coste": {
+				"hielo": 400,
+				"aleaciones": 40.0
+			},
+			"tripulacion": 0,
+			"atributos": {
+				"defensa": 60,
+				"relativista": 1
+			},
+			"fisica": "clasica"
+		},
+		{
+			"id": "hz_coraza_de_campo",
+			"nombre": "Coraza de campo",
+			"descripcion": "Desvía lo que no podría pararse. Ciencia ficción.",
+			"tipo": "proteccion",
+			"requiere_tec": [
+				"hz_corazas_de_campo"
+			],
+			"masa": 30,
+			"volumen": 60,
+			"potencia": -1500,
+			"calor": 300,
+			"coste": {
+				"nanomateriales": 100,
+				"hz_superconductores": 20.0
+			},
+			"tripulacion": 0,
+			"atributos": {
+				"defensa": 400,
+				"antirradiacion": 1,
+				"relativista": 1
+			},
+			"fisica": "ficcion"
+		},
+		{
+			"id": "hz_laboratorio_de_microgravedad",
+			"nombre": "Laboratorio de microgravedad",
+			"descripcion": "Cristales, aleaciones y tejidos que en el suelo no salen.",
+			"tipo": "ciencia",
+			"requiere_tec": [
+				"estaciones_orbitales"
+			],
+			"masa": 4,
+			"volumen": 30,
+			"potencia": -40,
+			"calor": 10,
+			"coste": {
+				"aleaciones": 12.0,
+				"electronica": 10.0
+			},
+			"tripulacion": 2,
+			"atributos": {
+				"ciencia": 20
+			},
+			"fisica": "clasica"
+		},
+		{
+			"id": "hz_laboratorio_de_muestras",
+			"nombre": "Laboratorio de muestras selladas",
+			"descripcion": "Para estudiar lo que se trae de otro mundo sin que salga.",
+			"tipo": "ciencia",
+			"requiere_tec": [
+				"sondas_planetarias",
+				"hz_cultivo_de_biomateriales"
+			],
+			"masa": 6,
+			"volumen": 35,
+			"potencia": -60,
+			"calor": 15,
+			"coste": {
+				"aleaciones": 16.0,
+				"hz_vidrio": 6.0,
+				"electronica": 12.0
+			},
+			"tripulacion": 2,
+			"atributos": {
+				"ciencia": 35,
+				"xeno": 1
+			},
+			"fisica": "clasica"
+		},
+		{
+			"id": "hz_taller_de_arqueologia",
+			"nombre": "Taller de arqueología estelar",
+			"descripcion": "Herramientas para leer ruinas sin estropearlas.",
+			"tipo": "ciencia",
+			"requiere_tec": [
+				"hz_arqueologia_estelar"
+			],
+			"masa": 20,
+			"volumen": 80,
+			"potencia": -150,
+			"calor": 30,
+			"coste": {
+				"componentes": 60.0,
+				"hz_cristales_datos": 1.0
+			},
+			"tripulacion": 4,
+			"atributos": {
+				"ciencia": 180,
+				"xeno": 1,
+				"archivo": 1
+			},
+			"fisica": "clasica"
+		},
+		{
+			"id": "hz_observatorio_de_fondo",
+			"nombre": "Observatorio del fondo cósmico",
+			"descripcion": "Escucha el eco más viejo del universo.",
+			"tipo": "ciencia",
+			"requiere_tec": [
+				"hz_arqueologia_cosmica"
+			],
+			"masa": 200,
+			"volumen": 400,
+			"potencia": -5000,
+			"calor": 300,
+			"coste": {
+				"computronio": 30.0,
+				"nanomateriales": 200
+			},
+			"tripulacion": 6,
+			"atributos": {
+				"ciencia": 3000,
+				"sensores": 800
+			},
+			"fisica": "simplificada"
+		},
+		{
+			"id": "hz_cohetes_no_guiados",
+			"nombre": "Cohetes no guiados",
+			"descripcion": "Baratos y poco precisos.",
+			"tipo": "armamento",
+			"requiere_tec": [
+				"coheteria"
+			],
+			"masa": 1.0,
+			"volumen": 4,
+			"potencia": 0,
+			"calor": 5,
+			"coste": {
+				"aleaciones": 4.0,
+				"quimicos": 6.0
+			},
+			"tripulacion": 0,
+			"atributos": {
+				"ataque": 5
+			},
+			"fisica": "clasica"
+		},
+		{
+			"id": "hz_lanzador_cinetico",
+			"nombre": "Lanzador cinético",
+			"descripcion": "Barras de metal a gran velocidad.",
+			"tipo": "armamento",
+			"requiere_tec": [
+				"hz_proyectiles_cineticos"
+			],
+			"masa": 8,
+			"volumen": 25,
+			"potencia": -60,
+			"calor": 30,
+			"coste": {
+				"aleaciones": 30.0,
+				"electronica": 8.0
+			},
+			"tripulacion": 1,
+			"atributos": {
+				"ataque": 40
+			},
+			"fisica": "clasica"
+		},
+		{
+			"id": "hz_enjambre_de_drones",
+			"nombre": "Enjambre de drones",
+			"descripcion": "Cientos de máquinas pequeñas que atacan a la vez.",
+			"tipo": "armamento",
+			"requiere_tec": [
+				"hz_guerra_de_enjambres"
+			],
+			"masa": 20,
+			"volumen": 60,
+			"potencia": -100,
+			"calor": 40,
+			"coste": {
+				"componentes": 40.0,
+				"aleaciones": 30.0
+			},
+			"tripulacion": 0,
+			"atributos": {
+				"ataque": 140,
+				"defensa": 20
+			},
+			"fisica": "clasica"
+		},
+		{
+			"id": "hz_lanza_de_plasma",
+			"nombre": "Lanza de plasma",
+			"descripcion": "Un chorro de estrella en miniatura.",
+			"tipo": "armamento",
+			"requiere_tec": [
+				"armas_de_energia",
+				"hz_reactores_de_helio3"
+			],
+			"masa": 60,
+			"volumen": 120,
+			"potencia": -2500,
+			"calor": 800,
+			"coste": {
+				"nanomateriales": 60.0,
+				"hz_superconductores": 15.0
+			},
+			"tripulacion": 2,
+			"atributos": {
+				"ataque": 600
+			},
+			"fisica": "simplificada"
+		},
+		{
+			"id": "hz_campamento_inflable",
+			"nombre": "Campamento inflable",
+			"descripcion": "Una base para unas decenas de personas, plegada en un contenedor.",
+			"tipo": "colonizacion",
+			"requiere_tec": [
+				"trajes_presurizados",
+				"hz_caucho_vulcanizado"
+			],
+			"masa": 4,
+			"volumen": 30,
+			"potencia": 0,
+			"calor": 0,
+			"coste": {
+				"plasticos": 12.0,
+				"hz_caucho": 8.0,
+				"aleaciones": 6.0
+			},
+			"tripulacion": 0,
+			"atributos": {
+				"colonos": 30,
+				"kit_colonia": 1
+			},
+			"fisica": "clasica"
+		},
+		{
+			"id": "hz_excavadora_de_refugios",
+			"nombre": "Excavadora de refugios",
+			"descripcion": "Abre galerías habitables bajo la superficie.",
+			"tipo": "colonizacion",
+			"requiere_tec": [
+				"hz_ciudades_en_tubos_de_lava"
+			],
+			"masa": 60,
+			"volumen": 150,
+			"potencia": -200,
+			"calor": 60,
+			"coste": {
+				"aleaciones": 100,
+				"maquinaria": 60.0
+			},
+			"tripulacion": 2,
+			"atributos": {
+				"colonos": 400,
+				"kit_colonia": 2
+			},
+			"fisica": "clasica"
+		},
+		{
+			"id": "hz_vivero_de_bioformas",
+			"nombre": "Vivero de bioformas",
+			"descripcion": "Colonos nacidos ya adaptados al mundo de destino.",
+			"tipo": "colonizacion",
+			"requiere_tec": [
+				"hz_bioformas_adaptadas"
+			],
+			"masa": 100,
+			"volumen": 300,
+			"potencia": -400,
+			"calor": 80,
+			"coste": {
+				"nanomateriales": 60.0,
+				"hz_biomateriales": 60.0
+			},
+			"tripulacion": 4,
+			"atributos": {
+				"colonos": 1500,
+				"kit_colonia": 3,
+				"kit_biosfera": 1
+			},
+			"fisica": "clasica"
+		},
+		{
+			"id": "hz_semilla_de_civilizacion",
+			"nombre": "Semilla de civilización",
+			"descripcion": "Todo lo necesario para fundar un pueblo entero, sin ayuda, en otra galaxia.",
+			"tipo": "colonizacion",
+			"requiere_tec": [
+				"hz_semillas_galacticas"
+			],
+			"masa": 3000,
+			"volumen": 9000,
+			"potencia": -8000,
+			"calor": 900,
+			"coste": {
+				"computronio": 80.0,
+				"nanomateriales": 2000,
+				"hz_materia_degenerada": 1.0
+			},
+			"tripulacion": 20,
+			"atributos": {
+				"colonos": 200000,
+				"kit_colonia": 10,
+				"kit_biosfera": 2
+			},
+			"fisica": "simplificada"
+		},
+		{
+			"id": "hz_modulo_inflable",
+			"nombre": "Módulo inflable",
+			"descripcion": "Mucho espacio por poco peso.",
+			"tipo": "habitat",
+			"requiere_tec": [
+				"estaciones_orbitales",
+				"hz_caucho_vulcanizado"
+			],
+			"masa": 3,
+			"volumen": 60,
+			"potencia": -10,
+			"calor": 5,
+			"coste": {
+				"plasticos": 14.0,
+				"hz_caucho": 6.0
+			},
+			"tripulacion": 0,
+			"atributos": {
+				"habitat": 12,
+				"estacion": 1
+			},
+			"fisica": "clasica"
+		},
+		{
+			"id": "hz_modulo_hotel",
+			"nombre": "Módulo hotel",
+			"descripcion": "Camarotes, mirador y un bar que no cierra.",
+			"tipo": "habitat",
+			"requiere_tec": [
+				"hz_turismo_orbital"
+			],
+			"masa": 10,
+			"volumen": 120,
+			"potencia": -40,
+			"calor": 15,
+			"coste": {
+				"aleaciones": 30.0,
+				"hz_vidrio": 12.0,
+				"lujos": 6.0
+			},
+			"tripulacion": 4,
+			"atributos": {
+				"habitat": 40,
+				"pasajeros": 30,
+				"estacion": 1
+			},
+			"fisica": "clasica"
+		},
+		{
+			"id": "hz_toro_agricola",
+			"nombre": "Toro agrícola",
+			"descripcion": "Un anillo giratorio lleno de campos.",
+			"tipo": "habitat",
+			"requiere_tec": [
+				"hz_agricultura_en_microgravedad",
+				"habitats_rotatorios"
+			],
+			"masa": 200,
+			"volumen": 2000,
+			"potencia": -300,
+			"calor": 80,
+			"coste": {
+				"aleaciones": 400,
+				"hz_vidrio": 100
+			},
+			"tripulacion": 10,
+			"atributos": {
+				"habitat": 600,
+				"viveres": 5000,
+				"estacion": 1
+			},
+			"fisica": "clasica"
+		},
+		{
+			"id": "hz_ciudad_nomada",
+			"nombre": "Ciudad nómada",
+			"descripcion": "Una ciudad entera que viaja y no piensa parar.",
+			"tipo": "habitat",
+			"requiere_tec": [
+				"naves_generacionales",
+				"hz_tradicion_viajera"
+			],
+			"masa": 4000,
+			"volumen": 20000,
+			"potencia": -3000,
+			"calor": 600,
+			"coste": {
+				"aleaciones": 6000,
+				"nanomateriales": 800,
+				"componentes": 1500
+			},
+			"tripulacion": 200,
+			"atributos": {
+				"habitat": 20000,
+				"soporte": 20000,
+				"viveres": 100000,
+				"reciclado": 0.99
+			},
+			"fisica": "clasica"
+		}
+	]
+}

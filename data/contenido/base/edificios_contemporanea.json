@@ -1,0 +1,863 @@
+{
+	"formato": 1,
+	"seccion": "edificios",
+	"elementos": [
+		{
+			"id": "central_nuclear",
+			"nombre": "Central nuclear",
+			"descripcion": "Fisión de uranio: mucha energía sin humo, con residuos.",
+			"categoria": "energia",
+			"era_minima": "contemporanea",
+			"coste": {
+				"materiales": 600,
+				"aleaciones": 200,
+				"maquinaria": 40,
+				"electronica": 16
+			},
+			"turnos": 12,
+			"trabajadores": 100,
+			"requiere_tec": [
+				"fision_nuclear"
+			],
+			"entradas": {
+				"uranio": 2
+			},
+			"salidas": {
+				"energia": 3200
+			},
+			"mantenimiento": {
+				"componentes": 0.2
+			}
+		},
+		{
+			"id": "mina_uranio",
+			"nombre": "Mina de uranio",
+			"descripcion": "Extrae y concentra mineral de uranio.",
+			"categoria": "extraccion",
+			"era_minima": "contemporanea",
+			"coste": {
+				"materiales": 300.0,
+				"aleaciones": 100.0,
+				"maquinaria": 20.0,
+				"electronica": 8.0
+			},
+			"turnos": 6,
+			"trabajadores": 100,
+			"requiere_tec": [
+				"fision_nuclear"
+			],
+			"salidas": {
+				"uranio": 6
+			},
+			"energia": 50,
+			"requiere_yacimiento": "uranio",
+			"contaminacion": 3
+		},
+		{
+			"id": "extractor_uranio_marino",
+			"nombre": "Extractor de uranio del agua",
+			"descripcion": "Filtra el uranio disuelto en el agua con resinas adsorbentes. Rinde mucho menos que una mina y gasta mucha agua y energía, pero no necesita yacimiento: es la salida de los mundos sin mineral de uranio.",
+			"categoria": "industria",
+			"era_minima": "contemporanea",
+			"coste": {
+				"materiales": 300,
+				"aleaciones": 100,
+				"maquinaria": 20
+			},
+			"turnos": 6,
+			"trabajadores": 120,
+			"requiere_tec": [
+				"fision_nuclear"
+			],
+			"entradas": {
+				"agua": 150
+			},
+			"salidas": {
+				"uranio": 1.5
+			},
+			"energia": 200,
+			"contaminacion": 2
+		},
+		{
+			"id": "central_gas",
+			"nombre": "Central de gas",
+			"descripcion": "Turbinas de gas de respuesta rápida.",
+			"categoria": "energia",
+			"era_minima": "contemporanea",
+			"coste": {
+				"materiales": 180.0,
+				"aleaciones": 60.0,
+				"maquinaria": 12.0,
+				"electronica": 4.8
+			},
+			"turnos": 6,
+			"trabajadores": 40,
+			"requiere_tec": [
+				"gas_natural"
+			],
+			"entradas": {
+				"gas": 60
+			},
+			"salidas": {
+				"energia": 1300
+			},
+			"contaminacion": 3
+		},
+		{
+			"id": "pozo_gas",
+			"nombre": "Pozo de gas",
+			"descripcion": "Extrae gas natural.",
+			"categoria": "extraccion",
+			"era_minima": "contemporanea",
+			"coste": {
+				"materiales": 150.0,
+				"aleaciones": 50.0,
+				"maquinaria": 10.0,
+				"electronica": 4.0
+			},
+			"turnos": 6,
+			"trabajadores": 40,
+			"requiere_tec": [
+				"gas_natural"
+			],
+			"salidas": {
+				"gas": 220
+			},
+			"requiere_yacimiento": "gas",
+			"contaminacion": 1
+		},
+		{
+			"id": "parque_solar",
+			"nombre": "Parque solar",
+			"descripcion": "Paneles fotovoltaicos.",
+			"categoria": "energia",
+			"era_minima": "contemporanea",
+			"coste": {
+				"electronica": 20,
+				"materiales": 100
+			},
+			"turnos": 6,
+			"trabajadores": 10,
+			"requiere_tec": [
+				"energias_renovables"
+			],
+			"salidas": {
+				"energia": 420
+			}
+		},
+		{
+			"id": "parque_eolico",
+			"nombre": "Parque eólico",
+			"descripcion": "Aerogeneradores.",
+			"categoria": "energia",
+			"era_minima": "contemporanea",
+			"coste": {
+				"aleaciones": 40,
+				"maquinaria": 10,
+				"materiales": 60
+			},
+			"turnos": 6,
+			"trabajadores": 10,
+			"requiere_tec": [
+				"energias_renovables"
+			],
+			"salidas": {
+				"energia": 360
+			}
+		},
+		{
+			"id": "mina_tierras_raras",
+			"nombre": "Mina de tierras raras",
+			"descripcion": "Extrae y separa elementos escasos. Entre el mineral sale también algo de uranio.",
+			"categoria": "extraccion",
+			"era_minima": "contemporanea",
+			"coste": {
+				"materiales": 300,
+				"aleaciones": 100,
+				"maquinaria": 20
+			},
+			"turnos": 6,
+			"trabajadores": 150,
+			"requiere_tec": [
+				"semiconductores"
+			],
+			"salidas": {
+				"tierras_raras": 22,
+				"uranio": 3.3
+			},
+			"energia": 80,
+			"requiere_yacimiento": "tierras_raras",
+			"contaminacion": 5
+		},
+		{
+			"id": "petroquimica",
+			"nombre": "Complejo petroquímico",
+			"descripcion": "Del crudo a los plásticos.",
+			"categoria": "industria",
+			"era_minima": "contemporanea",
+			"coste": {
+				"materiales": 300,
+				"aleaciones": 100,
+				"maquinaria": 20
+			},
+			"turnos": 6,
+			"trabajadores": 150,
+			"requiere_tec": [
+				"petroquimica"
+			],
+			"entradas": {
+				"petroleo": 150
+			},
+			"salidas": {
+				"plasticos": 125,
+				"quimicos": 60,
+				"fibras": 150
+			},
+			"energia": 100,
+			"contaminacion": 6
+		},
+		{
+			"id": "fabrica_electronica",
+			"nombre": "Fábrica de electrónica",
+			"descripcion": "Salas limpias donde se fabrican chips.",
+			"categoria": "industria",
+			"era_minima": "contemporanea",
+			"coste": {
+				"materiales": 300,
+				"aleaciones": 100,
+				"maquinaria": 30
+			},
+			"turnos": 6,
+			"trabajadores": 200,
+			"requiere_tec": [
+				"semiconductores"
+			],
+			"entradas": {
+				"tierras_raras": 8,
+				"plasticos": 20,
+				"metales": 20
+			},
+			"salidas": {
+				"electronica": 32
+			},
+			"energia": 200,
+			"contaminacion": 2
+		},
+		{
+			"id": "fabrica_componentes",
+			"nombre": "Fábrica de componentes",
+			"descripcion": "Piezas de precisión.",
+			"categoria": "industria",
+			"era_minima": "contemporanea",
+			"coste": {
+				"materiales": 300.0,
+				"aleaciones": 100.0,
+				"maquinaria": 20.0,
+				"electronica": 8.0
+			},
+			"turnos": 6,
+			"trabajadores": 200,
+			"requiere_tec": [
+				"automatizacion_industrial"
+			],
+			"entradas": {
+				"electronica": 12,
+				"aleaciones": 20
+			},
+			"salidas": {
+				"componentes": 10
+			},
+			"energia": 200,
+			"obsoleto_por": "fabrica_avanzada"
+		},
+		{
+			"id": "fabrica_automatizada",
+			"nombre": "Fábrica automatizada",
+			"descripcion": "Robots que montan bienes de consumo.",
+			"categoria": "industria",
+			"era_minima": "contemporanea",
+			"coste": {
+				"materiales": 300.0,
+				"aleaciones": 100.0,
+				"maquinaria": 20.0,
+				"electronica": 8.0
+			},
+			"turnos": 6,
+			"trabajadores": 150,
+			"requiere_tec": [
+				"robotica"
+			],
+			"entradas": {
+				"metales": 80,
+				"plasticos": 60
+			},
+			"salidas": {
+				"bienes": 950
+			},
+			"mantenimiento": {
+				"maquinaria": 1
+			},
+			"energia": 300,
+			"contaminacion": 2,
+			"obsoleto_por": "fabrica_molecular"
+		},
+		{
+			"id": "fabrica_maquinaria_pesada",
+			"nombre": "Fábrica de maquinaria pesada",
+			"descripcion": "Máquinas herramienta, turbinas y vehículos.",
+			"categoria": "industria",
+			"era_minima": "contemporanea",
+			"coste": {
+				"materiales": 300,
+				"aleaciones": 120,
+				"maquinaria": 25
+			},
+			"turnos": 6,
+			"trabajadores": 200,
+			"requiere_tec": [
+				"automatizacion_industrial"
+			],
+			"entradas": {
+				"aleaciones": 60,
+				"electronica": 4
+			},
+			"salidas": {
+				"maquinaria": 62
+			},
+			"energia": 200,
+			"contaminacion": 2
+		},
+		{
+			"id": "agroindustria",
+			"nombre": "Agroindustria",
+			"descripcion": "Cultivo intensivo con abonos y riego.",
+			"categoria": "agricultura",
+			"era_minima": "contemporanea",
+			"coste": {
+				"materiales": 180.0,
+				"aleaciones": 60.0,
+				"maquinaria": 12.0,
+				"electronica": 4.8
+			},
+			"turnos": 6,
+			"trabajadores": 100,
+			"requiere_tec": [
+				"agricultura_intensiva"
+			],
+			"entradas": {
+				"quimicos": 15,
+				"combustible": 10
+			},
+			"salidas": {
+				"alimento": 2600
+			},
+			"mantenimiento": {
+				"maquinaria": 1
+			},
+			"contaminacion": 3,
+			"obsoleto_por": "granja_vertical"
+		},
+		{
+			"id": "planta_potabilizadora",
+			"nombre": "Planta potabilizadora",
+			"descripcion": "Depura y distribuye agua a gran escala.",
+			"categoria": "soporte",
+			"era_minima": "contemporanea",
+			"coste": {
+				"materiales": 150.0,
+				"aleaciones": 50.0,
+				"maquinaria": 10.0,
+				"electronica": 4.0
+			},
+			"turnos": 6,
+			"trabajadores": 30,
+			"requiere_tec": [
+				"saneamiento",
+				"quimica_industrial"
+			],
+			"entradas": {
+				"quimicos": 2
+			},
+			"salidas": {
+				"agua": 3200
+			},
+			"energia": 50,
+			"efectos": {
+				"salud": 6000
+			},
+			"requiere_yacimiento": "agua"
+		},
+		{
+			"id": "aeropuerto",
+			"nombre": "Aeropuerto",
+			"descripcion": "Pistas y terminales.",
+			"categoria": "transporte",
+			"era_minima": "contemporanea",
+			"coste": {
+				"materiales": 300.0,
+				"aleaciones": 100.0,
+				"maquinaria": 20.0,
+				"electronica": 8.0
+			},
+			"turnos": 6,
+			"trabajadores": 150,
+			"requiere_tec": [
+				"aviacion"
+			],
+			"energia": 50,
+			"efectos": {
+				"transporte_aerea": 4000,
+				"ingresos": 200
+			},
+			"unico": true
+		},
+		{
+			"id": "autopista",
+			"nombre": "Red de autopistas",
+			"descripcion": "Carreteras rápidas para camiones.",
+			"categoria": "transporte",
+			"era_minima": "contemporanea",
+			"coste": {
+				"materiales": 500,
+				"aleaciones": 40
+			},
+			"turnos": 6,
+			"trabajadores": 20,
+			"requiere_tec": [
+				"motor_combustion"
+			],
+			"mantenimiento": {
+				"materiales": 2
+			},
+			"efectos": {
+				"transporte_terrestre": 10000
+			},
+			"unico": true
+		},
+		{
+			"id": "puerto_contenedores",
+			"nombre": "Puerto de contenedores",
+			"descripcion": "Grúas automáticas y buques gigantes.",
+			"categoria": "transporte",
+			"era_minima": "contemporanea",
+			"coste": {
+				"materiales": 300.0,
+				"aleaciones": 100.0,
+				"maquinaria": 20.0,
+				"electronica": 8.0
+			},
+			"turnos": 6,
+			"trabajadores": 150,
+			"requiere_tec": [
+				"automatizacion_industrial",
+				"navegacion"
+			],
+			"energia": 60,
+			"efectos": {
+				"transporte_maritima": 25000,
+				"ingresos": 300
+			},
+			"medio": "acuatico",
+			"unico": true
+		},
+		{
+			"id": "red_telecomunicaciones",
+			"nombre": "Red de telecomunicaciones",
+			"descripcion": "Telefonía, radio, televisión y datos.",
+			"categoria": "servicios",
+			"era_minima": "contemporanea",
+			"coste": {
+				"materiales": 300.0,
+				"aleaciones": 100.0,
+				"maquinaria": 20.0,
+				"electronica": 8.0
+			},
+			"turnos": 6,
+			"trabajadores": 60,
+			"requiere_tec": [
+				"telecomunicaciones"
+			],
+			"salidas": {
+				"servicios": 85
+			},
+			"energia": 60,
+			"efectos": {
+				"comunicaciones": 200000
+			},
+			"unico": true
+		},
+		{
+			"id": "centro_datos",
+			"nombre": "Centro de datos",
+			"descripcion": "Salas de ordenadores que calculan y almacenan.",
+			"categoria": "ciencia",
+			"era_minima": "contemporanea",
+			"coste": {
+				"materiales": 300.0,
+				"aleaciones": 100.0,
+				"maquinaria": 20.0,
+				"electronica": 8.0
+			},
+			"turnos": 6,
+			"trabajadores": 60,
+			"requiere_tec": [
+				"computacion"
+			],
+			"salidas": {
+				"conocimiento": 150,
+				"servicios": 60
+			},
+			"mantenimiento": {
+				"electronica": 1
+			},
+			"energia": 300
+		},
+		{
+			"id": "instituto_investigacion",
+			"nombre": "Instituto de investigación",
+			"descripcion": "Grandes equipos científicos.",
+			"categoria": "ciencia",
+			"era_minima": "contemporanea",
+			"coste": {
+				"materiales": 300.0,
+				"aleaciones": 100.0,
+				"maquinaria": 20.0,
+				"electronica": 8.0
+			},
+			"turnos": 6,
+			"trabajadores": 150,
+			"requiere_tec": [
+				"computacion"
+			],
+			"salidas": {
+				"conocimiento": 300
+			},
+			"energia": 100
+		},
+		{
+			"id": "hospital_moderno",
+			"nombre": "Hospital moderno",
+			"descripcion": "Diagnóstico por imagen, cirugía avanzada y cuidados intensivos.",
+			"categoria": "servicios",
+			"era_minima": "contemporanea",
+			"coste": {
+				"materiales": 300.0,
+				"aleaciones": 100.0,
+				"maquinaria": 20.0,
+				"electronica": 8.0
+			},
+			"turnos": 6,
+			"trabajadores": 150,
+			"requiere_tec": [
+				"biotecnologia"
+			],
+			"entradas": {
+				"medicinas": 15
+			},
+			"salidas": {
+				"servicios": 210
+			},
+			"energia": 80,
+			"efectos": {
+				"salud": 15000
+			},
+			"obsoleto_por": "clinica_genetica"
+		},
+		{
+			"id": "farmaceutica",
+			"nombre": "Planta farmacéutica",
+			"descripcion": "Fármacos y vacunas a escala industrial.",
+			"categoria": "industria",
+			"era_minima": "contemporanea",
+			"coste": {
+				"materiales": 180.0,
+				"aleaciones": 60.0,
+				"maquinaria": 12.0,
+				"electronica": 4.8
+			},
+			"turnos": 6,
+			"trabajadores": 100,
+			"requiere_tec": [
+				"biotecnologia"
+			],
+			"entradas": {
+				"quimicos": 30
+			},
+			"salidas": {
+				"medicinas": 155
+			},
+			"energia": 60
+		},
+		{
+			"id": "campus_universitario",
+			"nombre": "Campus universitario",
+			"descripcion": "Docencia e investigación masivas.",
+			"categoria": "ciencia",
+			"era_minima": "contemporanea",
+			"coste": {
+				"materiales": 300.0,
+				"aleaciones": 100.0,
+				"maquinaria": 20.0,
+				"electronica": 8.0
+			},
+			"turnos": 6,
+			"trabajadores": 200,
+			"requiere_tec": [
+				"computacion"
+			],
+			"salidas": {
+				"conocimiento": 250
+			},
+			"energia": 60,
+			"efectos": {
+				"educacion": 15000
+			}
+		},
+		{
+			"id": "escuela_tecnica",
+			"nombre": "Escuelas técnicas",
+			"descripcion": "Formación profesional y secundaria para todos.",
+			"categoria": "servicios",
+			"era_minima": "contemporanea",
+			"coste": {
+				"materiales": 120.0,
+				"aleaciones": 40.0,
+				"maquinaria": 8.0,
+				"electronica": 3.2
+			},
+			"turnos": 6,
+			"trabajadores": 80,
+			"salidas": {
+				"servicios": 100
+			},
+			"efectos": {
+				"educacion": 14000
+			}
+		},
+		{
+			"id": "rascacielos",
+			"nombre": "Rascacielos",
+			"descripcion": "Torres de viviendas y oficinas.",
+			"categoria": "vivienda",
+			"era_minima": "contemporanea",
+			"coste": {
+				"materiales": 400,
+				"aleaciones": 80
+			},
+			"turnos": 6,
+			"trabajadores": 0,
+			"requiere_tec": [
+				"siderurgia"
+			],
+			"energia": 40,
+			"efectos": {
+				"vivienda": 6000
+			}
+		},
+		{
+			"id": "centro_comercial",
+			"nombre": "Centro comercial",
+			"descripcion": "Tiendas, ocio y restauración.",
+			"categoria": "comercio",
+			"era_minima": "contemporanea",
+			"coste": {
+				"materiales": 180.0,
+				"aleaciones": 60.0,
+				"maquinaria": 12.0,
+				"electronica": 4.8
+			},
+			"turnos": 6,
+			"trabajadores": 150,
+			"salidas": {
+				"servicios": 260
+			},
+			"energia": 60,
+			"efectos": {
+				"ingresos": 300
+			}
+		},
+		{
+			"id": "bolsa_valores",
+			"nombre": "Bolsa de valores",
+			"descripcion": "Mercado de capitales.",
+			"categoria": "comercio",
+			"era_minima": "contemporanea",
+			"coste": {
+				"materiales": 150.0,
+				"aleaciones": 50.0,
+				"maquinaria": 10.0,
+				"electronica": 4.0
+			},
+			"turnos": 6,
+			"trabajadores": 60,
+			"requiere_tec": [
+				"computacion"
+			],
+			"energia": 30,
+			"efectos": {
+				"ingresos": 1500
+			},
+			"unico": true
+		},
+		{
+			"id": "planta_reciclaje",
+			"nombre": "Planta de reciclaje y depuración",
+			"descripcion": "Trata residuos y limpia el aire y las aguas de la región.",
+			"categoria": "soporte",
+			"era_minima": "contemporanea",
+			"coste": {
+				"materiales": 150.0,
+				"aleaciones": 50.0,
+				"maquinaria": 10.0,
+				"electronica": 4.0
+			},
+			"turnos": 6,
+			"trabajadores": 50,
+			"requiere_tec": [
+				"energias_renovables"
+			],
+			"energia": 40,
+			"contaminacion": -8
+		},
+		{
+			"id": "base_militar",
+			"nombre": "Base militar",
+			"descripcion": "Acuartelamiento, hangares y arsenales modernos.",
+			"categoria": "militar",
+			"era_minima": "contemporanea",
+			"coste": {
+				"materiales": 300.0,
+				"aleaciones": 100.0,
+				"maquinaria": 20.0,
+				"electronica": 8.0
+			},
+			"turnos": 6,
+			"trabajadores": 200,
+			"energia": 50,
+			"efectos": {
+				"capacidad_militar": 5000
+			}
+		},
+		{
+			"id": "centro_administrativo",
+			"nombre": "Centro administrativo",
+			"descripcion": "Administración informatizada.",
+			"categoria": "gobierno",
+			"era_minima": "contemporanea",
+			"coste": {
+				"materiales": 300.0,
+				"aleaciones": 100.0,
+				"maquinaria": 20.0,
+				"electronica": 8.0
+			},
+			"turnos": 6,
+			"trabajadores": 150,
+			"requiere_tec": [
+				"computacion"
+			],
+			"energia": 40,
+			"efectos": {
+				"capacidad_administrativa": 20
+			},
+			"unico": true
+		},
+		{
+			"id": "planta_bioplasticos",
+			"nombre": "Planta de bioplásticos",
+			"descripcion": "Obtiene polímeros a partir de cultivos y agua. Produce menos que la petroquímica y gasta alimento, pero permite fabricar plásticos donde no hay petróleo.",
+			"categoria": "industria",
+			"era_minima": "contemporanea",
+			"coste": {
+				"materiales": 300,
+				"aleaciones": 100,
+				"maquinaria": 20
+			},
+			"turnos": 6,
+			"trabajadores": 150,
+			"requiere_tec": [
+				"petroquimica"
+			],
+			"entradas": {
+				"alimento": 90,
+				"agua": 40
+			},
+			"salidas": {
+				"plasticos": 55
+			},
+			"energia": 100,
+			"contaminacion": 6
+		},
+		{
+			"id": "horno_electrico",
+			"nombre": "Horno de arco eléctrico",
+			"descripcion": "Funde mineral y chatarra con electricidad y da metales y aleaciones sin gastar carbón. Pide mucha energía: es la siderurgia de los mundos sin carbón y de las ciudades que ya lo han agotado.",
+			"categoria": "industria",
+			"era_minima": "contemporanea",
+			"coste": {
+				"materiales": 250,
+				"metales": 120,
+				"maquinaria": 20
+			},
+			"turnos": 6,
+			"trabajadores": 80,
+			"requiere_tec": [
+				"siderurgia",
+				"electricidad"
+			],
+			"entradas": {
+				"mineral": 160
+			},
+			"salidas": {
+				"metales": 60,
+				"aleaciones": 60
+			},
+			"energia": 400,
+			"contaminacion": 4
+		},
+		{
+			"id": "planta_reciclaje_agua",
+			"nombre": "Planta de reciclaje de agua",
+			"descripcion": "Depura las aguas usadas y desala las salobres para volver a beberlas. No depende de ríos ni acuíferos, así que una ciudad puede crecer más allá de lo que da su región, a cambio de mucha energía.",
+			"categoria": "soporte",
+			"era_minima": "contemporanea",
+			"coste": {
+				"materiales": 200,
+				"aleaciones": 60,
+				"maquinaria": 15,
+				"electronica": 5
+			},
+			"turnos": 6,
+			"trabajadores": 40,
+			"requiere_tec": [
+				"saneamiento",
+				"quimica_industrial"
+			],
+			"salidas": {
+				"agua": 2600
+			},
+			"energia": 600
+		},
+		{
+			"id": "mina_baja_ley",
+			"nombre": "Mina de baja ley",
+			"descripcion": "Tritura y lava roca corriente para sacarle el poco metal que lleva. Rinde menos que una mina sobre un buen yacimiento y gasta mucha energía, pero funciona en cualquier región, también cuando los filones se han agotado.",
+			"categoria": "extraccion",
+			"era_minima": "contemporanea",
+			"coste": {
+				"materiales": 400,
+				"herramientas": 80
+			},
+			"turnos": 6,
+			"trabajadores": 120,
+			"requiere_tec": [
+				"automatizacion_industrial"
+			],
+			"salidas": {
+				"mineral": 150
+			},
+			"energia": 600,
+			"contaminacion": 8,
+			"medio": "superficie"
+		}
+	]
+}

@@ -1,0 +1,2439 @@
+{
+	"formato": 1,
+	"seccion": "tecnologias",
+	"elementos": [
+		{
+			"id": "hz_recoleccion_sal",
+			"nombre": "Recolección de sal",
+			"descripcion": "Sal de charcas y rocas: la comida aguanta meses.",
+			"era": "primitiva",
+			"rama": "agricultura",
+			"tipo": "aplicada",
+			"coste": 20.0,
+			"requiere": [
+				"conservacion_alimentos"
+			],
+			"efectos": {
+				"almacenamiento": 0.05
+			},
+			"prototipo": {
+				"madera": 5
+			},
+			"industria": 0
+		},
+		{
+			"id": "hz_pinturas_rupestres",
+			"nombre": "Pinturas rupestres",
+			"descripcion": "Las paredes guardan lo que la memoria olvida.",
+			"era": "primitiva",
+			"rama": "cultura",
+			"tipo": "basica",
+			"coste": 21.3,
+			"requiere": [
+				"arte_simbolico"
+			],
+			"efectos": {
+				"bienestar": 0.02,
+				"educacion": 0.02
+			}
+		},
+		{
+			"id": "hz_nasas_y_trampas",
+			"nombre": "Nasas y trampas",
+			"descripcion": "Cestos que pescan y lazos que cazan mientras el clan duerme.",
+			"era": "primitiva",
+			"rama": "agricultura",
+			"tipo": "aplicada",
+			"coste": 22.5,
+			"requiere": [
+				"pesca",
+				"cesteria"
+			],
+			"efectos": {
+				"produccion_agricultura": 0.04
+			},
+			"prototipo": {
+				"madera": 5
+			},
+			"industria": 0
+		},
+		{
+			"id": "hz_calendario_lunar",
+			"nombre": "Calendario lunar",
+			"descripcion": "Contar lunas para saber cuándo vuelven las manadas y las lluvias.",
+			"era": "primitiva",
+			"rama": "ciencia",
+			"tipo": "basica",
+			"coste": 23.8,
+			"requiere": [
+				"observacion_cielo",
+				"conteo"
+			],
+			"efectos": {
+				"investigacion": 0.04
+			}
+		},
+		{
+			"id": "hz_chamanismo",
+			"nombre": "Chamanismo",
+			"descripcion": "Quien cura el cuerpo también calma el miedo.",
+			"era": "primitiva",
+			"rama": "medicina",
+			"tipo": "basica",
+			"coste": 25.0,
+			"requiere": [
+				"ritos_comunes"
+			],
+			"efectos": {
+				"salud": 0.02,
+				"estabilidad": 0.02
+			}
+		},
+		{
+			"id": "hz_rutas_de_trueque",
+			"nombre": "Rutas de trueque",
+			"descripcion": "Sendas conocidas por donde viajan el sílex, las conchas y las noticias.",
+			"era": "primitiva",
+			"rama": "sociedad",
+			"tipo": "aplicada",
+			"coste": 26.2,
+			"requiere": [
+				"costumbres_intercambio"
+			],
+			"efectos": {
+				"comercio_capacidad": 0.08
+			},
+			"prototipo": {
+				"madera": 5
+			},
+			"industria": 0
+		},
+		{
+			"id": "hz_canoas",
+			"nombre": "Canoas",
+			"descripcion": "Un tronco vaciado convierte el río en camino.",
+			"era": "primitiva",
+			"rama": "industria",
+			"tipo": "aplicada",
+			"coste": 27.5,
+			"requiere": [
+				"talla_piedra"
+			],
+			"efectos": {
+				"exploracion": 0.1,
+				"logistica": 0.04
+			},
+			"prototipo": {
+				"madera": 5
+			},
+			"industria": 0
+		},
+		{
+			"id": "hz_mitos_de_origen",
+			"nombre": "Mitos de origen",
+			"descripcion": "Saber de dónde venimos une a quienes lo cuentan igual.",
+			"era": "primitiva",
+			"rama": "cultura",
+			"tipo": "basica",
+			"coste": 28.8,
+			"requiere": [
+				"tradicion_oral"
+			],
+			"efectos": {
+				"legitimidad": 0.03
+			}
+		},
+		{
+			"id": "hz_arco_y_flecha",
+			"nombre": "Arco y flecha",
+			"descripcion": "Matar de lejos cambia la caza y la guerra.",
+			"era": "primitiva",
+			"rama": "militar",
+			"tipo": "aplicada",
+			"coste": 30.0,
+			"requiere": [
+				"armas_de_caza"
+			],
+			"efectos": {
+				"militar_fuerza": 0.05
+			},
+			"prototipo": {
+				"madera": 5
+			},
+			"industria": 0
+		},
+		{
+			"id": "hz_horno_de_tierra",
+			"nombre": "Horno de tierra",
+			"descripcion": "Cocer bajo tierra aprovecha raíces que antes no se podían comer.",
+			"era": "primitiva",
+			"rama": "agricultura",
+			"tipo": "aplicada",
+			"coste": 20.0,
+			"requiere": [
+				"fuego"
+			],
+			"efectos": {
+				"consumo_alimento": -0.03
+			},
+			"prototipo": {
+				"madera": 5
+			},
+			"industria": 0
+		},
+		{
+			"id": "hz_cuentas_y_adornos",
+			"nombre": "Cuentas y adornos",
+			"descripcion": "Lo que se lleva puesto dice quién eres y de qué clan.",
+			"era": "primitiva",
+			"rama": "cultura",
+			"tipo": "aplicada",
+			"coste": 21.3,
+			"requiere": [
+				"curtido"
+			],
+			"efectos": {
+				"bienestar": 0.03
+			},
+			"prototipo": {
+				"madera": 5
+			},
+			"industria": 0
+		},
+		{
+			"id": "hz_arte_del_rastreo",
+			"nombre": "Arte del rastreo",
+			"descripcion": "Leer huellas es la primera forma de leer.",
+			"era": "primitiva",
+			"rama": "ciencia",
+			"tipo": "basica",
+			"coste": 22.5,
+			"requiere": [
+				"caza_organizada"
+			],
+			"efectos": {
+				"exploracion": 0.08
+			}
+		},
+		{
+			"id": "hz_campamentos_estacionales",
+			"nombre": "Campamentos estacionales",
+			"descripcion": "Volver cada año a los mismos sitios es casi tener una casa.",
+			"era": "primitiva",
+			"rama": "sociedad",
+			"tipo": "basica",
+			"coste": 23.8,
+			"requiere": [
+				"parentesco"
+			],
+			"efectos": {
+				"capacidad_administrativa": 0.5
+			}
+		},
+		{
+			"id": "hz_vidrio_soplado",
+			"nombre": "Vidrio soplado",
+			"descripcion": "Arena, fuego y aliento: recipientes, ventanas y, un día, lentes.",
+			"era": "antigua",
+			"rama": "industria",
+			"tipo": "aplicada",
+			"coste": 104,
+			"requiere": [
+				"alfareria",
+				"albanileria"
+			],
+			"efectos": {
+				"produccion_industria": 0.03
+			},
+			"prototipo": {
+				"herramientas": 5,
+				"materiales": 5
+			},
+			"industria": 1
+		},
+		{
+			"id": "hz_papel_y_tinta",
+			"nombre": "Papel y tinta",
+			"descripcion": "Escribir deja de ser cosa de piedra y arcilla.",
+			"era": "antigua",
+			"rama": "informacion",
+			"tipo": "aplicada",
+			"coste": 111,
+			"requiere": [
+				"escritura"
+			],
+			"efectos": {
+				"educacion": 0.03,
+				"capacidad_administrativa": 0.5
+			},
+			"prototipo": {
+				"herramientas": 5,
+				"materiales": 5
+			},
+			"industria": 1
+		},
+		{
+			"id": "hz_ruta_de_las_especias",
+			"nombre": "Ruta de las especias",
+			"descripcion": "Sabores que valen su peso en oro y barcos que van a buscarlos.",
+			"era": "antigua",
+			"rama": "comercio",
+			"tipo": "aplicada",
+			"coste": 117,
+			"requiere": [
+				"navegacion",
+				"moneda"
+			],
+			"efectos": {
+				"comercio_capacidad": 0.1,
+				"produccion_comercio": 0.05
+			},
+			"prototipo": {
+				"herramientas": 5,
+				"materiales": 5
+			},
+			"industria": 1
+		},
+		{
+			"id": "hz_tintoreria",
+			"nombre": "Tintorería",
+			"descripcion": "El color se vuelve oficio, y el oficio, riqueza.",
+			"era": "antigua",
+			"rama": "industria",
+			"tipo": "aplicada",
+			"coste": 124,
+			"requiere": [
+				"tejido"
+			],
+			"efectos": {
+				"bienestar": 0.02
+			},
+			"prototipo": {
+				"herramientas": 5,
+				"materiales": 5
+			},
+			"industria": 1
+		},
+		{
+			"id": "hz_destilacion",
+			"nombre": "Fermentación y destilación",
+			"descripcion": "Del grano y la fruta salen bebidas que alegran las fiestas y las arcas.",
+			"era": "antigua",
+			"rama": "industria",
+			"tipo": "aplicada",
+			"coste": 130,
+			"requiere": [
+				"alfareria",
+				"agricultura"
+			],
+			"efectos": {
+				"bienestar": 0.02
+			},
+			"prototipo": {
+				"herramientas": 5,
+				"materiales": 5
+			},
+			"industria": 1
+		},
+		{
+			"id": "hz_acueductos",
+			"nombre": "Acueductos",
+			"descripcion": "Llevar el agua de la montaña a la ciudad permite ciudades mayores.",
+			"era": "antigua",
+			"rama": "construccion",
+			"tipo": "aplicada",
+			"coste": 136,
+			"requiere": [
+				"ingenieria_hidraulica"
+			],
+			"efectos": {
+				"salud": 0.03,
+				"crecimiento": 0.02
+			},
+			"prototipo": {
+				"herramientas": 5,
+				"materiales": 5
+			},
+			"industria": 1
+		},
+		{
+			"id": "hz_relojes_de_agua",
+			"nombre": "Relojes de agua",
+			"descripcion": "Medir el tiempo sin sol ordena el trabajo y los turnos de guardia.",
+			"era": "antigua",
+			"rama": "ciencia",
+			"tipo": "basica",
+			"coste": 143,
+			"requiere": [
+				"astronomia",
+				"matematicas"
+			],
+			"efectos": {
+				"investigacion": 0.03
+			}
+		},
+		{
+			"id": "hz_grandes_bibliotecas",
+			"nombre": "Grandes bibliotecas",
+			"descripcion": "Reunir todos los rollos en un sitio hace que unos corrijan a otros.",
+			"era": "antigua",
+			"rama": "informacion",
+			"tipo": "basica",
+			"coste": 150,
+			"requiere": [
+				"registros_escritos"
+			],
+			"efectos": {
+				"investigacion": 0.05,
+				"educacion": 0.03
+			}
+		},
+		{
+			"id": "hz_teatro",
+			"nombre": "Teatro",
+			"descripcion": "La ciudad se mira a sí misma en el escenario.",
+			"era": "antigua",
+			"rama": "cultura",
+			"tipo": "basica",
+			"coste": 156,
+			"requiere": [
+				"filosofia"
+			],
+			"efectos": {
+				"bienestar": 0.03,
+				"estabilidad": 0.02
+			}
+		},
+		{
+			"id": "hz_casas_de_cambio",
+			"nombre": "Casas de cambio",
+			"descripcion": "Letras y préstamos mueven más mercancía que las monedas.",
+			"era": "antigua",
+			"rama": "comercio",
+			"tipo": "aplicada",
+			"coste": 104,
+			"requiere": [
+				"moneda",
+				"contabilidad"
+			],
+			"efectos": {
+				"impuestos_eficiencia": 0.04
+			},
+			"prototipo": {
+				"herramientas": 5,
+				"materiales": 5
+			},
+			"industria": 1
+		},
+		{
+			"id": "hz_gremios",
+			"nombre": "Gremios",
+			"descripcion": "Los oficios se organizan: mejor calidad y menos puertas abiertas.",
+			"era": "antigua",
+			"rama": "sociedad",
+			"tipo": "basica",
+			"coste": 111,
+			"requiere": [
+				"ciudadania"
+			],
+			"efectos": {
+				"produccion_industria": 0.04,
+				"desigualdad": 0.02
+			}
+		},
+		{
+			"id": "hz_correo_de_postas",
+			"nombre": "Correo de postas",
+			"descripcion": "Jinetes de relevo llevan órdenes a los confines en días.",
+			"era": "antigua",
+			"rama": "transporte",
+			"tipo": "aplicada",
+			"coste": 117,
+			"requiere": [
+				"caminos"
+			],
+			"efectos": {
+				"capacidad_administrativa": 1.0
+			},
+			"prototipo": {
+				"herramientas": 5,
+				"materiales": 5
+			},
+			"industria": 1
+		},
+		{
+			"id": "hz_optica",
+			"nombre": "Óptica",
+			"descripcion": "Estudiar la luz con lentes: se ve más lejos y más pequeño.",
+			"era": "antigua",
+			"rama": "ciencia",
+			"tipo": "basica",
+			"coste": 124,
+			"requiere": [
+				"hz_vidrio_soplado",
+				"matematicas"
+			],
+			"efectos": {
+				"investigacion": 0.05
+			}
+		},
+		{
+			"id": "hz_caballeria_acorazada",
+			"nombre": "Caballería acorazada",
+			"descripcion": "Jinete y montura cubiertos de hierro rompen cualquier línea.",
+			"era": "antigua",
+			"rama": "militar",
+			"tipo": "aplicada",
+			"coste": 130,
+			"requiere": [
+				"monta_de_guerra",
+				"forja_de_armas"
+			],
+			"efectos": {
+				"militar_fuerza": 0.05
+			},
+			"prototipo": {
+				"herramientas": 5,
+				"materiales": 5
+			},
+			"industria": 1
+		},
+		{
+			"id": "hz_faros",
+			"nombre": "Faros",
+			"descripcion": "Una luz en la costa salva barcos y atrae comercio.",
+			"era": "antigua",
+			"rama": "transporte",
+			"tipo": "aplicada",
+			"coste": 136,
+			"requiere": [
+				"construccion_naval"
+			],
+			"efectos": {
+				"comercio_capacidad": 0.05,
+				"logistica": 0.03
+			},
+			"prototipo": {
+				"herramientas": 5,
+				"materiales": 5
+			},
+			"industria": 1
+		},
+		{
+			"id": "hz_herbarios",
+			"nombre": "Herbarios",
+			"descripcion": "Cada planta dibujada con su uso y su dosis.",
+			"era": "antigua",
+			"rama": "medicina",
+			"tipo": "basica",
+			"coste": 143,
+			"requiere": [
+				"medicina_clasica"
+			],
+			"efectos": {
+				"salud": 0.03
+			}
+		},
+		{
+			"id": "hz_caucho_vulcanizado",
+			"nombre": "Caucho vulcanizado",
+			"descripcion": "Juntas, correas y ruedas que no se agrietan con el frío ni se funden con el calor.",
+			"era": "industrial",
+			"rama": "industria",
+			"tipo": "aplicada",
+			"coste": 392,
+			"requiere": [
+				"quimica"
+			],
+			"efectos": {
+				"produccion_industria": 0.03,
+				"mantenimiento": -0.03
+			},
+			"prototipo": {
+				"metales": 30,
+				"herramientas": 15
+			},
+			"industria": 2
+		},
+		{
+			"id": "hz_fotografia",
+			"nombre": "Fotografía",
+			"descripcion": "La luz escribe sola lo que tiene delante.",
+			"era": "industrial",
+			"rama": "informacion",
+			"tipo": "aplicada",
+			"coste": 417,
+			"requiere": [
+				"quimica",
+				"hz_optica"
+			],
+			"efectos": {
+				"educacion": 0.02,
+				"influencia": 0.03
+			},
+			"prototipo": {
+				"metales": 30,
+				"herramientas": 15
+			},
+			"industria": 2
+		},
+		{
+			"id": "hz_telefonia",
+			"nombre": "Telefonía",
+			"descripcion": "La voz viaja por un hilo de una ciudad a otra.",
+			"era": "industrial",
+			"rama": "informacion",
+			"tipo": "aplicada",
+			"coste": 441,
+			"requiere": [
+				"telegrafo",
+				"electromagnetismo"
+			],
+			"efectos": {
+				"capacidad_administrativa": 1.5,
+				"produccion_comercio": 0.04
+			},
+			"prototipo": {
+				"metales": 30,
+				"herramientas": 15
+			},
+			"industria": 2
+		},
+		{
+			"id": "hz_turbinas_de_vapor",
+			"nombre": "Turbinas de vapor",
+			"descripcion": "El vapor ya no empuja un pistón: hace girar una rueda sin descanso.",
+			"era": "industrial",
+			"rama": "energia",
+			"tipo": "aplicada",
+			"coste": 466,
+			"requiere": [
+				"maquina_vapor",
+				"termodinamica"
+			],
+			"efectos": {
+				"produccion_energia": 0.08
+			},
+			"prototipo": {
+				"metales": 30,
+				"herramientas": 15
+			},
+			"industria": 2
+		},
+		{
+			"id": "hz_alumbrado_publico",
+			"nombre": "Alumbrado público",
+			"descripcion": "La noche deja de pertenecer al miedo.",
+			"era": "industrial",
+			"rama": "construccion",
+			"tipo": "aplicada",
+			"coste": 490,
+			"requiere": [
+				"electricidad"
+			],
+			"efectos": {
+				"bienestar": 0.03,
+				"estabilidad": 0.02
+			},
+			"prototipo": {
+				"metales": 30,
+				"herramientas": 15
+			},
+			"industria": 2
+		},
+		{
+			"id": "hz_cooperativismo",
+			"nombre": "Cooperativismo",
+			"descripcion": "Quienes trabajan son dueños de la fábrica y se reparten lo ganado.",
+			"era": "industrial",
+			"rama": "sociedad",
+			"tipo": "basica",
+			"coste": 514,
+			"requiere": [
+				"sindicalismo",
+				"economia_politica"
+			],
+			"efectos": {
+				"desigualdad": -0.03,
+				"bienestar": 0.02
+			}
+		},
+		{
+			"id": "hz_museos",
+			"nombre": "Museos públicos",
+			"descripcion": "Lo que era de reyes se enseña a todos.",
+			"era": "industrial",
+			"rama": "cultura",
+			"tipo": "basica",
+			"coste": 539,
+			"requiere": [
+				"educacion_universal"
+			],
+			"efectos": {
+				"educacion": 0.03,
+				"influencia": 0.03
+			}
+		},
+		{
+			"id": "hz_anestesia",
+			"nombre": "Anestesia",
+			"descripcion": "Operar sin dolor permite operar despacio y bien.",
+			"era": "industrial",
+			"rama": "medicina",
+			"tipo": "aplicada",
+			"coste": 564,
+			"requiere": [
+				"quimica",
+				"teoria_germenes"
+			],
+			"efectos": {
+				"mortalidad": -0.02,
+				"salud": 0.02
+			},
+			"prototipo": {
+				"metales": 30,
+				"herramientas": 15
+			},
+			"industria": 2
+		},
+		{
+			"id": "hz_vacunacion",
+			"nombre": "Vacunación",
+			"descripcion": "Enseñar al cuerpo la enfermedad antes de que llegue.",
+			"era": "industrial",
+			"rama": "medicina",
+			"tipo": "aplicada",
+			"coste": 588,
+			"requiere": [
+				"teoria_germenes",
+				"salud_publica"
+			],
+			"efectos": {
+				"mortalidad": -0.03
+			},
+			"prototipo": {
+				"metales": 30,
+				"herramientas": 15
+			},
+			"industria": 2
+		},
+		{
+			"id": "hz_aceros_aleados",
+			"nombre": "Aceros aleados",
+			"descripcion": "Una pizca de otros metales da aceros que no se rompen ni se oxidan.",
+			"era": "industrial",
+			"rama": "industria",
+			"tipo": "aplicada",
+			"coste": 392,
+			"requiere": [
+				"siderurgia"
+			],
+			"efectos": {
+				"produccion_industria": 0.04,
+				"militar_fuerza": 0.02
+			},
+			"prototipo": {
+				"metales": 30,
+				"herramientas": 15
+			},
+			"industria": 2
+		},
+		{
+			"id": "hz_dirigibles",
+			"nombre": "Dirigibles",
+			"descripcion": "Barcos del aire, lentos y majestuosos, que no necesitan puerto.",
+			"era": "industrial",
+			"rama": "transporte",
+			"tipo": "aplicada",
+			"coste": 417,
+			"requiere": [
+				"motor_combustion"
+			],
+			"efectos": {
+				"exploracion": 0.08,
+				"logistica": 0.03
+			},
+			"prototipo": {
+				"metales": 30,
+				"herramientas": 15
+			},
+			"industria": 2
+		},
+		{
+			"id": "hz_urbanismo",
+			"nombre": "Urbanismo",
+			"descripcion": "Pensar la ciudad antes de construirla: avenidas, parques y desagües.",
+			"era": "industrial",
+			"rama": "construccion",
+			"tipo": "basica",
+			"coste": 441,
+			"requiere": [
+				"saneamiento",
+				"estadistica"
+			],
+			"efectos": {
+				"salud": 0.02,
+				"construccion": 0.04
+			}
+		},
+		{
+			"id": "hz_ferias_industriales",
+			"nombre": "Ferias industriales",
+			"descripcion": "Los inventos se enseñan, se copian y se mejoran.",
+			"era": "industrial",
+			"rama": "cultura",
+			"tipo": "basica",
+			"coste": 466,
+			"requiere": [
+				"produccion_en_cadena"
+			],
+			"efectos": {
+				"adopcion": 0.06
+			}
+		},
+		{
+			"id": "hz_meteorologia",
+			"nombre": "Meteorología",
+			"descripcion": "Avisar por telégrafo de la tormenta que viene salva cosechas y barcos.",
+			"era": "industrial",
+			"rama": "ciencia",
+			"tipo": "basica",
+			"coste": 490,
+			"requiere": [
+				"telegrafo",
+				"fisica_clasica"
+			],
+			"efectos": {
+				"produccion_agricultura": 0.03
+			}
+		},
+		{
+			"id": "hz_sumergibles",
+			"nombre": "Sumergibles",
+			"descripcion": "Barcos que se esconden bajo el agua.",
+			"era": "industrial",
+			"rama": "militar",
+			"tipo": "aplicada",
+			"coste": 514,
+			"requiere": [
+				"blindaje_naval",
+				"motor_combustion"
+			],
+			"efectos": {
+				"militar_fuerza": 0.03,
+				"deteccion": 0.03
+			},
+			"prototipo": {
+				"metales": 30,
+				"herramientas": 15
+			},
+			"industria": 2
+		},
+		{
+			"id": "hz_television",
+			"nombre": "Televisión",
+			"descripcion": "La misma imagen en todas las casas a la vez.",
+			"era": "contemporanea",
+			"rama": "informacion",
+			"tipo": "aplicada",
+			"coste": 1120,
+			"requiere": [
+				"radiodifusion"
+			],
+			"efectos": {
+				"influencia": 0.05,
+				"estabilidad": 0.02
+			},
+			"prototipo": {
+				"electronica": 20
+			},
+			"industria": 8
+		},
+		{
+			"id": "hz_polimeros_tecnicos",
+			"nombre": "Polímeros técnicos",
+			"descripcion": "Plásticos que sustituyen al metal donde pesa demasiado.",
+			"era": "contemporanea",
+			"rama": "industria",
+			"tipo": "aplicada",
+			"coste": 1190,
+			"requiere": [
+				"petroquimica"
+			],
+			"efectos": {
+				"produccion_industria": 0.04
+			},
+			"prototipo": {
+				"electronica": 20
+			},
+			"industria": 8
+		},
+		{
+			"id": "hz_revolucion_verde",
+			"nombre": "Revolución verde",
+			"descripcion": "Semillas seleccionadas y abonos precisos multiplican la cosecha.",
+			"era": "contemporanea",
+			"rama": "agricultura",
+			"tipo": "aplicada",
+			"coste": 1260,
+			"requiere": [
+				"agricultura_intensiva",
+				"genetica"
+			],
+			"efectos": {
+				"produccion_agricultura": 0.08,
+				"contaminacion": 0.02
+			},
+			"prototipo": {
+				"electronica": 20
+			},
+			"industria": 8
+		},
+		{
+			"id": "hz_solar_de_concentracion",
+			"nombre": "Solar de concentración",
+			"descripcion": "Campos de espejos que funden sal para tener electricidad de noche.",
+			"era": "contemporanea",
+			"rama": "energia",
+			"tipo": "aplicada",
+			"coste": 1330,
+			"requiere": [
+				"energias_renovables"
+			],
+			"efectos": {
+				"produccion_energia": 0.05,
+				"contaminacion": -0.03
+			},
+			"prototipo": {
+				"electronica": 20
+			},
+			"industria": 8
+		},
+		{
+			"id": "hz_reciclaje_industrial",
+			"nombre": "Reciclaje industrial",
+			"descripcion": "La chatarra de hoy es la mina de mañana.",
+			"era": "contemporanea",
+			"rama": "industria",
+			"tipo": "aplicada",
+			"coste": 1400,
+			"requiere": [
+				"automatizacion_industrial",
+				"ecologia_cientifica"
+			],
+			"efectos": {
+				"contaminacion": -0.06,
+				"mantenimiento": -0.03
+			},
+			"prototipo": {
+				"electronica": 20
+			},
+			"industria": 8
+		},
+		{
+			"id": "hz_microcreditos",
+			"nombre": "Microcréditos",
+			"descripcion": "Préstamos pequeños para quien nunca tuvo banco.",
+			"era": "contemporanea",
+			"rama": "sociedad",
+			"tipo": "basica",
+			"coste": 1470,
+			"requiere": [
+				"estado_bienestar"
+			],
+			"efectos": {
+				"desigualdad": -0.03,
+				"produccion_comercio": 0.03
+			}
+		},
+		{
+			"id": "hz_ciudades_conectadas",
+			"nombre": "Ciudades conectadas",
+			"descripcion": "Semáforos, tuberías y redes que se avisan entre sí.",
+			"era": "contemporanea",
+			"rama": "construccion",
+			"tipo": "aplicada",
+			"coste": 1540,
+			"requiere": [
+				"redes_globales"
+			],
+			"efectos": {
+				"mantenimiento": -0.04,
+				"capacidad_administrativa": 1.5
+			},
+			"prototipo": {
+				"electronica": 20
+			},
+			"industria": 8
+		},
+		{
+			"id": "hz_mundos_virtuales",
+			"nombre": "Mundos virtuales",
+			"descripcion": "Lugares que no existen donde la gente queda, juega y trabaja.",
+			"era": "contemporanea",
+			"rama": "cultura",
+			"tipo": "aplicada",
+			"coste": 1610,
+			"requiere": [
+				"computacion"
+			],
+			"efectos": {
+				"bienestar": 0.04,
+				"consumo_bienes": -0.02
+			},
+			"prototipo": {
+				"electronica": 20
+			},
+			"industria": 8
+		},
+		{
+			"id": "hz_medicina_preventiva",
+			"nombre": "Medicina preventiva",
+			"descripcion": "Es más barato no enfermar que curarse.",
+			"era": "contemporanea",
+			"rama": "medicina",
+			"tipo": "basica",
+			"coste": 1680,
+			"requiere": [
+				"antibioticos",
+				"estadistica"
+			],
+			"efectos": {
+				"salud": 0.04,
+				"longevidad": 0.03
+			}
+		},
+		{
+			"id": "hz_criptografia",
+			"nombre": "Criptografía",
+			"descripcion": "Secretos que siguen siéndolo aunque todos los vean pasar.",
+			"era": "contemporanea",
+			"rama": "informacion",
+			"tipo": "basica",
+			"coste": 1120,
+			"requiere": [
+				"teoria_informacion"
+			],
+			"efectos": {
+				"espionaje": 0.08,
+				"estabilidad": 0.02
+			}
+		},
+		{
+			"id": "hz_alta_velocidad",
+			"nombre": "Trenes de alta velocidad",
+			"descripcion": "Las ciudades vecinas se vuelven barrios de una misma ciudad.",
+			"era": "contemporanea",
+			"rama": "transporte",
+			"tipo": "aplicada",
+			"coste": 1190,
+			"requiere": [
+				"logistica_contenedores",
+				"electricidad"
+			],
+			"efectos": {
+				"logistica": 0.06,
+				"comercio_capacidad": 0.05
+			},
+			"prototipo": {
+				"electronica": 20
+			},
+			"industria": 8
+		},
+		{
+			"id": "hz_supercomputacion",
+			"nombre": "Supercomputación",
+			"descripcion": "Simular el clima, una proteína o una explosión antes de que ocurran.",
+			"era": "contemporanea",
+			"rama": "ciencia",
+			"tipo": "aplicada",
+			"coste": 1260,
+			"requiere": [
+				"semiconductores"
+			],
+			"efectos": {
+				"investigacion": 0.06
+			},
+			"prototipo": {
+				"electronica": 20
+			},
+			"industria": 8
+		},
+		{
+			"id": "hz_acuicultura",
+			"nombre": "Acuicultura",
+			"descripcion": "Granjas en el mar: pescar deja de ser cazar.",
+			"era": "contemporanea",
+			"rama": "agricultura",
+			"tipo": "aplicada",
+			"coste": 1330,
+			"requiere": [
+				"biologia_molecular"
+			],
+			"efectos": {
+				"produccion_agricultura": 0.05
+			},
+			"prototipo": {
+				"electronica": 20
+			},
+			"industria": 8
+		},
+		{
+			"id": "hz_drones_civiles",
+			"nombre": "Drones civiles",
+			"descripcion": "Ojos y manos que vuelan solos a donde no llega la carretera.",
+			"era": "contemporanea",
+			"rama": "transporte",
+			"tipo": "aplicada",
+			"coste": 1400,
+			"requiere": [
+				"robotica"
+			],
+			"efectos": {
+				"logistica": 0.04,
+				"exploracion": 0.05
+			},
+			"prototipo": {
+				"electronica": 20
+			},
+			"industria": 8
+		},
+		{
+			"id": "hz_diplomacia_cultural",
+			"nombre": "Diplomacia cultural",
+			"descripcion": "Las canciones cruzan fronteras que los embajadores no pueden.",
+			"era": "contemporanea",
+			"rama": "sociedad",
+			"tipo": "basica",
+			"coste": 1470,
+			"requiere": [
+				"gobernanza_global"
+			],
+			"efectos": {
+				"diplomacia": 0.06,
+				"influencia": 0.05
+			}
+		},
+		{
+			"id": "hz_cultivo_de_biomateriales",
+			"nombre": "Cultivo de biomateriales",
+			"descripcion": "Tejidos, fibras y huesos fabricados por células, no por máquinas.",
+			"era": "orbital",
+			"rama": "industria",
+			"tipo": "aplicada",
+			"coste": 1248,
+			"requiere": [
+				"fabricacion_aditiva",
+				"biologia_molecular"
+			],
+			"efectos": {
+				"produccion_industria": 0.04,
+				"salud": 0.02
+			},
+			"prototipo": {
+				"aleaciones": 20,
+				"electronica": 15
+			},
+			"industria": 40
+		},
+		{
+			"id": "hz_turismo_orbital",
+			"nombre": "Turismo orbital",
+			"descripcion": "Ver el mundo desde arriba cambia a quien vuelve.",
+			"era": "orbital",
+			"rama": "cultura",
+			"tipo": "aplicada",
+			"coste": 1326,
+			"requiere": [
+				"vuelo_tripulado"
+			],
+			"efectos": {
+				"bienestar": 0.02,
+				"influencia": 0.04
+			},
+			"prototipo": {
+				"aleaciones": 20,
+				"electronica": 15
+			},
+			"industria": 40
+		},
+		{
+			"id": "hz_agricultura_en_microgravedad",
+			"nombre": "Agricultura en microgravedad",
+			"descripcion": "Plantas que no saben dónde es abajo y crecen igual.",
+			"era": "orbital",
+			"rama": "industria",
+			"tipo": "aplicada",
+			"coste": 1404,
+			"requiere": [
+				"estaciones_orbitales"
+			],
+			"efectos": {
+				"soporte_vital": 0.06,
+				"autonomia": 0.04
+			},
+			"prototipo": {
+				"aleaciones": 20,
+				"electronica": 15
+			},
+			"industria": 40
+		},
+		{
+			"id": "hz_remolcadores_orbitales",
+			"nombre": "Remolcadores orbitales",
+			"descripcion": "Pequeñas naves que mueven carga entre órbitas sin gastar un cohete.",
+			"era": "orbital",
+			"rama": "espacio",
+			"tipo": "aplicada",
+			"coste": 1482,
+			"requiere": [
+				"acoplamiento_orbital",
+				"propulsion_ionica"
+			],
+			"efectos": {
+				"capacidad_lanzamiento": 0.08,
+				"logistica": 0.04
+			},
+			"prototipo": {
+				"aleaciones": 20,
+				"electronica": 15
+			},
+			"industria": 40
+		},
+		{
+			"id": "hz_teledeteccion",
+			"nombre": "Teledetección",
+			"descripcion": "Desde la órbita se ve la sequía antes de que llegue al campo.",
+			"era": "orbital",
+			"rama": "ciencia",
+			"tipo": "aplicada",
+			"coste": 1560,
+			"requiere": [
+				"satelites"
+			],
+			"efectos": {
+				"produccion_agricultura": 0.04,
+				"restauracion": 0.05
+			},
+			"prototipo": {
+				"aleaciones": 20,
+				"electronica": 15
+			},
+			"industria": 40
+		},
+		{
+			"id": "hz_red_orbital_de_datos",
+			"nombre": "Red orbital de datos",
+			"descripcion": "Conexión en cualquier punto del planeta, también en mitad del mar.",
+			"era": "orbital",
+			"rama": "informacion",
+			"tipo": "aplicada",
+			"coste": 1638,
+			"requiere": [
+				"satelites",
+				"redes_inteligentes"
+			],
+			"efectos": {
+				"educacion": 0.03,
+				"capacidad_administrativa": 2.0
+			},
+			"prototipo": {
+				"aleaciones": 20,
+				"electronica": 15
+			},
+			"industria": 40
+		},
+		{
+			"id": "hz_energia_transmitida",
+			"nombre": "Energía transmitida",
+			"descripcion": "Paneles en órbita envían su energía al suelo en un haz.",
+			"era": "orbital",
+			"rama": "energia",
+			"tipo": "aplicada",
+			"coste": 1716,
+			"requiere": [
+				"paneles_solares_espaciales"
+			],
+			"efectos": {
+				"produccion_energia": 0.08
+			},
+			"prototipo": {
+				"aleaciones": 20,
+				"electronica": 15
+			},
+			"industria": 40
+		},
+		{
+			"id": "hz_tratado_de_la_orbita_comun",
+			"nombre": "Tratado de la órbita común",
+			"descripcion": "El cielo cercano es de todos y de nadie: reglas para no llenarlo de chatarra.",
+			"era": "orbital",
+			"rama": "sociedad",
+			"tipo": "basica",
+			"coste": 1794,
+			"requiere": [
+				"derecho_espacial"
+			],
+			"efectos": {
+				"diplomacia": 0.05,
+				"estabilidad": 0.02
+			}
+		},
+		{
+			"id": "hz_vida_en_tripulacion",
+			"nombre": "Vida en tripulación",
+			"descripcion": "Costumbres para convivir meses en una lata sin odiarse.",
+			"era": "orbital",
+			"rama": "cultura",
+			"tipo": "basica",
+			"coste": 1872,
+			"requiere": [
+				"psicologia_aislamiento"
+			],
+			"efectos": {
+				"soporte_vital": 0.04,
+				"militar_moral": 0.03
+			}
+		},
+		{
+			"id": "hz_escudos_whipple",
+			"nombre": "Escudos contra micrometeoritos",
+			"descripcion": "Capas finas y separadas que deshacen el proyectil antes de que toque el casco.",
+			"era": "orbital",
+			"rama": "espacio",
+			"tipo": "aplicada",
+			"coste": 1248,
+			"requiere": [
+				"trajes_presurizados"
+			],
+			"efectos": {
+				"mantenimiento": -0.03
+			},
+			"prototipo": {
+				"aleaciones": 20,
+				"electronica": 15
+			},
+			"industria": 40
+		},
+		{
+			"id": "hz_simulacion_cuantica",
+			"nombre": "Simulación cuántica",
+			"descripcion": "Calcular una molécula con átomos de verdad haciendo de ábaco.",
+			"era": "orbital",
+			"rama": "ciencia",
+			"tipo": "basica",
+			"coste": 1326,
+			"requiere": [
+				"computacion_cuantica"
+			],
+			"efectos": {
+				"investigacion": 0.06,
+				"investigacion_basica": 0.05
+			}
+		},
+		{
+			"id": "hz_proyectiles_cineticos",
+			"nombre": "Proyectiles cinéticos orbitales",
+			"descripcion": "Una barra de metal soltada desde arriba no necesita explosivo.",
+			"era": "orbital",
+			"rama": "militar",
+			"tipo": "aplicada",
+			"coste": 1404,
+			"requiere": [
+				"defensa_orbital"
+			],
+			"efectos": {
+				"militar_fuerza": 0.05,
+				"asedio": 0.05
+			},
+			"prototipo": {
+				"aleaciones": 20,
+				"electronica": 15
+			},
+			"industria": 40
+		},
+		{
+			"id": "hz_superconductores_a_medida",
+			"nombre": "Superconductores a medida",
+			"descripcion": "Cables sin pérdidas diseñados átomo a átomo.",
+			"era": "interplanetaria",
+			"rama": "industria",
+			"tipo": "aplicada",
+			"coste": 4880,
+			"requiere": [
+				"superconductores",
+				"nanofabricacion"
+			],
+			"efectos": {
+				"produccion_energia": 0.08,
+				"mantenimiento": -0.03
+			},
+			"prototipo": {
+				"aleaciones": 40,
+				"componentes": 20
+			},
+			"industria": 80
+		},
+		{
+			"id": "hz_mineria_cometaria",
+			"nombre": "Minería cometaria",
+			"descripcion": "Montañas de hielo y gas que pasan cerca una vez por siglo.",
+			"era": "interplanetaria",
+			"rama": "espacio",
+			"tipo": "aplicada",
+			"coste": 5185,
+			"requiere": [
+				"mineria_espacial",
+				"remolcadores_asteroides"
+			],
+			"efectos": {
+				"produccion_extraccion": 0.06
+			},
+			"prototipo": {
+				"aleaciones": 40,
+				"componentes": 20
+			},
+			"industria": 80
+		},
+		{
+			"id": "hz_jardines_bajo_cupula",
+			"nombre": "Jardines bajo cúpula",
+			"descripcion": "Un bosque entero bajo cristal en un mundo sin aire.",
+			"era": "interplanetaria",
+			"rama": "industria",
+			"tipo": "aplicada",
+			"coste": 5490,
+			"requiere": [
+				"ecosistemas_artificiales"
+			],
+			"efectos": {
+				"soporte_vital": 0.08,
+				"bienestar": 0.03
+			},
+			"prototipo": {
+				"aleaciones": 40,
+				"componentes": 20
+			},
+			"industria": 80
+		},
+		{
+			"id": "hz_ciudades_en_tubos_de_lava",
+			"nombre": "Ciudades en tubos de lava",
+			"descripcion": "Túneles naturales que protegen de la radiación mejor que cualquier blindaje.",
+			"era": "interplanetaria",
+			"rama": "espacio",
+			"tipo": "aplicada",
+			"coste": 5795,
+			"requiere": [
+				"ciudades_presurizadas"
+			],
+			"efectos": {
+				"habitabilidad": 0.05,
+				"soporte_vital": 0.04
+			},
+			"prototipo": {
+				"aleaciones": 40,
+				"componentes": 20
+			},
+			"industria": 80
+		},
+		{
+			"id": "hz_comercio_interplanetario",
+			"nombre": "Comercio interplanetario",
+			"descripcion": "Contratos que tardan meses en cumplirse y años en cobrarse.",
+			"era": "interplanetaria",
+			"rama": "sociedad",
+			"tipo": "basica",
+			"coste": 6100,
+			"requiere": [
+				"puertos_espaciales",
+				"gobierno_distribuido"
+			],
+			"efectos": {
+				"comercio_capacidad": 0.1,
+				"produccion_comercio": 0.06
+			}
+		},
+		{
+			"id": "hz_mentes_asistentes",
+			"nombre": "Mentes asistentes",
+			"descripcion": "Cada persona con un consejero que nunca duerme ni olvida.",
+			"era": "interplanetaria",
+			"rama": "informacion",
+			"tipo": "aplicada",
+			"coste": 6405,
+			"requiere": [
+				"ia_general"
+			],
+			"efectos": {
+				"educacion": 0.05,
+				"investigacion": 0.05
+			},
+			"prototipo": {
+				"aleaciones": 40,
+				"componentes": 20
+			},
+			"industria": 80
+		},
+		{
+			"id": "hz_medicina_regenerativa",
+			"nombre": "Medicina regenerativa",
+			"descripcion": "Órganos nuevos crecidos de las propias células.",
+			"era": "interplanetaria",
+			"rama": "medicina",
+			"tipo": "aplicada",
+			"coste": 6710,
+			"requiere": [
+				"longevidad"
+			],
+			"efectos": {
+				"longevidad": 0.06,
+				"mortalidad": -0.02
+			},
+			"prototipo": {
+				"aleaciones": 40,
+				"componentes": 20
+			},
+			"industria": 80
+		},
+		{
+			"id": "hz_espejos_orbitales",
+			"nombre": "Espejos orbitales",
+			"descripcion": "Luz de sobra para calentar un polo o derretir un casquete.",
+			"era": "interplanetaria",
+			"rama": "energia",
+			"tipo": "aplicada",
+			"coste": 7015,
+			"requiere": [
+				"terraformacion"
+			],
+			"efectos": {
+				"terraformacion": 0.1,
+				"produccion_energia": 0.04
+			},
+			"prototipo": {
+				"aleaciones": 40,
+				"componentes": 20
+			},
+			"industria": 80
+		},
+		{
+			"id": "hz_democracia_liquida",
+			"nombre": "Democracia líquida",
+			"descripcion": "Cada cual vota lo que entiende y delega lo demás en quien quiera.",
+			"era": "interplanetaria",
+			"rama": "sociedad",
+			"tipo": "basica",
+			"coste": 7320,
+			"requiere": [
+				"gobierno_distribuido"
+			],
+			"efectos": {
+				"legitimidad": 0.04,
+				"corrupcion": -0.03
+			}
+		},
+		{
+			"id": "hz_guerra_de_enjambres",
+			"nombre": "Guerra de enjambres",
+			"descripcion": "Mil naves baratas valen más que una cara.",
+			"era": "interplanetaria",
+			"rama": "militar",
+			"tipo": "aplicada",
+			"coste": 4880,
+			"requiere": [
+				"doctrina_de_vacio",
+				"robotica_autonoma_espacial"
+			],
+			"efectos": {
+				"militar_fuerza": 0.06
+			},
+			"prototipo": {
+				"aleaciones": 40,
+				"componentes": 20
+			},
+			"industria": 80
+		},
+		{
+			"id": "hz_jardineria_planetaria",
+			"nombre": "Jardinería planetaria",
+			"descripcion": "Sembrar un mundo con la paciencia de quien no verá el bosque.",
+			"era": "interplanetaria",
+			"rama": "ciencia",
+			"tipo": "basica",
+			"coste": 5185,
+			"requiere": [
+				"planetologia_comparada"
+			],
+			"efectos": {
+				"terraformacion": 0.08,
+				"restauracion": 0.06
+			}
+		},
+		{
+			"id": "hz_reactores_de_helio3",
+			"nombre": "Reactores de helio-3",
+			"descripcion": "Fusión limpia con combustible traído de los gigantes gaseosos.",
+			"era": "interplanetaria",
+			"rama": "energia",
+			"tipo": "aplicada",
+			"coste": 5490,
+			"requiere": [
+				"fusion_nuclear",
+				"mineria_espacial"
+			],
+			"efectos": {
+				"produccion_energia": 0.1,
+				"contaminacion": -0.04
+			},
+			"prototipo": {
+				"aleaciones": 40,
+				"componentes": 20
+			},
+			"industria": 80
+		},
+		{
+			"id": "hz_ascetismo_del_vacio",
+			"nombre": "Ascetismo del vacío",
+			"descripcion": "Vivir con poco deja de ser pobreza y pasa a ser orgullo.",
+			"era": "interplanetaria",
+			"rama": "cultura",
+			"tipo": "basica",
+			"coste": 5795,
+			"requiere": [
+				"habitats_rotatorios"
+			],
+			"efectos": {
+				"consumo_bienes": -0.05,
+				"estabilidad": 0.03
+			}
+		},
+		{
+			"id": "hz_memoria_cristalina",
+			"nombre": "Memoria cristalina",
+			"descripcion": "Bibliotecas enteras grabadas en un cristal que dura eones.",
+			"era": "interestelar",
+			"rama": "informacion",
+			"tipo": "aplicada",
+			"coste": 9000,
+			"requiere": [
+				"fisica_unificada",
+				"sintesis_molecular"
+			],
+			"efectos": {
+				"investigacion": 0.06,
+				"educacion": 0.04
+			},
+			"prototipo": {
+				"componentes": 150,
+				"nanomateriales": 40
+			},
+			"industria": 6
+		},
+		{
+			"id": "hz_diplomacia_entre_especies",
+			"nombre": "Diplomacia entre especies",
+			"descripcion": "Negociar con quien no comparte ni tus sentidos ni tu idea del tiempo.",
+			"era": "interestelar",
+			"rama": "sociedad",
+			"tipo": "basica",
+			"coste": 9563,
+			"requiere": [
+				"xenolinguistica",
+				"etica_interespecies"
+			],
+			"efectos": {
+				"diplomacia": 0.1
+			}
+		},
+		{
+			"id": "hz_terraformacion_acelerada",
+			"nombre": "Terraformación acelerada",
+			"descripcion": "Máquinas que fabrican atmósfera molécula a molécula.",
+			"era": "interestelar",
+			"rama": "espacio",
+			"tipo": "aplicada",
+			"coste": 10125,
+			"requiere": [
+				"sintesis_molecular",
+				"terraformacion"
+			],
+			"efectos": {
+				"terraformacion": 0.15
+			},
+			"prototipo": {
+				"componentes": 150,
+				"nanomateriales": 40
+			},
+			"industria": 6
+		},
+		{
+			"id": "hz_arcas_semilla",
+			"nombre": "Arcas semilla",
+			"descripcion": "Naves pequeñas que llevan dormida una biosfera entera.",
+			"era": "interestelar",
+			"rama": "espacio",
+			"tipo": "aplicada",
+			"coste": 10688,
+			"requiere": [
+				"hibernacion",
+				"criogenia"
+			],
+			"efectos": {
+				"habitabilidad": 0.05,
+				"alcance_naves": 0.05
+			},
+			"prototipo": {
+				"componentes": 150,
+				"nanomateriales": 40
+			},
+			"industria": 6
+		},
+		{
+			"id": "hz_red_de_balizas",
+			"nombre": "Red de balizas",
+			"descripcion": "Faros entre las estrellas: nadie vuelve a perderse.",
+			"era": "interestelar",
+			"rama": "espacio",
+			"tipo": "aplicada",
+			"coste": 11250,
+			"requiere": [
+				"cartografia_estelar"
+			],
+			"efectos": {
+				"velocidad_naves": 0.05,
+				"exploracion": 0.1
+			},
+			"prototipo": {
+				"componentes": 150,
+				"nanomateriales": 40
+			},
+			"industria": 6
+		},
+		{
+			"id": "hz_arqueologia_estelar",
+			"nombre": "Arqueología estelar",
+			"descripcion": "Leer en las ruinas de otros lo que nos espera a nosotros.",
+			"era": "interestelar",
+			"rama": "ciencia",
+			"tipo": "basica",
+			"coste": 11812,
+			"requiere": [
+				"xenoarqueologia"
+			],
+			"efectos": {
+				"exploracion": 0.1,
+				"investigacion_basica": 0.05
+			}
+		},
+		{
+			"id": "hz_economia_del_tiempo_lento",
+			"nombre": "Economía del tiempo lento",
+			"descripcion": "Inversiones que rinden cuando los nietos del inversor ya son viejos.",
+			"era": "interestelar",
+			"rama": "sociedad",
+			"tipo": "basica",
+			"coste": 12375,
+			"requiere": [
+				"naves_generacionales"
+			],
+			"efectos": {
+				"comercio_capacidad": 0.08,
+				"estabilidad": 0.03
+			}
+		},
+		{
+			"id": "hz_corazas_de_campo",
+			"nombre": "Corazas de campo",
+			"descripcion": "Un campo que desvía lo que el metal no podría parar.",
+			"era": "interestelar",
+			"rama": "militar",
+			"tipo": "aplicada",
+			"coste": 12938,
+			"requiere": [
+				"campos_deflectores"
+			],
+			"efectos": {
+				"militar_fuerza": 0.05,
+				"militar_moral": 0.03
+			},
+			"prototipo": {
+				"componentes": 150,
+				"nanomateriales": 40
+			},
+			"industria": 6
+		},
+		{
+			"id": "hz_bioformas_adaptadas",
+			"nombre": "Bioformas adaptadas",
+			"descripcion": "Cuerpos rediseñados para respirar el aire de cada mundo.",
+			"era": "interestelar",
+			"rama": "medicina",
+			"tipo": "aplicada",
+			"coste": 13500,
+			"requiere": [
+				"xenobiologia",
+				"astrobiologia_avanzada"
+			],
+			"efectos": {
+				"habitabilidad": 0.1
+			},
+			"prototipo": {
+				"componentes": 150,
+				"nanomateriales": 40
+			},
+			"industria": 6
+		},
+		{
+			"id": "hz_motores_de_salto",
+			"nombre": "Motores de salto",
+			"descripcion": "Plegar el camino en vez de recorrerlo. Nadie sabe si es posible.",
+			"era": "interestelar",
+			"rama": "espacio",
+			"tipo": "aplicada",
+			"coste": 9000,
+			"requiere": [
+				"motor_curvatura",
+				"fisica_exotica"
+			],
+			"efectos": {
+				"velocidad_naves": 0.15
+			},
+			"prototipo": {
+				"componentes": 150,
+				"nanomateriales": 40
+			},
+			"industria": 6,
+			"especulativa": true
+		},
+		{
+			"id": "hz_tradicion_viajera",
+			"nombre": "Tradición viajera",
+			"descripcion": "El hogar es la nave y el destino, una excusa. Incompatible con la tradición arraigada.",
+			"era": "interestelar",
+			"rama": "cultura",
+			"tipo": "basica",
+			"coste": 9563,
+			"requiere": [
+				"naves_generacionales"
+			],
+			"efectos": {
+				"exploracion": 0.15,
+				"alcance_naves": 0.08
+			},
+			"excluye": [
+				"hz_tradicion_arraigada"
+			]
+		},
+		{
+			"id": "hz_tradicion_arraigada",
+			"nombre": "Tradición arraigada",
+			"descripcion": "Cada mundo es un jardín que se cuida durante mil años. Incompatible con la tradición viajera.",
+			"era": "interestelar",
+			"rama": "cultura",
+			"tipo": "basica",
+			"coste": 10125,
+			"requiere": [
+				"soporte_vital_perpetuo"
+			],
+			"efectos": {
+				"estabilidad": 0.06,
+				"restauracion": 0.1
+			},
+			"excluye": [
+				"hz_tradicion_viajera"
+			]
+		},
+		{
+			"id": "hz_sondas_embajadoras",
+			"nombre": "Sondas embajadoras",
+			"descripcion": "Máquinas que saludan en nuestro nombre siglos antes de que lleguemos.",
+			"era": "interestelar",
+			"rama": "espacio",
+			"tipo": "aplicada",
+			"coste": 10688,
+			"requiere": [
+				"sondas_autorreplicantes",
+				"xenolinguistica"
+			],
+			"efectos": {
+				"diplomacia": 0.05,
+				"exploracion": 0.08
+			},
+			"prototipo": {
+				"componentes": 150,
+				"nanomateriales": 40
+			},
+			"industria": 6
+		},
+		{
+			"id": "hz_forja_de_materia_degenerada",
+			"nombre": "Forja de materia degenerada",
+			"descripcion": "Materia aplastada hasta que un dedal pesa como una montaña.",
+			"era": "galactica",
+			"rama": "industria",
+			"tipo": "aplicada",
+			"coste": 22000,
+			"requiere": [
+				"ingenieria_agujeros_negros",
+				"materia_exotica_aplicada"
+			],
+			"efectos": {
+				"produccion_industria": 0.08
+			},
+			"prototipo": {
+				"nanomateriales": 80,
+				"componentes": 120
+			},
+			"industria": 400
+		},
+		{
+			"id": "hz_senado_de_las_estrellas",
+			"nombre": "Senado de las estrellas",
+			"descripcion": "Diez mil mundos con voz y una sola sala donde oírlos.",
+			"era": "galactica",
+			"rama": "sociedad",
+			"tipo": "basica",
+			"coste": 23375,
+			"requiere": [
+				"federalismo_estelar"
+			],
+			"efectos": {
+				"capacidad_administrativa": 6.0,
+				"legitimidad": 0.04
+			}
+		},
+		{
+			"id": "hz_bibliotecas_vivas",
+			"nombre": "Bibliotecas vivas",
+			"descripcion": "Archivos que se leen, se discuten y se corrigen a sí mismos.",
+			"era": "galactica",
+			"rama": "informacion",
+			"tipo": "aplicada",
+			"coste": 24750,
+			"requiere": [
+				"archivo_universal"
+			],
+			"efectos": {
+				"investigacion": 0.08,
+				"educacion": 0.05
+			},
+			"prototipo": {
+				"nanomateriales": 80,
+				"componentes": 120
+			},
+			"industria": 400
+		},
+		{
+			"id": "hz_ecologia_de_sistemas_estelares",
+			"nombre": "Ecología de sistemas estelares",
+			"descripcion": "Tratar un sistema entero como un único jardín.",
+			"era": "galactica",
+			"rama": "ciencia",
+			"tipo": "basica",
+			"coste": 26125,
+			"requiere": [
+				"ingenieria_estelar"
+			],
+			"efectos": {
+				"restauracion": 0.1,
+				"habitabilidad": 0.05
+			}
+		},
+		{
+			"id": "hz_mercados_de_sector",
+			"nombre": "Mercados de sector",
+			"descripcion": "Bolsas donde se compran cosechas que aún no se han sembrado en mundos lejanos.",
+			"era": "galactica",
+			"rama": "sociedad",
+			"tipo": "aplicada",
+			"coste": 27500,
+			"requiere": [
+				"administracion_sectorial"
+			],
+			"efectos": {
+				"produccion_comercio": 0.1,
+				"impuestos_eficiencia": 0.04
+			},
+			"prototipo": {
+				"nanomateriales": 80,
+				"componentes": 120
+			},
+			"industria": 400
+		},
+		{
+			"id": "hz_flotas_guardianas",
+			"nombre": "Flotas guardianas",
+			"descripcion": "Escuadras que patrullan solas durante siglos y solo despiertan si hace falta.",
+			"era": "galactica",
+			"rama": "militar",
+			"tipo": "aplicada",
+			"coste": 28875,
+			"requiere": [
+				"doctrina_de_flota",
+				"enjambres_autonomos"
+			],
+			"efectos": {
+				"militar_suministro": 0.08,
+				"deteccion": 0.06
+			},
+			"prototipo": {
+				"nanomateriales": 80,
+				"componentes": 120
+			},
+			"industria": 400
+		},
+		{
+			"id": "hz_cosecha_de_nebulosas",
+			"nombre": "Cosecha de nebulosas",
+			"descripcion": "Redes magnéticas que recogen el gas del que nacen las estrellas.",
+			"era": "galactica",
+			"rama": "energia",
+			"tipo": "aplicada",
+			"coste": 30250,
+			"requiere": [
+				"captacion_estelar"
+			],
+			"efectos": {
+				"produccion_extraccion": 0.1,
+				"produccion_energia": 0.05
+			},
+			"prototipo": {
+				"nanomateriales": 80,
+				"componentes": 120
+			},
+			"industria": 400
+		},
+		{
+			"id": "hz_portales_mercantes",
+			"nombre": "Portales mercantes",
+			"descripcion": "Puertas fijas entre sistemas, abiertas al comercio. Pura especulación, por ahora.",
+			"era": "galactica",
+			"rama": "espacio",
+			"tipo": "aplicada",
+			"coste": 31625,
+			"requiere": [
+				"redes_portales"
+			],
+			"efectos": {
+				"comercio_capacidad": 0.2,
+				"velocidad_naves": 0.1
+			},
+			"prototipo": {
+				"nanomateriales": 80,
+				"componentes": 120
+			},
+			"industria": 400,
+			"especulativa": true
+		},
+		{
+			"id": "hz_memoria_colectiva",
+			"nombre": "Memoria colectiva",
+			"descripcion": "Recuerdos compartidos por quienes nunca se han visto.",
+			"era": "galactica",
+			"rama": "cultura",
+			"tipo": "basica",
+			"coste": 33000,
+			"requiere": [
+				"ingenieria_mental",
+				"sociologia_galactica"
+			],
+			"efectos": {
+				"estabilidad": 0.05,
+				"adopcion": 0.08
+			}
+		},
+		{
+			"id": "hz_forjas_de_planetas",
+			"nombre": "Forjas de planetas",
+			"descripcion": "Desmontar un mundo muerto para construir cien hábitats.",
+			"era": "galactica",
+			"rama": "industria",
+			"tipo": "aplicada",
+			"coste": 22000,
+			"requiere": [
+				"megaingenieria",
+				"materia_programable"
+			],
+			"efectos": {
+				"construccion": 0.1,
+				"produccion_extraccion": 0.08
+			},
+			"prototipo": {
+				"nanomateriales": 80,
+				"componentes": 120
+			},
+			"industria": 400
+		},
+		{
+			"id": "hz_cartografia_de_la_materia_oscura",
+			"nombre": "Cartografía de la materia oscura",
+			"descripcion": "El mapa de lo que no se ve explica por dónde se mueve lo que sí.",
+			"era": "galactica",
+			"rama": "ciencia",
+			"tipo": "basica",
+			"coste": 23375,
+			"requiere": [
+				"telescopios_gravitacionales",
+				"cosmologia_aplicada"
+			],
+			"efectos": {
+				"exploracion": 0.15,
+				"investigacion_basica": 0.08
+			}
+		},
+		{
+			"id": "hz_puentes_del_vacio",
+			"nombre": "Puentes del vacío",
+			"descripcion": "Atajos estables entre galaxias. Especulación en el límite de la física.",
+			"era": "intergalactica",
+			"rama": "espacio",
+			"tipo": "aplicada",
+			"coste": 46400,
+			"requiere": [
+				"hipercurvatura"
+			],
+			"efectos": {
+				"velocidad_naves": 0.2,
+				"alcance_naves": 0.2
+			},
+			"prototipo": {
+				"nanomateriales": 200,
+				"computronio": 40
+			},
+			"industria": 900,
+			"especulativa": true
+		},
+		{
+			"id": "hz_cronicas_del_cumulo",
+			"nombre": "Crónicas del cúmulo",
+			"descripcion": "Una historia común para pueblos que tardan milenios en escribirse.",
+			"era": "intergalactica",
+			"rama": "cultura",
+			"tipo": "basica",
+			"coste": 49300,
+			"requiere": [
+				"archivos_civilizatorios"
+			],
+			"efectos": {
+				"estabilidad": 0.05,
+				"legitimidad": 0.04
+			}
+		},
+		{
+			"id": "hz_economia_de_supercumulo",
+			"nombre": "Economía de supercúmulo",
+			"descripcion": "Presupuestos que se cuentan en estrellas y plazos que se cuentan en eras.",
+			"era": "intergalactica",
+			"rama": "sociedad",
+			"tipo": "basica",
+			"coste": 52200,
+			"requiere": [
+				"gobierno_cosmico",
+				"cosecha_intergalactica"
+			],
+			"efectos": {
+				"impuestos_eficiencia": 0.06,
+				"comercio_capacidad": 0.1
+			}
+		},
+		{
+			"id": "hz_semillas_galacticas",
+			"nombre": "Semillas galácticas",
+			"descripcion": "Arcas autónomas que fundan una civilización allí donde llegan.",
+			"era": "intergalactica",
+			"rama": "espacio",
+			"tipo": "aplicada",
+			"coste": 55100,
+			"requiere": [
+				"arcas_intergalacticas"
+			],
+			"efectos": {
+				"alcance_naves": 0.1,
+				"autonomia": 0.1
+			},
+			"prototipo": {
+				"nanomateriales": 200,
+				"computronio": 40
+			},
+			"industria": 900
+		},
+		{
+			"id": "hz_diplomacia_de_eones",
+			"nombre": "Diplomacia de eones",
+			"descripcion": "Tratados pensados para durar más que las especies que los firman.",
+			"era": "intergalactica",
+			"rama": "sociedad",
+			"tipo": "basica",
+			"coste": 58000,
+			"requiere": [
+				"culturas_divergentes",
+				"comunicacion_cosmica"
+			],
+			"efectos": {
+				"diplomacia": 0.12,
+				"influencia": 0.08
+			}
+		},
+		{
+			"id": "hz_baluartes_del_vacio",
+			"nombre": "Baluartes del vacío",
+			"descripcion": "Fortalezas a la deriva entre galaxias, donde nadie espera encontrar nada.",
+			"era": "intergalactica",
+			"rama": "militar",
+			"tipo": "aplicada",
+			"coste": 60900,
+			"requiere": [
+				"defensa_de_cumulo"
+			],
+			"efectos": {
+				"capacidad_fortificacion": 0.2,
+				"deteccion": 0.08
+			},
+			"prototipo": {
+				"nanomateriales": 200,
+				"computronio": 40
+			},
+			"industria": 900
+		},
+		{
+			"id": "hz_faros_de_cuasar",
+			"nombre": "Faros de cuásar",
+			"descripcion": "Encender a propósito el objeto más brillante del universo.",
+			"era": "intergalactica",
+			"rama": "energia",
+			"tipo": "aplicada",
+			"coste": 63800,
+			"requiere": [
+				"balizas_cosmologicas",
+				"conversion_energia_materia"
+			],
+			"efectos": {
+				"produccion_energia": 0.15,
+				"influencia": 0.1
+			},
+			"prototipo": {
+				"nanomateriales": 200,
+				"computronio": 40
+			},
+			"industria": 900
+		},
+		{
+			"id": "hz_mentes_de_galaxia",
+			"nombre": "Mentes de galaxia",
+			"descripcion": "Una sola conciencia repartida entre cien mil soles.",
+			"era": "intergalactica",
+			"rama": "informacion",
+			"tipo": "aplicada",
+			"coste": 66700,
+			"requiere": [
+				"conciencia_distribuida"
+			],
+			"efectos": {
+				"investigacion": 0.12,
+				"capacidad_administrativa": 10.0
+			},
+			"prototipo": {
+				"nanomateriales": 200,
+				"computronio": 40
+			},
+			"industria": 900
+		},
+		{
+			"id": "hz_arqueologia_cosmica",
+			"nombre": "Arqueología cósmica",
+			"descripcion": "Buscar en el fondo del cielo las huellas de quienes vinieron antes que nadie.",
+			"era": "intergalactica",
+			"rama": "ciencia",
+			"tipo": "basica",
+			"coste": 69600,
+			"requiere": [
+				"archivos_civilizatorios"
+			],
+			"efectos": {
+				"exploracion": 0.2,
+				"investigacion_basica": 0.1
+			}
+		},
+		{
+			"id": "hz_jardines_de_realidad",
+			"nombre": "Jardines de realidad",
+			"descripcion": "Cultivar leyes físicas como quien cultiva rosales. Especulativo.",
+			"era": "trascendencia",
+			"rama": "ciencia",
+			"tipo": "aplicada",
+			"coste": 96000,
+			"requiere": [
+				"ingenieria_realidad"
+			],
+			"efectos": {
+				"investigacion": 0.15,
+				"habitabilidad": 0.1
+			},
+			"prototipo": {
+				"computronio": 30,
+				"antimateria": 10
+			},
+			"industria": 12,
+			"especulativa": true
+		},
+		{
+			"id": "hz_herencia_biologica",
+			"nombre": "Herencia biológica",
+			"descripcion": "Seguir naciendo, creciendo y muriendo por decisión propia. Incompatible con la comunión de mentes.",
+			"era": "trascendencia",
+			"rama": "cultura",
+			"tipo": "basica",
+			"coste": 102000,
+			"requiere": [
+				"bioingenieria_perpetua"
+			],
+			"efectos": {
+				"bienestar": 0.08,
+				"natalidad": 0.05
+			},
+			"excluye": [
+				"hz_comunion_de_mentes"
+			]
+		},
+		{
+			"id": "hz_comunion_de_mentes",
+			"nombre": "Comunión de mentes",
+			"descripcion": "Dejar de ser muchos sin dejar de ser cada uno. Incompatible con la herencia biológica.",
+			"era": "trascendencia",
+			"rama": "informacion",
+			"tipo": "basica",
+			"coste": 108000,
+			"requiere": [
+				"mentes_digitales",
+				"integracion_neuronal"
+			],
+			"efectos": {
+				"investigacion": 0.15,
+				"estabilidad": 0.08
+			},
+			"excluye": [
+				"hz_herencia_biologica"
+			]
+		},
+		{
+			"id": "hz_ingenieria_de_la_entropia",
+			"nombre": "Ingeniería de la entropía",
+			"descripcion": "Retrasar el final de todas las cosas. Especulación pura.",
+			"era": "trascendencia",
+			"rama": "energia",
+			"tipo": "aplicada",
+			"coste": 114000,
+			"requiere": [
+				"ingenieria_del_vacio",
+				"manipulacion_espaciotiempo"
+			],
+			"efectos": {
+				"produccion_energia": 0.2,
+				"mantenimiento": -0.1
+			},
+			"prototipo": {
+				"computronio": 30,
+				"antimateria": 10
+			},
+			"industria": 12,
+			"especulativa": true
+		},
+		{
+			"id": "hz_archivo_eterno",
+			"nombre": "Archivo eterno",
+			"descripcion": "Todo lo que alguien supo alguna vez, a salvo del tiempo.",
+			"era": "trascendencia",
+			"rama": "informacion",
+			"tipo": "aplicada",
+			"coste": 120000,
+			"requiere": [
+				"computacion_extrema"
+			],
+			"efectos": {
+				"educacion": 0.1,
+				"investigacion": 0.08
+			},
+			"prototipo": {
+				"computronio": 30,
+				"antimateria": 10
+			},
+			"industria": 12
+		},
+		{
+			"id": "hz_etica_de_los_creadores",
+			"nombre": "Ética de los creadores",
+			"descripcion": "Qué se le debe a un universo que has hecho tú.",
+			"era": "trascendencia",
+			"rama": "sociedad",
+			"tipo": "basica",
+			"coste": 126000,
+			"requiere": [
+				"filosofia_posbiologica",
+				"universos_de_bolsillo"
+			],
+			"efectos": {
+				"legitimidad": 0.08,
+				"diplomacia": 0.08
+			}
+		},
+		{
+			"id": "hz_cuerpos_estelares",
+			"nombre": "Cuerpos estelares",
+			"descripcion": "Habitar una estrella como antes se habitaba un cuerpo.",
+			"era": "trascendencia",
+			"rama": "industria",
+			"tipo": "aplicada",
+			"coste": 132000,
+			"requiere": [
+				"cuerpos_sinteticos"
+			],
+			"efectos": {
+				"longevidad": 0.2,
+				"produccion_energia": 0.1
+			},
+			"prototipo": {
+				"computronio": 30,
+				"antimateria": 10
+			},
+			"industria": 12
+		},
+		{
+			"id": "hz_centinelas_del_alba",
+			"nombre": "Centinelas del alba",
+			"descripcion": "Guardianes que seguirán vigilando cuando ya no quede nadie a quien proteger.",
+			"era": "trascendencia",
+			"rama": "militar",
+			"tipo": "aplicada",
+			"coste": 138000,
+			"requiere": [
+				"guardianes_persistentes"
+			],
+			"efectos": {
+				"militar_fuerza": 0.1,
+				"militar_moral": 0.1
+			},
+			"prototipo": {
+				"computronio": 30,
+				"antimateria": 10
+			},
+			"industria": 12
+		},
+		{
+			"id": "hz_economia_del_don",
+			"nombre": "Economía del don",
+			"descripcion": "Cuando sobra de todo, lo único que vale es lo que se regala.",
+			"era": "trascendencia",
+			"rama": "sociedad",
+			"tipo": "basica",
+			"coste": 144000,
+			"requiere": [
+				"economia_de_abundancia"
+			],
+			"efectos": {
+				"bienestar": 0.1,
+				"desigualdad": -0.1
+			}
+		}
+	]
+}

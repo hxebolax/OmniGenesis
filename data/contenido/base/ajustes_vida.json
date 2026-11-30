@@ -1,0 +1,59 @@
+{
+	"formato": 1,
+	"seccion": "ajustes",
+	"elementos": [
+		{
+			"id": "biologia",
+			"valores": {
+				"tasa_prebiotica": 0.12,
+				"tasa_crecimiento": 0.35,
+				"tasa_variacion": 3.0,
+				"umbral_aptitud": 0.35,
+				"prob_especiacion": 0.1,
+				"max_linajes": 18,
+				"prob_catastrofe": 0.02,
+				"prob_enfermedad": 0.012,
+				"poblacion_inicial": 40.0,
+				"coste_especializar": 8.0,
+				"coste_simbiosis": 5.0,
+				"reembolso_perder": 0.3
+			}
+		},
+		{
+			"id": "ecologia",
+			"valores": {
+				"periodo_ciclo": 8,
+				"amplitud_ciclo": 1.5,
+				"degradacion_contaminacion": 0.05,
+				"umbral_contaminacion": 0.3,
+				"difusion": 0.05,
+				"forzamiento_contaminacion": 6.0,
+				"forzamiento_co2": 20.0,
+				"recuperacion": 0.01,
+				"regeneracion": 0.15,
+				"prob_pandemia": 0.004,
+				"coste_terraformar": {
+					"maquinaria": 4.0,
+					"quimicos": 6.0
+				},
+				"coste_restaurar": {
+					"herramientas": 8.0
+				},
+				"efecto_restaurar": 0.08,
+				"terra_temperatura": 0.5,
+				"terra_agua": 0.005,
+				"terra_oxigeno": 0.002,
+				"terra_presion": 0.02,
+				"prob_contratiempo": 0.06
+			}
+		},
+		{
+			"id": "universo",
+			"valores": {
+				"num_galaxias": 48,
+				"celda_al": 14.0,
+				"sistemas_por_celda": 4
+			}
+		}
+	]
+}

@@ -1,0 +1,4 @@
+cx_Freeze>=8.7
+pytest>=9.0
+ruff>=0.17
+comtypes>=1.4

@@ -1,0 +1,113 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>OmniGénesis mod editor</title>
+<style>body{font-family:Segoe UI,Arial,sans-serif;font-size:1.1rem;line-height:1.6;max-width:52rem;margin:1rem auto;padding:0 1rem;color:#111;background:#fff}
+h1,h2,h3,h4{line-height:1.25}a{color:#0b3d91}a:focus{outline:3px solid #b35900}
+table{border-collapse:collapse;margin:1rem 0}th,td{border:1px solid #444;padding:.35rem .6rem;text-align:left;vertical-align:top}
+th{background:#e8e8e8}code{background:#eee;padding:0 .2rem}pre{background:#eee;padding:.6rem;overflow:auto}
+@media (prefers-color-scheme:dark){body{color:#f2f2f2;background:#121212}a{color:#9cc4ff}th{background:#333}code,pre{background:#2a2a2a}th,td{border-color:#aaa}}</style>
+</head>
+<body>
+<main>
+<h1>OmniGénesis mod editor</h1>
+<nav aria-label="Contents">
+<h2 id="indice">Contents</h2>
+<ul>
+<li><a href="#opening-the-editor">Opening the editor</a></li>
+<li><a href="#the-window">The window</a></li>
+<li><a href="#creating-a-mod">Creating a mod</a></li>
+<li><a href="#the-fields">The fields</a></li>
+<li><a href="#copying-from-the-original-game">Copying from the original game</a></li>
+<li><a href="#checking-the-mod">Checking the mod</a></li>
+<li><a href="#translations">Translations</a></li>
+<li><a href="#voices-and-sounds">Voices and sounds</a></li>
+<li><a href="#trying-it-in-the-game">Trying it in the game</a></li>
+<li><a href="#saving-and-the-protected-format">Saving and the protected format</a></li>
+<li><a href="#editing-the-game-s-content">Editing the game's content</a></li>
+<li><a href="#enabling-and-disabling-mods">Enabling and disabling mods</a></li>
+<li><a href="#exporting">Exporting</a></li>
+<li><a href="#patches-for-base-game-items">Patches for base game items</a></li>
+</ul>
+</nav>
+<p>The editor lets you create and modify mods and scenarios without writing files by hand. It is a separate program from the game, with Windows controls your screen reader reads.</p>
+<h2 id="opening-the-editor">Opening the editor</h2>
+<ul>
+<li>From the game: under "Mods", open the general actions and choose "Open the mod editor".</li>
+<li>From the game folder: run <code>EditorOmniGenesis.exe</code>.</li>
+<li>From source: run <code>editor.bat</code>.</li>
+</ul>
+<h2 id="the-window">The window</h2>
+<p>The window has three parts, which you move through with Tab:</p>
+<ol>
+<li>The list of sections: laws, technologies, buildings, events and the rest.</li>
+<li>The list of items in the chosen section.</li>
+<li>The form for the chosen item, with one field per piece of data.</li>
+</ol>
+<p>Every field has its label and an access key. Ctrl+H tells what the focused field is for.</p>
+<h2 id="creating-a-mod">Creating a mod</h2>
+<ol>
+<li>In the "File" menu, choose "New mod", or press Ctrl+Shift+N.</li>
+<li>Type its identifier, with lowercase letters, digits and underscore, and its name.</li>
+<li>Press Ctrl+D to complete the mod's data: version, author, description and which other mods it depends on.</li>
+<li>Choose a section in the list of sections.</li>
+<li>Press Ctrl+N to create an item and fill in its form.</li>
+<li>Press Ctrl+S to save.</li>
+</ol>
+<h2 id="the-fields">The fields</h2>
+<table>
+<thead><tr><th scope="col">Kind of field</th><th scope="col">How it is filled in</th></tr></thead>
+<tbody>
+<tr><td>Text</td><td>You type it</td></tr>
+<tr><td>Number</td><td>You type it; the editor warns if it is not a number</td></tr>
+<tr><td>Yes or no</td><td>Check box</td></tr>
+<tr><td>Option</td><td>Drop-down list</td></tr>
+<tr><td>Reference</td><td>Drop-down list with everything that exists: from the game, from other mods and from yours</td></tr>
+<tr><td>Several references</td><td>List of check boxes</td></tr>
+<tr><td>Table of name and number</td><td>One line per entry, in the form <code>key = number</code>; F4 adds an entry by choosing it from a list</td></tr>
+<tr><td>List of texts</td><td>One per line</td></tr>
+<tr><td>Lists of objects</td><td>A button opens their own editor; where there is no specific form, a JSON text box with clear error messages</td></tr>
+</tbody>
+</table>
+<p>Data the form does not know about is kept under "Other fields, as JSON".</p>
+<h2 id="copying-from-the-original-game">Copying from the original game</h2>
+<p>To change something in the game, bring it into your mod:</p>
+<ol>
+<li>In the "Item" menu, choose "Copy from the base game", or press Ctrl+J.</li>
+<li>Choose the item.</li>
+<li>If you keep its identifier, your version replaces the game's. If you give it another one, it is added as a new item.</li>
+</ol>
+<h2 id="checking-the-mod">Checking the mod</h2>
+<p>F5 reviews the whole mod: required fields, types, repeated identifiers and references to things that do not exist. Problems are shown in a list; Enter on one takes you to the failing item.</p>
+<h2 id="translations">Translations</h2>
+<p>Ctrl+T opens the mod's translations. The editor gathers the translatable texts, which are names, descriptions and event texts, and lets you type their translation for each language.</p>
+<h2 id="voices-and-sounds">Voices and sounds</h2>
+<ul>
+<li>Ctrl+G exports the script of the mod's narrated lines, to generate their voices.</li>
+<li>Ctrl+Shift+A adds a sound to the mod.</li>
+</ul>
+<h2 id="trying-it-in-the-game">Trying it in the game</h2>
+<p>F9 saves the mod, checks it and opens the game with it.</p>
+<h2 id="saving-and-the-protected-format">Saving and the protected format</h2>
+<p>The editor always saves in the protected format used by the compiled game. You can also ask for a readable copy for debugging. If you open a hand-written mod, saving converts it and the original is set aside with the <code>.json.original</code> extension.</p>
+<p>Saving is atomic: if something fails halfway, the previous mod stays intact. If the mod has serious errors, the editor asks before saving.</p>
+<h2 id="editing-the-game-s-content">Editing the game's content</h2>
+<p>The editor can also open the game's stock content, in the "Edit the base game" mode, and clearly warns that you are changing the game and not a mod. It is best not to use it: a mod that replaces items achieves the same and can be disabled.</p>
+<h2 id="enabling-and-disabling-mods">Enabling and disabling mods</h2>
+<p>Ctrl+M opens the list of installed mods to enable or disable them without deleting anything.</p>
+<h2 id="exporting">Exporting</h2>
+<p>In the "File" menu, "Export to ZIP", or Ctrl+E, creates a file to share the mod.</p>
+<h2 id="patches-for-base-game-items">Patches for base game items</h2>
+<p>A patch changes only some fields of a base game item, without copying it whole: the rest stays as the game has it even if it changes in a new version.</p>
+<ol>
+<li>Choose the section and, in the "Item" menu, "Create a patch for a base game item", or press Ctrl+P.</li>
+<li>Choose the item. The patch editor for the section opens, in JSON.</li>
+<li>Fill in the operations you need: <code>poner</code>, <code>anadir</code>, <code>fusionar</code> and <code>quitar</code>. The ones you leave empty are not saved.</li>
+<li>Accept. If a patch cannot be applied, the editor says why and does not save it.</li>
+</ol>
+<p>"Edit the patches of this section", or Ctrl+Shift+P, opens them again. "Check" (F5) also reviews the patches and the effect keys the game does not know.</p>
+</main>
+</body>
+</html>

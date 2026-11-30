@@ -1,0 +1,2518 @@
+{
+	"formato": 1,
+	"seccion": "edificios",
+	"elementos": [
+		{
+			"id": "hz_salina",
+			"nombre": "Salina",
+			"descripcion": "Charcas donde el sol deja la sal.",
+			"categoria": "extraccion",
+			"era_minima": "primitiva",
+			"requiere_tec": [
+				"hz_recoleccion_sal"
+			],
+			"coste": {
+				"piedra": 20.0,
+				"madera": 5.0
+			},
+			"turnos": 3,
+			"trabajadores": 2,
+			"entradas": {
+				"agua": 3.9
+			},
+			"salidas": {
+				"hz_sal": 6.5
+			}
+		},
+		{
+			"id": "hz_secadero",
+			"nombre": "Secadero",
+			"descripcion": "Carne y pescado en salazón que aguantan el invierno.",
+			"categoria": "industria",
+			"era_minima": "primitiva",
+			"requiere_tec": [
+				"hz_recoleccion_sal"
+			],
+			"coste": {
+				"arcilla": 15.0,
+				"piedra": 10.0
+			},
+			"turnos": 3,
+			"trabajadores": 4,
+			"entradas": {
+				"hz_sal": 2.6
+			},
+			"efectos": {
+				"almacenamiento": 850
+			}
+		},
+		{
+			"id": "hz_cueva_pintada",
+			"nombre": "Cueva pintada",
+			"descripcion": "Donde los jóvenes aprenden quiénes son.",
+			"categoria": "servicios",
+			"era_minima": "primitiva",
+			"requiere_tec": [
+				"hz_pinturas_rupestres"
+			],
+			"coste": {
+				"madera": 5.0,
+				"piedra": 5.0
+			},
+			"turnos": 1,
+			"trabajadores": 1,
+			"salidas": {
+				"servicios": 2.8
+			},
+			"efectos": {
+				"educacion": 20.0,
+				"bienestar": 9.0
+			},
+			"unico": true
+		},
+		{
+			"id": "hz_campo_de_nasas",
+			"nombre": "Campo de nasas",
+			"descripcion": "Trampas en el río y en el monte que se revisan cada mañana.",
+			"categoria": "agricultura",
+			"era_minima": "primitiva",
+			"requiere_tec": [
+				"hz_nasas_y_trampas"
+			],
+			"coste": {
+				"madera": 12.0,
+				"fibras": 10.0
+			},
+			"turnos": 3,
+			"trabajadores": 8,
+			"entradas": {
+				"fibras": 1.3
+			},
+			"salidas": {
+				"alimento": 19.8
+			}
+		},
+		{
+			"id": "hz_embarcadero",
+			"nombre": "Embarcadero de canoas",
+			"descripcion": "Una orilla despejada donde varar y cargar.",
+			"categoria": "transporte",
+			"era_minima": "primitiva",
+			"requiere_tec": [
+				"hz_canoas"
+			],
+			"coste": {
+				"piedra": 10.0,
+				"madera": 5.0
+			},
+			"turnos": 2,
+			"trabajadores": 0,
+			"efectos": {
+				"transporte_maritima": 200
+			}
+		},
+		{
+			"id": "hz_circulo_de_piedras",
+			"nombre": "Círculo de piedras",
+			"descripcion": "Piedras alineadas con el sol y la luna para contar el año.",
+			"categoria": "ciencia",
+			"era_minima": "primitiva",
+			"requiere_tec": [
+				"hz_calendario_lunar"
+			],
+			"coste": {
+				"madera": 10.0,
+				"piedra": 10.0
+			},
+			"turnos": 3,
+			"trabajadores": 3,
+			"salidas": {
+				"conocimiento": 2.4
+			},
+			"unico": true
+		},
+		{
+			"id": "hz_choza_del_chaman",
+			"nombre": "Choza del chamán",
+			"descripcion": "Hierbas, humo y palabras para el cuerpo y el ánimo.",
+			"categoria": "servicios",
+			"era_minima": "primitiva",
+			"requiere_tec": [
+				"hz_chamanismo"
+			],
+			"coste": {
+				"madera": 5.0,
+				"piedra": 5.0
+			},
+			"turnos": 1,
+			"trabajadores": 1,
+			"salidas": {
+				"servicios": 3.5
+			},
+			"efectos": {
+				"salud": 12.0
+			}
+		},
+		{
+			"id": "hz_lugar_de_trueque",
+			"nombre": "Lugar de trueque",
+			"descripcion": "Un claro neutral donde los clanes cambian lo que les sobra.",
+			"categoria": "comercio",
+			"era_minima": "primitiva",
+			"requiere_tec": [
+				"hz_rutas_de_trueque"
+			],
+			"coste": {
+				"madera": 20.0,
+				"fibras": 10.0
+			},
+			"turnos": 3,
+			"trabajadores": 1,
+			"salidas": {
+				"servicios": 4.2
+			},
+			"efectos": {
+				"ingresos": 6.6
+			}
+		},
+		{
+			"id": "hz_taller_de_adornos",
+			"nombre": "Taller de adornos",
+			"descripcion": "Conchas, hueso y piedra pulida.",
+			"categoria": "industria",
+			"era_minima": "primitiva",
+			"requiere_tec": [
+				"hz_cuentas_y_adornos"
+			],
+			"coste": {
+				"arcilla": 15.0,
+				"piedra": 10.0
+			},
+			"turnos": 3,
+			"trabajadores": 4,
+			"entradas": {
+				"piedra": 2.6,
+				"fibras": 2.6
+			},
+			"salidas": {
+				"lujos": 0.5
+			}
+		},
+		{
+			"id": "hz_horno_de_vidrio",
+			"nombre": "Horno de vidrio",
+			"descripcion": "Arena fundida y soplada.",
+			"categoria": "industria",
+			"era_minima": "antigua",
+			"requiere_tec": [
+				"hz_vidrio_soplado"
+			],
+			"coste": {
+				"piedra": 25.0,
+				"madera": 20.0
+			},
+			"turnos": 5,
+			"trabajadores": 10,
+			"entradas": {
+				"piedra": 6.5,
+				"madera": 6.5
+			},
+			"salidas": {
+				"hz_vidrio": 7.8
+			},
+			"obsoleto_por": "hz_fabrica_de_vidrio_plano"
+		},
+		{
+			"id": "hz_molino_de_papel",
+			"nombre": "Molino de papel",
+			"descripcion": "Trapos y fibras batidos hasta hacerse hoja.",
+			"categoria": "industria",
+			"era_minima": "antigua",
+			"requiere_tec": [
+				"hz_papel_y_tinta"
+			],
+			"coste": {
+				"piedra": 25.0,
+				"madera": 20.0
+			},
+			"turnos": 5,
+			"trabajadores": 10,
+			"entradas": {
+				"fibras": 7.8,
+				"agua": 5.2
+			},
+			"salidas": {
+				"hz_papel": 7.8
+			},
+			"obsoleto_por": "hz_papelera"
+		},
+		{
+			"id": "hz_huerto_de_especias",
+			"nombre": "Huerto de especias",
+			"descripcion": "Cultivos delicados que valen más que el trigo.",
+			"categoria": "agricultura",
+			"era_minima": "antigua",
+			"requiere_tec": [
+				"hz_ruta_de_las_especias"
+			],
+			"coste": {
+				"madera": 30.0,
+				"herramientas": 10.0
+			},
+			"turnos": 5,
+			"trabajadores": 25,
+			"entradas": {
+				"agua": 3.9
+			},
+			"salidas": {
+				"hz_especias": 3.9
+			}
+		},
+		{
+			"id": "hz_taller_de_tintes",
+			"nombre": "Taller de tintes",
+			"descripcion": "Plantas, moluscos y minerales hervidos en tinas.",
+			"categoria": "industria",
+			"era_minima": "antigua",
+			"requiere_tec": [
+				"hz_tintoreria"
+			],
+			"coste": {
+				"piedra": 25.0,
+				"madera": 20.0
+			},
+			"turnos": 5,
+			"trabajadores": 10,
+			"entradas": {
+				"fibras": 3.9,
+				"agua": 5.2
+			},
+			"salidas": {
+				"hz_tintes": 5.2
+			},
+			"efectos": {
+				"bienestar": -18.0
+			},
+			"contaminacion": 0.01
+		},
+		{
+			"id": "hz_taller_de_pano_fino",
+			"nombre": "Taller de paño fino",
+			"descripcion": "Telas teñidas que visten a media corte.",
+			"categoria": "industria",
+			"era_minima": "antigua",
+			"requiere_tec": [
+				"hz_tintoreria"
+			],
+			"coste": {
+				"piedra": 25.0,
+				"madera": 20.0
+			},
+			"turnos": 5,
+			"trabajadores": 10,
+			"entradas": {
+				"fibras": 7.8,
+				"hz_tintes": 2.6
+			},
+			"salidas": {
+				"ropa": 7.7,
+				"lujos": 0.2
+			}
+		},
+		{
+			"id": "hz_destileria",
+			"nombre": "Destilería",
+			"descripcion": "Alambiques y bodegas.",
+			"categoria": "industria",
+			"era_minima": "antigua",
+			"requiere_tec": [
+				"hz_destilacion"
+			],
+			"coste": {
+				"piedra": 25.0,
+				"madera": 20.0
+			},
+			"turnos": 5,
+			"trabajadores": 10,
+			"entradas": {
+				"alimento": 7.8,
+				"madera": 2.6
+			},
+			"salidas": {
+				"hz_licores": 4.55
+			}
+		},
+		{
+			"id": "hz_acueducto",
+			"nombre": "Acueducto",
+			"descripcion": "Arcos que traen agua limpia desde lejos.",
+			"categoria": "servicios",
+			"era_minima": "antigua",
+			"requiere_tec": [
+				"hz_acueductos"
+			],
+			"coste": {
+				"piedra": 60.0,
+				"materiales": 30.0
+			},
+			"turnos": 8,
+			"trabajadores": 8,
+			"salidas": {
+				"agua": 450
+			},
+			"efectos": {
+				"salud": 70.0
+			},
+			"unico": true
+		},
+		{
+			"id": "hz_gran_biblioteca",
+			"nombre": "Gran biblioteca",
+			"descripcion": "Todos los saberes del mundo conocido bajo un techo.",
+			"categoria": "ciencia",
+			"era_minima": "antigua",
+			"requiere_tec": [
+				"hz_grandes_bibliotecas"
+			],
+			"coste": {
+				"materiales": 40.0,
+				"piedra": 30.0
+			},
+			"turnos": 8,
+			"trabajadores": 6,
+			"entradas": {
+				"hz_papel": 1.95
+			},
+			"salidas": {
+				"conocimiento": 15.0
+			},
+			"efectos": {
+				"educacion": 258
+			},
+			"unico": true
+		},
+		{
+			"id": "hz_teatro",
+			"nombre": "Teatro",
+			"descripcion": "Gradas de piedra para reír y llorar juntos.",
+			"categoria": "servicios",
+			"era_minima": "antigua",
+			"requiere_tec": [
+				"hz_teatro"
+			],
+			"coste": {
+				"piedra": 60.0,
+				"materiales": 30.0
+			},
+			"turnos": 8,
+			"trabajadores": 8,
+			"salidas": {
+				"servicios": 5.6
+			},
+			"efectos": {
+				"bienestar": 108
+			}
+		},
+		{
+			"id": "hz_casa_de_cambio",
+			"nombre": "Casa de cambio",
+			"descripcion": "Banqueros de mostrador que prestan, cambian y aseguran.",
+			"categoria": "comercio",
+			"era_minima": "antigua",
+			"requiere_tec": [
+				"hz_casas_de_cambio"
+			],
+			"coste": {
+				"materiales": 30.0,
+				"madera": 20.0
+			},
+			"turnos": 5,
+			"trabajadores": 2,
+			"salidas": {
+				"servicios": 4.2
+			},
+			"efectos": {
+				"ingresos": 15.4
+			}
+		},
+		{
+			"id": "hz_casa_gremial",
+			"nombre": "Casa gremial",
+			"descripcion": "Sede de los oficios: examina maestros y fija precios.",
+			"categoria": "gobierno",
+			"era_minima": "antigua",
+			"requiere_tec": [
+				"hz_gremios"
+			],
+			"coste": {
+				"materiales": 120,
+				"piedra": 100,
+				"madera": 40.0
+			},
+			"turnos": 10,
+			"trabajadores": 15,
+			"efectos": {
+				"capacidad_administrativa": 3.0,
+				"ingresos": 5.5
+			}
+		},
+		{
+			"id": "hz_casa_de_postas",
+			"nombre": "Casa de postas",
+			"descripcion": "Caballos frescos y un jergón para el mensajero.",
+			"categoria": "transporte",
+			"era_minima": "antigua",
+			"requiere_tec": [
+				"hz_correo_de_postas"
+			],
+			"coste": {
+				"madera": 80.0,
+				"materiales": 30.0
+			},
+			"turnos": 5,
+			"trabajadores": 10,
+			"efectos": {
+				"transporte_terrestre": 160,
+				"comunicaciones": 5000
+			}
+		},
+		{
+			"id": "hz_taller_optico",
+			"nombre": "Taller óptico",
+			"descripcion": "Lentes pulidas para ver lo lejano y lo diminuto.",
+			"categoria": "ciencia",
+			"era_minima": "antigua",
+			"requiere_tec": [
+				"hz_optica"
+			],
+			"coste": {
+				"materiales": 40.0,
+				"piedra": 30.0
+			},
+			"turnos": 8,
+			"trabajadores": 6,
+			"entradas": {
+				"hz_vidrio": 1.95
+			},
+			"salidas": {
+				"conocimiento": 10.0
+			}
+		},
+		{
+			"id": "hz_faro",
+			"nombre": "Faro",
+			"descripcion": "Fuego en lo alto para los que vuelven de noche.",
+			"categoria": "transporte",
+			"era_minima": "antigua",
+			"requiere_tec": [
+				"hz_faros"
+			],
+			"coste": {
+				"madera": 80.0,
+				"materiales": 30.0
+			},
+			"turnos": 5,
+			"trabajadores": 10,
+			"entradas": {
+				"madera": 1.3
+			},
+			"efectos": {
+				"transporte_maritima": 400
+			},
+			"unico": true
+		},
+		{
+			"id": "hz_jardin_botanico",
+			"nombre": "Jardín botánico",
+			"descripcion": "Plantas medicinales cultivadas y clasificadas.",
+			"categoria": "servicios",
+			"era_minima": "antigua",
+			"requiere_tec": [
+				"hz_herbarios"
+			],
+			"coste": {
+				"piedra": 60.0,
+				"materiales": 30.0
+			},
+			"turnos": 8,
+			"trabajadores": 8,
+			"entradas": {
+				"agua": 2.6
+			},
+			"salidas": {
+				"medicinas": 0.5
+			},
+			"efectos": {
+				"salud": 56.0
+			}
+		},
+		{
+			"id": "hz_caravasar",
+			"nombre": "Caravasar",
+			"descripcion": "Posada fortificada donde descansan las caravanas y se cierran tratos.",
+			"categoria": "comercio",
+			"era_minima": "antigua",
+			"requiere_tec": [
+				"hz_ruta_de_las_especias"
+			],
+			"coste": {
+				"materiales": 30.0,
+				"madera": 20.0
+			},
+			"turnos": 5,
+			"trabajadores": 2,
+			"entradas": {
+				"alimento": 2.6
+			},
+			"salidas": {
+				"servicios": 5.6
+			},
+			"efectos": {
+				"ingresos": 11.0,
+				"transporte_terrestre": 120
+			}
+		},
+		{
+			"id": "hz_fabrica_de_caucho",
+			"nombre": "Fábrica de caucho",
+			"descripcion": "Resina tratada con azufre y calor.",
+			"categoria": "industria",
+			"era_minima": "industrial",
+			"requiere_tec": [
+				"hz_caucho_vulcanizado"
+			],
+			"coste": {
+				"materiales": 120,
+				"metales": 60.0,
+				"herramientas": 20.0,
+				"maquinaria": 3.0
+			},
+			"turnos": 6,
+			"trabajadores": 50,
+			"entradas": {
+				"madera": 58.8,
+				"quimicos": 23.5
+			},
+			"salidas": {
+				"hz_caucho": 70.5
+			},
+			"contaminacion": 0.02
+		},
+		{
+			"id": "hz_planta_de_abonos",
+			"nombre": "Planta de abonos",
+			"descripcion": "Nitratos y fosfatos en sacos para el campo.",
+			"categoria": "industria",
+			"era_minima": "industrial",
+			"requiere_tec": [
+				"fertilizantes"
+			],
+			"coste": {
+				"materiales": 120,
+				"metales": 60.0,
+				"herramientas": 20.0,
+				"maquinaria": 3.0
+			},
+			"turnos": 6,
+			"trabajadores": 50,
+			"entradas": {
+				"quimicos": 47.0
+			},
+			"salidas": {
+				"hz_fertilizantes": 94.0
+			},
+			"contaminacion": 0.02
+		},
+		{
+			"id": "hz_granja_abonada",
+			"nombre": "Granja abonada",
+			"descripcion": "La misma tierra da el doble si se la alimenta.",
+			"categoria": "agricultura",
+			"era_minima": "industrial",
+			"requiere_tec": [
+				"fertilizantes"
+			],
+			"coste": {
+				"materiales": 60.0,
+				"maquinaria": 6.0,
+				"herramientas": 20.0
+			},
+			"turnos": 6,
+			"trabajadores": 60,
+			"entradas": {
+				"hz_fertilizantes": 23.5,
+				"herramientas": 5.88
+			},
+			"salidas": {
+				"alimento": 915
+			}
+		},
+		{
+			"id": "hz_estudio_fotografico",
+			"nombre": "Estudio fotográfico",
+			"descripcion": "Retratos para todos y noticias con imagen.",
+			"categoria": "servicios",
+			"era_minima": "industrial",
+			"requiere_tec": [
+				"hz_fotografia"
+			],
+			"coste": {
+				"materiales": 100,
+				"madera": 40.0
+			},
+			"turnos": 6,
+			"trabajadores": 15,
+			"entradas": {
+				"quimicos": 11.8,
+				"hz_papel": 11.8
+			},
+			"salidas": {
+				"servicios": 22.5
+			},
+			"efectos": {
+				"bienestar": 300
+			}
+		},
+		{
+			"id": "hz_central_telefonica",
+			"nombre": "Central telefónica",
+			"descripcion": "Operadoras que unen dos voces con una clavija.",
+			"categoria": "servicios",
+			"era_minima": "industrial",
+			"requiere_tec": [
+				"hz_telefonia"
+			],
+			"coste": {
+				"materiales": 100,
+				"madera": 40.0
+			},
+			"turnos": 6,
+			"trabajadores": 15,
+			"salidas": {
+				"servicios": 20.0
+			},
+			"efectos": {
+				"comunicaciones": 7500
+			}
+		},
+		{
+			"id": "hz_central_de_turbinas",
+			"nombre": "Central de turbinas",
+			"descripcion": "Carbón, calderas y turbinas que giran día y noche.",
+			"categoria": "energia",
+			"era_minima": "industrial",
+			"requiere_tec": [
+				"hz_turbinas_de_vapor"
+			],
+			"coste": {
+				"materiales": 300,
+				"metales": 80.0,
+				"maquinaria": 8.0
+			},
+			"turnos": 10,
+			"trabajadores": 20,
+			"entradas": {
+				"carbon": 58.8
+			},
+			"salidas": {
+				"energia": 406
+			},
+			"contaminacion": 0.04
+		},
+		{
+			"id": "hz_museo",
+			"nombre": "Museo público",
+			"descripcion": "El pasado ordenado en vitrinas.",
+			"categoria": "servicios",
+			"era_minima": "industrial",
+			"requiere_tec": [
+				"hz_museos"
+			],
+			"coste": {
+				"materiales": 100,
+				"madera": 40.0
+			},
+			"turnos": 6,
+			"trabajadores": 15,
+			"salidas": {
+				"servicios": 17.5
+			},
+			"efectos": {
+				"educacion": 2250,
+				"bienestar": 480
+			},
+			"unico": true
+		},
+		{
+			"id": "hz_hospital_quirurgico",
+			"nombre": "Hospital quirúrgico",
+			"descripcion": "Quirófanos limpios y pacientes dormidos.",
+			"categoria": "servicios",
+			"era_minima": "industrial",
+			"requiere_tec": [
+				"hz_anestesia"
+			],
+			"coste": {
+				"materiales": 100,
+				"madera": 40.0
+			},
+			"turnos": 6,
+			"trabajadores": 15,
+			"entradas": {
+				"medicinas": 17.6
+			},
+			"salidas": {
+				"servicios": 25.0
+			},
+			"efectos": {
+				"salud": 1960
+			}
+		},
+		{
+			"id": "hz_instituto_de_vacunas",
+			"nombre": "Instituto de vacunas",
+			"descripcion": "Sueros y vacunas producidos en serie.",
+			"categoria": "ciencia",
+			"era_minima": "industrial",
+			"requiere_tec": [
+				"hz_vacunacion"
+			],
+			"coste": {
+				"materiales": 120,
+				"metales": 60.0,
+				"herramientas": 20.0,
+				"maquinaria": 3.0
+			},
+			"turnos": 6,
+			"trabajadores": 40,
+			"entradas": {
+				"quimicos": 23.5
+			},
+			"salidas": {
+				"medicinas": 13.0,
+				"conocimiento": 26.0
+			},
+			"energia": 20
+		},
+		{
+			"id": "hz_aceria_especial",
+			"nombre": "Acería de aceros especiales",
+			"descripcion": "Hornos pequeños para aleaciones exigentes.",
+			"categoria": "industria",
+			"era_minima": "industrial",
+			"requiere_tec": [
+				"hz_aceros_aleados"
+			],
+			"coste": {
+				"materiales": 120,
+				"metales": 60.0,
+				"herramientas": 20.0,
+				"maquinaria": 3.0
+			},
+			"turnos": 6,
+			"trabajadores": 50,
+			"entradas": {
+				"metales": 94.0,
+				"carbon": 35.2
+			},
+			"salidas": {
+				"aleaciones": 24.0
+			},
+			"contaminacion": 0.03
+		},
+		{
+			"id": "hz_hangar_de_dirigibles",
+			"nombre": "Hangar de dirigibles",
+			"descripcion": "Una catedral de hierro para naves más ligeras que el aire.",
+			"categoria": "transporte",
+			"era_minima": "industrial",
+			"requiere_tec": [
+				"hz_dirigibles"
+			],
+			"coste": {
+				"materiales": 150,
+				"metales": 100,
+				"maquinaria": 5.0
+			},
+			"turnos": 6,
+			"trabajadores": 30,
+			"efectos": {
+				"transporte_aerea": 4000
+			}
+		},
+		{
+			"id": "hz_observatorio_meteorologico",
+			"nombre": "Observatorio meteorológico",
+			"descripcion": "Barómetros, globos y un telégrafo.",
+			"categoria": "ciencia",
+			"era_minima": "industrial",
+			"requiere_tec": [
+				"hz_meteorologia"
+			],
+			"coste": {
+				"materiales": 120,
+				"metales": 60.0,
+				"herramientas": 20.0,
+				"maquinaria": 3.0
+			},
+			"turnos": 6,
+			"trabajadores": 40,
+			"salidas": {
+				"conocimiento": 52.0
+			},
+			"energia": 20
+		},
+		{
+			"id": "hz_cooperativa",
+			"nombre": "Cooperativa",
+			"descripcion": "Tienda y taller propiedad de sus socios.",
+			"categoria": "comercio",
+			"era_minima": "industrial",
+			"requiere_tec": [
+				"hz_cooperativismo"
+			],
+			"coste": {
+				"materiales": 100,
+				"metales": 30.0
+			},
+			"turnos": 6,
+			"trabajadores": 10,
+			"salidas": {
+				"servicios": 20.0,
+				"bienes": 37.5
+			},
+			"efectos": {
+				"ingresos": 48.0,
+				"bienestar": 360
+			}
+		},
+		{
+			"id": "hz_fabrica_de_vidrio_plano",
+			"nombre": "Fábrica de vidrio plano",
+			"descripcion": "Vidrio en grandes láminas para escaparates y estaciones.",
+			"categoria": "industria",
+			"era_minima": "industrial",
+			"requiere_tec": [
+				"quimica_industrial"
+			],
+			"coste": {
+				"materiales": 120,
+				"metales": 60.0,
+				"herramientas": 20.0,
+				"maquinaria": 3.0
+			},
+			"turnos": 6,
+			"trabajadores": 50,
+			"entradas": {
+				"piedra": 70.5,
+				"carbon": 47.0
+			},
+			"salidas": {
+				"hz_vidrio": 141
+			},
+			"contaminacion": 0.02
+		},
+		{
+			"id": "hz_papelera",
+			"nombre": "Papelera",
+			"descripcion": "Madera convertida en pasta y la pasta en bobinas.",
+			"categoria": "industria",
+			"era_minima": "industrial",
+			"requiere_tec": [
+				"quimica_industrial"
+			],
+			"coste": {
+				"materiales": 120,
+				"metales": 60.0,
+				"herramientas": 20.0,
+				"maquinaria": 3.0
+			},
+			"turnos": 6,
+			"trabajadores": 50,
+			"entradas": {
+				"madera": 94.0,
+				"quimicos": 11.8
+			},
+			"salidas": {
+				"hz_papel": 153
+			},
+			"contaminacion": 0.03
+		},
+		{
+			"id": "hz_estudios_de_television",
+			"nombre": "Estudios de televisión",
+			"descripcion": "Platós, antenas y una audiencia de millones.",
+			"categoria": "servicios",
+			"era_minima": "contemporanea",
+			"requiere_tec": [
+				"hz_television"
+			],
+			"coste": {
+				"materiales": 300,
+				"aleaciones": 100,
+				"maquinaria": 20.0,
+				"electronica": 8.0
+			},
+			"turnos": 6,
+			"trabajadores": 150,
+			"entradas": {
+				"electronica": 2.12
+			},
+			"salidas": {
+				"servicios": 100
+			},
+			"efectos": {
+				"comunicaciones": 150000,
+				"bienestar": 360
+			},
+			"energia": 80
+		},
+		{
+			"id": "hz_planta_de_polimeros",
+			"nombre": "Planta de polímeros",
+			"descripcion": "Plásticos de ingeniería a partir de petróleo.",
+			"categoria": "industria",
+			"era_minima": "contemporanea",
+			"requiere_tec": [
+				"hz_polimeros_tecnicos"
+			],
+			"coste": {
+				"materiales": 300,
+				"aleaciones": 100,
+				"maquinaria": 20.0
+			},
+			"turnos": 6,
+			"trabajadores": 150,
+			"entradas": {
+				"petroleo": 53.0,
+				"quimicos": 21.2
+			},
+			"salidas": {
+				"plasticos": 108
+			},
+			"energia": 100,
+			"contaminacion": 0.03
+		},
+		{
+			"id": "hz_centro_de_semillas",
+			"nombre": "Centro de semillas mejoradas",
+			"descripcion": "Variedades que rinden más con menos agua.",
+			"categoria": "agricultura",
+			"era_minima": "contemporanea",
+			"requiere_tec": [
+				"hz_revolucion_verde"
+			],
+			"coste": {
+				"materiales": 180,
+				"aleaciones": 60.0,
+				"maquinaria": 12.0,
+				"electronica": 4.8
+			},
+			"turnos": 6,
+			"trabajadores": 100,
+			"entradas": {
+				"hz_fertilizantes": 31.8,
+				"agua": 31.8
+			},
+			"salidas": {
+				"alimento": 4160
+			}
+		},
+		{
+			"id": "hz_central_termosolar",
+			"nombre": "Central termosolar",
+			"descripcion": "Espejos que siguen al sol y sal fundida que guarda su calor.",
+			"categoria": "energia",
+			"era_minima": "contemporanea",
+			"requiere_tec": [
+				"hz_solar_de_concentracion"
+			],
+			"coste": {
+				"materiales": 180,
+				"aleaciones": 60.0,
+				"maquinaria": 12.0,
+				"electronica": 4.8
+			},
+			"turnos": 6,
+			"trabajadores": 40,
+			"entradas": {
+				"hz_sal": 5.3
+			},
+			"salidas": {
+				"energia": 774
+			},
+			"mantenimiento": {
+				"hz_vidrio": 2.12
+			}
+		},
+		{
+			"id": "hz_planta_de_reciclaje",
+			"nombre": "Planta de reciclaje",
+			"descripcion": "Lo que se tira vuelve a entrar en la fábrica.",
+			"categoria": "industria",
+			"era_minima": "contemporanea",
+			"requiere_tec": [
+				"hz_reciclaje_industrial"
+			],
+			"coste": {
+				"materiales": 300,
+				"aleaciones": 100,
+				"maquinaria": 20.0
+			},
+			"turnos": 6,
+			"trabajadores": 150,
+			"entradas": {
+				"bienes": 10.6
+			},
+			"salidas": {
+				"metales": 24.0,
+				"plasticos": 27.0,
+				"hz_vidrio": 21.2
+			},
+			"energia": 100,
+			"contaminacion": -0.03
+		},
+		{
+			"id": "hz_banco_de_microcreditos",
+			"nombre": "Banco de microcréditos",
+			"descripcion": "Crédito para un telar, una barca o una tienda.",
+			"categoria": "comercio",
+			"era_minima": "contemporanea",
+			"requiere_tec": [
+				"hz_microcreditos"
+			],
+			"coste": {
+				"materiales": 180,
+				"aleaciones": 60.0,
+				"maquinaria": 12.0,
+				"electronica": 4.8
+			},
+			"turnos": 6,
+			"trabajadores": 150,
+			"salidas": {
+				"servicios": 80.0
+			},
+			"efectos": {
+				"ingresos": 240,
+				"bienestar": 240
+			},
+			"energia": 60
+		},
+		{
+			"id": "hz_centro_de_control_urbano",
+			"nombre": "Centro de control urbano",
+			"descripcion": "Una sala desde la que se ve latir la ciudad entera.",
+			"categoria": "gobierno",
+			"era_minima": "contemporanea",
+			"requiere_tec": [
+				"hz_ciudades_conectadas"
+			],
+			"coste": {
+				"materiales": 300,
+				"aleaciones": 100,
+				"maquinaria": 20.0,
+				"electronica": 8.0
+			},
+			"turnos": 6,
+			"trabajadores": 150,
+			"entradas": {
+				"electronica": 2.12
+			},
+			"efectos": {
+				"capacidad_administrativa": 20.0,
+				"comunicaciones": 100000
+			},
+			"energia": 40,
+			"unico": true
+		},
+		{
+			"id": "hz_parque_virtual",
+			"nombre": "Parque virtual",
+			"descripcion": "Ocio que no ocupa sitio.",
+			"categoria": "servicios",
+			"era_minima": "contemporanea",
+			"requiere_tec": [
+				"hz_mundos_virtuales"
+			],
+			"coste": {
+				"materiales": 300,
+				"aleaciones": 100,
+				"maquinaria": 20.0,
+				"electronica": 8.0
+			},
+			"turnos": 6,
+			"trabajadores": 150,
+			"entradas": {
+				"electronica": 3.18
+			},
+			"salidas": {
+				"servicios": 120
+			},
+			"efectos": {
+				"bienestar": 600
+			},
+			"energia": 80
+		},
+		{
+			"id": "hz_clinica_preventiva",
+			"nombre": "Clínica preventiva",
+			"descripcion": "Revisiones, vacunas y consejo antes de enfermar.",
+			"categoria": "servicios",
+			"era_minima": "contemporanea",
+			"requiere_tec": [
+				"hz_medicina_preventiva"
+			],
+			"coste": {
+				"materiales": 300,
+				"aleaciones": 100,
+				"maquinaria": 20.0,
+				"electronica": 8.0
+			},
+			"turnos": 6,
+			"trabajadores": 150,
+			"entradas": {
+				"medicinas": 10.6
+			},
+			"salidas": {
+				"servicios": 90.0
+			},
+			"efectos": {
+				"salud": 12600
+			},
+			"energia": 80
+		},
+		{
+			"id": "hz_estacion_de_alta_velocidad",
+			"nombre": "Estación de alta velocidad",
+			"descripcion": "De centro a centro en una hora.",
+			"categoria": "transporte",
+			"era_minima": "contemporanea",
+			"requiere_tec": [
+				"hz_alta_velocidad"
+			],
+			"coste": {
+				"materiales": 300,
+				"aleaciones": 100,
+				"maquinaria": 20.0,
+				"electronica": 8.0
+			},
+			"turnos": 6,
+			"trabajadores": 150,
+			"efectos": {
+				"transporte_terrestre": 15000
+			},
+			"energia": 60,
+			"unico": true
+		},
+		{
+			"id": "hz_centro_de_supercomputo",
+			"nombre": "Centro de supercómputo",
+			"descripcion": "Filas de máquinas refrigeradas que calculan sin parar.",
+			"categoria": "ciencia",
+			"era_minima": "contemporanea",
+			"requiere_tec": [
+				"hz_supercomputacion"
+			],
+			"coste": {
+				"materiales": 300,
+				"aleaciones": 100,
+				"maquinaria": 20.0,
+				"electronica": 8.0
+			},
+			"turnos": 6,
+			"trabajadores": 60,
+			"entradas": {
+				"electronica": 5.3
+			},
+			"salidas": {
+				"conocimiento": 280
+			},
+			"energia": 300
+		},
+		{
+			"id": "hz_granja_marina",
+			"nombre": "Granja marina",
+			"descripcion": "Jaulas de peces y campos de algas.",
+			"categoria": "agricultura",
+			"era_minima": "contemporanea",
+			"requiere_tec": [
+				"hz_acuicultura"
+			],
+			"coste": {
+				"materiales": 180,
+				"aleaciones": 60.0,
+				"maquinaria": 12.0,
+				"electronica": 4.8
+			},
+			"turnos": 6,
+			"trabajadores": 100,
+			"salidas": {
+				"alimento": 3380
+			}
+		},
+		{
+			"id": "hz_base_de_drones",
+			"nombre": "Base de drones",
+			"descripcion": "Reparto y vigilancia sin pilotos.",
+			"categoria": "transporte",
+			"era_minima": "contemporanea",
+			"requiere_tec": [
+				"hz_drones_civiles"
+			],
+			"coste": {
+				"materiales": 300,
+				"aleaciones": 100,
+				"maquinaria": 20.0,
+				"electronica": 8.0
+			},
+			"turnos": 6,
+			"trabajadores": 150,
+			"entradas": {
+				"electronica": 3.18
+			},
+			"efectos": {
+				"transporte_aerea": 4000
+			},
+			"energia": 60
+		},
+		{
+			"id": "hz_instituto_cultural",
+			"nombre": "Instituto cultural",
+			"descripcion": "Lengua, cine y música de casa para el mundo.",
+			"categoria": "servicios",
+			"era_minima": "contemporanea",
+			"requiere_tec": [
+				"hz_diplomacia_cultural"
+			],
+			"coste": {
+				"materiales": 300,
+				"aleaciones": 100,
+				"maquinaria": 20.0,
+				"electronica": 8.0
+			},
+			"turnos": 6,
+			"trabajadores": 150,
+			"salidas": {
+				"servicios": 80.0
+			},
+			"efectos": {
+				"educacion": 8700,
+				"bienestar": 360
+			},
+			"energia": 80
+		},
+		{
+			"id": "hz_biofabrica",
+			"nombre": "Biofábrica",
+			"descripcion": "Cubas donde las células tejen materiales.",
+			"categoria": "industria",
+			"era_minima": "orbital",
+			"requiere_tec": [
+				"hz_cultivo_de_biomateriales"
+			],
+			"coste": {
+				"materiales": 100,
+				"aleaciones": 100,
+				"componentes": 15.0,
+				"electronica": 15.0
+			},
+			"turnos": 8,
+			"trabajadores": 100,
+			"entradas": {
+				"quimicos": 32.0,
+				"alimento": 32.0
+			},
+			"salidas": {
+				"hz_biomateriales": 40.0
+			},
+			"energia": 300
+		},
+		{
+			"id": "hz_hotel_orbital",
+			"nombre": "Hotel orbital",
+			"descripcion": "Habitaciones con la mejor vista posible.",
+			"categoria": "comercio",
+			"era_minima": "orbital",
+			"requiere_tec": [
+				"hz_turismo_orbital"
+			],
+			"coste": {
+				"aleaciones": 80.0,
+				"componentes": 30.0,
+				"electronica": 30.0
+			},
+			"turnos": 8,
+			"trabajadores": 30,
+			"entradas": {
+				"alimento": 8.0
+			},
+			"salidas": {
+				"servicios": 120
+			},
+			"efectos": {
+				"ingresos": 600
+			},
+			"energia": 80,
+			"medio": "orbital"
+		},
+		{
+			"id": "hz_invernadero_orbital",
+			"nombre": "Invernadero orbital",
+			"descripcion": "Luz continua y cosechas sin estaciones.",
+			"categoria": "agricultura",
+			"era_minima": "orbital",
+			"requiere_tec": [
+				"hz_agricultura_en_microgravedad"
+			],
+			"coste": {
+				"materiales": 160,
+				"aleaciones": 160,
+				"componentes": 24.0,
+				"electronica": 24.0
+			},
+			"turnos": 8,
+			"trabajadores": 100,
+			"entradas": {
+				"agua": 32.0
+			},
+			"salidas": {
+				"alimento": 2675
+			},
+			"efectos": {
+				"capacidad_soporte": 115
+			},
+			"energia": 600,
+			"medio": "orbital"
+		},
+		{
+			"id": "hz_muelle_de_remolcadores",
+			"nombre": "Muelle de remolcadores",
+			"descripcion": "Pequeñas naves que recogen la carga en órbita baja y la suben.",
+			"categoria": "espacial",
+			"era_minima": "orbital",
+			"requiere_tec": [
+				"hz_remolcadores_orbitales"
+			],
+			"coste": {
+				"aleaciones": 300,
+				"componentes": 80.0,
+				"electronica": 40.0
+			},
+			"turnos": 12,
+			"trabajadores": 200,
+			"entradas": {
+				"combustible": 16.0
+			},
+			"efectos": {
+				"capacidad_lanzamiento": 3.9,
+				"transporte_orbital": 200
+			},
+			"energia": 300,
+			"medio": "orbital"
+		},
+		{
+			"id": "hz_centro_de_teledeteccion",
+			"nombre": "Centro de teledetección",
+			"descripcion": "El planeta visto entero, cada día.",
+			"categoria": "ciencia",
+			"era_minima": "orbital",
+			"requiere_tec": [
+				"hz_teledeteccion"
+			],
+			"coste": {
+				"componentes": 60.0,
+				"electronica": 40.0,
+				"aleaciones": 40.0
+			},
+			"turnos": 8,
+			"trabajadores": 20,
+			"entradas": {
+				"electronica": 4.8
+			},
+			"salidas": {
+				"conocimiento": 175
+			}
+		},
+		{
+			"id": "hz_nodo_orbital_de_datos",
+			"nombre": "Nodo orbital de datos",
+			"descripcion": "Estación de tierra de la red que cubre el planeta.",
+			"categoria": "servicios",
+			"era_minima": "orbital",
+			"requiere_tec": [
+				"hz_red_orbital_de_datos"
+			],
+			"coste": {
+				"aleaciones": 80.0,
+				"componentes": 30.0,
+				"electronica": 30.0
+			},
+			"turnos": 8,
+			"trabajadores": 30,
+			"entradas": {
+				"electronica": 4.8
+			},
+			"salidas": {
+				"servicios": 150
+			},
+			"efectos": {
+				"comunicaciones": 1500000,
+				"educacion": 7250
+			},
+			"energia": 80
+		},
+		{
+			"id": "hz_rectena",
+			"nombre": "Rectena",
+			"descripcion": "Una antena del tamaño de un valle que recoge energía del cielo.",
+			"categoria": "energia",
+			"era_minima": "orbital",
+			"requiere_tec": [
+				"hz_energia_transmitida"
+			],
+			"coste": {
+				"electronica": 30.0,
+				"aleaciones": 20.0
+			},
+			"turnos": 8,
+			"trabajadores": 2,
+			"salidas": {
+				"energia": 676
+			}
+		},
+		{
+			"id": "hz_taller_de_blindajes",
+			"nombre": "Taller de blindajes",
+			"descripcion": "Capas contra el polvo que viaja a kilómetros por segundo.",
+			"categoria": "industria",
+			"era_minima": "orbital",
+			"requiere_tec": [
+				"hz_escudos_whipple"
+			],
+			"coste": {
+				"materiales": 100,
+				"aleaciones": 100,
+				"componentes": 15.0,
+				"electronica": 15.0
+			},
+			"turnos": 8,
+			"trabajadores": 100,
+			"entradas": {
+				"aleaciones": 48.0,
+				"plasticos": 32.0
+			},
+			"salidas": {
+				"componentes": 21.0
+			},
+			"energia": 300
+		},
+		{
+			"id": "hz_laboratorio_cuantico",
+			"nombre": "Laboratorio de simulación cuántica",
+			"descripcion": "Unos pocos átomos fríos haciendo el trabajo de un millón de procesadores.",
+			"categoria": "ciencia",
+			"era_minima": "orbital",
+			"requiere_tec": [
+				"hz_simulacion_cuantica"
+			],
+			"coste": {
+				"componentes": 60.0,
+				"electronica": 40.0,
+				"aleaciones": 40.0
+			},
+			"turnos": 8,
+			"trabajadores": 20,
+			"entradas": {
+				"electronica": 8.0
+			},
+			"salidas": {
+				"conocimiento": 262
+			}
+		},
+		{
+			"id": "hz_clinica_de_biomateriales",
+			"nombre": "Clínica de biomateriales",
+			"descripcion": "Huesos, piel y válvulas a medida.",
+			"categoria": "servicios",
+			"era_minima": "orbital",
+			"requiere_tec": [
+				"hz_cultivo_de_biomateriales"
+			],
+			"coste": {
+				"aleaciones": 80.0,
+				"componentes": 30.0,
+				"electronica": 30.0
+			},
+			"turnos": 8,
+			"trabajadores": 30,
+			"entradas": {
+				"hz_biomateriales": 8.0
+			},
+			"salidas": {
+				"medicinas": 46.5,
+				"servicios": 90.0
+			},
+			"efectos": {
+				"salud": 13650
+			},
+			"energia": 80
+		},
+		{
+			"id": "hz_fabrica_de_superconductores",
+			"nombre": "Fábrica de superconductores",
+			"descripcion": "Cerámicas raras tejidas en bobinas.",
+			"categoria": "industria",
+			"era_minima": "interplanetaria",
+			"requiere_tec": [
+				"hz_superconductores_a_medida"
+			],
+			"coste": {
+				"aleaciones": 240,
+				"componentes": 60.0
+			},
+			"turnos": 8,
+			"trabajadores": 60,
+			"entradas": {
+				"tierras_raras": 25.0,
+				"aleaciones": 25.0
+			},
+			"salidas": {
+				"hz_superconductores": 18.8
+			},
+			"energia": 600
+		},
+		{
+			"id": "hz_mina_cometaria",
+			"nombre": "Mina cometaria",
+			"descripcion": "Un cometa capturado y desmontado a trozos.",
+			"categoria": "extraccion",
+			"era_minima": "interplanetaria",
+			"requiere_tec": [
+				"hz_mineria_cometaria"
+			],
+			"coste": {
+				"aleaciones": 160,
+				"componentes": 40.0
+			},
+			"turnos": 8,
+			"trabajadores": 30,
+			"salidas": {
+				"hielo": 68.0,
+				"volatiles": 12.6
+			},
+			"energia": 80,
+			"medio": "orbital"
+		},
+		{
+			"id": "hz_cupula_jardin",
+			"nombre": "Cúpula jardín",
+			"descripcion": "Árboles, agua y pájaros bajo un cielo de cristal.",
+			"categoria": "soporte",
+			"era_minima": "interplanetaria",
+			"requiere_tec": [
+				"hz_jardines_bajo_cupula"
+			],
+			"coste": {
+				"aleaciones": 800,
+				"componentes": 200,
+				"nanomateriales": 30.0
+			},
+			"turnos": 8,
+			"trabajadores": 100,
+			"entradas": {
+				"agua": 12.5
+			},
+			"salidas": {
+				"alimento": 8400
+			},
+			"efectos": {
+				"capacidad_soporte": 4000,
+				"bienestar": 720
+			},
+			"energia": 5000,
+			"mantenimiento": {
+				"hz_vidrio": 1.25
+			}
+		},
+		{
+			"id": "hz_ciudad_en_tubo_de_lava",
+			"nombre": "Ciudad en tubo de lava",
+			"descripcion": "Barrios enteros bajo cien metros de roca.",
+			"categoria": "vivienda",
+			"era_minima": "interplanetaria",
+			"requiere_tec": [
+				"hz_ciudades_en_tubos_de_lava"
+			],
+			"coste": {
+				"nanomateriales": 100,
+				"aleaciones": 600,
+				"componentes": 100
+			},
+			"turnos": 12,
+			"trabajadores": 0,
+			"efectos": {
+				"vivienda": 22875,
+				"capacidad_soporte": 3200
+			},
+			"energia": 1500
+		},
+		{
+			"id": "hz_lonja_interplanetaria",
+			"nombre": "Lonja interplanetaria",
+			"descripcion": "Donde se subasta el hielo de un mundo y el metal de otro.",
+			"categoria": "comercio",
+			"era_minima": "interplanetaria",
+			"requiere_tec": [
+				"hz_comercio_interplanetario"
+			],
+			"coste": {
+				"aleaciones": 200,
+				"componentes": 40.0,
+				"materiales": 100
+			},
+			"turnos": 8,
+			"trabajadores": 0,
+			"salidas": {
+				"servicios": 420
+			},
+			"efectos": {
+				"ingresos": 7500,
+				"transporte_interplanetaria": 600
+			},
+			"energia": 100,
+			"unico": true
+		},
+		{
+			"id": "hz_centro_de_mentes_asistentes",
+			"nombre": "Centro de mentes asistentes",
+			"descripcion": "Tutores incansables para cada estudiante.",
+			"categoria": "servicios",
+			"era_minima": "interplanetaria",
+			"requiere_tec": [
+				"hz_mentes_asistentes"
+			],
+			"coste": {
+				"aleaciones": 200,
+				"componentes": 50.0,
+				"nanomateriales": 7.5
+			},
+			"turnos": 8,
+			"trabajadores": 100,
+			"entradas": {
+				"componentes": 2.5
+			},
+			"salidas": {
+				"servicios": 420,
+				"conocimiento": 400
+			},
+			"efectos": {
+				"educacion": 600000
+			},
+			"energia": 200
+		},
+		{
+			"id": "hz_clinica_regenerativa",
+			"nombre": "Clínica regenerativa",
+			"descripcion": "Aquí se entra viejo y se sale menos viejo.",
+			"categoria": "servicios",
+			"era_minima": "interplanetaria",
+			"requiere_tec": [
+				"hz_medicina_regenerativa"
+			],
+			"coste": {
+				"aleaciones": 200,
+				"componentes": 50.0,
+				"nanomateriales": 7.5
+			},
+			"turnos": 8,
+			"trabajadores": 100,
+			"entradas": {
+				"hz_biomateriales": 6.25,
+				"medicinas": 12.5
+			},
+			"salidas": {
+				"servicios": 336
+			},
+			"efectos": {
+				"salud": 128000
+			},
+			"energia": 200
+		},
+		{
+			"id": "hz_estacion_de_espejos",
+			"nombre": "Estación de espejos",
+			"descripcion": "Controla una constelación de espejos del tamaño de un continente.",
+			"categoria": "espacial",
+			"era_minima": "interplanetaria",
+			"requiere_tec": [
+				"hz_espejos_orbitales"
+			],
+			"coste": {
+				"aleaciones": 200,
+				"componentes": 40.0,
+				"materiales": 100
+			},
+			"turnos": 8,
+			"trabajadores": 0,
+			"entradas": {
+				"componentes": 2.5
+			},
+			"efectos": {
+				"terraformacion": 1.0
+			},
+			"energia": 100,
+			"unico": true,
+			"medio": "orbital"
+		},
+		{
+			"id": "hz_reactor_de_helio3",
+			"nombre": "Reactor de helio-3",
+			"descripcion": "Fusión sin neutrones ni residuos.",
+			"categoria": "energia",
+			"era_minima": "interplanetaria",
+			"requiere_tec": [
+				"hz_reactores_de_helio3"
+			],
+			"coste": {
+				"aleaciones": 400,
+				"componentes": 100,
+				"nanomateriales": 15.0
+			},
+			"turnos": 12,
+			"trabajadores": 80,
+			"entradas": {
+				"volatiles": 6.25
+			},
+			"salidas": {
+				"energia": 24000
+			}
+		},
+		{
+			"id": "hz_anillo_superconductor",
+			"nombre": "Anillo de almacenamiento superconductor",
+			"descripcion": "Guarda la energía que sobra de día para la noche.",
+			"categoria": "energia",
+			"era_minima": "interplanetaria",
+			"requiere_tec": [
+				"hz_superconductores_a_medida"
+			],
+			"coste": {
+				"aleaciones": 400,
+				"componentes": 100,
+				"nanomateriales": 15.0
+			},
+			"turnos": 12,
+			"trabajadores": 80,
+			"salidas": {
+				"energia": 9600
+			},
+			"efectos": {
+				"almacenamiento": 30000
+			},
+			"mantenimiento": {
+				"hz_superconductores": 1.25
+			}
+		},
+		{
+			"id": "hz_taller_de_cristales",
+			"nombre": "Taller de cristales de datos",
+			"descripcion": "Cristales crecidos capa a capa con la información dentro.",
+			"categoria": "industria",
+			"era_minima": "interestelar",
+			"requiere_tec": [
+				"hz_memoria_cristalina"
+			],
+			"coste": {
+				"aleaciones": 1500,
+				"componentes": 400,
+				"nanomateriales": 150
+			},
+			"turnos": 15,
+			"trabajadores": 200,
+			"entradas": {
+				"silicatos": 820,
+				"nanomateriales": 205
+			},
+			"salidas": {
+				"hz_cristales_datos": 205
+			},
+			"energia": 40000
+		},
+		{
+			"id": "hz_archivo_cristalino",
+			"nombre": "Archivo cristalino",
+			"descripcion": "Una montaña de memoria que no necesita energía para recordar.",
+			"categoria": "ciencia",
+			"era_minima": "interestelar",
+			"requiere_tec": [
+				"hz_memoria_cristalina"
+			],
+			"coste": {
+				"aleaciones": 1500,
+				"componentes": 400,
+				"nanomateriales": 150
+			},
+			"turnos": 10,
+			"trabajadores": 800,
+			"entradas": {
+				"hz_cristales_datos": 20.5
+			},
+			"salidas": {
+				"conocimiento": 3900
+			},
+			"efectos": {
+				"educacion": 400000
+			},
+			"energia": 2000,
+			"unico": true
+		},
+		{
+			"id": "hz_embajada_entre_especies",
+			"nombre": "Embajada entre especies",
+			"descripcion": "Salas con otra atmósfera, otra luz y otra idea de la cortesía.",
+			"categoria": "gobierno",
+			"era_minima": "interestelar",
+			"requiere_tec": [
+				"hz_diplomacia_entre_especies"
+			],
+			"coste": {
+				"aleaciones": 1500,
+				"componentes": 400,
+				"nanomateriales": 150
+			},
+			"turnos": 10,
+			"trabajadores": 50,
+			"efectos": {
+				"capacidad_administrativa": 48.0,
+				"comunicaciones": 100000000
+			},
+			"unico": true
+		},
+		{
+			"id": "hz_planta_atmosferica",
+			"nombre": "Planta atmosférica",
+			"descripcion": "Fabrica aire respirable a escala de planeta.",
+			"categoria": "espacial",
+			"era_minima": "interestelar",
+			"requiere_tec": [
+				"hz_terraformacion_acelerada"
+			],
+			"coste": {
+				"aleaciones": 3000,
+				"componentes": 800,
+				"nanomateriales": 300
+			},
+			"turnos": 10,
+			"trabajadores": 1000,
+			"entradas": {
+				"volatiles": 410
+			},
+			"efectos": {
+				"terraformacion": 2.0
+			},
+			"energia": 8000
+		},
+		{
+			"id": "hz_astillero_de_arcas",
+			"nombre": "Astillero de arcas",
+			"descripcion": "Donde se arman las naves que llevan mundos dormidos.",
+			"categoria": "espacial",
+			"era_minima": "interestelar",
+			"requiere_tec": [
+				"hz_arcas_semilla"
+			],
+			"coste": {
+				"aleaciones": 3000,
+				"componentes": 800,
+				"nanomateriales": 300
+			},
+			"turnos": 10,
+			"trabajadores": 1000,
+			"efectos": {
+				"capacidad_astillero": 5.0
+			},
+			"energia": 8000,
+			"medio": "orbital"
+		},
+		{
+			"id": "hz_baliza_de_la_red",
+			"nombre": "Baliza de la red",
+			"descripcion": "Un punto fijo en el mapa de la noche.",
+			"categoria": "transporte",
+			"era_minima": "interestelar",
+			"requiere_tec": [
+				"hz_red_de_balizas"
+			],
+			"coste": {
+				"aleaciones": 750,
+				"componentes": 200,
+				"nanomateriales": 75.0
+			},
+			"turnos": 10,
+			"trabajadores": 50,
+			"efectos": {
+				"transporte_interestelar": 400,
+				"comunicaciones": 100000000
+			},
+			"energia": 3000
+		},
+		{
+			"id": "hz_museo_de_otros_mundos",
+			"nombre": "Museo de otros mundos",
+			"descripcion": "Lo que hemos encontrado ahí fuera, al alcance de un niño.",
+			"categoria": "servicios",
+			"era_minima": "interestelar",
+			"requiere_tec": [
+				"hz_arqueologia_estelar"
+			],
+			"coste": {
+				"aleaciones": 1500,
+				"componentes": 400,
+				"nanomateriales": 150
+			},
+			"turnos": 10,
+			"trabajadores": 50,
+			"salidas": {
+				"servicios": 2560
+			},
+			"efectos": {
+				"educacion": 400000,
+				"bienestar": 5000000
+			},
+			"unico": true
+		},
+		{
+			"id": "hz_criadero_de_bioformas",
+			"nombre": "Criadero de bioformas",
+			"descripcion": "Cuerpos a la medida de cada cielo.",
+			"categoria": "soporte",
+			"era_minima": "interestelar",
+			"requiere_tec": [
+				"hz_bioformas_adaptadas"
+			],
+			"coste": {
+				"aleaciones": 1500,
+				"componentes": 400,
+				"nanomateriales": 150
+			},
+			"turnos": 10,
+			"trabajadores": 50,
+			"entradas": {
+				"hz_biomateriales": 205
+			},
+			"efectos": {
+				"capacidad_soporte": 450000,
+				"salud": 64000
+			}
+		},
+		{
+			"id": "hz_forja_degenerada",
+			"nombre": "Gran forja de materia degenerada",
+			"descripcion": "Una prensa que usa la gravedad de una estrella muerta.",
+			"categoria": "industria",
+			"era_minima": "galactica",
+			"requiere_tec": [
+				"hz_forja_de_materia_degenerada"
+			],
+			"coste": {
+				"aleaciones": 8000,
+				"componentes": 2500,
+				"nanomateriales": 1200,
+				"antimateria": 1.0
+			},
+			"turnos": 12,
+			"trabajadores": 500,
+			"entradas": {
+				"materia_exotica": 0.38,
+				"aleaciones": 226
+			},
+			"salidas": {
+				"hz_materia_degenerada": 0.3
+			},
+			"energia": 60000
+		},
+		{
+			"id": "hz_camara_del_senado",
+			"nombre": "Cámara del senado",
+			"descripcion": "Diez mil escaños, casi todos ocupados por hologramas.",
+			"categoria": "gobierno",
+			"era_minima": "galactica",
+			"requiere_tec": [
+				"hz_senado_de_las_estrellas"
+			],
+			"coste": {
+				"aleaciones": 8000,
+				"componentes": 2500,
+				"nanomateriales": 1200,
+				"antimateria": 1.0
+			},
+			"turnos": 12,
+			"trabajadores": 2000,
+			"efectos": {
+				"capacidad_administrativa": 120,
+				"comunicaciones": 150000000
+			},
+			"energia": 10000,
+			"unico": true
+		},
+		{
+			"id": "hz_biblioteca_viva",
+			"nombre": "Biblioteca viva",
+			"descripcion": "Los libros se leen entre sí y discuten.",
+			"categoria": "ciencia",
+			"era_minima": "galactica",
+			"requiere_tec": [
+				"hz_bibliotecas_vivas"
+			],
+			"coste": {
+				"aleaciones": 8000,
+				"componentes": 2500,
+				"nanomateriales": 1200,
+				"antimateria": 1.0
+			},
+			"turnos": 12,
+			"trabajadores": 2000,
+			"entradas": {
+				"hz_cristales_datos": 1.51
+			},
+			"salidas": {
+				"conocimiento": 13600
+			},
+			"efectos": {
+				"educacion": 480000
+			},
+			"energia": 20000
+		},
+		{
+			"id": "hz_bolsa_de_sector",
+			"nombre": "Bolsa de sector",
+			"descripcion": "Precios para mil mundos fijados cada segundo.",
+			"categoria": "comercio",
+			"era_minima": "galactica",
+			"requiere_tec": [
+				"hz_mercados_de_sector"
+			],
+			"coste": {
+				"aleaciones": 8000,
+				"componentes": 2500,
+				"nanomateriales": 1200,
+				"antimateria": 1.0
+			},
+			"turnos": 12,
+			"trabajadores": 300,
+			"salidas": {
+				"servicios": 3200
+			},
+			"efectos": {
+				"ingresos": 10000
+			},
+			"energia": 50000,
+			"unico": true
+		},
+		{
+			"id": "hz_base_de_flota_guardiana",
+			"nombre": "Base de flota guardiana",
+			"descripcion": "Hangares silenciosos donde duermen las escuadras.",
+			"categoria": "militar",
+			"era_minima": "galactica",
+			"requiere_tec": [
+				"hz_flotas_guardianas"
+			],
+			"coste": {
+				"aleaciones": 8000,
+				"componentes": 2500,
+				"nanomateriales": 1200,
+				"antimateria": 1.0
+			},
+			"turnos": 12,
+			"trabajadores": 300,
+			"efectos": {
+				"capacidad_militar": 7500
+			},
+			"energia": 50000
+		},
+		{
+			"id": "hz_red_nebular",
+			"nombre": "Red nebular",
+			"descripcion": "Un embudo magnético de un año luz de boca.",
+			"categoria": "extraccion",
+			"era_minima": "galactica",
+			"requiere_tec": [
+				"hz_cosecha_de_nebulosas"
+			],
+			"coste": {
+				"aleaciones": 8000,
+				"componentes": 2500,
+				"nanomateriales": 1200,
+				"antimateria": 1.0
+			},
+			"turnos": 12,
+			"trabajadores": 300,
+			"salidas": {
+				"volatiles": 300,
+				"gas": 176
+			},
+			"energia": 50000,
+			"medio": "orbital"
+		},
+		{
+			"id": "hz_portal_mercante",
+			"nombre": "Portal mercante",
+			"descripcion": "Una puerta entre dos sistemas. Tecnología especulativa.",
+			"categoria": "transporte",
+			"era_minima": "galactica",
+			"requiere_tec": [
+				"hz_portales_mercantes"
+			],
+			"coste": {
+				"aleaciones": 8000,
+				"componentes": 2500,
+				"nanomateriales": 1200,
+				"antimateria": 1.0
+			},
+			"turnos": 12,
+			"trabajadores": 300,
+			"efectos": {
+				"transporte_interestelar": 90000
+			},
+			"energia": 50000,
+			"unico": true,
+			"medio": "orbital"
+		},
+		{
+			"id": "hz_forja_de_planetas",
+			"nombre": "Forja de planetas",
+			"descripcion": "Un mundo muerto convertido, capa a capa, en materia prima.",
+			"categoria": "extraccion",
+			"era_minima": "galactica",
+			"requiere_tec": [
+				"hz_forjas_de_planetas"
+			],
+			"coste": {
+				"aleaciones": 8000,
+				"componentes": 2500,
+				"nanomateriales": 1200,
+				"antimateria": 1.0
+			},
+			"turnos": 12,
+			"trabajadores": 300,
+			"salidas": {
+				"mineral": 7500,
+				"silicatos": 3000
+			},
+			"energia": 50000,
+			"medio": "orbital",
+			"contaminacion": 0.02
+		},
+		{
+			"id": "hz_estacion_del_puente",
+			"nombre": "Estación del puente",
+			"descripcion": "El extremo de un atajo entre galaxias. Tecnología especulativa.",
+			"categoria": "transporte",
+			"era_minima": "intergalactica",
+			"requiere_tec": [
+				"hz_puentes_del_vacio"
+			],
+			"coste": {
+				"componentes": 15000,
+				"nanomateriales": 8000,
+				"computronio": 15.0,
+				"materia_exotica": 3.0
+			},
+			"turnos": 15,
+			"trabajadores": 500,
+			"efectos": {
+				"transporte_interestelar": 450000,
+				"comunicaciones": 20000000000
+			},
+			"energia": 500000,
+			"unico": true,
+			"medio": "orbital"
+		},
+		{
+			"id": "hz_casa_de_las_cronicas",
+			"nombre": "Casa de las crónicas",
+			"descripcion": "Donde se escribe la historia que une al cúmulo.",
+			"categoria": "servicios",
+			"era_minima": "intergalactica",
+			"requiere_tec": [
+				"hz_cronicas_del_cumulo"
+			],
+			"coste": {
+				"componentes": 15000,
+				"nanomateriales": 8000,
+				"computronio": 15.0,
+				"materia_exotica": 3.0
+			},
+			"turnos": 15,
+			"trabajadores": 5000,
+			"entradas": {
+				"hz_cristales_datos": 5.0
+			},
+			"salidas": {
+				"servicios": 35500
+			},
+			"efectos": {
+				"educacion": 600000,
+				"bienestar": 5000000
+			},
+			"energia": 1000000,
+			"unico": true
+		},
+		{
+			"id": "hz_tesoreria_del_supercumulo",
+			"nombre": "Tesorería del supercúmulo",
+			"descripcion": "Cuentas que tardan mil años en cuadrar, y cuadran.",
+			"categoria": "comercio",
+			"era_minima": "intergalactica",
+			"requiere_tec": [
+				"hz_economia_de_supercumulo"
+			],
+			"coste": {
+				"componentes": 15000,
+				"nanomateriales": 8000,
+				"computronio": 15.0,
+				"materia_exotica": 3.0
+			},
+			"turnos": 15,
+			"trabajadores": 5000,
+			"salidas": {
+				"servicios": 35500
+			},
+			"efectos": {
+				"ingresos": 12500
+			},
+			"energia": 1000000,
+			"unico": true
+		},
+		{
+			"id": "hz_semillero_galactico",
+			"nombre": "Semillero galáctico",
+			"descripcion": "Astillero de arcas que fundarán civilizaciones.",
+			"categoria": "espacial",
+			"era_minima": "intergalactica",
+			"requiere_tec": [
+				"hz_semillas_galacticas"
+			],
+			"coste": {
+				"componentes": 15000,
+				"nanomateriales": 8000,
+				"computronio": 15.0,
+				"materia_exotica": 3.0
+			},
+			"turnos": 15,
+			"trabajadores": 5000,
+			"entradas": {
+				"hz_materia_degenerada": 0.5
+			},
+			"efectos": {
+				"capacidad_astillero": 150
+			},
+			"energia": 1000000,
+			"medio": "orbital"
+		},
+		{
+			"id": "hz_bastion_del_vacio",
+			"nombre": "Bastión del vacío",
+			"descripcion": "Una fortaleza donde no hay nada que defender salvo el paso.",
+			"categoria": "militar",
+			"era_minima": "intergalactica",
+			"requiere_tec": [
+				"hz_baluartes_del_vacio"
+			],
+			"coste": {
+				"componentes": 15000,
+				"nanomateriales": 8000,
+				"computronio": 15.0,
+				"materia_exotica": 3.0
+			},
+			"turnos": 15,
+			"trabajadores": 5000,
+			"efectos": {
+				"fortificacion": 1.0,
+				"capacidad_militar": 7500
+			},
+			"energia": 1000000,
+			"medio": "orbital"
+		},
+		{
+			"id": "hz_faro_de_cuasar",
+			"nombre": "Faro de cuásar",
+			"descripcion": "Alimenta un agujero negro para que brille a voluntad.",
+			"categoria": "energia",
+			"era_minima": "intergalactica",
+			"requiere_tec": [
+				"hz_faros_de_cuasar"
+			],
+			"coste": {
+				"componentes": 15000,
+				"nanomateriales": 8000,
+				"computronio": 15.0,
+				"materia_exotica": 3.0
+			},
+			"turnos": 15,
+			"trabajadores": 100,
+			"entradas": {
+				"hz_materia_degenerada": 1.0
+			},
+			"salidas": {
+				"energia": 10000000
+			},
+			"unico": true,
+			"medio": "orbital"
+		},
+		{
+			"id": "hz_jardin_de_realidad",
+			"nombre": "Jardín de realidad",
+			"descripcion": "Parcelas de espacio con sus propias leyes. Tecnología especulativa.",
+			"categoria": "ciencia",
+			"era_minima": "trascendencia",
+			"requiere_tec": [
+				"hz_jardines_de_realidad"
+			],
+			"coste": {
+				"nanomateriales": 40000,
+				"computronio": 150,
+				"materia_exotica": 15.0,
+				"antimateria": 30.0
+			},
+			"turnos": 20,
+			"trabajadores": 1000,
+			"entradas": {
+				"materia_exotica": 25.0
+			},
+			"salidas": {
+				"conocimiento": 124000
+			},
+			"energia": 3000000,
+			"unico": true
+		},
+		{
+			"id": "hz_casa_de_los_nacidos",
+			"nombre": "Casa de los nacidos",
+			"descripcion": "Hogares para quienes eligen seguir teniendo infancia.",
+			"categoria": "vivienda",
+			"era_minima": "trascendencia",
+			"requiere_tec": [
+				"hz_herencia_biologica"
+			],
+			"coste": {
+				"nanomateriales": 40000,
+				"computronio": 150,
+				"materia_exotica": 15.0,
+				"antimateria": 30.0
+			},
+			"turnos": 20,
+			"trabajadores": 1000,
+			"efectos": {
+				"vivienda": 15000000,
+				"bienestar": 7500000
+			},
+			"energia": 3000000
+		},
+		{
+			"id": "hz_coro_de_mentes",
+			"nombre": "Coro de mentes",
+			"descripcion": "Millones de conciencias pensando un mismo problema.",
+			"categoria": "ciencia",
+			"era_minima": "trascendencia",
+			"requiere_tec": [
+				"hz_comunion_de_mentes"
+			],
+			"coste": {
+				"nanomateriales": 40000,
+				"computronio": 150,
+				"materia_exotica": 15.0,
+				"antimateria": 30.0
+			},
+			"turnos": 20,
+			"trabajadores": 1000,
+			"entradas": {
+				"computronio": 25.0
+			},
+			"salidas": {
+				"conocimiento": 136400
+			},
+			"efectos": {
+				"educacion": 600000
+			},
+			"energia": 3000000
+		},
+		{
+			"id": "hz_motor_de_entropia",
+			"nombre": "Motor de entropía",
+			"descripcion": "Saca trabajo de donde la física decía que no quedaba. Tecnología especulativa.",
+			"categoria": "energia",
+			"era_minima": "trascendencia",
+			"requiere_tec": [
+				"hz_ingenieria_de_la_entropia"
+			],
+			"coste": {
+				"nanomateriales": 40000,
+				"computronio": 150,
+				"materia_exotica": 15.0,
+				"antimateria": 30.0
+			},
+			"turnos": 20,
+			"trabajadores": 1000,
+			"salidas": {
+				"energia": 12500000
+			},
+			"unico": true
+		},
+		{
+			"id": "hz_archivo_eterno",
+			"nombre": "Archivo eterno",
+			"descripcion": "Nada de lo aprendido volverá a perderse.",
+			"categoria": "ciencia",
+			"era_minima": "trascendencia",
+			"requiere_tec": [
+				"hz_archivo_eterno"
+			],
+			"coste": {
+				"nanomateriales": 40000,
+				"computronio": 150,
+				"materia_exotica": 15.0,
+				"antimateria": 30.0
+			},
+			"turnos": 20,
+			"trabajadores": 1000,
+			"entradas": {
+				"hz_cristales_datos": 100
+			},
+			"salidas": {
+				"conocimiento": 93000
+			},
+			"efectos": {
+				"educacion": 800000
+			},
+			"energia": 3000000,
+			"unico": true
+		},
+		{
+			"id": "hz_plaza_del_don",
+			"nombre": "Plaza del don",
+			"descripcion": "Aquí nadie vende nada. Se viene a dar.",
+			"categoria": "servicios",
+			"era_minima": "trascendencia",
+			"requiere_tec": [
+				"hz_economia_del_don"
+			],
+			"coste": {
+				"nanomateriales": 40000,
+				"computronio": 150,
+				"materia_exotica": 15.0,
+				"antimateria": 30.0
+			},
+			"turnos": 20,
+			"trabajadores": 2000,
+			"salidas": {
+				"servicios": 53250
+			},
+			"efectos": {
+				"bienestar": 10000000
+			},
+			"energia": 100000
+		}
+	]
+}

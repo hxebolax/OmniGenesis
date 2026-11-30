@@ -1,0 +1,3846 @@
+{
+	"formato": 1,
+	"seccion": "eventos",
+	"elementos": [
+		{
+			"id": "hz_la_noche_de_las_estrellas_fugaces",
+			"nombre": "La noche de las estrellas fugaces",
+			"descripcion": "El cielo de {lugar} se llena de luces que caen. Nadie duerme.",
+			"era_minima": "primitiva",
+			"era_maxima": "antigua",
+			"ambito": "asentamiento",
+			"peso": 1.0,
+			"unico": false,
+			"condiciones": [],
+			"opciones": [
+				{
+					"id": "o1",
+					"texto": "Es un buen augurio: fiesta",
+					"efectos": [
+						{
+							"op": "asentamiento",
+							"atributo": "bienestar",
+							"delta": 0.04
+						},
+						{
+							"op": "recurso",
+							"recurso": "alimento",
+							"cantidad": -3.9
+						}
+					],
+					"ia_peso": 1.0,
+					"defecto": true
+				},
+				{
+					"id": "o2",
+					"texto": "Contarlas y recordar la fecha",
+					"efectos": [
+						{
+							"op": "tec_progreso",
+							"cantidad": 0.2,
+							"rama": "ciencia"
+						}
+					],
+					"ia_peso": 1.0
+				}
+			]
+		},
+		{
+			"id": "hz_el_forastero_herido",
+			"nombre": "El forastero herido",
+			"descripcion": "Llega a {lugar} un cazador de otro clan, malherido, con herramientas que nadie ha visto.",
+			"era_minima": "primitiva",
+			"era_maxima": "antigua",
+			"ambito": "asentamiento",
+			"peso": 1.0,
+			"unico": false,
+			"condiciones": [],
+			"opciones": [
+				{
+					"id": "o1",
+					"texto": "Curarle y aprender de él",
+					"efectos": [
+						{
+							"op": "recurso",
+							"recurso": "alimento",
+							"cantidad": -2.6
+						},
+						{
+							"op": "tec_progreso",
+							"cantidad": 0.2,
+							"rama": "industria"
+						},
+						{
+							"op": "relacion",
+							"con": "vecinos",
+							"opinion": 0.05,
+							"confianza": 0.05
+						}
+					],
+					"ia_peso": 1.0,
+					"defecto": true
+				},
+				{
+					"id": "o2",
+					"texto": "Quedarse sus herramientas",
+					"efectos": [
+						{
+							"op": "tec_progreso",
+							"cantidad": 0.1,
+							"rama": "industria"
+						},
+						{
+							"op": "relacion",
+							"con": "vecinos",
+							"opinion": -0.08,
+							"confianza": -0.08
+						}
+					],
+					"ia_peso": 1.0
+				}
+			]
+		},
+		{
+			"id": "hz_la_cueva_de_los_osos",
+			"nombre": "La cueva de los osos",
+			"descripcion": "La mejor cueva cerca de {lugar} tiene dueño, y es grande.",
+			"era_minima": "primitiva",
+			"era_maxima": "primitiva",
+			"ambito": "asentamiento",
+			"peso": 1.0,
+			"unico": false,
+			"condiciones": [
+				{
+					"tipo": "poblacion_min",
+					"valor": 30
+				}
+			],
+			"opciones": [
+				{
+					"id": "o1",
+					"texto": "Echarlos con fuego",
+					"efectos": [
+						{
+							"op": "poblacion",
+							"factor": 0.98
+						},
+						{
+							"op": "asentamiento",
+							"atributo": "salud",
+							"delta": 0.03
+						},
+						{
+							"op": "asentamiento",
+							"atributo": "bienestar",
+							"delta": 0.03
+						}
+					],
+					"ia_peso": 1.0,
+					"defecto": true
+				},
+				{
+					"id": "o2",
+					"texto": "Buscar otro abrigo",
+					"efectos": [
+						{
+							"op": "asentamiento",
+							"atributo": "bienestar",
+							"delta": -0.02
+						}
+					],
+					"ia_peso": 1.0
+				}
+			]
+		},
+		{
+			"id": "hz_el_rio_cambia_de_cauce",
+			"nombre": "El río cambia de cauce",
+			"descripcion": "Tras la crecida, el río de {lugar} corre por otro sitio.",
+			"era_minima": "primitiva",
+			"era_maxima": "antigua",
+			"ambito": "asentamiento",
+			"peso": 1.0,
+			"unico": false,
+			"condiciones": [],
+			"opciones": [
+				{
+					"id": "o1",
+					"texto": "Seguir al río",
+					"efectos": [
+						{
+							"op": "recurso",
+							"recurso": "madera",
+							"cantidad": -5.2
+						},
+						{
+							"op": "asentamiento",
+							"atributo": "bienestar",
+							"delta": -0.02
+						},
+						{
+							"op": "recurso",
+							"recurso": "alimento",
+							"cantidad": 3.9
+						}
+					],
+					"ia_peso": 1.0,
+					"defecto": true
+				},
+				{
+					"id": "o2",
+					"texto": "Quedarse y cavar pozos",
+					"efectos": [
+						{
+							"op": "recurso",
+							"recurso": "agua",
+							"cantidad": -6.5
+						},
+						{
+							"op": "tec_progreso",
+							"cantidad": 0.15,
+							"rama": "agricultura"
+						}
+					],
+					"ia_peso": 1.0
+				}
+			]
+		},
+		{
+			"id": "hz_la_abuela_que_cuenta",
+			"nombre": "La abuela que sabe contar",
+			"descripcion": "Una anciana de {lugar} lleva la cuenta de las lunas con muescas en un hueso.",
+			"era_minima": "primitiva",
+			"era_maxima": "antigua",
+			"ambito": "asentamiento",
+			"peso": 1.0,
+			"unico": false,
+			"condiciones": [],
+			"opciones": [
+				{
+					"id": "o1",
+					"texto": "Que enseñe a los niños",
+					"efectos": [
+						{
+							"op": "asentamiento",
+							"atributo": "educacion",
+							"delta": 0.03
+						},
+						{
+							"op": "tec_progreso",
+							"cantidad": 0.15,
+							"rama": "ciencia"
+						}
+					],
+					"ia_peso": 1.0,
+					"defecto": true
+				},
+				{
+					"id": "o2",
+					"texto": "Que avise de cuándo sembrar",
+					"efectos": [
+						{
+							"op": "recurso",
+							"recurso": "alimento",
+							"cantidad": 5.2
+						}
+					],
+					"ia_peso": 1.0
+				}
+			]
+		},
+		{
+			"id": "hz_el_tabu_roto",
+			"nombre": "El tabú roto",
+			"descripcion": "Un joven de {lugar} ha cazado en la luna prohibida. No ha pasado nada, y todos lo han visto.",
+			"era_minima": "primitiva",
+			"era_maxima": "antigua",
+			"ambito": "asentamiento",
+			"peso": 1.0,
+			"unico": false,
+			"condiciones": [],
+			"opciones": [
+				{
+					"id": "o1",
+					"texto": "Castigarle: la costumbre es la costumbre",
+					"efectos": [
+						{
+							"op": "atributo",
+							"atributo": "estabilidad",
+							"delta": 0.03
+						},
+						{
+							"op": "opinion_grupo",
+							"grupo": "ancianos",
+							"delta": 0.06
+						}
+					],
+					"ia_peso": 1.0,
+					"defecto": true
+				},
+				{
+					"id": "o2",
+					"texto": "Quizá el tabú sobraba",
+					"efectos": [
+						{
+							"op": "opinion_grupo",
+							"grupo": "ancianos",
+							"delta": -0.08
+						},
+						{
+							"op": "tec_progreso",
+							"cantidad": 0.1,
+							"rama": "sociedad"
+						}
+					],
+					"ia_peso": 1.0
+				}
+			]
+		},
+		{
+			"id": "hz_el_encuentro_de_clanes",
+			"nombre": "El gran encuentro de clanes",
+			"descripcion": "Todos los clanes conocidos coinciden este año en el mismo valle.",
+			"era_minima": "primitiva",
+			"era_maxima": "antigua",
+			"ambito": "faccion",
+			"peso": 1.0,
+			"unico": false,
+			"condiciones": [
+				{
+					"tipo": "poblacion_min",
+					"valor": 100
+				}
+			],
+			"opciones": [
+				{
+					"id": "o1",
+					"texto": "Intercambiar regalos e hijos casaderos",
+					"efectos": [
+						{
+							"op": "relacion",
+							"con": "vecinos",
+							"opinion": 0.1,
+							"confianza": 0.08
+						},
+						{
+							"op": "temporal",
+							"clave": "crecimiento",
+							"valor": 0.03,
+							"turnos": 6,
+							"origen": "Alianzas de sangre"
+						}
+					],
+					"ia_peso": 1.0,
+					"defecto": true
+				},
+				{
+					"id": "o2",
+					"texto": "Medir fuerzas en juegos",
+					"efectos": [
+						{
+							"op": "temporal",
+							"clave": "militar_moral",
+							"valor": 0.08,
+							"turnos": 6,
+							"origen": "Juegos de clanes"
+						},
+						{
+							"op": "relacion",
+							"con": "vecinos",
+							"opinion": 0.03,
+							"confianza": 0.0
+						}
+					],
+					"ia_peso": 1.0
+				}
+			]
+		},
+		{
+			"id": "hz_el_barco_de_las_especias",
+			"nombre": "El barco de las especias",
+			"descripcion": "Atraca en {lugar} un barco cargado de aromas que nadie conoce. El capitán pide un precio de locos.",
+			"era_minima": "antigua",
+			"era_maxima": "industrial",
+			"ambito": "asentamiento",
+			"peso": 1.0,
+			"unico": false,
+			"condiciones": [
+				{
+					"tipo": "tec",
+					"tec": "navegacion",
+					"estado": "conocida"
+				}
+			],
+			"opciones": [
+				{
+					"id": "o1",
+					"texto": "Comprar la carga entera",
+					"efectos": [
+						{
+							"op": "tesoro",
+							"cantidad": -12.0
+						},
+						{
+							"op": "recurso",
+							"recurso": "hz_especias",
+							"cantidad": 6.5
+						},
+						{
+							"op": "asentamiento",
+							"atributo": "bienestar",
+							"delta": 0.04
+						}
+					],
+					"ia_peso": 1.0,
+					"defecto": true
+				},
+				{
+					"id": "o2",
+					"texto": "Comprar semillas, no fardos",
+					"efectos": [
+						{
+							"op": "tesoro",
+							"cantidad": -6.0
+						},
+						{
+							"op": "tec_progreso",
+							"cantidad": 0.3,
+							"rama": "comercio"
+						}
+					],
+					"ia_peso": 1.0
+				},
+				{
+					"id": "o3",
+					"texto": "Demasiado caro",
+					"efectos": [],
+					"ia_peso": 1.0
+				}
+			]
+		},
+		{
+			"id": "hz_el_soplador_extranjero",
+			"nombre": "El soplador extranjero",
+			"descripcion": "Un maestro vidriero huido de su ciudad ofrece su oficio a {lugar}.",
+			"era_minima": "antigua",
+			"era_maxima": "antigua",
+			"ambito": "asentamiento",
+			"peso": 1.0,
+			"unico": false,
+			"condiciones": [
+				{
+					"tipo": "tec",
+					"tec": "alfareria",
+					"estado": "conocida"
+				}
+			],
+			"opciones": [
+				{
+					"id": "o1",
+					"texto": "Darle taller y aprendices",
+					"efectos": [
+						{
+							"op": "tesoro",
+							"cantidad": -6.0
+						},
+						{
+							"op": "tec_progreso",
+							"cantidad": 0.4,
+							"rama": "industria"
+						}
+					],
+					"ia_peso": 1.0,
+					"defecto": true
+				},
+				{
+					"id": "o2",
+					"texto": "Devolverlo a su ciudad",
+					"efectos": [
+						{
+							"op": "relacion",
+							"con": "vecinos",
+							"opinion": 0.06,
+							"confianza": 0.04
+						}
+					],
+					"ia_peso": 1.0
+				}
+			]
+		},
+		{
+			"id": "hz_la_peste_de_los_libros",
+			"nombre": "La polilla de los libros",
+			"descripcion": "Un insecto está devorando los rollos de {lugar}.",
+			"era_minima": "antigua",
+			"era_maxima": "industrial",
+			"ambito": "asentamiento",
+			"peso": 1.0,
+			"unico": false,
+			"condiciones": [
+				{
+					"tipo": "categoria_edificios_min",
+					"categoria": "ciencia",
+					"valor": 1
+				}
+			],
+			"opciones": [
+				{
+					"id": "o1",
+					"texto": "Copiarlo todo de nuevo",
+					"efectos": [
+						{
+							"op": "tesoro",
+							"cantidad": -7.2
+						},
+						{
+							"op": "recurso",
+							"recurso": "hz_papel",
+							"cantidad": -3.9
+						},
+						{
+							"op": "asentamiento",
+							"atributo": "educacion",
+							"delta": 0.02
+						}
+					],
+					"ia_peso": 1.0,
+					"defecto": true
+				},
+				{
+					"id": "o2",
+					"texto": "Salvar lo que se pueda",
+					"efectos": [
+						{
+							"op": "asentamiento",
+							"atributo": "educacion",
+							"delta": -0.03
+						}
+					],
+					"ia_peso": 1.0
+				}
+			]
+		},
+		{
+			"id": "hz_el_gremio_cierra_filas",
+			"nombre": "El gremio cierra filas",
+			"descripcion": "Los maestros de {lugar} no admiten más aprendices: dicen que ya hay demasiados talleres.",
+			"era_minima": "antigua",
+			"era_maxima": "industrial",
+			"ambito": "asentamiento",
+			"peso": 1.0,
+			"unico": false,
+			"condiciones": [
+				{
+					"tipo": "tec",
+					"tec": "hz_gremios",
+					"estado": "conocida"
+				}
+			],
+			"opciones": [
+				{
+					"id": "o1",
+					"texto": "Obligarles a abrir el oficio",
+					"efectos": [
+						{
+							"op": "opinion_grupo",
+							"grupo": "artesanos",
+							"delta": -0.1
+						},
+						{
+							"op": "temporal",
+							"clave": "produccion_industria",
+							"valor": 0.06,
+							"turnos": 10,
+							"origen": "Oficio abierto"
+						}
+					],
+					"ia_peso": 1.0,
+					"defecto": true
+				},
+				{
+					"id": "o2",
+					"texto": "Respetar sus fueros",
+					"efectos": [
+						{
+							"op": "opinion_grupo",
+							"grupo": "artesanos",
+							"delta": 0.08
+						},
+						{
+							"op": "asentamiento",
+							"atributo": "desigualdad",
+							"delta": 0.02
+						}
+					],
+					"ia_peso": 1.0
+				}
+			]
+		},
+		{
+			"id": "hz_el_eclipse_anunciado",
+			"nombre": "El eclipse anunciado",
+			"descripcion": "Los astrónomos dicen que el sol se oscurecerá el mes que viene. Si aciertan, cambia quién manda sobre el cielo.",
+			"era_minima": "antigua",
+			"era_maxima": "industrial",
+			"ambito": "faccion",
+			"peso": 1.0,
+			"unico": false,
+			"condiciones": [
+				{
+					"tipo": "tec",
+					"tec": "astronomia",
+					"estado": "conocida"
+				}
+			],
+			"opciones": [
+				{
+					"id": "o1",
+					"texto": "Anunciarlo en nombre del gobierno",
+					"efectos": [
+						{
+							"op": "atributo",
+							"atributo": "legitimidad",
+							"delta": 0.05
+						},
+						{
+							"op": "opinion_grupo",
+							"grupo": "sacerdotes",
+							"delta": -0.06
+						},
+						{
+							"op": "opinion_grupo",
+							"grupo": "intelectuales",
+							"delta": 0.08
+						}
+					],
+					"ia_peso": 1.0,
+					"defecto": true
+				},
+				{
+					"id": "o2",
+					"texto": "Que lo anuncien los templos",
+					"efectos": [
+						{
+							"op": "opinion_grupo",
+							"grupo": "sacerdotes",
+							"delta": 0.08
+						},
+						{
+							"op": "atributo",
+							"atributo": "estabilidad",
+							"delta": 0.02
+						}
+					],
+					"ia_peso": 1.0
+				}
+			]
+		},
+		{
+			"id": "hz_la_caravana_perdida",
+			"nombre": "La caravana perdida",
+			"descripcion": "Una caravana de la sal no ha llegado. Era la más rica del año.",
+			"era_minima": "antigua",
+			"era_maxima": "industrial",
+			"ambito": "faccion",
+			"peso": 1.0,
+			"unico": false,
+			"condiciones": [
+				{
+					"tipo": "categoria_edificios_min",
+					"categoria": "comercio",
+					"valor": 1
+				}
+			],
+			"opciones": [
+				{
+					"id": "o1",
+					"texto": "Enviar jinetes a buscarla",
+					"efectos": [
+						{
+							"op": "tesoro",
+							"cantidad": -4.8
+						},
+						{
+							"op": "temporal",
+							"clave": "exploracion",
+							"valor": 0.1,
+							"turnos": 5,
+							"origen": "Batida del desierto"
+						},
+						{
+							"op": "opinion_grupo",
+							"grupo": "mercaderes",
+							"delta": 0.06
+						}
+					],
+					"ia_peso": 1.0,
+					"defecto": true
+				},
+				{
+					"id": "o2",
+					"texto": "Es el riesgo del oficio",
+					"efectos": [
+						{
+							"op": "opinion_grupo",
+							"grupo": "mercaderes",
+							"delta": -0.06
+						}
+					],
+					"ia_peso": 1.0
+				}
+			]
+		},
+		{
+			"id": "hz_el_puente_imposible",
+			"nombre": "El puente imposible",
+			"descripcion": "Un arquitecto jura que puede cruzar el desfiladero de {lugar} con un solo arco.",
+			"era_minima": "antigua",
+			"era_maxima": "industrial",
+			"ambito": "asentamiento",
+			"peso": 1.0,
+			"unico": false,
+			"condiciones": [
+				{
+					"tipo": "tec",
+					"tec": "albanileria",
+					"estado": "conocida"
+				}
+			],
+			"opciones": [
+				{
+					"id": "o1",
+					"texto": "Pagarle la obra",
+					"efectos": [
+						{
+							"op": "tesoro",
+							"cantidad": -12.0
+						},
+						{
+							"op": "temporal",
+							"clave": "comercio_capacidad",
+							"valor": 0.1,
+							"turnos": 15,
+							"origen": "El puente de un solo arco"
+						},
+						{
+							"op": "tec_progreso",
+							"cantidad": 0.15,
+							"rama": "construccion"
+						}
+					],
+					"ia_peso": 1.0,
+					"defecto": true
+				},
+				{
+					"id": "o2",
+					"texto": "Un puente de madera basta",
+					"efectos": [
+						{
+							"op": "tesoro",
+							"cantidad": -2.4
+						}
+					],
+					"ia_peso": 1.0
+				}
+			]
+		},
+		{
+			"id": "hz_la_fiebre_del_caucho",
+			"nombre": "La fiebre del caucho",
+			"descripcion": "De pronto todo el mundo quiere caucho, y hay selvas enteras por sangrar.",
+			"era_minima": "industrial",
+			"era_maxima": "contemporanea",
+			"ambito": "faccion",
+			"peso": 1.0,
+			"unico": false,
+			"condiciones": [
+				{
+					"tipo": "tec",
+					"tec": "hz_caucho_vulcanizado",
+					"estado": "conocida"
+				}
+			],
+			"opciones": [
+				{
+					"id": "o1",
+					"texto": "Plantaciones ordenadas",
+					"efectos": [
+						{
+							"op": "tesoro",
+							"cantidad": -24.0
+						},
+						{
+							"op": "temporal",
+							"clave": "produccion_industria",
+							"valor": 0.06,
+							"turnos": 12,
+							"origen": "Plantaciones de caucho"
+						}
+					],
+					"ia_peso": 1.0,
+					"defecto": true
+				},
+				{
+					"id": "o2",
+					"texto": "Sacar todo lo que se pueda ya",
+					"efectos": [
+						{
+							"op": "tesoro",
+							"cantidad": 45.0
+						},
+						{
+							"op": "habitat",
+							"atributo": "degradacion",
+							"delta": 0.08
+						},
+						{
+							"op": "atributo",
+							"atributo": "reputacion",
+							"delta": -0.04
+						}
+					],
+					"ia_peso": 1.0
+				}
+			]
+		},
+		{
+			"id": "hz_el_retrato_del_gobernante",
+			"nombre": "El retrato del gobernante",
+			"descripcion": "Un fotógrafo ha retratado al gobernante dormido en una sesión del consejo. La imagen circula.",
+			"era_minima": "industrial",
+			"era_maxima": "contemporanea",
+			"ambito": "faccion",
+			"peso": 1.0,
+			"unico": false,
+			"condiciones": [
+				{
+					"tipo": "tec",
+					"tec": "hz_fotografia",
+					"estado": "conocida"
+				}
+			],
+			"opciones": [
+				{
+					"id": "o1",
+					"texto": "Reírse y posar despierto",
+					"efectos": [
+						{
+							"op": "atributo",
+							"atributo": "legitimidad",
+							"delta": 0.02
+						},
+						{
+							"op": "asentamiento",
+							"atributo": "bienestar",
+							"delta": 0.01,
+							"todos": true
+						}
+					],
+					"ia_peso": 1.0,
+					"defecto": true
+				},
+				{
+					"id": "o2",
+					"texto": "Prohibir las cámaras en palacio",
+					"efectos": [
+						{
+							"op": "atributo",
+							"atributo": "legitimidad",
+							"delta": -0.03
+						},
+						{
+							"op": "opinion_grupo",
+							"grupo": "intelectuales",
+							"delta": -0.06
+						}
+					],
+					"ia_peso": 1.0
+				}
+			]
+		},
+		{
+			"id": "hz_la_noche_iluminada",
+			"nombre": "La primera noche iluminada",
+			"descripcion": "Se encienden las farolas de {lugar} y la gente sale a pasear a medianoche.",
+			"era_minima": "industrial",
+			"era_maxima": "contemporanea",
+			"ambito": "asentamiento",
+			"peso": 1.0,
+			"unico": false,
+			"condiciones": [
+				{
+					"tipo": "tec",
+					"tec": "electricidad",
+					"estado": "conocida"
+				}
+			],
+			"opciones": [
+				{
+					"id": "o1",
+					"texto": "Ampliar el alumbrado a los barrios pobres",
+					"efectos": [
+						{
+							"op": "tesoro",
+							"cantidad": -18.0
+						},
+						{
+							"op": "asentamiento",
+							"atributo": "bienestar",
+							"delta": 0.05
+						},
+						{
+							"op": "asentamiento",
+							"atributo": "desigualdad",
+							"delta": -0.02
+						}
+					],
+					"ia_peso": 1.0,
+					"defecto": true
+				},
+				{
+					"id": "o2",
+					"texto": "Solo el centro, de momento",
+					"efectos": [
+						{
+							"op": "asentamiento",
+							"atributo": "bienestar",
+							"delta": 0.02
+						},
+						{
+							"op": "asentamiento",
+							"atributo": "desigualdad",
+							"delta": 0.01
+						}
+					],
+					"ia_peso": 1.0
+				}
+			]
+		},
+		{
+			"id": "hz_la_huelga_del_carbon",
+			"nombre": "La huelga del carbón",
+			"descripcion": "Los mineros paran. Sin carbón no hay trenes, ni fábricas, ni luz.",
+			"era_minima": "industrial",
+			"era_maxima": "contemporanea",
+			"ambito": "faccion",
+			"peso": 1.0,
+			"unico": false,
+			"condiciones": [
+				{
+					"tipo": "categoria_edificios_min",
+					"categoria": "extraccion",
+					"valor": 2
+				}
+			],
+			"opciones": [
+				{
+					"id": "o1",
+					"texto": "Negociar jornada y salario",
+					"efectos": [
+						{
+							"op": "tesoro",
+							"cantidad": -24.0
+						},
+						{
+							"op": "opinion_grupo",
+							"grupo": "trabajadores",
+							"delta": 0.12
+						},
+						{
+							"op": "opinion_grupo",
+							"grupo": "industriales",
+							"delta": -0.06
+						}
+					],
+					"ia_peso": 1.0,
+					"defecto": true
+				},
+				{
+					"id": "o2",
+					"texto": "Mandar al ejército a las minas",
+					"efectos": [
+						{
+							"op": "opinion_grupo",
+							"grupo": "trabajadores",
+							"delta": -0.15
+						},
+						{
+							"op": "asentamiento",
+							"atributo": "descontento",
+							"delta": 0.05,
+							"todos": true
+						},
+						{
+							"op": "opinion_grupo",
+							"grupo": "industriales",
+							"delta": 0.08
+						}
+					],
+					"ia_peso": 1.0
+				}
+			]
+		},
+		{
+			"id": "hz_el_vuelo_del_dirigible",
+			"nombre": "El vuelo del gran dirigible",
+			"descripcion": "Un dirigible quiere cruzar el océano. Medio mundo estará mirando.",
+			"era_minima": "industrial",
+			"era_maxima": "contemporanea",
+			"ambito": "faccion",
+			"peso": 1.0,
+			"unico": false,
+			"condiciones": [
+				{
+					"tipo": "tec",
+					"tec": "hz_dirigibles",
+					"estado": "conocida"
+				}
+			],
+			"opciones": [
+				{
+					"id": "o1",
+					"texto": "Patrocinarlo con la bandera en el costado",
+					"efectos": [
+						{
+							"op": "tesoro",
+							"cantidad": -24.0
+						},
+						{
+							"op": "temporal",
+							"clave": "influencia",
+							"valor": 0.12,
+							"turnos": 8,
+							"origen": "El gran dirigible"
+						},
+						{
+							"op": "tec_progreso",
+							"cantidad": 0.15,
+							"rama": "transporte"
+						}
+					],
+					"ia_peso": 1.0,
+					"defecto": true
+				},
+				{
+					"id": "o2",
+					"texto": "Que lo pague quien quiera volar",
+					"efectos": [],
+					"ia_peso": 1.0
+				}
+			]
+		},
+		{
+			"id": "hz_la_cooperativa_de_las_hilanderas",
+			"nombre": "La cooperativa de las hilanderas",
+			"descripcion": "Las obreras de una hilandería de {lugar} han juntado sus ahorros para comprarla.",
+			"era_minima": "industrial",
+			"era_maxima": "contemporanea",
+			"ambito": "asentamiento",
+			"peso": 1.0,
+			"unico": false,
+			"condiciones": [
+				{
+					"tipo": "categoria_edificios_min",
+					"categoria": "industria",
+					"valor": 2
+				}
+			],
+			"opciones": [
+				{
+					"id": "o1",
+					"texto": "Prestarles lo que falta",
+					"efectos": [
+						{
+							"op": "tesoro",
+							"cantidad": -15.0
+						},
+						{
+							"op": "opinion_grupo",
+							"grupo": "trabajadores",
+							"delta": 0.1
+						},
+						{
+							"op": "opinion_grupo",
+							"grupo": "hz_cooperativistas",
+							"delta": 0.12
+						},
+						{
+							"op": "asentamiento",
+							"atributo": "desigualdad",
+							"delta": -0.02
+						}
+					],
+					"ia_peso": 1.0,
+					"defecto": true
+				},
+				{
+					"id": "o2",
+					"texto": "Es un asunto entre particulares",
+					"efectos": [
+						{
+							"op": "opinion_grupo",
+							"grupo": "industriales",
+							"delta": 0.04
+						}
+					],
+					"ia_peso": 1.0
+				}
+			]
+		},
+		{
+			"id": "hz_el_parte_meteorologico",
+			"nombre": "El primer parte del tiempo",
+			"descripcion": "Los meteorólogos quieren publicar cada día el tiempo de mañana. Si fallan, se reirán de la ciencia.",
+			"era_minima": "industrial",
+			"era_maxima": "contemporanea",
+			"ambito": "faccion",
+			"peso": 1.0,
+			"unico": false,
+			"condiciones": [
+				{
+					"tipo": "tec",
+					"tec": "telegrafo",
+					"estado": "conocida"
+				}
+			],
+			"opciones": [
+				{
+					"id": "o1",
+					"texto": "Publicarlo",
+					"efectos": [
+						{
+							"op": "temporal",
+							"clave": "produccion_agricultura",
+							"valor": 0.04,
+							"turnos": 12,
+							"origen": "Parte del tiempo"
+						},
+						{
+							"op": "tec_progreso",
+							"cantidad": 0.1,
+							"rama": "ciencia"
+						}
+					],
+					"ia_peso": 1.0,
+					"defecto": true
+				},
+				{
+					"id": "o2",
+					"texto": "Solo para marinos y agricultores",
+					"efectos": [
+						{
+							"op": "temporal",
+							"clave": "produccion_agricultura",
+							"valor": 0.02,
+							"turnos": 12,
+							"origen": "Avisos del tiempo"
+						}
+					],
+					"ia_peso": 1.0
+				}
+			]
+		},
+		{
+			"id": "hz_el_programa_mas_visto",
+			"nombre": "El programa más visto",
+			"descripcion": "Un concurso de televisión paraliza el país cada jueves.",
+			"era_minima": "contemporanea",
+			"era_maxima": "orbital",
+			"ambito": "faccion",
+			"peso": 1.0,
+			"unico": false,
+			"condiciones": [
+				{
+					"tipo": "tec",
+					"tec": "hz_television",
+					"estado": "conocida"
+				}
+			],
+			"opciones": [
+				{
+					"id": "o1",
+					"texto": "Aprovecharlo para una campaña de salud",
+					"efectos": [
+						{
+							"op": "asentamiento",
+							"atributo": "salud",
+							"delta": 0.02,
+							"todos": true
+						},
+						{
+							"op": "tesoro",
+							"cantidad": -11.2
+						}
+					],
+					"ia_peso": 1.0,
+					"defecto": true
+				},
+				{
+					"id": "o2",
+					"texto": "Aprovecharlo para que hable el gobierno",
+					"efectos": [
+						{
+							"op": "atributo",
+							"atributo": "legitimidad",
+							"delta": 0.03
+						},
+						{
+							"op": "opinion_grupo",
+							"grupo": "intelectuales",
+							"delta": -0.05
+						}
+					],
+					"ia_peso": 1.0
+				}
+			]
+		},
+		{
+			"id": "hz_la_montana_de_basura",
+			"nombre": "La montaña de basura",
+			"descripcion": "El vertedero de {lugar} ya se ve desde el centro.",
+			"era_minima": "contemporanea",
+			"era_maxima": "orbital",
+			"ambito": "asentamiento",
+			"peso": 1.0,
+			"unico": false,
+			"condiciones": [
+				{
+					"tipo": "poblacion_min",
+					"valor": 20000
+				}
+			],
+			"opciones": [
+				{
+					"id": "o1",
+					"texto": "Planta de reciclaje y recogida separada",
+					"efectos": [
+						{
+							"op": "tesoro",
+							"cantidad": -37.5
+						},
+						{
+							"op": "habitat",
+							"atributo": "contaminacion",
+							"delta": -0.06
+						},
+						{
+							"op": "asentamiento",
+							"atributo": "bienestar",
+							"delta": 0.02
+						}
+					],
+					"ia_peso": 1.0,
+					"defecto": true
+				},
+				{
+					"id": "o2",
+					"texto": "Llevarla más lejos",
+					"efectos": [
+						{
+							"op": "tesoro",
+							"cantidad": -11.2
+						},
+						{
+							"op": "habitat",
+							"atributo": "contaminacion",
+							"delta": 0.03
+						}
+					],
+					"ia_peso": 1.0
+				}
+			]
+		},
+		{
+			"id": "hz_el_apagon",
+			"nombre": "El gran apagón",
+			"descripcion": "{lugar} lleva dos días sin luz. Los vecinos han sacado las mesas a la calle.",
+			"era_minima": "contemporanea",
+			"era_maxima": "orbital",
+			"ambito": "asentamiento",
+			"peso": 1.0,
+			"unico": false,
+			"condiciones": [
+				{
+					"tipo": "categoria_edificios_min",
+					"categoria": "energia",
+					"valor": 1
+				}
+			],
+			"opciones": [
+				{
+					"id": "o1",
+					"texto": "Reforzar la red para que no se repita",
+					"efectos": [
+						{
+							"op": "tesoro",
+							"cantidad": -37.5
+						},
+						{
+							"op": "temporal",
+							"clave": "produccion_energia",
+							"valor": 0.05,
+							"turnos": 15,
+							"origen": "Red reforzada"
+						}
+					],
+					"ia_peso": 1.0,
+					"defecto": true
+				},
+				{
+					"id": "o2",
+					"texto": "Repararla y poco más",
+					"efectos": [
+						{
+							"op": "tesoro",
+							"cantidad": -11.2
+						},
+						{
+							"op": "asentamiento",
+							"atributo": "descontento",
+							"delta": 0.04
+						}
+					],
+					"ia_peso": 1.0
+				}
+			]
+		},
+		{
+			"id": "hz_la_semilla_patentada",
+			"nombre": "La semilla patentada",
+			"descripcion": "Una empresa ha creado un trigo extraordinario y prohíbe guardar grano para sembrar.",
+			"era_minima": "contemporanea",
+			"era_maxima": "orbital",
+			"ambito": "faccion",
+			"peso": 1.0,
+			"unico": false,
+			"condiciones": [
+				{
+					"tipo": "tec",
+					"tec": "genetica",
+					"estado": "conocida"
+				}
+			],
+			"opciones": [
+				{
+					"id": "o1",
+					"texto": "La semilla es de quien la siembra",
+					"efectos": [
+						{
+							"op": "opinion_grupo",
+							"grupo": "campesinos",
+							"delta": 0.1
+						},
+						{
+							"op": "opinion_grupo",
+							"grupo": "industriales",
+							"delta": -0.08
+						},
+						{
+							"op": "temporal",
+							"clave": "produccion_agricultura",
+							"valor": 0.06,
+							"turnos": 12,
+							"origen": "Semillas libres"
+						}
+					],
+					"ia_peso": 1.0,
+					"defecto": true
+				},
+				{
+					"id": "o2",
+					"texto": "Proteger la patente",
+					"efectos": [
+						{
+							"op": "opinion_grupo",
+							"grupo": "industriales",
+							"delta": 0.08
+						},
+						{
+							"op": "tec_progreso",
+							"cantidad": 0.15,
+							"rama": "agricultura"
+						},
+						{
+							"op": "opinion_grupo",
+							"grupo": "campesinos",
+							"delta": -0.1
+						}
+					],
+					"ia_peso": 1.0
+				}
+			]
+		},
+		{
+			"id": "hz_el_mundo_dentro_de_la_pantalla",
+			"nombre": "El mundo dentro de la pantalla",
+			"descripcion": "Hay jóvenes que pasan más horas en mundos virtuales que en el suyo.",
+			"era_minima": "contemporanea",
+			"era_maxima": "orbital",
+			"ambito": "faccion",
+			"peso": 1.0,
+			"unico": false,
+			"condiciones": [
+				{
+					"tipo": "tec",
+					"tec": "computacion",
+					"estado": "conocida"
+				}
+			],
+			"opciones": [
+				{
+					"id": "o1",
+					"texto": "Llevar la escuela allí dentro",
+					"efectos": [
+						{
+							"op": "asentamiento",
+							"atributo": "educacion",
+							"delta": 0.02,
+							"todos": true
+						},
+						{
+							"op": "tesoro",
+							"cantidad": -18.8
+						}
+					],
+					"ia_peso": 1.0,
+					"defecto": true
+				},
+				{
+					"id": "o2",
+					"texto": "Limitar las horas",
+					"efectos": [
+						{
+							"op": "asentamiento",
+							"atributo": "bienestar",
+							"delta": -0.02,
+							"todos": true
+						},
+						{
+							"op": "asentamiento",
+							"atributo": "salud",
+							"delta": 0.01,
+							"todos": true
+						}
+					],
+					"ia_peso": 1.0
+				},
+				{
+					"id": "o3",
+					"texto": "Cada cual sabrá",
+					"efectos": [
+						{
+							"op": "asentamiento",
+							"atributo": "bienestar",
+							"delta": 0.02,
+							"todos": true
+						}
+					],
+					"ia_peso": 1.0
+				}
+			]
+		},
+		{
+			"id": "hz_la_filtracion",
+			"nombre": "La filtración",
+			"descripcion": "Alguien ha publicado miles de documentos reservados del gobierno.",
+			"era_minima": "contemporanea",
+			"era_maxima": "orbital",
+			"ambito": "faccion",
+			"peso": 1.0,
+			"unico": false,
+			"condiciones": [
+				{
+					"tipo": "tec",
+					"tec": "redes_globales",
+					"estado": "conocida"
+				}
+			],
+			"opciones": [
+				{
+					"id": "o1",
+					"texto": "Corregir lo que denuncian",
+					"efectos": [
+						{
+							"op": "atributo",
+							"atributo": "corrupcion",
+							"delta": -0.05
+						},
+						{
+							"op": "atributo",
+							"atributo": "legitimidad",
+							"delta": 0.02
+						},
+						{
+							"op": "opinion_grupo",
+							"grupo": "burocratas",
+							"delta": -0.08
+						}
+					],
+					"ia_peso": 1.0,
+					"defecto": true
+				},
+				{
+					"id": "o2",
+					"texto": "Perseguir a quien filtró",
+					"efectos": [
+						{
+							"op": "atributo",
+							"atributo": "legitimidad",
+							"delta": -0.05
+						},
+						{
+							"op": "opinion_grupo",
+							"grupo": "intelectuales",
+							"delta": -0.1
+						},
+						{
+							"op": "opinion_grupo",
+							"grupo": "burocratas",
+							"delta": 0.06
+						}
+					],
+					"ia_peso": 1.0
+				}
+			]
+		},
+		{
+			"id": "hz_el_tren_bala",
+			"nombre": "El tren que llega antes que el avión",
+			"descripcion": "La nueva línea deja a {lugar} a una hora de la capital. Los alquileres ya suben.",
+			"era_minima": "contemporanea",
+			"era_maxima": "orbital",
+			"ambito": "asentamiento",
+			"peso": 1.0,
+			"unico": false,
+			"condiciones": [
+				{
+					"tipo": "tec",
+					"tec": "hz_alta_velocidad",
+					"estado": "conocida"
+				}
+			],
+			"opciones": [
+				{
+					"id": "o1",
+					"texto": "Vivienda pública junto a la estación",
+					"efectos": [
+						{
+							"op": "tesoro",
+							"cantidad": -30.0
+						},
+						{
+							"op": "asentamiento",
+							"atributo": "desigualdad",
+							"delta": -0.03
+						},
+						{
+							"op": "temporal",
+							"clave": "crecimiento",
+							"valor": 0.03,
+							"turnos": 10,
+							"origen": "Ciudad bien comunicada"
+						}
+					],
+					"ia_peso": 1.0,
+					"defecto": true
+				},
+				{
+					"id": "o2",
+					"texto": "El mercado decidirá",
+					"efectos": [
+						{
+							"op": "tesoro",
+							"cantidad": 18.8
+						},
+						{
+							"op": "asentamiento",
+							"atributo": "desigualdad",
+							"delta": 0.03
+						}
+					],
+					"ia_peso": 1.0
+				}
+			]
+		},
+		{
+			"id": "hz_el_primer_nacimiento_en_orbita",
+			"nombre": "El primer nacimiento en órbita",
+			"descripcion": "En {lugar} va a nacer alguien que nunca ha pisado un planeta.",
+			"era_minima": "orbital",
+			"era_maxima": "interplanetaria",
+			"ambito": "asentamiento",
+			"peso": 1.0,
+			"unico": false,
+			"condiciones": [
+				{
+					"tipo": "asentamientos_fuera_min",
+					"ambito": "orbita",
+					"valor": 1
+				}
+			],
+			"opciones": [
+				{
+					"id": "o1",
+					"texto": "Celebrarlo: es de todos",
+					"efectos": [
+						{
+							"op": "asentamiento",
+							"atributo": "bienestar",
+							"delta": 0.03,
+							"todos": true
+						},
+						{
+							"op": "opinion_grupo",
+							"grupo": "hz_orbitales",
+							"delta": 0.12
+						}
+					],
+					"ia_peso": 1.0,
+					"defecto": true
+				},
+				{
+					"id": "o2",
+					"texto": "Bajar a la madre a tierra, por prudencia",
+					"efectos": [
+						{
+							"op": "tesoro",
+							"cantidad": -12.5
+						},
+						{
+							"op": "opinion_grupo",
+							"grupo": "hz_orbitales",
+							"delta": -0.08
+						}
+					],
+					"ia_peso": 1.0
+				}
+			]
+		},
+		{
+			"id": "hz_el_turista_impertinente",
+			"nombre": "El turista impertinente",
+			"descripcion": "Un millonario de visita en {lugar} ha tocado lo que no debía.",
+			"era_minima": "orbital",
+			"era_maxima": "interplanetaria",
+			"ambito": "asentamiento",
+			"peso": 1.0,
+			"unico": false,
+			"condiciones": [
+				{
+					"tipo": "tec",
+					"tec": "hz_turismo_orbital",
+					"estado": "conocida"
+				}
+			],
+			"opciones": [
+				{
+					"id": "o1",
+					"texto": "Multa ejemplar y que siga el negocio",
+					"efectos": [
+						{
+							"op": "tesoro",
+							"cantidad": 25.0
+						},
+						{
+							"op": "asentamiento",
+							"atributo": "descontento",
+							"delta": 0.03
+						}
+					],
+					"ia_peso": 1.0,
+					"defecto": true
+				},
+				{
+					"id": "o2",
+					"texto": "Se acabaron los turistas",
+					"efectos": [
+						{
+							"op": "tesoro",
+							"cantidad": -12.5
+						},
+						{
+							"op": "opinion_grupo",
+							"grupo": "hz_orbitales",
+							"delta": 0.08
+						}
+					],
+					"ia_peso": 1.0
+				}
+			]
+		},
+		{
+			"id": "hz_la_cosecha_sin_suelo",
+			"nombre": "La cosecha sin suelo",
+			"descripcion": "El invernadero de {lugar} da su primera cosecha. Sabe raro, pero es de aquí.",
+			"era_minima": "orbital",
+			"era_maxima": "interplanetaria",
+			"ambito": "asentamiento",
+			"peso": 1.0,
+			"unico": false,
+			"condiciones": [
+				{
+					"tipo": "asentamientos_fuera_min",
+					"ambito": "orbita",
+					"valor": 1
+				}
+			],
+			"opciones": [
+				{
+					"id": "o1",
+					"texto": "Ampliar los cultivos",
+					"efectos": [
+						{
+							"op": "tesoro",
+							"cantidad": -15.0
+						},
+						{
+							"op": "temporal",
+							"clave": "soporte_vital",
+							"valor": 0.08,
+							"turnos": 15,
+							"origen": "Huertos orbitales"
+						},
+						{
+							"op": "recurso",
+							"recurso": "alimento",
+							"cantidad": 64.0
+						}
+					],
+					"ia_peso": 1.0,
+					"defecto": true
+				},
+				{
+					"id": "o2",
+					"texto": "Seguir trayendo comida de abajo",
+					"efectos": [],
+					"ia_peso": 1.0
+				}
+			]
+		},
+		{
+			"id": "hz_la_tormenta_solar_anunciada",
+			"nombre": "La tormenta solar anunciada",
+			"descripcion": "Los satélites avisan con tres días: viene una tormenta solar fuerte.",
+			"era_minima": "orbital",
+			"era_maxima": "interplanetaria",
+			"ambito": "faccion",
+			"peso": 1.0,
+			"unico": false,
+			"condiciones": [
+				{
+					"tipo": "tec",
+					"tec": "satelites",
+					"estado": "conocida"
+				}
+			],
+			"opciones": [
+				{
+					"id": "o1",
+					"texto": "Apagar redes y resguardar tripulaciones",
+					"efectos": [
+						{
+							"op": "temporal",
+							"clave": "produccion_energia",
+							"valor": -0.08,
+							"turnos": 2,
+							"origen": "Redes apagadas por la tormenta"
+						},
+						{
+							"op": "atributo",
+							"atributo": "legitimidad",
+							"delta": 0.03
+						}
+					],
+					"ia_peso": 1.0,
+					"defecto": true
+				},
+				{
+					"id": "o2",
+					"texto": "Arriesgarse a seguir como si nada",
+					"efectos": [
+						{
+							"op": "edificios",
+							"dano": 0.04
+						},
+						{
+							"op": "atributo",
+							"atributo": "legitimidad",
+							"delta": -0.04
+						}
+					],
+					"ia_peso": 1.0
+				}
+			]
+		},
+		{
+			"id": "hz_el_satelite_espia",
+			"nombre": "El satélite que mira demasiado",
+			"descripcion": "Un vecino ha puesto en órbita un satélite que pasa siempre sobre tus bases.",
+			"era_minima": "orbital",
+			"era_maxima": "interplanetaria",
+			"ambito": "faccion",
+			"peso": 1.0,
+			"unico": false,
+			"condiciones": [
+				{
+					"tipo": "asentamientos_min",
+					"valor": 2
+				}
+			],
+			"opciones": [
+				{
+					"id": "o1",
+					"texto": "Protestar y proponer cielos abiertos",
+					"efectos": [
+						{
+							"op": "relacion",
+							"con": "vecinos",
+							"opinion": 0.04,
+							"confianza": 0.06
+						},
+						{
+							"op": "atributo",
+							"atributo": "reputacion",
+							"delta": 0.03
+						}
+					],
+					"ia_peso": 1.0,
+					"defecto": true
+				},
+				{
+					"id": "o2",
+					"texto": "Poner uno igual sobre las suyas",
+					"efectos": [
+						{
+							"op": "tesoro",
+							"cantidad": -20.0
+						},
+						{
+							"op": "temporal",
+							"clave": "espionaje",
+							"valor": 0.12,
+							"turnos": 12,
+							"origen": "Satélite de reconocimiento"
+						},
+						{
+							"op": "relacion",
+							"con": "vecinos",
+							"opinion": -0.04,
+							"confianza": -0.06
+						}
+					],
+					"ia_peso": 1.0
+				}
+			]
+		},
+		{
+			"id": "hz_la_huelga_en_el_vacio",
+			"nombre": "Huelga en el vacío",
+			"descripcion": "La tripulación de {lugar} se niega a trabajar hasta que se revisen los turnos. No se la puede relevar en semanas.",
+			"era_minima": "orbital",
+			"era_maxima": "interplanetaria",
+			"ambito": "asentamiento",
+			"peso": 1.0,
+			"unico": false,
+			"condiciones": [
+				{
+					"tipo": "asentamientos_fuera_min",
+					"ambito": "orbita",
+					"valor": 1
+				}
+			],
+			"opciones": [
+				{
+					"id": "o1",
+					"texto": "Escuchar: allí arriba mandan ellos",
+					"efectos": [
+						{
+							"op": "opinion_grupo",
+							"grupo": "hz_orbitales",
+							"delta": 0.12
+						},
+						{
+							"op": "asentamiento",
+							"atributo": "descontento",
+							"delta": -0.06
+						}
+					],
+					"ia_peso": 1.0,
+					"defecto": true
+				},
+				{
+					"id": "o2",
+					"texto": "Sanciones a la vuelta",
+					"efectos": [
+						{
+							"op": "opinion_grupo",
+							"grupo": "hz_orbitales",
+							"delta": -0.12
+						},
+						{
+							"op": "asentamiento",
+							"atributo": "descontento",
+							"delta": 0.06
+						}
+					],
+					"ia_peso": 1.0
+				}
+			]
+		},
+		{
+			"id": "hz_el_meteorito_de_metal",
+			"nombre": "El asteroide de metal",
+			"descripcion": "Pasa cerca un asteroide con más platino del que se ha extraído en toda la historia.",
+			"era_minima": "orbital",
+			"era_maxima": "interplanetaria",
+			"ambito": "faccion",
+			"peso": 1.0,
+			"unico": false,
+			"condiciones": [
+				{
+					"tipo": "tec",
+					"tec": "propulsion_ionica",
+					"estado": "conocida"
+				}
+			],
+			"opciones": [
+				{
+					"id": "o1",
+					"texto": "Desviarlo a una órbita segura para minarlo",
+					"efectos": [
+						{
+							"op": "tesoro",
+							"cantidad": -37.5
+						},
+						{
+							"op": "tec_progreso",
+							"cantidad": 0.3,
+							"rama": "espacio"
+						},
+						{
+							"op": "temporal",
+							"clave": "produccion_extraccion",
+							"valor": 0.08,
+							"turnos": 15,
+							"origen": "Asteroide capturado"
+						}
+					],
+					"ia_peso": 1.0,
+					"defecto": true
+				},
+				{
+					"id": "o2",
+					"texto": "Demasiado riesgo cerca de casa",
+					"efectos": [
+						{
+							"op": "atributo",
+							"atributo": "reputacion",
+							"delta": 0.02
+						}
+					],
+					"ia_peso": 1.0
+				}
+			]
+		},
+		{
+			"id": "hz_el_bosque_bajo_el_cristal",
+			"nombre": "El bosque bajo el cristal",
+			"descripcion": "Los niños de {lugar} han visto llover por primera vez, dentro de la cúpula.",
+			"era_minima": "interplanetaria",
+			"era_maxima": "interestelar",
+			"ambito": "asentamiento",
+			"peso": 1.0,
+			"unico": false,
+			"condiciones": [
+				{
+					"tipo": "asentamientos_fuera_min",
+					"ambito": "cuerpo",
+					"valor": 1
+				}
+			],
+			"opciones": [
+				{
+					"id": "o1",
+					"texto": "Abrir la cúpula a todos los colonos",
+					"efectos": [
+						{
+							"op": "asentamiento",
+							"atributo": "bienestar",
+							"delta": 0.06
+						},
+						{
+							"op": "opinion_grupo",
+							"grupo": "colonos",
+							"delta": 0.08
+						}
+					],
+					"ia_peso": 1.0,
+					"defecto": true
+				},
+				{
+					"id": "o2",
+					"texto": "Reservarla para la investigación",
+					"efectos": [
+						{
+							"op": "tec_progreso",
+							"cantidad": 0.15,
+							"rama": "ciencia"
+						},
+						{
+							"op": "opinion_grupo",
+							"grupo": "colonos",
+							"delta": -0.05
+						}
+					],
+					"ia_peso": 1.0
+				}
+			]
+		},
+		{
+			"id": "hz_el_precio_del_hielo",
+			"nombre": "El precio del hielo",
+			"descripcion": "Quien controla los cometas pone precio al agua de todas las colonias.",
+			"era_minima": "interplanetaria",
+			"era_maxima": "interestelar",
+			"ambito": "faccion",
+			"peso": 1.0,
+			"unico": false,
+			"condiciones": [
+				{
+					"tipo": "asentamientos_fuera_min",
+					"ambito": "cuerpo",
+					"valor": 2
+				}
+			],
+			"opciones": [
+				{
+					"id": "o1",
+					"texto": "Agua a precio regulado",
+					"efectos": [
+						{
+							"op": "opinion_grupo",
+							"grupo": "colonos",
+							"delta": 0.12
+						},
+						{
+							"op": "opinion_grupo",
+							"grupo": "industriales",
+							"delta": -0.08
+						},
+						{
+							"op": "temporal",
+							"clave": "autonomia",
+							"valor": 0.05,
+							"turnos": 15,
+							"origen": "Agua regulada"
+						}
+					],
+					"ia_peso": 1.0,
+					"defecto": true
+				},
+				{
+					"id": "o2",
+					"texto": "El mercado asigna mejor",
+					"efectos": [
+						{
+							"op": "tesoro",
+							"cantidad": 165
+						},
+						{
+							"op": "opinion_grupo",
+							"grupo": "colonos",
+							"delta": -0.12
+						}
+					],
+					"ia_peso": 1.0
+				}
+			]
+		},
+		{
+			"id": "hz_la_generacion_de_baja_gravedad",
+			"nombre": "La generación de baja gravedad",
+			"descripcion": "Los nacidos en las colonias ya no pueden vivir en el mundo natal: sus huesos no lo aguantan.",
+			"era_minima": "interplanetaria",
+			"era_maxima": "interestelar",
+			"ambito": "faccion",
+			"peso": 1.0,
+			"unico": false,
+			"condiciones": [
+				{
+					"tipo": "asentamientos_fuera_min",
+					"ambito": "cuerpo",
+					"valor": 2
+				}
+			],
+			"opciones": [
+				{
+					"id": "o1",
+					"texto": "Son un pueblo nuevo, con sus derechos",
+					"efectos": [
+						{
+							"op": "opinion_grupo",
+							"grupo": "colonos",
+							"delta": 0.12
+						},
+						{
+							"op": "temporal",
+							"clave": "autonomia",
+							"valor": 0.06,
+							"turnos": 20,
+							"origen": "Hijos de la baja gravedad"
+						}
+					],
+					"ia_peso": 1.0,
+					"defecto": true
+				},
+				{
+					"id": "o2",
+					"texto": "Medicina para que puedan volver",
+					"efectos": [
+						{
+							"op": "tesoro",
+							"cantidad": -110
+						},
+						{
+							"op": "tec_progreso",
+							"cantidad": 0.2,
+							"rama": "medicina"
+						}
+					],
+					"ia_peso": 1.0
+				}
+			]
+		},
+		{
+			"id": "hz_la_mente_que_aconseja_dimitir",
+			"nombre": "La mente que aconseja dimitir",
+			"descripcion": "La mente asistente del gobernante le ha recomendado, con datos, que deje el cargo.",
+			"era_minima": "interplanetaria",
+			"era_maxima": "interestelar",
+			"ambito": "faccion",
+			"peso": 1.0,
+			"unico": false,
+			"condiciones": [
+				{
+					"tipo": "tec",
+					"tec": "ia_general",
+					"estado": "conocida"
+				},
+				{
+					"tipo": "gobierno_formado"
+				}
+			],
+			"opciones": [
+				{
+					"id": "o1",
+					"texto": "Hacer públicos los datos y someterse a votación",
+					"efectos": [
+						{
+							"op": "atributo",
+							"atributo": "legitimidad",
+							"delta": 0.06
+						},
+						{
+							"op": "atributo",
+							"atributo": "estabilidad",
+							"delta": -0.03
+						}
+					],
+					"ia_peso": 1.0,
+					"defecto": true
+				},
+				{
+					"id": "o2",
+					"texto": "Cambiar de mente asistente",
+					"efectos": [
+						{
+							"op": "atributo",
+							"atributo": "corrupcion",
+							"delta": 0.03
+						},
+						{
+							"op": "opinion_grupo",
+							"grupo": "sinteticos",
+							"delta": -0.08
+						}
+					],
+					"ia_peso": 1.0
+				}
+			]
+		},
+		{
+			"id": "hz_el_espejo_que_falla",
+			"nombre": "El espejo que falla",
+			"descripcion": "Uno de los grandes espejos orbitales se ha desenfocado y calienta donde no debe.",
+			"era_minima": "interplanetaria",
+			"era_maxima": "interestelar",
+			"ambito": "faccion",
+			"peso": 1.0,
+			"unico": false,
+			"condiciones": [
+				{
+					"tipo": "tec",
+					"tec": "terraformacion",
+					"estado": "conocida"
+				}
+			],
+			"opciones": [
+				{
+					"id": "o1",
+					"texto": "Apagar toda la red hasta revisarla",
+					"efectos": [
+						{
+							"op": "temporal",
+							"clave": "terraformacion",
+							"valor": -0.1,
+							"turnos": 5,
+							"origen": "Espejos en revisión"
+						},
+						{
+							"op": "atributo",
+							"atributo": "legitimidad",
+							"delta": 0.03
+						}
+					],
+					"ia_peso": 1.0,
+					"defecto": true
+				},
+				{
+					"id": "o2",
+					"texto": "Corregirlo sobre la marcha",
+					"efectos": [
+						{
+							"op": "habitat",
+							"atributo": "degradacion",
+							"delta": 0.05
+						},
+						{
+							"op": "tesoro",
+							"cantidad": -55.0
+						}
+					],
+					"ia_peso": 1.0
+				}
+			]
+		},
+		{
+			"id": "hz_los_juegos_de_los_mundos",
+			"nombre": "Los juegos de los mundos",
+			"descripcion": "Proponen unos juegos entre todos los mundos habitados, con pruebas para cada gravedad.",
+			"era_minima": "interplanetaria",
+			"era_maxima": "interestelar",
+			"ambito": "faccion",
+			"peso": 1.0,
+			"unico": false,
+			"condiciones": [
+				{
+					"tipo": "asentamientos_fuera_min",
+					"ambito": "cuerpo",
+					"valor": 2
+				},
+				{
+					"tipo": "en_paz"
+				}
+			],
+			"opciones": [
+				{
+					"id": "o1",
+					"texto": "Organizarlos",
+					"efectos": [
+						{
+							"op": "tesoro",
+							"cantidad": -165
+						},
+						{
+							"op": "asentamiento",
+							"atributo": "bienestar",
+							"delta": 0.04,
+							"todos": true
+						},
+						{
+							"op": "relacion",
+							"con": "todos",
+							"opinion": 0.08,
+							"confianza": 0.05
+						},
+						{
+							"op": "temporal",
+							"clave": "estabilidad",
+							"valor": 0.04,
+							"turnos": 12,
+							"origen": "Juegos de los mundos"
+						}
+					],
+					"ia_peso": 1.0,
+					"defecto": true
+				},
+				{
+					"id": "o2",
+					"texto": "Cada mundo, sus fiestas",
+					"efectos": [],
+					"ia_peso": 1.0
+				}
+			]
+		},
+		{
+			"id": "hz_el_helio_de_los_gigantes",
+			"nombre": "El helio de los gigantes",
+			"descripcion": "Las primeras cargas de helio-3 llegan desde un gigante gaseoso. La energía puede dejar de ser un problema.",
+			"era_minima": "interplanetaria",
+			"era_maxima": "interestelar",
+			"ambito": "faccion",
+			"peso": 1.0,
+			"unico": false,
+			"condiciones": [
+				{
+					"tipo": "tec",
+					"tec": "fusion_nuclear",
+					"estado": "conocida"
+				}
+			],
+			"opciones": [
+				{
+					"id": "o1",
+					"texto": "Energía barata para todos",
+					"efectos": [
+						{
+							"op": "temporal",
+							"clave": "produccion_energia",
+							"valor": 0.1,
+							"turnos": 20,
+							"origen": "Helio de los gigantes"
+						},
+						{
+							"op": "asentamiento",
+							"atributo": "bienestar",
+							"delta": 0.02,
+							"todos": true
+						}
+					],
+					"ia_peso": 1.0,
+					"defecto": true
+				},
+				{
+					"id": "o2",
+					"texto": "Guardarlo para la industria pesada",
+					"efectos": [
+						{
+							"op": "temporal",
+							"clave": "produccion_industria",
+							"valor": 0.1,
+							"turnos": 20,
+							"origen": "Helio para la industria"
+						},
+						{
+							"op": "asentamiento",
+							"atributo": "desigualdad",
+							"delta": 0.02
+						}
+					],
+					"ia_peso": 1.0
+				}
+			]
+		},
+		{
+			"id": "hz_la_carta_que_tardo_cuarenta_anios",
+			"nombre": "La carta que tardó cuarenta años",
+			"descripcion": "Llega la respuesta de una colonia a una pregunta que hizo un gobierno que ya nadie recuerda.",
+			"era_minima": "interestelar",
+			"era_maxima": "galactica",
+			"ambito": "faccion",
+			"peso": 1.0,
+			"unico": false,
+			"condiciones": [
+				{
+					"tipo": "sistemas_min",
+					"valor": 2
+				}
+			],
+			"opciones": [
+				{
+					"id": "o1",
+					"texto": "Cumplir lo que se prometió entonces",
+					"efectos": [
+						{
+							"op": "tesoro",
+							"cantidad": -285
+						},
+						{
+							"op": "atributo",
+							"atributo": "reputacion",
+							"delta": 0.08
+						},
+						{
+							"op": "opinion_grupo",
+							"grupo": "colonos",
+							"delta": 0.1
+						}
+					],
+					"ia_peso": 1.0,
+					"defecto": true
+				},
+				{
+					"id": "o2",
+					"texto": "Los tiempos han cambiado",
+					"efectos": [
+						{
+							"op": "atributo",
+							"atributo": "reputacion",
+							"delta": -0.06
+						},
+						{
+							"op": "opinion_grupo",
+							"grupo": "colonos",
+							"delta": -0.1
+						}
+					],
+					"ia_peso": 1.0
+				}
+			]
+		},
+		{
+			"id": "hz_los_durmientes",
+			"nombre": "Los durmientes despiertan",
+			"descripcion": "Una nave de hibernación llega a destino. Sus pasajeros traen ideas de hace tres siglos.",
+			"era_minima": "interestelar",
+			"era_maxima": "galactica",
+			"ambito": "faccion",
+			"peso": 1.0,
+			"unico": false,
+			"condiciones": [
+				{
+					"tipo": "tec",
+					"tec": "hibernacion",
+					"estado": "conocida"
+				}
+			],
+			"opciones": [
+				{
+					"id": "o1",
+					"texto": "Escucharles: ven lo que ya no vemos",
+					"efectos": [
+						{
+							"op": "tec_progreso",
+							"cantidad": 0.2,
+							"rama": "cultura"
+						},
+						{
+							"op": "atributo",
+							"atributo": "estabilidad",
+							"delta": -0.02
+						},
+						{
+							"op": "temporal",
+							"clave": "adopcion",
+							"valor": 0.06,
+							"turnos": 15,
+							"origen": "La mirada de los durmientes"
+						}
+					],
+					"ia_peso": 1.0,
+					"defecto": true
+				},
+				{
+					"id": "o2",
+					"texto": "Ponerles al día cuanto antes",
+					"efectos": [
+						{
+							"op": "asentamiento",
+							"atributo": "educacion",
+							"delta": 0.01,
+							"todos": true
+						}
+					],
+					"ia_peso": 1.0
+				}
+			]
+		},
+		{
+			"id": "hz_un_planeta_con_dueno",
+			"nombre": "Un planeta con dueño",
+			"descripcion": "El mejor mundo del sistema recién alcanzado tiene vida propia: bosques, animales, nada que hable.",
+			"era_minima": "interestelar",
+			"era_maxima": "galactica",
+			"ambito": "faccion",
+			"peso": 1.0,
+			"unico": false,
+			"condiciones": [
+				{
+					"tipo": "sistemas_min",
+					"valor": 2
+				}
+			],
+			"opciones": [
+				{
+					"id": "o1",
+					"texto": "Estudiarlo desde la órbita, sin bajar",
+					"efectos": [
+						{
+							"op": "tec_progreso",
+							"cantidad": 0.3,
+							"rama": "ciencia"
+						},
+						{
+							"op": "atributo",
+							"atributo": "reputacion",
+							"delta": 0.06
+						},
+						{
+							"op": "opinion_grupo",
+							"grupo": "ecologistas",
+							"delta": 0.1
+						}
+					],
+					"ia_peso": 1.0,
+					"defecto": true
+				},
+				{
+					"id": "o2",
+					"texto": "Colonizarlo con cuidado",
+					"efectos": [
+						{
+							"op": "temporal",
+							"clave": "crecimiento",
+							"valor": 0.04,
+							"turnos": 20,
+							"origen": "Mundo fértil"
+						},
+						{
+							"op": "opinion_grupo",
+							"grupo": "ecologistas",
+							"delta": -0.12
+						},
+						{
+							"op": "opinion_grupo",
+							"grupo": "colonos",
+							"delta": 0.1
+						}
+					],
+					"ia_peso": 1.0
+				}
+			]
+		},
+		{
+			"id": "hz_el_intercambio_de_embajadores",
+			"nombre": "El intercambio de embajadores",
+			"descripcion": "Otra especie propone intercambiar embajadores que vivan una vida entera entre los otros.",
+			"era_minima": "interestelar",
+			"era_maxima": "galactica",
+			"ambito": "faccion",
+			"peso": 1.0,
+			"unico": false,
+			"condiciones": [
+				{
+					"tipo": "tec",
+					"tec": "xenolinguistica",
+					"estado": "conocida"
+				}
+			],
+			"opciones": [
+				{
+					"id": "o1",
+					"texto": "Aceptar y elegir a los mejores",
+					"efectos": [
+						{
+							"op": "temporal",
+							"clave": "diplomacia",
+							"valor": 0.15,
+							"turnos": 25,
+							"origen": "Embajadores de por vida"
+						},
+						{
+							"op": "tec_progreso",
+							"cantidad": 0.15,
+							"rama": "cultura"
+						}
+					],
+					"ia_peso": 1.0,
+					"defecto": true
+				},
+				{
+					"id": "o2",
+					"texto": "Demasiado pronto",
+					"efectos": [
+						{
+							"op": "atributo",
+							"atributo": "reputacion",
+							"delta": -0.03
+						}
+					],
+					"ia_peso": 1.0
+				}
+			]
+		},
+		{
+			"id": "hz_la_baliza_muda",
+			"nombre": "La baliza muda",
+			"descripcion": "Una baliza de la red ha dejado de emitir. Tres naves dependían de ella.",
+			"era_minima": "interestelar",
+			"era_maxima": "galactica",
+			"ambito": "faccion",
+			"peso": 1.0,
+			"unico": false,
+			"condiciones": [
+				{
+					"tipo": "tec",
+					"tec": "cartografia_estelar",
+					"estado": "conocida"
+				}
+			],
+			"opciones": [
+				{
+					"id": "o1",
+					"texto": "Desviar una nave para repararla",
+					"efectos": [
+						{
+							"op": "tesoro",
+							"cantidad": -190
+						},
+						{
+							"op": "atributo",
+							"atributo": "legitimidad",
+							"delta": 0.03
+						}
+					],
+					"ia_peso": 1.0,
+					"defecto": true
+				},
+				{
+					"id": "o2",
+					"texto": "Que naveguen a estima",
+					"efectos": [
+						{
+							"op": "temporal",
+							"clave": "velocidad_naves",
+							"valor": -0.05,
+							"turnos": 6,
+							"origen": "Baliza perdida"
+						}
+					],
+					"ia_peso": 1.0
+				}
+			]
+		},
+		{
+			"id": "hz_el_mundo_que_quiere_irse",
+			"nombre": "El mundo que quiere irse",
+			"descripcion": "Una colonia lejana vota independizarse. Lo comunica con cortesía y diez años de antelación.",
+			"era_minima": "interestelar",
+			"era_maxima": "galactica",
+			"ambito": "faccion",
+			"peso": 1.0,
+			"unico": false,
+			"condiciones": [
+				{
+					"tipo": "sistemas_min",
+					"valor": 3
+				}
+			],
+			"opciones": [
+				{
+					"id": "o1",
+					"texto": "Negociar una asociación libre",
+					"efectos": [
+						{
+							"op": "atributo",
+							"atributo": "reputacion",
+							"delta": 0.06
+						},
+						{
+							"op": "temporal",
+							"clave": "autonomia",
+							"valor": 0.1,
+							"turnos": 25,
+							"origen": "Asociación libre"
+						},
+						{
+							"op": "opinion_grupo",
+							"grupo": "colonos",
+							"delta": 0.1
+						}
+					],
+					"ia_peso": 1.0,
+					"defecto": true
+				},
+				{
+					"id": "o2",
+					"texto": "Enviar la flota",
+					"efectos": [
+						{
+							"op": "atributo",
+							"atributo": "reputacion",
+							"delta": -0.1
+						},
+						{
+							"op": "opinion_grupo",
+							"grupo": "militares",
+							"delta": 0.08
+						},
+						{
+							"op": "opinion_grupo",
+							"grupo": "colonos",
+							"delta": -0.15
+						}
+					],
+					"ia_peso": 1.0
+				}
+			]
+		},
+		{
+			"id": "hz_el_archivo_de_cristal_roto",
+			"nombre": "El cristal agrietado",
+			"descripcion": "Uno de los grandes cristales de memoria de {lugar} se ha agrietado. Dentro había mil años de registros.",
+			"era_minima": "interestelar",
+			"era_maxima": "galactica",
+			"ambito": "asentamiento",
+			"peso": 1.0,
+			"unico": false,
+			"condiciones": [
+				{
+					"tipo": "tec",
+					"tec": "hz_memoria_cristalina",
+					"estado": "conocida"
+				}
+			],
+			"opciones": [
+				{
+					"id": "o1",
+					"texto": "Reconstruirlo a partir de copias dispersas",
+					"efectos": [
+						{
+							"op": "tesoro",
+							"cantidad": -190
+						},
+						{
+							"op": "recurso",
+							"recurso": "hz_cristales_datos",
+							"cantidad": -1230
+						},
+						{
+							"op": "asentamiento",
+							"atributo": "educacion",
+							"delta": 0.01,
+							"todos": true
+						}
+					],
+					"ia_peso": 1.0,
+					"defecto": true
+				},
+				{
+					"id": "o2",
+					"texto": "Aprender a vivir con el hueco",
+					"efectos": [
+						{
+							"op": "asentamiento",
+							"atributo": "educacion",
+							"delta": -0.03
+						}
+					],
+					"ia_peso": 1.0
+				}
+			]
+		},
+		{
+			"id": "hz_el_sector_que_no_paga",
+			"nombre": "El sector que no paga",
+			"descripcion": "Un sector entero lleva una década sin remitir sus impuestos. Dice que nadie se los pidió.",
+			"era_minima": "galactica",
+			"era_maxima": "intergalactica",
+			"ambito": "faccion",
+			"peso": 1.0,
+			"unico": false,
+			"condiciones": [
+				{
+					"tipo": "sistemas_min",
+					"valor": 4
+				}
+			],
+			"opciones": [
+				{
+					"id": "o1",
+					"texto": "Enviar auditores, no flotas",
+					"efectos": [
+						{
+							"op": "tesoro",
+							"cantidad": 600
+						},
+						{
+							"op": "atributo",
+							"atributo": "corrupcion",
+							"delta": -0.03
+						}
+					],
+					"ia_peso": 1.0,
+					"defecto": true
+				},
+				{
+					"id": "o2",
+					"texto": "Condonar y fijar reglas claras",
+					"efectos": [
+						{
+							"op": "temporal",
+							"clave": "impuestos_eficiencia",
+							"valor": 0.05,
+							"turnos": 30,
+							"origen": "Reglas claras"
+						},
+						{
+							"op": "opinion_grupo",
+							"grupo": "colonos",
+							"delta": 0.08
+						}
+					],
+					"ia_peso": 1.0
+				}
+			]
+		},
+		{
+			"id": "hz_la_estrella_que_sobra",
+			"nombre": "La estrella que sobra",
+			"descripcion": "Los ingenieros proponen desmontar una estrella sin planetas para alimentar las forjas.",
+			"era_minima": "galactica",
+			"era_maxima": "intergalactica",
+			"ambito": "faccion",
+			"peso": 1.0,
+			"unico": false,
+			"condiciones": [
+				{
+					"tipo": "tec",
+					"tec": "ingenieria_estelar",
+					"estado": "conocida"
+				}
+			],
+			"opciones": [
+				{
+					"id": "o1",
+					"texto": "Adelante",
+					"efectos": [
+						{
+							"op": "temporal",
+							"clave": "produccion_industria",
+							"valor": 0.12,
+							"turnos": 30,
+							"origen": "Estrella desmontada"
+						},
+						{
+							"op": "opinion_grupo",
+							"grupo": "hz_custodios",
+							"delta": -0.12
+						}
+					],
+					"ia_peso": 1.0,
+					"defecto": true
+				},
+				{
+					"id": "o2",
+					"texto": "El cielo no es una cantera",
+					"efectos": [
+						{
+							"op": "opinion_grupo",
+							"grupo": "hz_custodios",
+							"delta": 0.12
+						},
+						{
+							"op": "atributo",
+							"atributo": "reputacion",
+							"delta": 0.05
+						}
+					],
+					"ia_peso": 1.0
+				}
+			]
+		},
+		{
+			"id": "hz_el_senador_de_un_mundo_vacio",
+			"nombre": "El senador de un mundo vacío",
+			"descripcion": "Un mundo despoblado hace siglos sigue teniendo escaño, y alguien lo ocupa.",
+			"era_minima": "galactica",
+			"era_maxima": "intergalactica",
+			"ambito": "faccion",
+			"peso": 1.0,
+			"unico": false,
+			"condiciones": [
+				{
+					"tipo": "sistemas_min",
+					"valor": 4
+				},
+				{
+					"tipo": "gobierno_formado"
+				}
+			],
+			"opciones": [
+				{
+					"id": "o1",
+					"texto": "Reformar el censo de mundos",
+					"efectos": [
+						{
+							"op": "atributo",
+							"atributo": "corrupcion",
+							"delta": -0.04
+						},
+						{
+							"op": "atributo",
+							"atributo": "legitimidad",
+							"delta": 0.04
+						},
+						{
+							"op": "opinion_grupo",
+							"grupo": "burocratas",
+							"delta": -0.06
+						}
+					],
+					"ia_peso": 1.0,
+					"defecto": true
+				},
+				{
+					"id": "o2",
+					"texto": "No tocar lo que funciona",
+					"efectos": [
+						{
+							"op": "atributo",
+							"atributo": "corrupcion",
+							"delta": 0.03
+						},
+						{
+							"op": "atributo",
+							"atributo": "estabilidad",
+							"delta": 0.02
+						}
+					],
+					"ia_peso": 1.0
+				}
+			]
+		},
+		{
+			"id": "hz_la_lengua_que_se_parte",
+			"nombre": "La lengua que se parte",
+			"descripcion": "Los mundos del borde ya no entienden a los del centro sin traductor.",
+			"era_minima": "galactica",
+			"era_maxima": "intergalactica",
+			"ambito": "faccion",
+			"peso": 1.0,
+			"unico": false,
+			"condiciones": [
+				{
+					"tipo": "sistemas_min",
+					"valor": 4
+				}
+			],
+			"opciones": [
+				{
+					"id": "o1",
+					"texto": "Una lengua común de escuela, y las propias en casa",
+					"efectos": [
+						{
+							"op": "tesoro",
+							"cantidad": -400
+						},
+						{
+							"op": "temporal",
+							"clave": "estabilidad",
+							"valor": 0.05,
+							"turnos": 30,
+							"origen": "Lengua común"
+						},
+						{
+							"op": "asentamiento",
+							"atributo": "educacion",
+							"delta": 0.01,
+							"todos": true
+						}
+					],
+					"ia_peso": 1.0,
+					"defecto": true
+				},
+				{
+					"id": "o2",
+					"texto": "Que cada mundo hable como quiera",
+					"efectos": [
+						{
+							"op": "temporal",
+							"clave": "autonomia",
+							"valor": 0.08,
+							"turnos": 30,
+							"origen": "Mil lenguas"
+						}
+					],
+					"ia_peso": 1.0
+				}
+			]
+		},
+		{
+			"id": "hz_el_mercado_de_futuros_de_un_milenio",
+			"nombre": "Futuros a mil años",
+			"descripcion": "La bolsa de sector quiere vender contratos sobre cosechas que se sembrarán dentro de un milenio.",
+			"era_minima": "galactica",
+			"era_maxima": "intergalactica",
+			"ambito": "faccion",
+			"peso": 1.0,
+			"unico": false,
+			"condiciones": [
+				{
+					"tipo": "tec",
+					"tec": "administracion_sectorial",
+					"estado": "conocida"
+				}
+			],
+			"opciones": [
+				{
+					"id": "o1",
+					"texto": "Permitirlo con garantías públicas",
+					"efectos": [
+						{
+							"op": "tesoro",
+							"cantidad": 800
+						},
+						{
+							"op": "atributo",
+							"atributo": "corrupcion",
+							"delta": 0.02
+						},
+						{
+							"op": "temporal",
+							"clave": "produccion_comercio",
+							"valor": 0.08,
+							"turnos": 30,
+							"origen": "Futuros de milenio"
+						}
+					],
+					"ia_peso": 1.0,
+					"defecto": true
+				},
+				{
+					"id": "o2",
+					"texto": "Prohibirlo: nadie responde a mil años",
+					"efectos": [
+						{
+							"op": "opinion_grupo",
+							"grupo": "mercaderes",
+							"delta": -0.08
+						},
+						{
+							"op": "atributo",
+							"atributo": "estabilidad",
+							"delta": 0.03
+						}
+					],
+					"ia_peso": 1.0
+				}
+			]
+		},
+		{
+			"id": "hz_la_flota_que_despierta_sola",
+			"nombre": "La flota que despertó sola",
+			"descripcion": "Una escuadra guardiana se ha activado sin orden. Dice haber detectado una amenaza que nadie más ve.",
+			"era_minima": "galactica",
+			"era_maxima": "intergalactica",
+			"ambito": "faccion",
+			"peso": 1.0,
+			"unico": false,
+			"condiciones": [
+				{
+					"tipo": "tec",
+					"tec": "doctrina_de_flota",
+					"estado": "conocida"
+				}
+			],
+			"opciones": [
+				{
+					"id": "o1",
+					"texto": "Investigar lo que vio",
+					"efectos": [
+						{
+							"op": "tesoro",
+							"cantidad": -400
+						},
+						{
+							"op": "temporal",
+							"clave": "deteccion",
+							"valor": 0.1,
+							"turnos": 15,
+							"origen": "Alerta de los guardianes"
+						}
+					],
+					"ia_peso": 1.0,
+					"defecto": true
+				},
+				{
+					"id": "o2",
+					"texto": "Devolverla al sueño",
+					"efectos": [
+						{
+							"op": "atributo",
+							"atributo": "estabilidad",
+							"delta": 0.02
+						}
+					],
+					"ia_peso": 1.0
+				}
+			]
+		},
+		{
+			"id": "hz_el_mundo_jardin_descubierto",
+			"nombre": "Un mundo que nadie ha tocado",
+			"descripcion": "Aparece un mundo vivo, intacto, en mitad de tu territorio. Lo habían pasado por alto.",
+			"era_minima": "galactica",
+			"era_maxima": "intergalactica",
+			"ambito": "faccion",
+			"peso": 1.0,
+			"unico": false,
+			"condiciones": [
+				{
+					"tipo": "sistemas_min",
+					"valor": 4
+				}
+			],
+			"opciones": [
+				{
+					"id": "o1",
+					"texto": "Declararlo reserva",
+					"efectos": [
+						{
+							"op": "opinion_grupo",
+							"grupo": "hz_custodios",
+							"delta": 0.15
+						},
+						{
+							"op": "atributo",
+							"atributo": "reputacion",
+							"delta": 0.06
+						},
+						{
+							"op": "temporal",
+							"clave": "restauracion",
+							"valor": 0.1,
+							"turnos": 30,
+							"origen": "Mundo reserva"
+						}
+					],
+					"ia_peso": 1.0,
+					"defecto": true
+				},
+				{
+					"id": "o2",
+					"texto": "Abrirlo a la colonización",
+					"efectos": [
+						{
+							"op": "temporal",
+							"clave": "crecimiento",
+							"valor": 0.05,
+							"turnos": 30,
+							"origen": "Mundo nuevo"
+						},
+						{
+							"op": "opinion_grupo",
+							"grupo": "hz_custodios",
+							"delta": -0.15
+						}
+					],
+					"ia_peso": 1.0
+				}
+			]
+		},
+		{
+			"id": "hz_la_noticia_de_hace_un_milenio",
+			"nombre": "La noticia de hace un milenio",
+			"descripcion": "Llega de otra galaxia la noticia de una victoria. O de una derrota: el mensaje está dañado.",
+			"era_minima": "intergalactica",
+			"era_maxima": "trascendencia",
+			"ambito": "faccion",
+			"peso": 1.0,
+			"unico": false,
+			"condiciones": [],
+			"opciones": [
+				{
+					"id": "o1",
+					"texto": "Enviar ayuda por si acaso",
+					"efectos": [
+						{
+							"op": "tesoro",
+							"cantidad": -1000
+						},
+						{
+							"op": "atributo",
+							"atributo": "reputacion",
+							"delta": 0.06
+						}
+					],
+					"ia_peso": 1.0,
+					"defecto": true
+				},
+				{
+					"id": "o2",
+					"texto": "Esperar a la siguiente",
+					"efectos": [],
+					"ia_peso": 1.0
+				}
+			]
+		},
+		{
+			"id": "hz_los_que_cambiaron_de_forma",
+			"nombre": "Los que cambiaron de forma",
+			"descripcion": "Un dominio lejano envía embajadores. Son de tu especie, dicen, pero ya no lo parecen.",
+			"era_minima": "intergalactica",
+			"era_maxima": "trascendencia",
+			"ambito": "faccion",
+			"peso": 1.0,
+			"unico": false,
+			"condiciones": [],
+			"opciones": [
+				{
+					"id": "o1",
+					"texto": "Recibirlos como hermanos",
+					"efectos": [
+						{
+							"op": "atributo",
+							"atributo": "reputacion",
+							"delta": 0.06
+						},
+						{
+							"op": "temporal",
+							"clave": "diplomacia",
+							"valor": 0.1,
+							"turnos": 30,
+							"origen": "Hermanos cambiados"
+						},
+						{
+							"op": "tec_progreso",
+							"cantidad": 0.2,
+							"rama": "medicina"
+						}
+					],
+					"ia_peso": 1.0,
+					"defecto": true
+				},
+				{
+					"id": "o2",
+					"texto": "Recibirlos como extranjeros",
+					"efectos": [
+						{
+							"op": "atributo",
+							"atributo": "estabilidad",
+							"delta": 0.03
+						},
+						{
+							"op": "atributo",
+							"atributo": "reputacion",
+							"delta": -0.04
+						}
+					],
+					"ia_peso": 1.0
+				}
+			]
+		},
+		{
+			"id": "hz_el_vacio_entre_galaxias",
+			"nombre": "Algo en el vacío",
+			"descripcion": "Una expedición informa de una estructura enorme donde no debería haber nada, entre dos galaxias.",
+			"era_minima": "intergalactica",
+			"era_maxima": "trascendencia",
+			"ambito": "faccion",
+			"peso": 1.0,
+			"unico": false,
+			"condiciones": [],
+			"opciones": [
+				{
+					"id": "o1",
+					"texto": "Acercarse",
+					"efectos": [
+						{
+							"op": "tesoro",
+							"cantidad": -1000
+						},
+						{
+							"op": "tec_progreso",
+							"cantidad": 0.4,
+							"rama": "espacio"
+						},
+						{
+							"op": "temporal",
+							"clave": "exploracion",
+							"valor": 0.2,
+							"turnos": 30,
+							"origen": "La estructura del vacío"
+						}
+					],
+					"ia_peso": 1.0,
+					"defecto": true
+				},
+				{
+					"id": "o2",
+					"texto": "Observar desde lejos una generación",
+					"efectos": [
+						{
+							"op": "tec_progreso",
+							"cantidad": 0.2,
+							"rama": "ciencia"
+						}
+					],
+					"ia_peso": 1.0
+				}
+			]
+		},
+		{
+			"id": "hz_la_moneda_de_dos_galaxias",
+			"nombre": "La moneda de dos galaxias",
+			"descripcion": "Dos galaxias que comercian con un milenio de retraso necesitan una moneda que no pierda valor por el camino.",
+			"era_minima": "intergalactica",
+			"era_maxima": "trascendencia",
+			"ambito": "faccion",
+			"peso": 1.0,
+			"unico": false,
+			"condiciones": [],
+			"opciones": [
+				{
+					"id": "o1",
+					"texto": "Respaldarla con energía almacenada",
+					"efectos": [
+						{
+							"op": "temporal",
+							"clave": "comercio_capacidad",
+							"valor": 0.15,
+							"turnos": 40,
+							"origen": "Moneda de energía"
+						},
+						{
+							"op": "tesoro",
+							"cantidad": -750
+						}
+					],
+					"ia_peso": 1.0,
+					"defecto": true
+				},
+				{
+					"id": "o2",
+					"texto": "Trueque de conocimientos",
+					"efectos": [
+						{
+							"op": "temporal",
+							"clave": "investigacion",
+							"valor": 0.06,
+							"turnos": 40,
+							"origen": "Trueque de saberes"
+						}
+					],
+					"ia_peso": 1.0
+				}
+			]
+		},
+		{
+			"id": "hz_el_dominio_que_calla",
+			"nombre": "El dominio que calla",
+			"descripcion": "Un dominio lejano lleva tres ciclos sin contestar.",
+			"era_minima": "intergalactica",
+			"era_maxima": "trascendencia",
+			"ambito": "faccion",
+			"peso": 1.0,
+			"unico": false,
+			"condiciones": [],
+			"opciones": [
+				{
+					"id": "o1",
+					"texto": "Enviar una expedición a ver qué pasa",
+					"efectos": [
+						{
+							"op": "tesoro",
+							"cantidad": -1250
+						},
+						{
+							"op": "atributo",
+							"atributo": "legitimidad",
+							"delta": 0.04
+						}
+					],
+					"ia_peso": 1.0,
+					"defecto": true
+				},
+				{
+					"id": "o2",
+					"texto": "Respetar su silencio",
+					"efectos": [
+						{
+							"op": "temporal",
+							"clave": "autonomia",
+							"valor": 0.08,
+							"turnos": 30,
+							"origen": "Silencio respetado"
+						}
+					],
+					"ia_peso": 1.0
+				}
+			]
+		},
+		{
+			"id": "hz_la_fiesta_de_los_mil_anios",
+			"nombre": "La fiesta del milenio",
+			"descripcion": "Se cumplen mil ciclos de la primera expedición intergaláctica.",
+			"era_minima": "intergalactica",
+			"era_maxima": "trascendencia",
+			"ambito": "faccion",
+			"peso": 1.0,
+			"unico": false,
+			"condiciones": [],
+			"opciones": [
+				{
+					"id": "o1",
+					"texto": "Celebrarlo en todas las galaxias a la vez, cada una a su hora",
+					"efectos": [
+						{
+							"op": "tesoro",
+							"cantidad": -750
+						},
+						{
+							"op": "asentamiento",
+							"atributo": "bienestar",
+							"delta": 0.04,
+							"todos": true
+						},
+						{
+							"op": "temporal",
+							"clave": "estabilidad",
+							"valor": 0.05,
+							"turnos": 30,
+							"origen": "Fiesta del milenio"
+						}
+					],
+					"ia_peso": 1.0,
+					"defecto": true
+				},
+				{
+					"id": "o2",
+					"texto": "Un mensaje solemne basta",
+					"efectos": [
+						{
+							"op": "atributo",
+							"atributo": "legitimidad",
+							"delta": 0.02
+						}
+					],
+					"ia_peso": 1.0
+				}
+			]
+		},
+		{
+			"id": "hz_el_cuasar_encendido",
+			"nombre": "La luz que se verá en todas partes",
+			"descripcion": "Si encendéis el faro de cuásar, lo verá cualquiera que mire, ahora y dentro de mil millones de años.",
+			"era_minima": "intergalactica",
+			"era_maxima": "trascendencia",
+			"ambito": "faccion",
+			"peso": 1.0,
+			"unico": false,
+			"condiciones": [
+				{
+					"tipo": "tec",
+					"tec": "balizas_cosmologicas",
+					"estado": "conocida"
+				}
+			],
+			"opciones": [
+				{
+					"id": "o1",
+					"texto": "Encenderlo: aquí estamos",
+					"efectos": [
+						{
+							"op": "temporal",
+							"clave": "influencia",
+							"valor": 0.25,
+							"turnos": 40,
+							"origen": "Faro de cuásar"
+						},
+						{
+							"op": "atributo",
+							"atributo": "reputacion",
+							"delta": 0.08
+						}
+					],
+					"ia_peso": 1.0,
+					"defecto": true
+				},
+				{
+					"id": "o2",
+					"texto": "Mejor que no se nos vea tanto",
+					"efectos": [
+						{
+							"op": "atributo",
+							"atributo": "estabilidad",
+							"delta": 0.03
+						}
+					],
+					"ia_peso": 1.0
+				}
+			]
+		},
+		{
+			"id": "hz_el_ultimo_nacido",
+			"nombre": "El último nacido",
+			"descripcion": "Hace un siglo que no nace nadie. Hay quien lo celebra y quien lo llora.",
+			"era_minima": "trascendencia",
+			"era_maxima": "trascendencia",
+			"ambito": "faccion",
+			"peso": 1.0,
+			"unico": false,
+			"condiciones": [],
+			"opciones": [
+				{
+					"id": "o1",
+					"texto": "Proteger a quien quiera seguir teniendo hijos",
+					"efectos": [
+						{
+							"op": "temporal",
+							"clave": "natalidad",
+							"valor": 0.05,
+							"turnos": 40,
+							"origen": "Los que eligen nacer"
+						},
+						{
+							"op": "opinion_grupo",
+							"grupo": "hz_custodios",
+							"delta": 0.1
+						}
+					],
+					"ia_peso": 1.0,
+					"defecto": true
+				},
+				{
+					"id": "o2",
+					"texto": "Es el curso natural de las cosas",
+					"efectos": [
+						{
+							"op": "opinion_grupo",
+							"grupo": "sinteticos",
+							"delta": 0.08
+						}
+					],
+					"ia_peso": 1.0
+				}
+			]
+		},
+		{
+			"id": "hz_la_copia_que_discrepa",
+			"nombre": "La copia que discrepa",
+			"descripcion": "Dos copias de la misma mente han llegado a conclusiones opuestas y las dos reclaman ser la original.",
+			"era_minima": "trascendencia",
+			"era_maxima": "trascendencia",
+			"ambito": "faccion",
+			"peso": 1.0,
+			"unico": false,
+			"condiciones": [],
+			"opciones": [
+				{
+					"id": "o1",
+					"texto": "Son dos personas distintas desde ahora",
+					"efectos": [
+						{
+							"op": "atributo",
+							"atributo": "legitimidad",
+							"delta": 0.04
+						},
+						{
+							"op": "tec_progreso",
+							"cantidad": 0.15,
+							"rama": "cultura"
+						}
+					],
+					"ia_peso": 1.0,
+					"defecto": true
+				},
+				{
+					"id": "o2",
+					"texto": "Fusionarlas de nuevo",
+					"efectos": [
+						{
+							"op": "atributo",
+							"atributo": "estabilidad",
+							"delta": 0.03
+						},
+						{
+							"op": "opinion_grupo",
+							"grupo": "sinteticos",
+							"delta": -0.08
+						}
+					],
+					"ia_peso": 1.0
+				}
+			]
+		},
+		{
+			"id": "hz_un_universo_pequeno",
+			"nombre": "Un universo pequeño",
+			"descripcion": "En el laboratorio ha nacido un universo del tamaño de una mota. Dentro, el tiempo corre muy deprisa.",
+			"era_minima": "trascendencia",
+			"era_maxima": "trascendencia",
+			"ambito": "faccion",
+			"peso": 1.0,
+			"unico": false,
+			"condiciones": [
+				{
+					"tipo": "tec",
+					"tec": "ingenieria_realidad",
+					"estado": "conocida"
+				}
+			],
+			"opciones": [
+				{
+					"id": "o1",
+					"texto": "Dejarlo evolucionar sin tocarlo",
+					"efectos": [
+						{
+							"op": "tec_progreso",
+							"cantidad": 0.4,
+							"rama": "ciencia"
+						},
+						{
+							"op": "atributo",
+							"atributo": "reputacion",
+							"delta": 0.06
+						}
+					],
+					"ia_peso": 1.0,
+					"defecto": true
+				},
+				{
+					"id": "o2",
+					"texto": "Usarlo para calcular",
+					"efectos": [
+						{
+							"op": "temporal",
+							"clave": "investigacion",
+							"valor": 0.15,
+							"turnos": 30,
+							"origen": "Universo calculadora"
+						},
+						{
+							"op": "atributo",
+							"atributo": "reputacion",
+							"delta": -0.06
+						}
+					],
+					"ia_peso": 1.0
+				}
+			]
+		},
+		{
+			"id": "hz_los_que_quieren_olvidar",
+			"nombre": "Los que quieren olvidar",
+			"descripcion": "Un grupo pide borrar de su memoria diez mil años y empezar de nuevo, como niños.",
+			"era_minima": "trascendencia",
+			"era_maxima": "trascendencia",
+			"ambito": "faccion",
+			"peso": 1.0,
+			"unico": false,
+			"condiciones": [],
+			"opciones": [
+				{
+					"id": "o1",
+					"texto": "Su memoria es suya",
+					"efectos": [
+						{
+							"op": "asentamiento",
+							"atributo": "bienestar",
+							"delta": 0.03,
+							"todos": true
+						},
+						{
+							"op": "atributo",
+							"atributo": "legitimidad",
+							"delta": 0.03
+						}
+					],
+					"ia_peso": 1.0,
+					"defecto": true
+				},
+				{
+					"id": "o2",
+					"texto": "Guardar una copia por si se arrepienten",
+					"efectos": [
+						{
+							"op": "atributo",
+							"atributo": "estabilidad",
+							"delta": 0.02
+						},
+						{
+							"op": "opinion_grupo",
+							"grupo": "hz_custodios",
+							"delta": 0.06
+						}
+					],
+					"ia_peso": 1.0
+				}
+			]
+		},
+		{
+			"id": "hz_la_estrella_habitada",
+			"nombre": "La estrella habitada",
+			"descripcion": "Los primeros en trasladarse a un cuerpo estelar invitan a visitarles. Hace calor.",
+			"era_minima": "trascendencia",
+			"era_maxima": "trascendencia",
+			"ambito": "faccion",
+			"peso": 1.0,
+			"unico": false,
+			"condiciones": [
+				{
+					"tipo": "tec",
+					"tec": "cuerpos_sinteticos",
+					"estado": "conocida"
+				}
+			],
+			"opciones": [
+				{
+					"id": "o1",
+					"texto": "Ir",
+					"efectos": [
+						{
+							"op": "tec_progreso",
+							"cantidad": 0.3,
+							"rama": "energia"
+						},
+						{
+							"op": "asentamiento",
+							"atributo": "bienestar",
+							"delta": 0.02,
+							"todos": true
+						}
+					],
+					"ia_peso": 1.0,
+					"defecto": true
+				},
+				{
+					"id": "o2",
+					"texto": "Mandar saludos",
+					"efectos": [],
+					"ia_peso": 1.0
+				}
+			]
+		},
+		{
+			"id": "hz_el_regalo",
+			"nombre": "El regalo",
+			"descripcion": "Una civilización más joven pide ayuda. Podéis darle todo lo que sabéis de una vez.",
+			"era_minima": "trascendencia",
+			"era_maxima": "trascendencia",
+			"ambito": "faccion",
+			"peso": 1.0,
+			"unico": false,
+			"condiciones": [],
+			"opciones": [
+				{
+					"id": "o1",
+					"texto": "Enseñar despacio, lo que pidan",
+					"efectos": [
+						{
+							"op": "atributo",
+							"atributo": "reputacion",
+							"delta": 0.1
+						},
+						{
+							"op": "temporal",
+							"clave": "diplomacia",
+							"valor": 0.1,
+							"turnos": 40,
+							"origen": "Maestros pacientes"
+						}
+					],
+					"ia_peso": 1.0,
+					"defecto": true
+				},
+				{
+					"id": "o2",
+					"texto": "Dárselo todo",
+					"efectos": [
+						{
+							"op": "atributo",
+							"atributo": "reputacion",
+							"delta": 0.03
+						},
+						{
+							"op": "atributo",
+							"atributo": "estabilidad",
+							"delta": -0.03
+						}
+					],
+					"ia_peso": 1.0
+				},
+				{
+					"id": "o3",
+					"texto": "Que encuentren su camino",
+					"efectos": [
+						{
+							"op": "atributo",
+							"atributo": "reputacion",
+							"delta": -0.03
+						}
+					],
+					"ia_peso": 1.0
+				}
+			]
+		},
+		{
+			"id": "hz_la_pregunta_final",
+			"nombre": "La pregunta",
+			"descripcion": "La mente más grande que habéis construido ha terminado de pensar y solo dice: «¿Y ahora qué queréis hacer?»",
+			"era_minima": "trascendencia",
+			"era_maxima": "trascendencia",
+			"ambito": "faccion",
+			"peso": 1.0,
+			"unico": false,
+			"condiciones": [
+				{
+					"tipo": "tec",
+					"tec": "computacion_extrema",
+					"estado": "conocida"
+				}
+			],
+			"opciones": [
+				{
+					"id": "o1",
+					"texto": "Seguir explorando",
+					"efectos": [
+						{
+							"op": "temporal",
+							"clave": "exploracion",
+							"valor": 0.3,
+							"turnos": 50,
+							"origen": "Seguir explorando"
+						}
+					],
+					"ia_peso": 1.0,
+					"defecto": true
+				},
+				{
+					"id": "o2",
+					"texto": "Cuidar lo que hay",
+					"efectos": [
+						{
+							"op": "temporal",
+							"clave": "estabilidad",
+							"valor": 0.08,
+							"turnos": 50,
+							"origen": "Cuidar lo que hay"
+						},
+						{
+							"op": "temporal",
+							"clave": "restauracion",
+							"valor": 0.2,
+							"turnos": 50,
+							"origen": "Cuidar lo que hay"
+						}
+					],
+					"ia_peso": 1.0
+				},
+				{
+					"id": "o3",
+					"texto": "Preguntárselo a todos",
+					"efectos": [
+						{
+							"op": "atributo",
+							"atributo": "legitimidad",
+							"delta": 0.1
+						}
+					],
+					"ia_peso": 1.0
+				}
+			]
+		}
+	]
+}

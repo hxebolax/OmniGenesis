@@ -1,0 +1,13 @@
+{
+	"id": "mod-ejemplo_leyes",
+	"tipo": "mod",
+	"nombre": "Leyes de ejemplo",
+	"nombres": {"en": "Example laws"},
+	"descripcion": "Cuatro leyes nuevas sobre trabajo, bosques y enseñanza. Plantilla para hacer mods.",
+	"descripciones": {"en": "Four new laws about work, forests and teaching. A template for making mods."},
+	"autor": "Héctor J. Benítez Corredera",
+	"licencia": "MIT",
+	"requiere_juego": "0.1.0",
+	"archivos": [{"origen": "../../data/mods/ejemplo_leyes", "destino": "data/mods/ejemplo_leyes"}],
+	"borra": []
+}

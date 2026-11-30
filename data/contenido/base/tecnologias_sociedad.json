@@ -1,0 +1,1533 @@
+{
+	"formato": 1,
+	"seccion": "tecnologias",
+	"elementos": [
+		{
+			"id": "lenguaje",
+			"nombre": "Lenguaje",
+			"descripcion": "Palabras para nombrar el mundo y ponerse de acuerdo.",
+			"era": "primitiva",
+			"rama": "cultura",
+			"tipo": "basica",
+			"coste": 15,
+			"requiere": [],
+			"efectos": {
+				"educacion": 0.02,
+				"estabilidad": 0.02
+			}
+		},
+		{
+			"id": "tradicion_oral",
+			"nombre": "Tradición oral",
+			"descripcion": "Lo aprendido pasa de una generación a otra en relatos y canciones.",
+			"era": "primitiva",
+			"rama": "cultura",
+			"tipo": "basica",
+			"coste": 20,
+			"requiere": [
+				"lenguaje"
+			],
+			"efectos": {
+				"educacion": 0.03,
+				"investigacion": 0.05
+			}
+		},
+		{
+			"id": "parentesco",
+			"nombre": "Lazos de parentesco",
+			"descripcion": "Reglas sobre quién es familia de quién, y qué se deben.",
+			"era": "primitiva",
+			"rama": "sociedad",
+			"tipo": "basica",
+			"coste": 20,
+			"requiere": [
+				"lenguaje"
+			],
+			"efectos": {
+				"estabilidad": 0.04,
+				"capacidad_administrativa": 0.5
+			}
+		},
+		{
+			"id": "herbolaria",
+			"nombre": "Remedios tradicionales",
+			"descripcion": "Plantas que curan, plantas que matan y quién sabe distinguirlas.",
+			"era": "primitiva",
+			"rama": "medicina",
+			"tipo": "aplicada",
+			"coste": 25,
+			"requiere": [
+				"tradicion_oral"
+			],
+			"efectos": {
+				"salud": 0.04,
+				"mortalidad": -0.03
+			}
+		},
+		{
+			"id": "conteo",
+			"nombre": "Conteo",
+			"descripcion": "Muescas y nudos para llevar la cuenta.",
+			"era": "primitiva",
+			"rama": "ciencia",
+			"tipo": "basica",
+			"coste": 25,
+			"requiere": [
+				"lenguaje"
+			],
+			"efectos": {
+				"investigacion": 0.05,
+				"comercio_capacidad": 0.03
+			}
+		},
+		{
+			"id": "arte_simbolico",
+			"nombre": "Arte simbólico",
+			"descripcion": "Pinturas, tallas y adornos que significan algo.",
+			"era": "primitiva",
+			"rama": "cultura",
+			"tipo": "basica",
+			"coste": 25,
+			"requiere": [
+				"lenguaje"
+			],
+			"efectos": {
+				"bienestar": 0.03,
+				"influencia": 0.03
+			}
+		},
+		{
+			"id": "ritos_comunes",
+			"nombre": "Ritos comunes",
+			"descripcion": "Ceremonias que unen a clanes distintos.",
+			"era": "primitiva",
+			"rama": "sociedad",
+			"tipo": "basica",
+			"coste": 30,
+			"requiere": [
+				"parentesco",
+				"arte_simbolico"
+			],
+			"efectos": {
+				"legitimidad": 0.04,
+				"estabilidad": 0.03
+			}
+		},
+		{
+			"id": "observacion_cielo",
+			"nombre": "Observación del cielo",
+			"descripcion": "Las estaciones y las estrellas marcan cuándo moverse y cuándo sembrar.",
+			"era": "primitiva",
+			"rama": "ciencia",
+			"tipo": "basica",
+			"coste": 35,
+			"requiere": [
+				"conteo"
+			],
+			"efectos": {
+				"produccion_agricultura": 0.03,
+				"exploracion": 0.05
+			}
+		},
+		{
+			"id": "consejo_tribal",
+			"nombre": "Consejo tribal",
+			"descripcion": "Una reunión con normas para decidir entre todos los clanes.",
+			"era": "primitiva",
+			"rama": "sociedad",
+			"tipo": "aplicada",
+			"coste": 35,
+			"requiere": [
+				"parentesco"
+			],
+			"efectos": {
+				"capacidad_administrativa": 1.0,
+				"legitimidad": 0.02
+			}
+		},
+		{
+			"id": "costumbres_intercambio",
+			"nombre": "Costumbres de intercambio",
+			"descripcion": "Regalos, deudas y trueques con reglas que todos respetan.",
+			"era": "primitiva",
+			"rama": "sociedad",
+			"tipo": "aplicada",
+			"coste": 30,
+			"requiere": [
+				"conteo"
+			],
+			"efectos": {
+				"comercio_capacidad": 0.08,
+				"diplomacia": 0.03
+			}
+		},
+		{
+			"id": "escritura",
+			"nombre": "Escritura",
+			"descripcion": "Signos que guardan la palabra más allá de la memoria.",
+			"era": "antigua",
+			"rama": "informacion",
+			"tipo": "basica",
+			"coste": 75,
+			"requiere": [
+				"conteo",
+				"tradicion_oral"
+			],
+			"efectos": {
+				"educacion": 0.05,
+				"investigacion": 0.1,
+				"capacidad_administrativa": 1.0
+			}
+		},
+		{
+			"id": "matematicas",
+			"nombre": "Matemáticas",
+			"descripcion": "Números, medidas y demostraciones.",
+			"era": "antigua",
+			"rama": "ciencia",
+			"tipo": "basica",
+			"coste": 100,
+			"requiere": [
+				"escritura"
+			],
+			"efectos": {
+				"investigacion": 0.08,
+				"construccion": 0.04
+			}
+		},
+		{
+			"id": "astronomia",
+			"nombre": "Astronomía",
+			"descripcion": "Calendarios exactos y navegación por las estrellas.",
+			"era": "antigua",
+			"rama": "ciencia",
+			"tipo": "basica",
+			"coste": 110,
+			"requiere": [
+				"observacion_cielo",
+				"matematicas"
+			],
+			"efectos": {
+				"exploracion": 0.08,
+				"produccion_agricultura": 0.03
+			}
+		},
+		{
+			"id": "filosofia",
+			"nombre": "Filosofía",
+			"descripcion": "Preguntarse por qué, y no conformarse con la primera respuesta.",
+			"era": "antigua",
+			"rama": "cultura",
+			"tipo": "basica",
+			"coste": 110,
+			"requiere": [
+				"escritura"
+			],
+			"efectos": {
+				"investigacion_basica": 0.1,
+				"educacion": 0.03
+			}
+		},
+		{
+			"id": "codigo_legal",
+			"nombre": "Código legal",
+			"descripcion": "Leyes escritas e iguales para quien las lee.",
+			"era": "antigua",
+			"rama": "sociedad",
+			"tipo": "aplicada",
+			"coste": 100,
+			"requiere": [
+				"escritura",
+				"consejo_tribal"
+			],
+			"efectos": {
+				"corrupcion": -0.04,
+				"estabilidad": 0.04,
+				"legitimidad": 0.03
+			}
+		},
+		{
+			"id": "burocracia",
+			"nombre": "Burocracia",
+			"descripcion": "Funcionarios, registros y sellos.",
+			"era": "antigua",
+			"rama": "sociedad",
+			"tipo": "aplicada",
+			"coste": 125,
+			"requiere": [
+				"codigo_legal"
+			],
+			"efectos": {
+				"capacidad_administrativa": 2.0,
+				"impuestos_eficiencia": 0.08,
+				"corrupcion": 0.02
+			}
+		},
+		{
+			"id": "religion_organizada",
+			"nombre": "Religión organizada",
+			"descripcion": "Templos, clero y doctrina.",
+			"era": "antigua",
+			"rama": "cultura",
+			"tipo": "aplicada",
+			"coste": 100,
+			"requiere": [
+				"ritos_comunes",
+				"escritura"
+			],
+			"efectos": {
+				"legitimidad": 0.06,
+				"estabilidad": 0.04,
+				"investigacion_basica": -0.03
+			}
+		},
+		{
+			"id": "medicina_clasica",
+			"nombre": "Medicina clásica",
+			"descripcion": "Tratados médicos, cirugía básica e higiene.",
+			"era": "antigua",
+			"rama": "medicina",
+			"tipo": "aplicada",
+			"coste": 125,
+			"requiere": [
+				"herbolaria",
+				"escritura"
+			],
+			"efectos": {
+				"salud": 0.06,
+				"mortalidad": -0.04
+			}
+		},
+		{
+			"id": "educacion_escolar",
+			"nombre": "Escuelas",
+			"descripcion": "Maestros y lugares dedicados a enseñar.",
+			"era": "antigua",
+			"rama": "sociedad",
+			"tipo": "aplicada",
+			"coste": 140,
+			"requiere": [
+				"escritura",
+				"filosofia"
+			],
+			"efectos": {
+				"educacion": 0.08
+			}
+		},
+		{
+			"id": "historiografia",
+			"nombre": "Historiografía",
+			"descripcion": "Escribir el pasado para entender el presente.",
+			"era": "antigua",
+			"rama": "cultura",
+			"tipo": "basica",
+			"coste": 125,
+			"requiere": [
+				"escritura"
+			],
+			"efectos": {
+				"legitimidad": 0.03,
+				"influencia": 0.05
+			}
+		},
+		{
+			"id": "cartografia",
+			"nombre": "Cartografía",
+			"descripcion": "Mapas fiables de tierras y costas.",
+			"era": "antigua",
+			"rama": "ciencia",
+			"tipo": "aplicada",
+			"coste": 140,
+			"requiere": [
+				"matematicas",
+				"astronomia"
+			],
+			"efectos": {
+				"exploracion": 0.12,
+				"logistica": 0.04
+			}
+		},
+		{
+			"id": "ciudadania",
+			"nombre": "Ciudadanía",
+			"descripcion": "Derechos y deberes de quien pertenece a la comunidad política.",
+			"era": "antigua",
+			"rama": "sociedad",
+			"tipo": "aplicada",
+			"coste": 160,
+			"requiere": [
+				"codigo_legal",
+				"filosofia"
+			],
+			"efectos": {
+				"legitimidad": 0.05,
+				"militar_moral": 0.05
+			}
+		},
+		{
+			"id": "diplomacia_formal",
+			"nombre": "Diplomacia formal",
+			"descripcion": "Embajadas, tratados escritos e inmunidad de los enviados.",
+			"era": "antigua",
+			"rama": "sociedad",
+			"tipo": "aplicada",
+			"coste": 150,
+			"requiere": [
+				"escritura"
+			],
+			"efectos": {
+				"diplomacia": 0.1
+			}
+		},
+		{
+			"id": "universidades",
+			"nombre": "Universidades",
+			"descripcion": "Comunidades de maestros y estudiantes dedicadas al saber.",
+			"era": "antigua",
+			"rama": "ciencia",
+			"tipo": "aplicada",
+			"coste": 200,
+			"requiere": [
+				"educacion_escolar",
+				"matematicas"
+			],
+			"efectos": {
+				"investigacion": 0.12,
+				"educacion": 0.05
+			}
+		},
+		{
+			"id": "imprenta",
+			"nombre": "Imprenta",
+			"descripcion": "Copias baratas e idénticas de cualquier texto.",
+			"era": "antigua",
+			"rama": "informacion",
+			"tipo": "aplicada",
+			"coste": 225,
+			"requiere": [
+				"escritura",
+				"universidades"
+			],
+			"efectos": {
+				"educacion": 0.1,
+				"adopcion": 0.15,
+				"investigacion": 0.08
+			},
+			"prototipo": {
+				"madera": 10,
+				"metales": 5
+			},
+			"industria": 1
+		},
+		{
+			"id": "metodo_cientifico",
+			"nombre": "Método científico",
+			"descripcion": "Hipótesis, experimento y revisión por otros.",
+			"era": "antigua",
+			"rama": "ciencia",
+			"tipo": "basica",
+			"coste": 225,
+			"requiere": [
+				"universidades",
+				"filosofia"
+			],
+			"efectos": {
+				"investigacion": 0.15,
+				"investigacion_aplicada": 0.1
+			}
+		},
+		{
+			"id": "fisica_clasica",
+			"nombre": "Física clásica",
+			"descripcion": "Mecánica, óptica y las leyes del movimiento.",
+			"era": "industrial",
+			"rama": "ciencia",
+			"tipo": "basica",
+			"coste": 300,
+			"requiere": [
+				"metodo_cientifico",
+				"matematicas"
+			],
+			"efectos": {
+				"investigacion": 0.05,
+				"construccion": 0.04
+			}
+		},
+		{
+			"id": "quimica",
+			"nombre": "Química",
+			"descripcion": "Elementos, reacciones y síntesis.",
+			"era": "industrial",
+			"rama": "ciencia",
+			"tipo": "basica",
+			"coste": 325,
+			"requiere": [
+				"metodo_cientifico"
+			],
+			"efectos": {
+				"investigacion": 0.05,
+				"produccion_industria": 0.03
+			}
+		},
+		{
+			"id": "biologia",
+			"nombre": "Biología",
+			"descripcion": "Clasificación, evolución y fisiología de los seres vivos.",
+			"era": "industrial",
+			"rama": "ciencia",
+			"tipo": "basica",
+			"coste": 325,
+			"requiere": [
+				"metodo_cientifico",
+				"medicina_clasica"
+			],
+			"efectos": {
+				"investigacion": 0.04,
+				"produccion_agricultura": 0.03
+			}
+		},
+		{
+			"id": "economia_politica",
+			"nombre": "Economía política",
+			"descripcion": "Estudio de la riqueza, el trabajo y el intercambio.",
+			"era": "industrial",
+			"rama": "sociedad",
+			"tipo": "basica",
+			"coste": 350,
+			"requiere": [
+				"metodo_cientifico",
+				"burocracia"
+			],
+			"efectos": {
+				"impuestos_eficiencia": 0.06,
+				"comercio_capacidad": 0.05
+			}
+		},
+		{
+			"id": "estadistica",
+			"nombre": "Estadística",
+			"descripcion": "Censos, probabilidades y decisiones con datos.",
+			"era": "industrial",
+			"rama": "ciencia",
+			"tipo": "basica",
+			"coste": 350,
+			"requiere": [
+				"matematicas",
+				"burocracia"
+			],
+			"efectos": {
+				"capacidad_administrativa": 1.0,
+				"investigacion": 0.05
+			}
+		},
+		{
+			"id": "teoria_germenes",
+			"nombre": "Teoría de los gérmenes",
+			"descripcion": "Las enfermedades tienen causas que se pueden ver y combatir.",
+			"era": "industrial",
+			"rama": "medicina",
+			"tipo": "aplicada",
+			"coste": 400,
+			"requiere": [
+				"biologia"
+			],
+			"efectos": {
+				"salud": 0.1,
+				"mortalidad": -0.08
+			},
+			"prototipo": {
+				"quimicos": 5
+			}
+		},
+		{
+			"id": "salud_publica",
+			"nombre": "Salud pública",
+			"descripcion": "Alcantarillado, vacunación y hospitales para todos.",
+			"era": "industrial",
+			"rama": "medicina",
+			"tipo": "aplicada",
+			"coste": 475,
+			"requiere": [
+				"teoria_germenes",
+				"estadistica"
+			],
+			"efectos": {
+				"salud": 0.08,
+				"crecimiento": 0.03
+			},
+			"industria": 2
+		},
+		{
+			"id": "educacion_universal",
+			"nombre": "Educación universal",
+			"descripcion": "Escuela obligatoria para toda la infancia.",
+			"era": "industrial",
+			"rama": "sociedad",
+			"tipo": "aplicada",
+			"coste": 500,
+			"requiere": [
+				"imprenta",
+				"economia_politica"
+			],
+			"efectos": {
+				"educacion": 0.15,
+				"desigualdad": -0.03
+			}
+		},
+		{
+			"id": "prensa_masas",
+			"nombre": "Prensa de masas",
+			"descripcion": "Periódicos baratos que leen millones.",
+			"era": "industrial",
+			"rama": "informacion",
+			"tipo": "aplicada",
+			"coste": 450,
+			"requiere": [
+				"imprenta"
+			],
+			"efectos": {
+				"adopcion": 0.1,
+				"influencia": 0.08,
+				"estabilidad": -0.02
+			},
+			"prototipo": {
+				"maquinaria": 3
+			},
+			"industria": 3
+		},
+		{
+			"id": "termodinamica",
+			"nombre": "Termodinámica",
+			"descripcion": "Calor, trabajo y los límites de toda máquina.",
+			"era": "industrial",
+			"rama": "ciencia",
+			"tipo": "basica",
+			"coste": 450,
+			"requiere": [
+				"fisica_clasica"
+			],
+			"efectos": {
+				"produccion_energia": 0.05
+			}
+		},
+		{
+			"id": "electromagnetismo",
+			"nombre": "Electromagnetismo",
+			"descripcion": "Electricidad, magnetismo y ondas.",
+			"era": "industrial",
+			"rama": "ciencia",
+			"tipo": "basica",
+			"coste": 500,
+			"requiere": [
+				"fisica_clasica"
+			],
+			"efectos": {
+				"investigacion": 0.05,
+				"produccion_energia": 0.04
+			}
+		},
+		{
+			"id": "constitucionalismo",
+			"nombre": "Constitucionalismo",
+			"descripcion": "El poder sometido a una ley fundamental escrita.",
+			"era": "industrial",
+			"rama": "sociedad",
+			"tipo": "aplicada",
+			"coste": 475,
+			"requiere": [
+				"ciudadania",
+				"imprenta"
+			],
+			"efectos": {
+				"legitimidad": 0.06,
+				"corrupcion": -0.03
+			}
+		},
+		{
+			"id": "nacionalismo",
+			"nombre": "Nacionalismo",
+			"descripcion": "La idea de un pueblo con un destino común.",
+			"era": "industrial",
+			"rama": "cultura",
+			"tipo": "aplicada",
+			"coste": 425,
+			"requiere": [
+				"prensa_masas",
+				"historiografia"
+			],
+			"efectos": {
+				"militar_moral": 0.1,
+				"estabilidad": 0.04,
+				"diplomacia": -0.05
+			}
+		},
+		{
+			"id": "sindicalismo",
+			"nombre": "Sindicalismo",
+			"descripcion": "Los trabajadores se organizan para negociar juntos.",
+			"era": "industrial",
+			"rama": "sociedad",
+			"tipo": "aplicada",
+			"coste": 500,
+			"requiere": [
+				"economia_politica"
+			],
+			"efectos": {
+				"desigualdad": -0.04,
+				"bienestar": 0.03,
+				"produccion_industria": -0.02
+			}
+		},
+		{
+			"id": "ecologia_cientifica",
+			"nombre": "Ecología científica",
+			"descripcion": "Los ecosistemas como sistemas que se pueden medir y romper.",
+			"era": "industrial",
+			"rama": "ciencia",
+			"tipo": "basica",
+			"coste": 600,
+			"requiere": [
+				"biologia",
+				"quimica"
+			],
+			"efectos": {
+				"contaminacion": -0.05,
+				"restauracion": 0.1
+			}
+		},
+		{
+			"id": "genetica",
+			"nombre": "Genética",
+			"descripcion": "La herencia sigue reglas.",
+			"era": "industrial",
+			"rama": "medicina",
+			"tipo": "basica",
+			"coste": 650,
+			"requiere": [
+				"biologia",
+				"estadistica"
+			],
+			"efectos": {
+				"produccion_agricultura": 0.04,
+				"salud": 0.02
+			}
+		},
+		{
+			"id": "psicologia",
+			"nombre": "Psicología",
+			"descripcion": "El estudio de la mente y la conducta.",
+			"era": "industrial",
+			"rama": "cultura",
+			"tipo": "basica",
+			"coste": 600,
+			"requiere": [
+				"biologia",
+				"filosofia"
+			],
+			"efectos": {
+				"bienestar": 0.03,
+				"educacion": 0.02
+			}
+		},
+		{
+			"id": "administracion_cientifica",
+			"nombre": "Administración científica",
+			"descripcion": "Organizar el trabajo y el Estado con método.",
+			"era": "industrial",
+			"rama": "sociedad",
+			"tipo": "aplicada",
+			"coste": 650,
+			"requiere": [
+				"estadistica",
+				"economia_politica"
+			],
+			"efectos": {
+				"capacidad_administrativa": 2.0,
+				"produccion_industria": 0.04
+			}
+		},
+		{
+			"id": "fisica_moderna",
+			"nombre": "Física moderna",
+			"descripcion": "Relatividad y mecánica cuántica.",
+			"era": "contemporanea",
+			"rama": "ciencia",
+			"tipo": "basica",
+			"coste": 1000,
+			"requiere": [
+				"electromagnetismo",
+				"termodinamica"
+			],
+			"efectos": {
+				"investigacion": 0.08
+			}
+		},
+		{
+			"id": "antibioticos",
+			"nombre": "Antibióticos",
+			"descripcion": "Las infecciones dejan de ser una sentencia.",
+			"era": "contemporanea",
+			"rama": "medicina",
+			"tipo": "aplicada",
+			"coste": 900,
+			"requiere": [
+				"teoria_germenes",
+				"quimica"
+			],
+			"efectos": {
+				"salud": 0.12,
+				"mortalidad": -0.1
+			},
+			"prototipo": {
+				"quimicos": 10
+			},
+			"industria": 4
+		},
+		{
+			"id": "radiodifusion",
+			"nombre": "Radiodifusión",
+			"descripcion": "Una voz que llega a todos los hogares a la vez.",
+			"era": "contemporanea",
+			"rama": "informacion",
+			"tipo": "aplicada",
+			"coste": 900,
+			"requiere": [
+				"electromagnetismo"
+			],
+			"efectos": {
+				"influencia": 0.1,
+				"adopcion": 0.08
+			},
+			"prototipo": {
+				"electronica": 5
+			},
+			"industria": 4
+		},
+		{
+			"id": "teoria_informacion",
+			"nombre": "Teoría de la información",
+			"descripcion": "Qué es un mensaje, cuánto pesa y cómo protegerlo.",
+			"era": "contemporanea",
+			"rama": "informacion",
+			"tipo": "basica",
+			"coste": 1100,
+			"requiere": [
+				"estadistica",
+				"electromagnetismo"
+			],
+			"efectos": {
+				"investigacion": 0.05,
+				"espionaje": 0.05
+			}
+		},
+		{
+			"id": "ciencia_computacion",
+			"nombre": "Ciencia de la computación",
+			"descripcion": "Algoritmos y máquinas que los ejecutan.",
+			"era": "contemporanea",
+			"rama": "informacion",
+			"tipo": "basica",
+			"coste": 1300,
+			"requiere": [
+				"teoria_informacion"
+			],
+			"efectos": {
+				"investigacion": 0.12
+			}
+		},
+		{
+			"id": "redes_globales",
+			"nombre": "Redes globales",
+			"descripcion": "Todos los ordenadores del mundo, conectados.",
+			"era": "contemporanea",
+			"rama": "informacion",
+			"tipo": "aplicada",
+			"coste": 1600,
+			"requiere": [
+				"ciencia_computacion",
+				"radiodifusion"
+			],
+			"efectos": {
+				"capacidad_administrativa": 3.0,
+				"adopcion": 0.15,
+				"comercio_capacidad": 0.1,
+				"investigacion": 0.08
+			},
+			"prototipo": {
+				"electronica": 20
+			},
+			"industria": 8
+		},
+		{
+			"id": "estado_bienestar",
+			"nombre": "Estado del bienestar",
+			"descripcion": "Sanidad, pensiones y protección ante la mala suerte.",
+			"era": "contemporanea",
+			"rama": "sociedad",
+			"tipo": "aplicada",
+			"coste": 1200,
+			"requiere": [
+				"salud_publica",
+				"educacion_universal"
+			],
+			"efectos": {
+				"bienestar": 0.08,
+				"desigualdad": -0.06,
+				"mantenimiento": 0.04
+			}
+		},
+		{
+			"id": "derechos_universales",
+			"nombre": "Derechos universales",
+			"descripcion": "Derechos que no dependen de dónde ni de quién se nazca.",
+			"era": "contemporanea",
+			"rama": "sociedad",
+			"tipo": "aplicada",
+			"coste": 1200,
+			"requiere": [
+				"constitucionalismo",
+				"psicologia"
+			],
+			"efectos": {
+				"legitimidad": 0.06,
+				"diplomacia": 0.05
+			}
+		},
+		{
+			"id": "biologia_molecular",
+			"nombre": "Biología molecular",
+			"descripcion": "La vida, leída letra a letra.",
+			"era": "contemporanea",
+			"rama": "medicina",
+			"tipo": "basica",
+			"coste": 1400,
+			"requiere": [
+				"genetica",
+				"quimica"
+			],
+			"efectos": {
+				"investigacion": 0.05,
+				"salud": 0.03
+			}
+		},
+		{
+			"id": "medicina_avanzada",
+			"nombre": "Medicina avanzada",
+			"descripcion": "Diagnóstico por imagen, trasplantes y terapias dirigidas.",
+			"era": "contemporanea",
+			"rama": "medicina",
+			"tipo": "aplicada",
+			"coste": 1600,
+			"requiere": [
+				"biologia_molecular",
+				"antibioticos",
+				"medicina_cientifica"
+			],
+			"efectos": {
+				"salud": 0.1,
+				"longevidad": 0.1
+			},
+			"prototipo": {
+				"quimicos": 15,
+				"electronica": 10
+			},
+			"industria": 8
+		},
+		{
+			"id": "ciencias_planetarias",
+			"nombre": "Ciencias del sistema planetario",
+			"descripcion": "Clima, océanos y corteza como un solo sistema.",
+			"era": "contemporanea",
+			"rama": "ciencia",
+			"tipo": "basica",
+			"coste": 1300,
+			"requiere": [
+				"ecologia_cientifica",
+				"estadistica"
+			],
+			"efectos": {
+				"restauracion": 0.1,
+				"terraformacion": 0.05
+			}
+		},
+		{
+			"id": "inteligencia_artificial",
+			"nombre": "Inteligencia artificial",
+			"descripcion": "Máquinas que aprenden tareas que antes exigían una mente.",
+			"era": "contemporanea",
+			"rama": "informacion",
+			"tipo": "aplicada",
+			"coste": 1900,
+			"requiere": [
+				"ciencia_computacion",
+				"psicologia"
+			],
+			"efectos": {
+				"investigacion": 0.15,
+				"produccion_servicios": 0.08,
+				"estabilidad": -0.02
+			},
+			"prototipo": {
+				"electronica": 30
+			},
+			"industria": 10
+		},
+		{
+			"id": "gobernanza_global",
+			"nombre": "Gobernanza global",
+			"descripcion": "Instituciones comunes para problemas que no entienden de fronteras.",
+			"era": "contemporanea",
+			"rama": "sociedad",
+			"tipo": "aplicada",
+			"coste": 1750,
+			"requiere": [
+				"derechos_universales",
+				"redes_globales"
+			],
+			"efectos": {
+				"diplomacia": 0.12,
+				"capacidad_administrativa": 2.0
+			}
+		},
+		{
+			"id": "medios_sociales",
+			"nombre": "Medios sociales",
+			"descripcion": "Todo el mundo publica y todo el mundo opina.",
+			"era": "contemporanea",
+			"rama": "cultura",
+			"tipo": "aplicada",
+			"coste": 1500,
+			"requiere": [
+				"redes_globales"
+			],
+			"efectos": {
+				"adopcion": 0.1,
+				"influencia": 0.1,
+				"estabilidad": -0.04
+			}
+		},
+		{
+			"id": "ingenieria_genetica",
+			"nombre": "Ingeniería genética",
+			"descripcion": "Reescribir genomas a propósito.",
+			"era": "contemporanea",
+			"rama": "medicina",
+			"tipo": "aplicada",
+			"coste": 2000,
+			"requiere": [
+				"biologia_molecular"
+			],
+			"efectos": {
+				"salud": 0.06,
+				"produccion_agricultura": 0.08,
+				"habitabilidad": 0.03
+			},
+			"prototipo": {
+				"quimicos": 20,
+				"electronica": 10
+			},
+			"industria": 10
+		},
+		{
+			"id": "ecologia_cerrada",
+			"nombre": "Ecología de sistemas cerrados",
+			"descripcion": "Biosferas en miniatura que se sostienen solas.",
+			"era": "orbital",
+			"rama": "ciencia",
+			"tipo": "basica",
+			"coste": 1500,
+			"requiere": [
+				"ciencias_planetarias",
+				"ingenieria_genetica"
+			],
+			"efectos": {
+				"soporte_vital": 0.1,
+				"restauracion": 0.05
+			}
+		},
+		{
+			"id": "computacion_cuantica",
+			"nombre": "Computación cuántica",
+			"descripcion": "Cálculos imposibles para cualquier máquina clásica.",
+			"era": "orbital",
+			"rama": "informacion",
+			"tipo": "basica",
+			"coste": 1800,
+			"requiere": [
+				"ciencia_computacion",
+				"fisica_moderna"
+			],
+			"efectos": {
+				"investigacion": 0.12,
+				"espionaje": 0.1
+			}
+		},
+		{
+			"id": "psicologia_aislamiento",
+			"nombre": "Psicología del aislamiento",
+			"descripcion": "Cómo convive un grupo pequeño, encerrado y lejos de todo.",
+			"era": "orbital",
+			"rama": "cultura",
+			"tipo": "basica",
+			"coste": 1440,
+			"requiere": [
+				"psicologia",
+				"medicina_espacial"
+			],
+			"efectos": {
+				"autonomia": 0.05,
+				"estabilidad": 0.03
+			}
+		},
+		{
+			"id": "derecho_espacial",
+			"nombre": "Derecho espacial",
+			"descripcion": "De quién es una órbita, un asteroide o una colonia.",
+			"era": "orbital",
+			"rama": "sociedad",
+			"tipo": "aplicada",
+			"coste": 1560,
+			"requiere": [
+				"gobernanza_global"
+			],
+			"efectos": {
+				"diplomacia": 0.06,
+				"capacidad_administrativa": 2.0
+			}
+		},
+		{
+			"id": "longevidad",
+			"nombre": "Terapias de longevidad",
+			"descripcion": "Vidas mucho más largas, con todo lo que eso cambia.",
+			"era": "interplanetaria",
+			"rama": "medicina",
+			"tipo": "aplicada",
+			"coste": 5400,
+			"requiere": [
+				"medicina_avanzada",
+				"ingenieria_genetica"
+			],
+			"efectos": {
+				"longevidad": 0.25,
+				"mortalidad": -0.1,
+				"natalidad": -0.05
+			},
+			"prototipo": {
+				"quimicos": 30,
+				"nanomateriales": 5
+			},
+			"industria": 15
+		},
+		{
+			"id": "ia_general",
+			"nombre": "Inteligencia artificial general",
+			"descripcion": "Mentes artificiales capaces de cualquier tarea intelectual.",
+			"era": "interplanetaria",
+			"rama": "informacion",
+			"tipo": "aplicada",
+			"coste": 7200,
+			"requiere": [
+				"inteligencia_artificial",
+				"computacion_cuantica"
+			],
+			"efectos": {
+				"investigacion": 0.25,
+				"capacidad_administrativa": 4.0,
+				"estabilidad": -0.03
+			},
+			"prototipo": {
+				"electronica": 60,
+				"componentes": 20
+			},
+			"industria": 20
+		},
+		{
+			"id": "adaptacion_genetica",
+			"nombre": "Adaptación genética a otros mundos",
+			"descripcion": "Cambiar a los colonos para que el mundo nuevo no los mate. Cierra el camino de los cuerpos mecánicos.",
+			"era": "interplanetaria",
+			"rama": "medicina",
+			"tipo": "aplicada",
+			"coste": 6000,
+			"requiere": [
+				"ingenieria_genetica",
+				"medicina_espacial"
+			],
+			"efectos": {
+				"habitabilidad": 0.12,
+				"soporte_vital": 0.08
+			},
+			"excluye": [
+				"ciborgizacion"
+			]
+		},
+		{
+			"id": "ciborgizacion",
+			"nombre": "Ciborgización",
+			"descripcion": "Cuerpos reforzados con máquinas. Cierra el camino de la adaptación genética.",
+			"era": "interplanetaria",
+			"rama": "medicina",
+			"tipo": "aplicada",
+			"coste": 6000,
+			"requiere": [
+				"medicina_avanzada",
+				"inteligencia_artificial"
+			],
+			"efectos": {
+				"soporte_vital": 0.15,
+				"produccion_industria": 0.06
+			},
+			"excluye": [
+				"adaptacion_genetica"
+			],
+			"prototipo": {
+				"electronica": 30,
+				"componentes": 15
+			},
+			"industria": 15
+		},
+		{
+			"id": "gobierno_distribuido",
+			"nombre": "Gobierno distribuido",
+			"descripcion": "Instituciones que funcionan con minutos u horas de retardo entre mundos.",
+			"era": "interplanetaria",
+			"rama": "sociedad",
+			"tipo": "aplicada",
+			"coste": 5700,
+			"requiere": [
+				"derecho_espacial",
+				"redes_globales"
+			],
+			"efectos": {
+				"autonomia": 0.1,
+				"capacidad_administrativa": 4.0
+			}
+		},
+		{
+			"id": "planetologia_comparada",
+			"nombre": "Planetología comparada",
+			"descripcion": "Lo que enseñan muchos mundos sobre cada uno de ellos.",
+			"era": "interplanetaria",
+			"rama": "ciencia",
+			"tipo": "basica",
+			"coste": 5100,
+			"requiere": [
+				"ciencias_planetarias"
+			],
+			"efectos": {
+				"terraformacion": 0.15,
+				"exploracion": 0.1
+			}
+		},
+		{
+			"id": "fisica_altas_energias",
+			"nombre": "Física de altas energías",
+			"descripcion": "La materia, sometida a energías que antes solo daban las estrellas.",
+			"era": "interplanetaria",
+			"rama": "ciencia",
+			"tipo": "basica",
+			"coste": 7800,
+			"requiere": [
+				"fisica_moderna",
+				"computacion_cuantica"
+			],
+			"efectos": {
+				"investigacion_basica": 0.1
+			}
+		},
+		{
+			"id": "xenobiologia",
+			"nombre": "Xenobiología",
+			"descripcion": "La vida que no viene del mundo natal.",
+			"era": "interestelar",
+			"rama": "ciencia",
+			"tipo": "basica",
+			"coste": 10000,
+			"requiere": [
+				"biologia_molecular",
+				"planetologia_comparada"
+			],
+			"efectos": {
+				"habitabilidad": 0.08,
+				"exploracion": 0.1
+			}
+		},
+		{
+			"id": "criogenia",
+			"nombre": "Criogenia",
+			"descripcion": "Dormir durante un viaje que dura más que una vida.",
+			"era": "interestelar",
+			"rama": "medicina",
+			"tipo": "aplicada",
+			"coste": 10000,
+			"requiere": [
+				"longevidad"
+			],
+			"efectos": {
+				"soporte_vital": 0.15,
+				"alcance_naves": 0.1
+			},
+			"prototipo": {
+				"nanomateriales": 20
+			},
+			"industria": 25
+		},
+		{
+			"id": "emulacion_mental",
+			"nombre": "Emulación de mentes",
+			"descripcion": "Personas que viven en un soporte de cómputo.",
+			"era": "interestelar",
+			"rama": "informacion",
+			"tipo": "aplicada",
+			"coste": 15000,
+			"requiere": [
+				"ia_general"
+			],
+			"efectos": {
+				"investigacion": 0.2,
+				"longevidad": 0.3
+			},
+			"especulativa": true,
+			"prototipo": {
+				"componentes": 400,
+				"nanomateriales": 120
+			},
+			"industria": 30
+		},
+		{
+			"id": "etica_interespecies",
+			"nombre": "Ética entre especies",
+			"descripcion": "Derechos y deberes entre quienes no se parecen en nada.",
+			"era": "interestelar",
+			"rama": "sociedad",
+			"tipo": "aplicada",
+			"coste": 11000,
+			"requiere": [
+				"xenolinguistica",
+				"derechos_universales"
+			],
+			"efectos": {
+				"diplomacia": 0.15,
+				"estabilidad": 0.04
+			}
+		},
+		{
+			"id": "fisica_unificada",
+			"nombre": "Física unificada",
+			"descripcion": "Una sola teoría para todas las fuerzas.",
+			"era": "interestelar",
+			"rama": "ciencia",
+			"tipo": "basica",
+			"coste": 16000,
+			"requiere": [
+				"fisica_altas_energias"
+			],
+			"efectos": {
+				"investigacion": 0.15
+			},
+			"especulativa": true
+		},
+		{
+			"id": "sociologia_galactica",
+			"nombre": "Sociología galáctica",
+			"descripcion": "Cómo cambian las culturas a lo largo de milenios y de años luz.",
+			"era": "galactica",
+			"rama": "cultura",
+			"tipo": "basica",
+			"coste": 22500,
+			"requiere": [
+				"etica_interespecies"
+			],
+			"efectos": {
+				"influencia": 0.2,
+				"estabilidad": 0.05
+			}
+		},
+		{
+			"id": "federalismo_estelar",
+			"nombre": "Federalismo estelar",
+			"descripcion": "Un pacto entre mundos que se saben distintos.",
+			"era": "galactica",
+			"rama": "sociedad",
+			"tipo": "aplicada",
+			"coste": 25000,
+			"requiere": [
+				"administracion_sectorial",
+				"etica_interespecies"
+			],
+			"efectos": {
+				"capacidad_administrativa": 15.0,
+				"diplomacia": 0.15
+			}
+		},
+		{
+			"id": "ingenieria_mental",
+			"nombre": "Ingeniería de la mente",
+			"descripcion": "Aprender, recordar y sentir, por diseño.",
+			"era": "galactica",
+			"rama": "informacion",
+			"tipo": "aplicada",
+			"coste": 30000,
+			"requiere": [
+				"emulacion_mental"
+			],
+			"efectos": {
+				"educacion": 0.2,
+				"adopcion": 0.3
+			},
+			"especulativa": true
+		},
+		{
+			"id": "cosmologia_aplicada",
+			"nombre": "Cosmología aplicada",
+			"descripcion": "El espacio-tiempo como material de trabajo.",
+			"era": "galactica",
+			"rama": "ciencia",
+			"tipo": "basica",
+			"coste": 40000,
+			"requiere": [
+				"fisica_unificada"
+			],
+			"efectos": {
+				"investigacion_basica": 0.2
+			},
+			"especulativa": true
+		},
+		{
+			"id": "archivo_universal",
+			"nombre": "Archivo universal",
+			"descripcion": "Todo lo que cualquier civilización ha sabido, consultable.",
+			"era": "galactica",
+			"rama": "informacion",
+			"tipo": "aplicada",
+			"coste": 27500,
+			"requiere": [
+				"ia_general",
+				"sociologia_galactica"
+			],
+			"efectos": {
+				"investigacion": 0.2,
+				"educacion": 0.1
+			}
+		},
+		{
+			"id": "comunicacion_cosmica",
+			"nombre": "Comunicación cosmológica",
+			"descripcion": "Mensajes que cruzan el vacío entre galaxias sin esperar millones de años.",
+			"era": "intergalactica",
+			"rama": "informacion",
+			"tipo": "aplicada",
+			"coste": 48000,
+			"requiere": [
+				"cosmologia_aplicada"
+			],
+			"efectos": {
+				"capacidad_administrativa": 20.0,
+				"autonomia": -0.1
+			},
+			"especulativa": true
+		},
+		{
+			"id": "culturas_divergentes",
+			"nombre": "Estudio de culturas divergentes",
+			"descripcion": "Reconocer como propios a descendientes que ya no se parecen a nadie.",
+			"era": "intergalactica",
+			"rama": "cultura",
+			"tipo": "basica",
+			"coste": 52000,
+			"requiere": [
+				"sociologia_galactica"
+			],
+			"efectos": {
+				"estabilidad": 0.08,
+				"autonomia": 0.15
+			}
+		},
+		{
+			"id": "conciencia_distribuida",
+			"nombre": "Conciencia distribuida",
+			"descripcion": "Una mente que piensa en muchos lugares a la vez.",
+			"era": "intergalactica",
+			"rama": "informacion",
+			"tipo": "aplicada",
+			"coste": 72000,
+			"requiere": [
+				"ingenieria_mental",
+				"comunicacion_cosmica"
+			],
+			"efectos": {
+				"investigacion": 0.25,
+				"estabilidad": 0.05
+			},
+			"especulativa": true
+		},
+		{
+			"id": "gobierno_cosmico",
+			"nombre": "Gobierno a escala cosmológica",
+			"descripcion": "Instituciones pensadas para durar más que las estrellas.",
+			"era": "intergalactica",
+			"rama": "sociedad",
+			"tipo": "aplicada",
+			"coste": 64000,
+			"requiere": [
+				"federalismo_estelar",
+				"comunicacion_cosmica"
+			],
+			"efectos": {
+				"capacidad_administrativa": 40.0
+			}
+		},
+		{
+			"id": "filosofia_posbiologica",
+			"nombre": "Filosofía posbiológica",
+			"descripcion": "Qué es una persona cuando ya no hace falta un cuerpo.",
+			"era": "trascendencia",
+			"rama": "cultura",
+			"tipo": "basica",
+			"coste": 90000,
+			"requiere": [
+				"conciencia_distribuida",
+				"culturas_divergentes"
+			],
+			"efectos": {
+				"estabilidad": 0.1,
+				"bienestar": 0.1
+			},
+			"especulativa": true
+		},
+		{
+			"id": "ingenieria_realidad",
+			"nombre": "Ingeniería de la realidad",
+			"descripcion": "Las constantes de la física como parámetros.",
+			"era": "trascendencia",
+			"rama": "ciencia",
+			"tipo": "basica",
+			"coste": 120000,
+			"requiere": [
+				"cosmologia_aplicada",
+				"conciencia_distribuida"
+			],
+			"efectos": {
+				"investigacion": 0.3
+			},
+			"especulativa": true
+		},
+		{
+			"id": "sublimacion",
+			"nombre": "Sublimación",
+			"descripcion": "Dejar atrás la materia ordinaria, si se quiere.",
+			"era": "trascendencia",
+			"rama": "informacion",
+			"tipo": "aplicada",
+			"coste": 150000,
+			"requiere": [
+				"filosofia_posbiologica",
+				"ingenieria_realidad"
+			],
+			"efectos": {
+				"longevidad": 1.0
+			},
+			"especulativa": true
+		}
+	]
+}
