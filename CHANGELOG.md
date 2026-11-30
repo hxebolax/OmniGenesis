@@ -4,7 +4,7 @@ Todos los cambios visibles de OmniGénesis, por versión. Las novedades en lengu
 
 *English: this file lists every visible change per version. User-facing notes are in `data/docs/en/novedades.html`.*
 
-## Versión 0.1.1 (sin publicar)
+## Versión 0.1.1 - 2026-11-30
 
 ### Novedades
 

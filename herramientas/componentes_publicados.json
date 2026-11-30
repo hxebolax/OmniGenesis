@@ -51,12 +51,12 @@
 	},
 	"mod-horizontes": {
 		"entrada": {
-			"file": "mod-horizontes_1.zip",
-			"sha256": "2e09da1ca3bbf07534a2ee2667322c8a42d75e95b0663c7516027dae81b28cbc",
-			"size": 18481751,
-			"url": "https://github.com/hxebolax/OmniGenesis/releases/download/componentes/mod-horizontes_1.zip"
+			"file": "mod-horizontes_2.zip",
+			"sha256": "08ada2c29653652558bd7dcf4ef38296b28d8ea5931fbfb4374334e79dd7a171",
+			"size": 18481747,
+			"url": "https://github.com/hxebolax/OmniGenesis/releases/download/componentes/mod-horizontes_2.zip"
 		},
-		"huella": "62c2f889735129620e0f47e5bfea299c41e8ed82c46cc51a9b2625d28e6c15bc",
+		"huella": "6b280b4adb168bd75360dc8955386127a3fea28677aae3a53b97b6685276b640",
 		"novedades": [
 			{
 				"juego": "0.1.0",
@@ -65,9 +65,17 @@
 					"en": "First version of Horizons: 770 elements across all 23 content sections, fully translated into English."
 				},
 				"version": 1
+			},
+			{
+				"juego": "0.1.1",
+				"texto": "Primera versión de Horizontes: 770 elementos en las 23 secciones de contenido, con traducción completa al inglés.",
+				"textos": {
+					"en": "First version of Horizons: 770 elements across all 23 content sections, fully translated into English."
+				},
+				"version": 2
 			}
 		],
-		"version": 1
+		"version": 2
 	},
 	"voces-neuronal": {
 		"entrada": {

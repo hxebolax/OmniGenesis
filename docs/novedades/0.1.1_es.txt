@@ -1,0 +1,8 @@
+Novedades de la versión 0.1.1:
+
+- Modernizar edificios: sustituye los edificios antiguos de un asentamiento por su versión más moderna, sin parar la producción y recuperando parte de los materiales.
+- Ningún recurso depende ya solo de un yacimiento: hay edificios alternativos para piedra, arcilla, petróleo, gas, tierras raras, volátiles y materia exótica.
+- Dos caminos nuevos para cambiar de era pensados para civilizaciones que colonizan poco. El ritmo entre eras es más parejo.
+- Los turnos de las eras tardías tardan la mitad.
+- Opciones dice el estado real de la voz neuronal del narrador y, si falta, te lleva a instalarla.
+- Si abres el juego dos veces, se trae al frente la ventana que ya estaba abierta.

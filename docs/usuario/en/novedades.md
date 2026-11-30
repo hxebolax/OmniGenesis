@@ -2,7 +2,7 @@
 
 What changes in each version, starting with the latest.
 
-## Version 0.1.1 (in preparation)
+## Version 0.1.1 (November 30, 2026)
 
 ### New
 

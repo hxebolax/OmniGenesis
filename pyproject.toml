@@ -1,6 +1,6 @@
 [project]
 name = "omnigenesis"
-version = "0.1.0"
+version = "0.1.1"
 description = "OmniGénesis: simulador universal de evolución y civilizaciones, accesible con lector de pantalla."
 requires-python = ">=3.13"
 readme = "README.md"

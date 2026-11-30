@@ -6,7 +6,7 @@ Un único sitio para subirlas: el actualizador, los guardados y los mods las lee
 from __future__ import annotations
 
 NOMBRE_JUEGO = "OmniGénesis"
-VERSION = "0.1.0"
+VERSION = "0.1.1"
 # Se sube cuando cambia la forma del estado guardado; ``persistencia`` migra desde las anteriores.
 VERSION_ESQUEMA_PARTIDA = 1
 # Se sube cuando cambia el formato de los datos de contenido y de los mods.

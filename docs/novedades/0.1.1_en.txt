@@ -1,0 +1,8 @@
+What's new in version 0.1.1:
+
+- Modernize buildings: replace a settlement's old buildings with their most modern version, without stopping production and recovering part of the materials.
+- No resource depends only on a deposit anymore: there are alternative buildings for stone, clay, oil, gas, rare earths, volatiles and exotic matter.
+- Two new ways to reach the next era, meant for civilizations that colonize little. The pace between eras is more even.
+- Late-era turns take half the time.
+- Options tells you the real state of the narrator's neural voice and, if it is missing, takes you to install it.
+- If you open the game twice, the window that was already open is brought to the front.
