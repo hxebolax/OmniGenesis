@@ -113,3 +113,16 @@ Coste por turno de una misma partida (semilla 202, tres rivales pilotados, jugad
 - Media de las diez partidas completas de la ronda, lanzadas a la vez: de 265 a 391 ms por turno (de 1.300 a 2.500 turnos por partida, entre 7 y 13 minutos cada una).
 - Abaratado en esta ronda: la posición de cada sistema estelar se recuerda (`universo._posicion`, antes se recalculaba 140.000 veces en 25 turnos); la IA busca destinos de colonización uno de cada cuatro turnos; y el piloto consulta una sola vez por pasada los edificios disponibles de cada asentamiento. En un perfil de 25 turnos de era de trascendencia, de 42,7 a 30,4 segundos (con el perfilador, que multiplica el tiempo real).
 - Lo más caro que queda: `infraestructura.edificios_disponibles` (una consulta por asentamiento y facción pilotada en cada turno) y la economía de los asentamientos. No se ha reducido la frecuencia con que la IA pilota a los rivales.
+
+## Sexta ronda (0.1.1): turnos tardíos
+
+Medido el 30 de noviembre de 2026 con `python herramientas/perfil_tardio.py medir build/perfil 40`: la misma partida guardada al entrar en la trascendencia (tres rivales), 40 turnos más, en este equipo y sin otra carga.
+
+| Código | ms por turno | Motor | Jugador automático |
+|---|---|---|---|
+| 0.1.0 (commit `ed8ee0a`) | 279 | 255 | 24 |
+| 0.1.1 sin publicar | 144 y 139 (dos pasadas) | 130 y 126 | 14 y 13 |
+
+- La mitad del tiempo por turno. Las dos pasadas del código nuevo dan la misma huella final, así que sigue siendo determinista.
+- Las huellas de 0.1.0 y 0.1.1 difieren: además de las optimizaciones que conservan resultados, cambian el contenido (edificios y rutas de era nuevas) y la IA rival grande, que ahora atiende sus ciudades menores por tandas.
+- Advertencia: la medida de 0.1.0 carga con su propio código y contenido una partida creada con el contenido nuevo; es orientativa, no una comparación exacta.

@@ -10,29 +10,21 @@ What is left to do, by priority. Only what is really still open is listed: what 
 - **How:** follow `PROTOCOLO_ACCESIBILIDAD.md` in both interfaces and in the editor, and note what sounds wrong (relative volume, voice pronunciation, sounds that overlap).
 - **Done when:** the whole protocol has been walked through with at least one screen reader and its findings are fixed or noted here.
 
-### Uneven pace between eras
-
-- **What happens:** depending on the seed, the same era lasts very differently. The interplanetary era ranges from 25 to more than 700 turns and the interstellar one from 84 to 839. It does not block the game (there is no time limit), but it lengthens some campaigns.
-- **Known cause:** the space eras depend on a colonizable destination being within reach of the ships of the moment; when the home system has none, the game goes through the orbital habitats route, which is slower.
-- **Done when:** in the ten control seeds no social era lasts more than 400 turns under automatic government.
-
-### Performance of late turns
-
-- **What happens:** a turn costs 8 ms in the ancient era and between 200 and 260 ms in transcendence with three rivals. "Advance 50" then takes more than ten seconds.
-- **Where to look:** the automatic government of each rival walks all its settlements every turn; it can be split into batches and what does not change can be cached. Profiles in `RENDIMIENTO.md`.
-- **Done when:** the average late turn drops below 100 ms with three rivals.
-
 ## Priority 2
 
-### Modernizing buildings
+### Colony ships of the automatic government in poor systems
 
-- **What is missing:** there is no order to replace an old building with its successor. Today you dismantle and build again, and the automatic government does not dismantle: mature capitals drag idle buildings along.
-- **Proposal:** a `modernizar` order (building, successor) that returns part of the materials and keeps the workers, with its action on the settlement screen and its use by the automatic government.
+- **What happens:** where the other worlds of the system are far away (a moon of a gas giant, for example), the automatic government keeps trying a colony ship whose supplies do not cover the trip: thousands of `fundar_colonia` rejections for insufficient endurance. The game no longer gets stuck (route "A world turned toward the stars"), but that civilization reaches the stars with a single colony.
+- **Proposal:** have the automatic government redesign the colony ship with more life support when the rejection is about endurance, as it already does for delta-v.
 
-### Renewable alternatives to gas, oil and rare earths
+### Late turn under 100 ms
 
-- **What happens:** when exhausted, their deposits keep a poor vein that yields little forever, so the game never closes, but no building produces them without a deposit (there is one for metals, water, wood and uranium; fuel and plastics have a biological route).
-- **Done when:** every essential resource has a building that obtains it without a deposit, even if expensive.
+- **What there is:** the measured late turn dropped by half (see `RENDIMIENTO.md`), but with more than a hundred settlements in the world it is still above 100 ms.
+- **Where to look:** the economy and logistics of every settlement are recomputed in full each turn; the next step is to aggregate mature settlements into domains.
+
+### Campaigns with Horizons after version 0.1.1
+
+- **What is missing:** measuring a whole campaign with Horizons after adding the modernize order, the deposit-free routes and the new era routes, and the base-game seeds 101, 202, 303 and 238394757.
 
 ### "Advance 50" in the eras with the most events
 

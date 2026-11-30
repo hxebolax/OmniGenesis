@@ -10,29 +10,21 @@ Lo que queda por hacer, ordenado por prioridad. Solo figura lo que sigue abierto
 - **Cómo hacerlo:** seguir `PROTOCOLO_ACCESIBILIDAD.md` en las dos interfaces y en el editor, y apuntar lo que se oiga mal (volumen relativo, pronunciación de las voces, sonidos que se pisan).
 - **Hecho cuando:** el protocolo esté recorrido entero con al menos un lector de pantalla y sus hallazgos estén corregidos o apuntados aquí.
 
-### Ritmo irregular entre eras
-
-- **Qué pasa:** según la semilla, una misma era dura muy distinto. La interplanetaria va de 25 a más de 700 turnos y la interestelar de 84 a 839. No bloquea la partida (no hay límite de tiempo), pero alarga algunas campañas.
-- **Causa conocida:** las eras espaciales dependen de que exista un destino colonizable al alcance de las naves del momento; cuando el sistema natal no lo tiene, se entra por la ruta de hábitats orbitales, que es más lenta.
-- **Hecho cuando:** en las diez semillas de control ninguna era social dure más de 400 turnos con el gobierno automático.
-
-### Rendimiento de los turnos tardíos
-
-- **Qué pasa:** un turno cuesta 8 ms en la era antigua y entre 200 y 260 ms en la trascendencia con tres rivales. «Avanzar 50» tarda entonces más de diez segundos.
-- **Por dónde:** el gobierno automático de cada rival recorre todos sus asentamientos cada turno; se puede repartir en tandas y cachear lo que no cambia. Perfiles en `RENDIMIENTO.md`.
-- **Hecho cuando:** el turno tardío medio baje de 100 ms con tres rivales.
-
 ## Prioridad 2
 
-### Modernizar edificios
+### Colonizadoras del gobierno automático en sistemas pobres
 
-- **Qué falta:** no hay una orden para sustituir un edificio antiguo por su sucesor. Hoy se desmantela y se construye de nuevo, y el gobierno automático no desmantela: las capitales maduras arrastran edificios parados.
-- **Propuesta:** orden `modernizar` (edificio, sucesor) que devuelva parte de los materiales y conserve los trabajadores, con su acción en la pantalla del asentamiento y su uso por el gobierno automático.
+- **Qué pasa:** donde los otros mundos del sistema quedan lejos (una luna de un gigante gaseoso, por ejemplo), el gobierno automático insiste con una nave colonizadora cuyos víveres no cubren el viaje: miles de rechazos de `fundar_colonia` por «Autonomía insuficiente». La partida ya no se atasca (ruta «Un mundo volcado en las estrellas»), pero esa civilización llega a las estrellas con una sola colonia.
+- **Propuesta:** que el gobierno automático rediseñe la colonizadora con más soporte vital cuando el rechazo sea por autonomía, como ya hace con el delta-v.
 
-### Alternativas renovables a gas, petróleo y tierras raras
+### Turno tardío por debajo de 100 ms
 
-- **Qué pasa:** al agotarse, sus yacimientos conservan una veta pobre que rinde poco para siempre, así que la partida nunca se cierra, pero no hay un edificio que los produzca sin yacimiento (sí lo hay para metales, agua, madera y uranio; el combustible y los plásticos tienen ruta biológica).
-- **Hecho cuando:** cada recurso imprescindible tenga un edificio que lo obtenga sin yacimiento, aunque sea caro.
+- **Qué hay:** el turno tardío medido bajó a la mitad (ver `RENDIMIENTO.md`), pero con más de cien asentamientos en el mundo sigue por encima de 100 ms.
+- **Por dónde:** la economía y la logística de cada asentamiento se recalculan enteras cada turno; el siguiente paso es agregar en dominios los asentamientos maduros.
+
+### Campañas con Horizontes tras la versión 0.1.1
+
+- **Qué falta:** medir una campaña entera con Horizontes después de añadir la orden de modernizar, las rutas sin yacimiento y las rutas de era nuevas, y las semillas 101, 202, 303 y 238394757 del juego base.
 
 ### «Avanzar 50» en las eras con más sucesos
 

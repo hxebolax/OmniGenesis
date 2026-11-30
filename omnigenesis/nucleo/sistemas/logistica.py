@@ -302,12 +302,18 @@ def _plan_automatico(mundo: Mundo, ruta: E.Ruta, desde: E.Asentamiento, hacia: E
 			if envio["hacia"] == hacia.id:
 				en_camino[str(envio["recurso"])] = en_camino.get(str(envio["recurso"]), 0.0) + float(envio["cantidad"])
 	plan: list[tuple[str, float]] = []
-	candidatos = set(hacia.carencias) | set(obras_hacia) | set(de_paso) | set(_demanda_talleres(mundo, hacia)) | {r for r in hacia.flujos if hacia.flujos[r].get("consumido", 0.0) > 0.0}
+	talleres_hacia = _demanda_talleres(mundo, hacia)
+	talleres_desde = _demanda_talleres(mundo, desde)
+	flujos_hacia, flujos_desde = hacia.flujos, desde.flujos
+	carencias_hacia, carencias_desde = hacia.carencias, desde.carencias
+	vacio: dict[str, float] = {}
+	candidatos = set(carencias_hacia) | set(obras_hacia) | set(de_paso) | set(talleres_hacia) | {r for r in flujos_hacia if flujos_hacia[r].get("consumido", 0.0) > 0.0}
 	for recurso in sorted(candidatos, key=lambda r: (r not in POB.ESENCIALES, r)):
 		if recurso in POB.NO_ALMACENABLES:
 			continue
-		gasto_hacia = _gasto(mundo, hacia, recurso)
-		gasto_desde = _gasto(mundo, desde, recurso)
+		# Lo mismo que ``_gasto`` para cada extremo, sin repetir las consultas que no cambian de un recurso a otro.
+		gasto_hacia = max(flujos_hacia.get(recurso, vacio).get("consumido", 0.0) + carencias_hacia.get(recurso, 0.0), talleres_hacia.get(recurso, 0.0))
+		gasto_desde = max(flujos_desde.get(recurso, vacio).get("consumido", 0.0) + carencias_desde.get(recurso, 0.0), talleres_desde.get(recurso, 0.0))
 		tiene_hacia = hacia.inventario.get(recurso, 0.0) + en_camino.get(recurso, 0.0)
 		tiene_desde = desde.inventario.get(recurso, 0.0) - obras_desde.get(recurso, 0.0)
 		falta = gasto_hacia * reserva_destino + obras_hacia.get(recurso, 0.0) + de_paso.get(recurso, 0.0) - tiene_hacia

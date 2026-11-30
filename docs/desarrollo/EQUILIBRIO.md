@@ -349,3 +349,59 @@ La campaña completa por las pantallas (`VERIFICACION.md`) destapó tres bloqueo
 - El piloto no fabricaba el combustible que pide una expedición colonizadora, ni aprovechaba naves de diseños retirados, ni ampliaba la industria fuera de la capital.
 
 Medidas con el código final (turno de entrada en la trascendencia, solo piloto): semilla 7, 1.309; semilla 31, 1.700; semilla 939883720, 1.772; semilla 44 con Horizontes, 1.403. Sigue sin alternativa al yacimiento para gas, petróleo crudo y tierras raras, y la semilla 939883720 tarda 703 turnos en salir de la era interplanetaria.
+
+## Sexta ronda: modernizar, rutas sin yacimiento y ritmo entre eras
+
+Fecha: 30 de noviembre de 2026. Todo medido con `python herramientas/partida_automatica.py 2400 <semilla> cosmogenesis --callada --rivales` (y `--guerra` en las dos últimas filas), tres rivales, contenido base.
+
+### Qué cambia
+
+- **Modernizar:** orden `modernizar_edificio`. El sucesor es el edificio más moderno de la cadena `obsoleto_por` que la facción sabe construir. Los antiguos trabajan hasta que la obra termina; entonces se retiran y devuelven el 60 % de su coste (`recuperacion_modernizar`), y la obra dura el 60 % de una nueva (`tiempo_modernizar`). El jugador automático moderniza en lotes de hasta cuatro, cada ocho turnos, cuando el asentamiento tiene los materiales y le llegan las materias primas del edificio nuevo; el gobernador hace lo mismo en lotes de tres.
+- **Rutas sin yacimiento** para todo lo que sale de un yacimiento: piedra y arcilla (era antigua), petróleo (industrial), gas y tierras raras (contemporánea), volátiles y hielo (interplanetaria) y materia exótica (interestelar). Rinden entre un 7 % y un 32 % de lo que da la mina o el pozo y piden más entradas o energía. Una prueba lo exige para cualquier recurso de yacimiento.
+- **Ritmo entre eras.** Diagnóstico de las semillas lentas, con `--diag`:
+  - *Interplanetaria a interestelar* (semilla 939883720, luna de un gigante gaseoso: 876 turnos en una de las medidas). La ruta pedía dos colonias de 200 habitantes y autonomía 0,5. La segunda colonia no llegaba: 4.479 rechazos de `fundar_colonia` por «Autonomía insuficiente» (los víveres de la nave no cubren el viaje a los otros mundos del sistema) y la única colonia se quedaba en 390 habitantes y autonomía 0,17. Ruta nueva **«Un mundo volcado en las estrellas»**: 70 % de las técnicas de la era, una colonia de 200 habitantes, dos grandes obras espaciales y dos misiones de sonda o interestelares.
+  - *Intergaláctica a trascendencia* (semilla 31: 718 turnos). El jugador automático no funda dominios en otras galaxias y la segunda megaestructura galáctica tardaba cientos de turnos. Ruta nueva **«Una galaxia madura»**: 60 % de las técnicas, una megaestructura galáctica, ocho sistemas con 2.000 habitantes, tres millones de habitantes y estabilidad 0,6.
+  - Ninguna ruta pone plazos: son condiciones del mundo, no del calendario. Una prueba comprueba que ninguna era usa `turno_min`.
+- **Rivales grandes por turnos** (rendimiento, ver `RENDIMIENTO.md`): un rival con más de doce asentamientos reparte las obras de sus ciudades menores en tres tandas. Medido abajo: siguen llegando a la trascendencia.
+
+### Turno de entrada en cada era
+
+| Semilla | Primitiva | Antigua | Industrial | Contemp. | Orbital | Interplan. | Interest. | Galáctica | Intergal. | Trascend. |
+|---|---|---|---|---|---|---|---|---|---|---|
+| 7 | 207 | 290 | 373 | 506 | 633 | 693 | 841 | 929 | 1.013 | 1.214 |
+| 11 | 214 | 309 | 396 | 516 | 689 | 749 | 812 | 999 | 1.076 | 1.355 |
+| 23 | 196 | 272 | 354 | 559 | 677 | 733 | 758 | 1.023 | 1.105 | 1.300 |
+| 31 | 206 | 288 | 383 | 530 | 673 | 724 | 787 | 1.118 | 1.296 | 1.460 |
+| 44 | 240 | 320 | 440 | 577 | 745 | 811 | 865 | 1.243 | 1.317 | 1.527 |
+| 939883720 (luna) | 189 | 271 | 355 | 524 | 625 | 688 | 719 | 1.031 | 1.118 | 1.346 |
+| 7, con guerras | 207 | 288 | 374 | 530 | 693 | 750 | 777 | 1.029 | 1.115 | 1.244 |
+| 11, con guerras | 214 | 310 | 412 | 538 | 761 | 830 | 870 | 1.020 | 1.102 | 1.299 |
+
+Las ocho llegan a la trascendencia en una sola partida, con 0 avisos de error. En las de guerra hubo 7 y 27 guerras, todas terminadas.
+
+### Duración de cada era (turnos), en las seis semillas pacíficas
+
+| Era | Quinta ronda | Ahora |
+|---|---|---|
+| Industrial | 100 a 216 | 120 a 205 |
+| Contemporánea | 80 a 182 | 101 a 173 |
+| Orbital | 51 a 76 | 51 a 66 |
+| Interplanetaria | 25 a 198 | 25 a 148 |
+| Interestelar | 156 a 839 | 88 a 378 |
+| Galáctica | 74 a 168 | 74 a 178 |
+| Intergaláctica | 230 a 455 | 164 a 279 |
+
+- La columna «Quinta ronda» sale de la tabla de esa ronda para las mismas seis semillas; la columna «Ahora», de la tabla de arriba.
+- Otras medidas largas vistas antes de las rutas nuevas, que no están en esa tabla: 703 turnos de era interplanetaria en la partida de verificación por pantallas (semilla 939883720), 876 en una medida con diagnóstico de esta misma ronda (misma semilla) y 718 de era intergaláctica en la semilla 31 al empezar esta ronda.
+- La era más larga de las ocho partidas de ahora dura 378 turnos (interestelar, semilla 44). La trascendencia llega entre los turnos 1.214 y 1.527; en la quinta ronda, con las mismas seis semillas, entre el 1.348 y el 2.141.
+
+### Rivales
+
+Al final de las ocho partidas (turno 2.400), todos los rivales del mundo natal están en la trascendencia. Las civilizaciones encontradas en otras estrellas siguen en la era en que se las encontró cuando ya no viven o no han tenido con quién comerciar (cuatro en la semilla 7; una, en la antigua, en la 23).
+
+### Sin conseguir o sin medir
+
+- No se midieron en esta ronda las semillas 101, 202 y 303, la helada 238394757 ni las campañas con Horizontes. Horizontes hereda las rutas nuevas y la orden de modernizar (sus cadenas `obsoleto_por` ya existían), pero no se ha jugado una campaña entera con él después de estos cambios.
+- La era orbital es corta en todas las semillas (51 a 69 turnos). No se tocó.
+- El jugador automático sigue sin fundar dominios en otras galaxias: entra en la trascendencia por megaestructuras o por «Una galaxia madura».
+- La causa de fondo de la colonización lenta en sistemas pobres (naves colonizadoras sin víveres para el viaje) no se arregló en el piloto: se rodeó con la ruta nueva. Una persona puede diseñar una colonizadora con más soporte vital; el piloto no lo hace.

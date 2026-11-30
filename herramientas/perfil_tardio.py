@@ -55,6 +55,19 @@ def medir(carpeta: Path, turnos: int, con_perfil: bool) -> None:
 	p = motor.partida
 	print(f"Turno {p.turno}: {len(p.asentamientos)} asentamientos, {len(p.facciones)} facciones, {len(p.dominios)} dominios, {len(p.naves)} naves.")
 	perfil = cProfile.Profile() if con_perfil else None
+	# Se mide aparte lo que tarda el motor en pasar el turno (lo que espera quien juega) y lo que tarda el
+	# jugador automático en decidir sus órdenes (que en una partida de una persona no existe).
+	en_motor = [0.0]
+	avanzar = motor.avanzar_turno
+
+	def avanzar_medido(*args, **kwargs):
+		antes = time.perf_counter()
+		try:
+			return avanzar(*args, **kwargs)
+		finally:
+			en_motor[0] += time.perf_counter() - antes
+
+	motor.avanzar_turno = avanzar_medido  # type: ignore[method-assign]
 	inicio = time.perf_counter()
 	if perfil:
 		perfil.enable()
@@ -62,7 +75,7 @@ def medir(carpeta: Path, turnos: int, con_perfil: bool) -> None:
 	if perfil:
 		perfil.disable()
 	duracion = time.perf_counter() - inicio
-	print(f"{turnos} turnos en {duracion:.1f} s: {duracion / turnos * 1000:.0f} ms por turno. Huella: {persistencia.huella(p)[:16]}")
+	print(f"{turnos} turnos en {duracion:.1f} s: {duracion / turnos * 1000:.0f} ms por turno (motor {en_motor[0] / turnos * 1000:.0f} ms, jugador automático {(duracion - en_motor[0]) / turnos * 1000:.0f} ms). Huella: {persistencia.huella(p)[:16]}")
 	if perfil:
 		pstats.Stats(perfil).sort_stats("cumulative").print_stats(45)
 		pstats.Stats(perfil).sort_stats("tottime").print_stats(30)
