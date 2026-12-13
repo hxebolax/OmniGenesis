@@ -1,0 +1,530 @@
+<!DOCTYPE html>
+<html lang="zh">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>为《万象创世》制作模组</title>
+<style>body{font-family:Segoe UI,Arial,sans-serif;font-size:1.1rem;line-height:1.6;max-width:52rem;margin:1rem auto;padding:0 1rem;color:#111;background:#fff}
+h1,h2,h3,h4{line-height:1.25}a{color:#0b3d91}a:focus{outline:3px solid #b35900}
+table{border-collapse:collapse;margin:1rem 0}th,td{border:1px solid #444;padding:.35rem .6rem;text-align:left;vertical-align:top}
+th{background:#e8e8e8}code{background:#eee;padding:0 .2rem}pre{background:#eee;padding:.6rem;overflow:auto}
+@media (prefers-color-scheme:dark){body{color:#f2f2f2;background:#121212}a{color:#9cc4ff}th{background:#333}code,pre{background:#2a2a2a}th,td{border-color:#aaa}}</style>
+</head>
+<body>
+<main>
+<h1>为《万象创世》制作模组</h1>
+<nav aria-label="目录">
+<h2 id="indice">目录</h2>
+<ul>
+<li><a href="#seccion">两种制作方式</a></li>
+<li><a href="#seccion-2">模组的位置</a></li>
+<li><a href="#seccion-3">清单文件</a></li>
+<li><a href="#seccion-4">内容</a></li>
+<li><a href="#seccion-9">分区与字段</a></li>
+<li><a href="#seccion-10">加载顺序</a></li>
+<li><a href="#seccion-11">模组的翻译</a></li>
+<li><a href="#seccion-12">校验</a></li>
+<li><a href="#seccion-13">安装与分享</a></li>
+<li><a href="#seccion-14">编译版游戏与手工编写的模组</a></li>
+<li><a href="#seccion-15">将模组作为组件发布</a></li>
+</ul>
+</nav>
+<p>模组会为游戏添加或更改内容：法律、事件、技术、建筑、物种、场景、名称、翻译。模组只是数据：游戏永远不会执行模组中的代码。</p>
+<h2 id="seccion">两种制作方式</h2>
+<ul>
+<li>使用模组编辑器：它支持屏幕阅读器，会校验模组并以游戏支持的格式保存。这是推荐方式，也是编译版游戏中唯一可用的方式。它有专门的手册：“模组编辑器”。</li>
+<li>若你从源码运行游戏，也可以用手工方式，配合文本编辑器。适合学习格式与调试。</li>
+</ul>
+<h2 id="seccion-2">模组的位置</h2>
+<p>每个模组都是 <code>data/mods</code> 下的一个文件夹，以模组标识符命名。其中包含：</p>
+<ul>
+<li><code>mod.json</code>：清单文件。</li>
+<li><code>contenido</code>：它添加的内容，文件格式与游戏自身相同。</li>
+<li><code>idiomas</code>：它的翻译，每种语言一个文件夹。</li>
+<li><code>sonidos</code> 与 <code>voces</code>：可选。</li>
+</ul>
+<p>游戏自带两个示例模组：最简单的 <code>ejemplo_leyes</code>，以及依赖它的 <code>ejemplo_escenario</code>。</p>
+<h2 id="seccion-3">清单文件</h2>
+<p><code>mod.json</code> 说明模组的身份：</p>
+<pre><code>{
+	"id": "ejemplo_leyes",
+	"nombre": "Leyes de ejemplo",
+	"version": "1.0",
+	"autor": "Tu nombre",
+	"descripcion": "Cuatro leyes nuevas.",
+	"requiere_juego": "0.1.0",
+	"dependencias": [],
+	"conflictos": [],
+	"cargar_despues_de": []
+}</code></pre>
+<table>
+<thead><tr><th scope="col">字段</th><th scope="col">用途</th></tr></thead>
+<tbody>
+<tr><td><code>id</code></td><td>标识符：小写字母、数字与下划线。与文件夹名相同</td></tr>
+<tr><td><code>nombre</code>、<code>autor</code>、<code>descripcion</code></td><td>在模组界面中读到的内容</td></tr>
+<tr><td><code>version</code></td><td>模组版本</td></tr>
+<tr><td><code>requiere_juego</code></td><td>游戏的最低版本</td></tr>
+<tr><td><code>dependencias</code></td><td>必须启用后才能加载本模组的模组</td></tr>
+<tr><td><code>conflictos</code></td><td>无法与之共存的模组</td></tr>
+<tr><td><code>cargar_despues_de</code></td><td>若存在，必须在本模组之前加载的模组</td></tr>
+</tbody>
+</table>
+<h2 id="seccion-4">内容</h2>
+<p><code>contenido</code> 文件夹中的每个文件声明一个分区与一个元素列表：</p>
+<pre><code>{
+	"formato": 1,
+	"seccion": "leyes",
+	"elementos": [
+		{
+			"id": "ejemplo_leyes.descanso_semanal",
+			"nombre": "Descanso semanal",
+			"descripcion": "Un día de cada siete no se trabaja.",
+			"ambito": "trabajo",
+			"era_minima": "antigua",
+			"efectos": {"bienestar": 0.06, "produccion_industria": -0.04},
+			"apoyos": {"trabajadores": 0.3, "industriales": -0.3},
+			"coste_legitimidad": 0.02
+		}
+	]
+}</code></pre>
+<h3 id="seccion-5">替换或添加</h3>
+<ul>
+<li>与游戏元素具有相同 <code>id</code> 的元素会替换它。</li>
+<li>具有新 <code>id</code> 的元素会被添加。</li>
+</ul>
+<p>请为你的标识符加上模组前缀与一个点，例如 <code>ejemplo_leyes.descanso_semanal</code>。这样就不会与游戏或其他模组冲突。</p>
+<h3 id="seccion-6">补丁：只更改一部分</h3>
+<p>替换会复制整个元素：若游戏在新版本中更改了它，你的副本仍保留旧内容。若只想改动某个细节，请使用<strong>补丁</strong>。分区文件除 <code>elementos</code> 之外或以其替代，可以带一个 <code>parches</code> 列表：</p>
+<pre><code>{"formato": 1, "seccion": "eras", "parches": [
+	{"id": "antigua",
+	 "poner": {"anios_por_turno": 25},
+	 "anadir": {"condiciones": [{"ruta": "Mi ruta", "todas": [{"tipo": "gobierno_formado"}]}]},
+	 "fusionar": {"efectos": {"produccion_agricultura": 0.05}},
+	 "quitar": {"requiere": ["algo"]}}
+]}</code></pre>
+<ul>
+<li><code>poner</code> 替换某个字段。</li>
+<li><code>anadir</code> 在列表字段末尾追加。</li>
+<li><code>fusionar</code> 为映射字段添加或更改键。</li>
+<li><code>quitar</code> 从列表中移除值，或从映射中移除键。</li>
+</ul>
+<p>元素必须存在于游戏或之前加载的模组中，结果仍须符合模式；否则模组会被拒绝并附说明。“地平线”模组就用补丁为古代时代添加了一条路径，并提高了事件频率。</p>
+<h3 id="seccion-7">名称与描述</h3>
+<p>用西班牙语书写。翻译按原文查找。</p>
+<h3 id="seccion-8">效果键</h3>
+<p>政体、法律、技术、特性与巨型结构的 <code>efectos</code> 字段会为文明累加修正项。最常用的键是：</p>
+<ul>
+<li>产出：<code>produccion_agricultura</code>、<code>produccion_extraccion</code>、<code>produccion_industria</code>、<code>produccion_energia</code>、<code>produccion_ciencia</code>、<code>produccion_servicios</code>、<code>produccion_comercio</code>。</li>
+<li>民众：<code>crecimiento</code>、<code>mortalidad</code>、<code>salud</code>、<code>educacion</code>、<code>bienestar</code>、<code>desigualdad</code>、<code>natalidad</code>、<code>longevidad</code>。</li>
+<li>科学：<code>investigacion</code>、<code>investigacion_basica</code>、<code>investigacion_aplicada</code>、<code>adopcion</code>。</li>
+<li>政体：<code>impuestos_eficiencia</code>、<code>corrupcion</code>、<code>legitimidad</code>、<code>estabilidad</code>、<code>capacidad_administrativa</code>、<code>autonomia</code>。</li>
+<li>经济与工程：<code>comercio_capacidad</code>、<code>logistica</code>、<code>construccion</code>、<code>mantenimiento</code>、<code>contaminacion</code>、<code>almacenamiento</code>。</li>
+<li>防务与关系：<code>militar_fuerza</code>、<code>militar_moral</code>、<code>militar_suministro</code>、<code>diplomacia</code>、<code>influencia</code>、<code>espionaje</code>。</li>
+<li>太空：<code>exploracion</code>、<code>soporte_vital</code>、<code>habitabilidad</code>、<code>terraformacion</code>、<code>velocidad_naves</code>、<code>alcance_naves</code>、<code>capacidad_lanzamiento</code>。</li>
+</ul>
+<p>取值 <code>0.06</code> 表示高出百分之六；负值表示更低。</p>
+<p>若你写了游戏任何系统都不认识的键，模组仍会加载，但该键不起作用。游戏会在“模组”、“内容提示”菜单中提示，编辑器在校验（F5）时也会指出。在编辑器中，对效果字段按 F4 会列出有效键。</p>
+<h2 id="seccion-9">分区与字段</h2>
+<p>以下是模组可以填写的所有分区。每张表中，类型 <code>ref</code> 是另一分区元素的标识符，<code>refs</code> 是标识符列表，<code>mapa_ref</code> 是标识符与数字的表格。</p>
+<h3 id="eras">eras</h3>
+<table>
+<thead><tr><th scope="col">字段</th><th scope="col">类型</th><th scope="col">必填</th></tr></thead>
+<tbody>
+<tr><td><code>id</code></td><td>texto</td><td>是</td></tr>
+<tr><td><code>nombre</code></td><td>texto</td><td>是</td></tr>
+<tr><td><code>descripcion</code></td><td>largo</td><td>否</td></tr>
+<tr><td><code>orden</code></td><td>entero</td><td>是</td></tr>
+<tr><td><code>fase</code></td><td>opcion: biologica, social</td><td>是</td></tr>
+<tr><td><code>anios_por_turno</code></td><td>entero</td><td>是</td></tr>
+<tr><td><code>condiciones</code></td><td>lista</td><td>否</td></tr>
+<tr><td><code>retroceso</code></td><td>lista</td><td>否</td></tr>
+<tr><td><code>narracion</code></td><td>largo</td><td>否</td></tr>
+</tbody>
+</table>
+<h3 id="recursos">recursos</h3>
+<table>
+<thead><tr><th scope="col">字段</th><th scope="col">类型</th><th scope="col">必填</th></tr></thead>
+<tbody>
+<tr><td><code>id</code></td><td>texto</td><td>是</td></tr>
+<tr><td><code>nombre</code></td><td>texto</td><td>是</td></tr>
+<tr><td><code>descripcion</code></td><td>largo</td><td>否</td></tr>
+<tr><td><code>categoria</code></td><td>opcion: primario, intermedio, consumo, servicio, energia, conocimiento, logistica, exotico</td><td>是</td></tr>
+<tr><td><code>valor_base</code></td><td>decimal</td><td>是</td></tr>
+<tr><td><code>era_minima</code></td><td>ref → eras</td><td>否</td></tr>
+<tr><td><code>perecedero</code></td><td>decimal</td><td>否</td></tr>
+<tr><td><code>almacenable</code></td><td>si_no</td><td>否</td></tr>
+<tr><td><code>sustituye_a</code></td><td>refs → recursos</td><td>否</td></tr>
+<tr><td><code>unidad</code></td><td>texto</td><td>否</td></tr>
+</tbody>
+</table>
+<h3 id="rasgos">rasgos</h3>
+<table>
+<thead><tr><th scope="col">字段</th><th scope="col">类型</th><th scope="col">必填</th></tr></thead>
+<tbody>
+<tr><td><code>id</code></td><td>texto</td><td>是</td></tr>
+<tr><td><code>nombre</code></td><td>texto</td><td>是</td></tr>
+<tr><td><code>descripcion</code></td><td>largo</td><td>否</td></tr>
+<tr><td><code>grupo</code></td><td>texto</td><td>是</td></tr>
+<tr><td><code>nivel_max</code></td><td>entero</td><td>否</td></tr>
+<tr><td><code>coste_variacion</code></td><td>decimal</td><td>是</td></tr>
+<tr><td><code>coste_energia</code></td><td>decimal</td><td>否</td></tr>
+<tr><td><code>requiere</code></td><td>mapa_ref → rasgos</td><td>否</td></tr>
+<tr><td><code>incompatible</code></td><td>refs → rasgos</td><td>否</td></tr>
+<tr><td><code>efectos</code></td><td>mapa</td><td>否</td></tr>
+<tr><td><code>etapa</code></td><td>entero</td><td>否</td></tr>
+<tr><td><code>requiere_alguna</code></td><td>mapa_ref → rasgos</td><td>否</td></tr>
+</tbody>
+</table>
+<h3 id="habitats">habitats</h3>
+<table>
+<thead><tr><th scope="col">字段</th><th scope="col">类型</th><th scope="col">必填</th></tr></thead>
+<tbody>
+<tr><td><code>id</code></td><td>texto</td><td>是</td></tr>
+<tr><td><code>nombre</code></td><td>texto</td><td>是</td></tr>
+<tr><td><code>descripcion</code></td><td>largo</td><td>否</td></tr>
+<tr><td><code>medio</code></td><td>opcion: acuatico, terrestre, aereo, subterraneo</td><td>是</td></tr>
+<tr><td><code>temperatura</code></td><td>decimal</td><td>否</td></tr>
+<tr><td><code>luz</code></td><td>decimal</td><td>否</td></tr>
+<tr><td><code>quimica</code></td><td>decimal</td><td>否</td></tr>
+<tr><td><code>humedad</code></td><td>decimal</td><td>否</td></tr>
+<tr><td><code>nutrientes</code></td><td>decimal</td><td>否</td></tr>
+<tr><td><code>capacidad</code></td><td>decimal</td><td>否</td></tr>
+<tr><td><code>estabilidad</code></td><td>decimal</td><td>否</td></tr>
+<tr><td><code>yacimientos</code></td><td>mapa_ref → recursos</td><td>否</td></tr>
+<tr><td><code>terreno</code></td><td>texto</td><td>否</td></tr>
+<tr><td><code>ambiente</code></td><td>texto</td><td>否</td></tr>
+</tbody>
+</table>
+<h3 id="edificios">edificios</h3>
+<table>
+<thead><tr><th scope="col">字段</th><th scope="col">类型</th><th scope="col">必填</th></tr></thead>
+<tbody>
+<tr><td><code>id</code></td><td>texto</td><td>是</td></tr>
+<tr><td><code>nombre</code></td><td>texto</td><td>是</td></tr>
+<tr><td><code>descripcion</code></td><td>largo</td><td>否</td></tr>
+<tr><td><code>categoria</code></td><td>texto</td><td>是</td></tr>
+<tr><td><code>era_minima</code></td><td>ref → eras</td><td>是</td></tr>
+<tr><td><code>requiere_tec</code></td><td>refs → tecnologias</td><td>否</td></tr>
+<tr><td><code>coste</code></td><td>mapa_ref → recursos</td><td>否</td></tr>
+<tr><td><code>turnos</code></td><td>entero</td><td>是</td></tr>
+<tr><td><code>trabajadores</code></td><td>decimal</td><td>否</td></tr>
+<tr><td><code>entradas</code></td><td>mapa_ref → recursos</td><td>否</td></tr>
+<tr><td><code>salidas</code></td><td>mapa_ref → recursos</td><td>否</td></tr>
+<tr><td><code>mantenimiento</code></td><td>mapa_ref → recursos</td><td>否</td></tr>
+<tr><td><code>energia</code></td><td>decimal</td><td>否</td></tr>
+<tr><td><code>efectos</code></td><td>mapa</td><td>否</td></tr>
+<tr><td><code>requiere_yacimiento</code></td><td>ref → recursos</td><td>否</td></tr>
+<tr><td><code>contaminacion</code></td><td>decimal</td><td>否</td></tr>
+<tr><td><code>medio</code></td><td>texto</td><td>否</td></tr>
+<tr><td><code>unico</code></td><td>si_no</td><td>否</td></tr>
+<tr><td><code>obsoleto_por</code></td><td>ref → edificios</td><td>否</td></tr>
+</tbody>
+</table>
+<h3 id="tecnologias">tecnologias</h3>
+<table>
+<thead><tr><th scope="col">字段</th><th scope="col">类型</th><th scope="col">必填</th></tr></thead>
+<tbody>
+<tr><td><code>id</code></td><td>texto</td><td>是</td></tr>
+<tr><td><code>nombre</code></td><td>texto</td><td>是</td></tr>
+<tr><td><code>descripcion</code></td><td>largo</td><td>否</td></tr>
+<tr><td><code>era</code></td><td>ref → eras</td><td>是</td></tr>
+<tr><td><code>rama</code></td><td>texto</td><td>是</td></tr>
+<tr><td><code>tipo</code></td><td>opcion: basica, aplicada</td><td>是</td></tr>
+<tr><td><code>coste</code></td><td>decimal</td><td>是</td></tr>
+<tr><td><code>requiere</code></td><td>refs → tecnologias</td><td>否</td></tr>
+<tr><td><code>requiere_alguna</code></td><td>refs → tecnologias</td><td>否</td></tr>
+<tr><td><code>requiere_edificio</code></td><td>ref → edificios</td><td>否</td></tr>
+<tr><td><code>prototipo</code></td><td>mapa_ref → recursos</td><td>否</td></tr>
+<tr><td><code>industria</code></td><td>decimal</td><td>否</td></tr>
+<tr><td><code>efectos</code></td><td>mapa</td><td>否</td></tr>
+<tr><td><code>excluye</code></td><td>refs → tecnologias</td><td>否</td></tr>
+<tr><td><code>especulativa</code></td><td>si_no</td><td>否</td></tr>
+<tr><td><code>obsoleta</code></td><td>refs → tecnologias</td><td>否</td></tr>
+</tbody>
+</table>
+<h3 id="gobiernos">gobiernos</h3>
+<table>
+<thead><tr><th scope="col">字段</th><th scope="col">类型</th><th scope="col">必填</th></tr></thead>
+<tbody>
+<tr><td><code>id</code></td><td>texto</td><td>是</td></tr>
+<tr><td><code>nombre</code></td><td>texto</td><td>是</td></tr>
+<tr><td><code>descripcion</code></td><td>largo</td><td>否</td></tr>
+<tr><td><code>era_minima</code></td><td>ref → eras</td><td>是</td></tr>
+<tr><td><code>requiere_tec</code></td><td>refs → tecnologias</td><td>否</td></tr>
+<tr><td><code>efectos</code></td><td>mapa</td><td>否</td></tr>
+<tr><td><code>sucesion</code></td><td>opcion: herencia, eleccion, consejo, fuerza, consenso, algoritmo</td><td>否</td></tr>
+<tr><td><code>tensiones</code></td><td>mapa</td><td>否</td></tr>
+<tr><td><code>periodo_electoral</code></td><td>entero</td><td>否</td></tr>
+</tbody>
+</table>
+<h3 id="leyes">leyes</h3>
+<table>
+<thead><tr><th scope="col">字段</th><th scope="col">类型</th><th scope="col">必填</th></tr></thead>
+<tbody>
+<tr><td><code>id</code></td><td>texto</td><td>是</td></tr>
+<tr><td><code>nombre</code></td><td>texto</td><td>是</td></tr>
+<tr><td><code>descripcion</code></td><td>largo</td><td>否</td></tr>
+<tr><td><code>ambito</code></td><td>texto</td><td>是</td></tr>
+<tr><td><code>era_minima</code></td><td>ref → eras</td><td>是</td></tr>
+<tr><td><code>requiere_tec</code></td><td>refs → tecnologias</td><td>否</td></tr>
+<tr><td><code>efectos</code></td><td>mapa</td><td>否</td></tr>
+<tr><td><code>apoyos</code></td><td>mapa</td><td>否</td></tr>
+<tr><td><code>excluye</code></td><td>refs → leyes</td><td>否</td></tr>
+<tr><td><code>coste_legitimidad</code></td><td>decimal</td><td>否</td></tr>
+</tbody>
+</table>
+<h3 id="grupos">grupos</h3>
+<table>
+<thead><tr><th scope="col">字段</th><th scope="col">类型</th><th scope="col">必填</th></tr></thead>
+<tbody>
+<tr><td><code>id</code></td><td>texto</td><td>是</td></tr>
+<tr><td><code>nombre</code></td><td>texto</td><td>是</td></tr>
+<tr><td><code>descripcion</code></td><td>largo</td><td>否</td></tr>
+<tr><td><code>era_minima</code></td><td>ref → eras</td><td>是</td></tr>
+<tr><td><code>intereses</code></td><td>mapa</td><td>否</td></tr>
+<tr><td><code>peso_base</code></td><td>decimal</td><td>否</td></tr>
+</tbody>
+</table>
+<h3 id="componentes">componentes</h3>
+<table>
+<thead><tr><th scope="col">字段</th><th scope="col">类型</th><th scope="col">必填</th></tr></thead>
+<tbody>
+<tr><td><code>id</code></td><td>texto</td><td>是</td></tr>
+<tr><td><code>nombre</code></td><td>texto</td><td>是</td></tr>
+<tr><td><code>descripcion</code></td><td>largo</td><td>否</td></tr>
+<tr><td><code>tipo</code></td><td>opcion: casco, propulsion, energia, combustible, sensores, comunicaciones, soporte_vital, carga, proteccion, ciencia, armamento, colonizacion, habitat</td><td>是</td></tr>
+<tr><td><code>requiere_tec</code></td><td>refs → tecnologias</td><td>否</td></tr>
+<tr><td><code>masa</code></td><td>decimal</td><td>是</td></tr>
+<tr><td><code>volumen</code></td><td>decimal</td><td>否</td></tr>
+<tr><td><code>potencia</code></td><td>decimal</td><td>否</td></tr>
+<tr><td><code>calor</code></td><td>decimal</td><td>否</td></tr>
+<tr><td><code>coste</code></td><td>mapa_ref → recursos</td><td>否</td></tr>
+<tr><td><code>tripulacion</code></td><td>decimal</td><td>否</td></tr>
+<tr><td><code>atributos</code></td><td>mapa</td><td>否</td></tr>
+<tr><td><code>fisica</code></td><td>opcion: clasica, simplificada, ficcion</td><td>否</td></tr>
+</tbody>
+</table>
+<h3 id="unidades">unidades</h3>
+<table>
+<thead><tr><th scope="col">字段</th><th scope="col">类型</th><th scope="col">必填</th></tr></thead>
+<tbody>
+<tr><td><code>id</code></td><td>texto</td><td>是</td></tr>
+<tr><td><code>nombre</code></td><td>texto</td><td>是</td></tr>
+<tr><td><code>descripcion</code></td><td>largo</td><td>否</td></tr>
+<tr><td><code>dominio</code></td><td>opcion: tierra, mar, aire, espacio</td><td>是</td></tr>
+<tr><td><code>era_minima</code></td><td>ref → eras</td><td>是</td></tr>
+<tr><td><code>requiere_tec</code></td><td>refs → tecnologias</td><td>否</td></tr>
+<tr><td><code>coste</code></td><td>mapa_ref → recursos</td><td>否</td></tr>
+<tr><td><code>fuerza</code></td><td>decimal</td><td>是</td></tr>
+<tr><td><code>defensa</code></td><td>decimal</td><td>否</td></tr>
+<tr><td><code>suministro</code></td><td>mapa_ref → recursos</td><td>否</td></tr>
+<tr><td><code>personal</code></td><td>decimal</td><td>否</td></tr>
+<tr><td><code>turnos</code></td><td>entero</td><td>否</td></tr>
+</tbody>
+</table>
+<h3 id="megaestructuras">megaestructuras</h3>
+<table>
+<thead><tr><th scope="col">字段</th><th scope="col">类型</th><th scope="col">必填</th></tr></thead>
+<tbody>
+<tr><td><code>id</code></td><td>texto</td><td>是</td></tr>
+<tr><td><code>nombre</code></td><td>texto</td><td>是</td></tr>
+<tr><td><code>descripcion</code></td><td>largo</td><td>否</td></tr>
+<tr><td><code>era_minima</code></td><td>ref → eras</td><td>是</td></tr>
+<tr><td><code>requiere_tec</code></td><td>refs → tecnologias</td><td>否</td></tr>
+<tr><td><code>fases</code></td><td>lista</td><td>是</td></tr>
+<tr><td><code>mantenimiento</code></td><td>mapa_ref → recursos</td><td>否</td></tr>
+<tr><td><code>efectos</code></td><td>mapa</td><td>否</td></tr>
+<tr><td><code>riesgo</code></td><td>decimal</td><td>否</td></tr>
+<tr><td><code>especulativa</code></td><td>si_no</td><td>否</td></tr>
+<tr><td><code>ambito</code></td><td>opcion: cuerpo, sistema, galaxia, universo</td><td>否</td></tr>
+<tr><td><code>sonido</code></td><td>texto</td><td>否</td></tr>
+</tbody>
+</table>
+<h3 id="crisis">crisis</h3>
+<table>
+<thead><tr><th scope="col">字段</th><th scope="col">类型</th><th scope="col">必填</th></tr></thead>
+<tbody>
+<tr><td><code>id</code></td><td>texto</td><td>是</td></tr>
+<tr><td><code>nombre</code></td><td>texto</td><td>是</td></tr>
+<tr><td><code>descripcion</code></td><td>largo</td><td>否</td></tr>
+<tr><td><code>era_minima</code></td><td>ref → eras</td><td>是</td></tr>
+<tr><td><code>era_maxima</code></td><td>ref → eras</td><td>否</td></tr>
+<tr><td><code>ambito</code></td><td>texto</td><td>是</td></tr>
+<tr><td><code>condiciones</code></td><td>lista</td><td>否</td></tr>
+<tr><td><code>probabilidad</code></td><td>decimal</td><td>否</td></tr>
+<tr><td><code>avisos</code></td><td>entero</td><td>否</td></tr>
+<tr><td><code>duracion</code></td><td>entero</td><td>否</td></tr>
+<tr><td><code>efectos</code></td><td>mapa</td><td>否</td></tr>
+<tr><td><code>respuestas</code></td><td>lista</td><td>否</td></tr>
+<tr><td><code>senal</code></td><td>largo</td><td>否</td></tr>
+<tr><td><code>fin_de_era</code></td><td>si_no</td><td>否</td></tr>
+<tr><td><code>sonido</code></td><td>texto</td><td>否</td></tr>
+<tr><td><code>musica</code></td><td>texto</td><td>否</td></tr>
+</tbody>
+</table>
+<h3 id="eventos">eventos</h3>
+<table>
+<thead><tr><th scope="col">字段</th><th scope="col">类型</th><th scope="col">必填</th></tr></thead>
+<tbody>
+<tr><td><code>id</code></td><td>texto</td><td>是</td></tr>
+<tr><td><code>nombre</code></td><td>texto</td><td>是</td></tr>
+<tr><td><code>descripcion</code></td><td>largo</td><td>否</td></tr>
+<tr><td><code>era_minima</code></td><td>ref → eras</td><td>否</td></tr>
+<tr><td><code>era_maxima</code></td><td>ref → eras</td><td>否</td></tr>
+<tr><td><code>condiciones</code></td><td>lista</td><td>否</td></tr>
+<tr><td><code>peso</code></td><td>decimal</td><td>否</td></tr>
+<tr><td><code>opciones</code></td><td>lista</td><td>否</td></tr>
+<tr><td><code>unico</code></td><td>si_no</td><td>否</td></tr>
+<tr><td><code>ambito</code></td><td>texto</td><td>否</td></tr>
+<tr><td><code>sonido</code></td><td>texto</td><td>否</td></tr>
+</tbody>
+</table>
+<h3 id="anomalias">anomalias</h3>
+<table>
+<thead><tr><th scope="col">字段</th><th scope="col">类型</th><th scope="col">必填</th></tr></thead>
+<tbody>
+<tr><td><code>id</code></td><td>texto</td><td>是</td></tr>
+<tr><td><code>nombre</code></td><td>texto</td><td>是</td></tr>
+<tr><td><code>descripcion</code></td><td>largo</td><td>否</td></tr>
+<tr><td><code>era_minima</code></td><td>ref → eras</td><td>否</td></tr>
+<tr><td><code>donde</code></td><td>texto</td><td>否</td></tr>
+<tr><td><code>peso</code></td><td>decimal</td><td>否</td></tr>
+<tr><td><code>riesgo</code></td><td>decimal</td><td>否</td></tr>
+<tr><td><code>recompensas</code></td><td>mapa</td><td>否</td></tr>
+<tr><td><code>falso_positivo</code></td><td>decimal</td><td>否</td></tr>
+<tr><td><code>estudio</code></td><td>decimal</td><td>否</td></tr>
+<tr><td><code>sonido</code></td><td>texto</td><td>否</td></tr>
+</tbody>
+</table>
+<h3 id="escenarios">escenarios</h3>
+<table>
+<thead><tr><th scope="col">字段</th><th scope="col">类型</th><th scope="col">必填</th></tr></thead>
+<tbody>
+<tr><td><code>id</code></td><td>texto</td><td>是</td></tr>
+<tr><td><code>nombre</code></td><td>texto</td><td>是</td></tr>
+<tr><td><code>descripcion</code></td><td>largo</td><td>否</td></tr>
+<tr><td><code>era</code></td><td>ref → eras</td><td>是</td></tr>
+<tr><td><code>semilla</code></td><td>entero</td><td>否</td></tr>
+<tr><td><code>ajustes</code></td><td>objeto</td><td>否</td></tr>
+<tr><td><code>inicio</code></td><td>objeto</td><td>否</td></tr>
+<tr><td><code>objetivos</code></td><td>lista</td><td>否</td></tr>
+<tr><td><code>prueba</code></td><td>si_no</td><td>否</td></tr>
+<tr><td><code>narracion</code></td><td>ref → narracion</td><td>否</td></tr>
+<tr><td><code>musica</code></td><td>texto</td><td>否</td></tr>
+<tr><td><code>sonido</code></td><td>texto</td><td>否</td></tr>
+</tbody>
+</table>
+<h3 id="especies">especies</h3>
+<table>
+<thead><tr><th scope="col">字段</th><th scope="col">类型</th><th scope="col">必填</th></tr></thead>
+<tbody>
+<tr><td><code>id</code></td><td>texto</td><td>是</td></tr>
+<tr><td><code>nombre</code></td><td>texto</td><td>是</td></tr>
+<tr><td><code>descripcion</code></td><td>largo</td><td>否</td></tr>
+<tr><td><code>rasgos</code></td><td>mapa_ref → rasgos</td><td>是</td></tr>
+<tr><td><code>medio</code></td><td>texto</td><td>否</td></tr>
+<tr><td><code>tipo</code></td><td>opcion: biologica, sintetica, exotica</td><td>否</td></tr>
+</tbody>
+</table>
+<h3 id="perfiles-ia">perfiles_ia</h3>
+<table>
+<thead><tr><th scope="col">字段</th><th scope="col">类型</th><th scope="col">必填</th></tr></thead>
+<tbody>
+<tr><td><code>id</code></td><td>texto</td><td>是</td></tr>
+<tr><td><code>nombre</code></td><td>texto</td><td>是</td></tr>
+<tr><td><code>descripcion</code></td><td>largo</td><td>否</td></tr>
+<tr><td><code>pesos</code></td><td>mapa</td><td>是</td></tr>
+<tr><td><code>rasgos</code></td><td>textos</td><td>否</td></tr>
+</tbody>
+</table>
+<h3 id="nombres">nombres</h3>
+<table>
+<thead><tr><th scope="col">字段</th><th scope="col">类型</th><th scope="col">必填</th></tr></thead>
+<tbody>
+<tr><td><code>id</code></td><td>texto</td><td>是</td></tr>
+<tr><td><code>silabas</code></td><td>textos</td><td>否</td></tr>
+<tr><td><code>patrones</code></td><td>textos</td><td>否</td></tr>
+<tr><td><code>lista</code></td><td>textos</td><td>否</td></tr>
+</tbody>
+</table>
+<h3 id="ajustes">ajustes</h3>
+<table>
+<thead><tr><th scope="col">字段</th><th scope="col">类型</th><th scope="col">必填</th></tr></thead>
+<tbody>
+<tr><td><code>id</code></td><td>texto</td><td>是</td></tr>
+<tr><td><code>valores</code></td><td>objeto</td><td>是</td></tr>
+</tbody>
+</table>
+<h3 id="tutorial">tutorial</h3>
+<table>
+<thead><tr><th scope="col">字段</th><th scope="col">类型</th><th scope="col">必填</th></tr></thead>
+<tbody>
+<tr><td><code>id</code></td><td>texto</td><td>是</td></tr>
+<tr><td><code>nombre</code></td><td>texto</td><td>是</td></tr>
+<tr><td><code>descripcion</code></td><td>largo</td><td>否</td></tr>
+<tr><td><code>era</code></td><td>ref → eras</td><td>否</td></tr>
+<tr><td><code>pasos</code></td><td>lista</td><td>是</td></tr>
+</tbody>
+</table>
+<h3 id="narracion">narracion</h3>
+<table>
+<thead><tr><th scope="col">字段</th><th scope="col">类型</th><th scope="col">必填</th></tr></thead>
+<tbody>
+<tr><td><code>id</code></td><td>texto</td><td>是</td></tr>
+<tr><td><code>texto</code></td><td>largo</td><td>是</td></tr>
+<tr><td><code>voz</code></td><td>texto</td><td>否</td></tr>
+<tr><td><code>grupo</code></td><td>texto</td><td>否</td></tr>
+<tr><td><code>prioridad</code></td><td>entero</td><td>否</td></tr>
+<tr><td><code>una_vez</code></td><td>si_no</td><td>否</td></tr>
+<tr><td><code>hito</code></td><td>objeto</td><td>否</td></tr>
+</tbody>
+</table>
+<h3 id="victorias">victorias</h3>
+<table>
+<thead><tr><th scope="col">字段</th><th scope="col">类型</th><th scope="col">必填</th></tr></thead>
+<tbody>
+<tr><td><code>id</code></td><td>texto</td><td>是</td></tr>
+<tr><td><code>nombre</code></td><td>texto</td><td>是</td></tr>
+<tr><td><code>descripcion</code></td><td>largo</td><td>否</td></tr>
+<tr><td><code>condiciones</code></td><td>lista</td><td>是</td></tr>
+</tbody>
+</table>
+<h2 id="seccion-10">加载顺序</h2>
+<ol>
+<li>首先加载游戏自身的内容。</li>
+<li>然后加载已启用的模组：先加载其他模组所依赖的；同等情况下按字母顺序。</li>
+<li>若两个模组更改了同一元素，后加载者胜出。</li>
+<li>你可以在“模组”界面用“在此之前加载”与“在此之后加载”更改该顺序。模组永远不会排在它所依赖的模组之前；若你尝试，游戏会说明为何不行。</li>
+</ol>
+<h2 id="seccion-11">模组的翻译</h2>
+<p><code>idiomas/en/textos.json</code> 中放置你模组文本的英语翻译：</p>
+<pre><code>{
+	"textos": {
+		"Descanso semanal": "Weekly rest"
+	}
+}</code></pre>
+<p>其他语言请另建以其代码命名的文件夹。模组的翻译永远不会覆盖游戏的翻译。</p>
+<h2 id="seccion-12">校验</h2>
+<p>游戏在加载时校验每个模组：</p>
+<ul>
+<li>每个元素是否具有必填字段，类型是否正确。</li>
+<li>标识符是否有效且不重复。</li>
+<li>所有引用是否存在。</li>
+<li>依赖是否齐备，是否存在冲突。</li>
+</ul>
+<p>有任何错误的模组会被整体拒绝，游戏继续在没有它的情况下运行。在“模组”菜单中，每个模组的说明会指出哪里失败。在编辑器中，F5 执行同样的校验，并跳转到出错的元素。</p>
+<h2 id="seccion-13">安装与分享</h2>
+<ol>
+<li>在游戏中打开“模组”。</li>
+<li>打开通用操作，选择“从 ZIP 文件安装模组”。</li>
+<li>输入或粘贴文件路径。</li>
+</ol>
+<p>要分享你的模组，请使用“导出为 ZIP”操作。</p>
+<h2 id="seccion-14">编译版游戏与手工编写的模组</h2>
+<p>编译版游戏只加载受保护格式的模组，即编辑器所写出的格式。若模组是手工编写的，请用编辑器打开并保存。</p>
+<p>保护机制可防止随意编辑并检测损坏文件，并不是强加密。</p>
+<h2 id="seccion-15">将模组作为组件发布</h2>
+<p>游戏作者作为组件发布的模组会出现在“组件与更新”中，并从那里安装。若你希望自己的模组也被发布，请通过项目页面提交。技术流程见开发文档 <code>docs/desarrollo/PUBLICAR.md</code>。</p>
+</main>
+</body>
+</html>

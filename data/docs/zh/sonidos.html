@@ -1,0 +1,226 @@
+<!DOCTYPE html>
+<html lang="zh">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>《万象创世》音效与音乐</title>
+<style>body{font-family:Segoe UI,Arial,sans-serif;font-size:1.1rem;line-height:1.6;max-width:52rem;margin:1rem auto;padding:0 1rem;color:#111;background:#fff}
+h1,h2,h3,h4{line-height:1.25}a{color:#0b3d91}a:focus{outline:3px solid #b35900}
+table{border-collapse:collapse;margin:1rem 0}th,td{border:1px solid #444;padding:.35rem .6rem;text-align:left;vertical-align:top}
+th{background:#e8e8e8}code{background:#eee;padding:0 .2rem}pre{background:#eee;padding:.6rem;overflow:auto}
+@media (prefers-color-scheme:dark){body{color:#f2f2f2;background:#121212}a{color:#9cc4ff}th{background:#333}code,pre{background:#2a2a2a}th,td{border-color:#aaa}}</style>
+</head>
+<body>
+<main>
+<h1>《万象创世》音效与音乐</h1>
+<nav aria-label="目录">
+<h2 id="indice">目录</h2>
+<ul>
+<li><a href="#seccion">音效是如何组织的</a></li>
+<li><a href="#seccion-2">选择音效包</a></li>
+<li><a href="#seccion-3">导航音不会改变</a></li>
+<li><a href="#seccion-4">音效列表</a></li>
+<li><a href="#seccion-10">制作自己的音效包</a></li>
+<li><a href="#seccion-11">音乐</a></li>
+<li><a href="#seccion-14">音量</a></li>
+</ul>
+</nav>
+<p>如何更换音效、制作自己的音效包以及加入你的音乐。</p>
+<h2 id="seccion">音效是如何组织的</h2>
+<p>游戏中的每个音效都是一个固定名称的文件。一个音效包就是 <code>data/sonidos</code> 下的一个文件夹，每个音效对应一个文件。游戏自带两个音效包：</p>
+<ul>
+<li><code>sintetico</code>：由游戏自身生成。是默认音效包。</li>
+<li><code>grabado</code>：以 CC0 许可证发布的自由录音。</li>
+</ul>
+<p>所有音效包都包含完全相同的文件。若某个音效包缺少某个文件，游戏会使用合成版。</p>
+<h2 id="seccion-2">选择音效包</h2>
+<ol>
+<li>在主菜单进入“选项”。</li>
+<li>进入“声音与音乐”。</li>
+<li>更改“音效包”。</li>
+</ol>
+<p>更改立即生效。也可以在“学习音效”中更改。</p>
+<h2 id="seccion-3">导航音不会改变</h2>
+<p>导航组的音效是你用来辨别方向的。它们在所有音效包中都相同，以免你必须重新学习。任何音效包都不能替换它们。</p>
+<h2 id="seccion-4">音效列表</h2>
+<h3 id="seccion-5">导航指南</h3>
+<table>
+<thead><tr><th scope="col">文件</th><th scope="col">名称</th><th scope="col">含义</th></tr></thead>
+<tbody>
+<tr><td><code>guia_cerca.ogg</code></td><td>附近的物体</td><td>你在探索器中选中的东西很近。两下尖锐而快速的轻击。</td></tr>
+<tr><td><code>guia_lejos.ogg</code></td><td>遥远的物体</td><td>所选之物很远。一声低沉而长的敲击。</td></tr>
+<tr><td><code>guia_destino.ogg</code></td><td>已标记目的地</td><td>你到达了标记的目的地或将其选中。三个上扬的音符。</td></tr>
+<tr><td><code>guia_habitable.ogg</code></td><td>宜居世界</td><td>所选天体对你的物种宜居。温暖的和弦。</td></tr>
+<tr><td><code>guia_hostil.ogg</code></td><td>敌意世界</td><td>所选天体对你的物种有敌意。粗糙而低沉的音程。</td></tr>
+<tr><td><code>guia_desconocido.ogg</code></td><td>未探索</td><td>你尚不知那里有什么。一声空洞的吹拂。</td></tr>
+<tr><td><code>nivel_subir.ogg</code></td><td>提升等级</td><td>你进入更大的尺度：从行星到恒星系，从恒星系到星系。上行的扫掠。</td></tr>
+<tr><td><code>nivel_bajar.ogg</code></td><td>降低等级</td><td>你进入更小的尺度：从星系到恒星系，从恒星系到行星。下行的扫掠。</td></tr>
+</tbody>
+</table>
+<h3 id="seccion-6">游戏通知</h3>
+<table>
+<thead><tr><th scope="col">文件</th><th scope="col">名称</th><th scope="col">含义</th></tr></thead>
+<tbody>
+<tr><td><code>aviso_normal.ogg</code></td><td>普通提示</td><td>发生了值得知道的事。一个轻柔的音符。</td></tr>
+<tr><td><code>aviso_importante.ogg</code></td><td>重要提示</td><td>发生了重要的事。两个清亮的音符。</td></tr>
+<tr><td><code>aviso_critico.ogg</code></td><td>严重警告</td><td>有东西此刻需要你注意。三声沉重而持续的敲击。</td></tr>
+<tr><td><code>exito.ogg</code></td><td>成功</td><td>命令已执行。一段短暂上扬的琶音。</td></tr>
+<tr><td><code>error.ogg</code></td><td>错误</td><td>命令无法执行。下沉的低沉嗡鸣。</td></tr>
+<tr><td><code>construccion_terminada.ogg</code></td><td>建造完成</td><td>一项工程已完成。两声锤击与一个音符。</td></tr>
+<tr><td><code>tecnologia.ogg</code></td><td>科技进展</td><td>一项技术前进了一步。上扬的水晶闪光。</td></tr>
+<tr><td><code>descubrimiento.ogg</code></td><td>发现</td><td>发现了新事物。开阔的钟声。</td></tr>
+<tr><td><code>crisis.ogg</code></td><td>危机</td><td>宣布或爆发危机。缓慢低沉的警笛。</td></tr>
+<tr><td><code>guerra.ogg</code></td><td>战争</td><td>爆发战争或发生战斗。鼓声与号角。</td></tr>
+<tr><td><code>paz.ogg</code></td><td>和平</td><td>签署和平协议。缓缓展开的宁静和弦。</td></tr>
+<tr><td><code>tratado.ogg</code></td><td>条约</td><td>签署或更改条约。两个互相应答的音符。</td></tr>
+<tr><td><code>fundacion.ogg</code></td><td>建立</td><td>一处聚落或殖民地诞生。低沉的音符与渐强的和弦。</td></tr>
+<tr><td><code>extincion.ogg</code></td><td>灭绝</td><td>一个世系或一群人口消失。下落并熄灭的音符。</td></tr>
+<tr><td><code>mutacion.ogg</code></td><td>突变</td><td>一个世系发生变化。扭曲翻涌的沸腾声。</td></tr>
+<tr><td><code>era_nueva.ogg</code></td><td>新时代</td><td>你的文明进入新时代。宽广的号角齐鸣。</td></tr>
+<tr><td><code>lanzamiento.ogg</code></td><td>发射</td><td>飞船或任务起飞。上扬的轰鸣。</td></tr>
+<tr><td><code>llegada.ogg</code></td><td>抵达</td><td>一艘飞船或一支任务抵达目的地。下行扫掠与一个音符。</td></tr>
+<tr><td><code>comercio.ogg</code></td><td>贸易</td><td>开通或更改一条贸易航线。钱币的叮当声。</td></tr>
+<tr><td><code>dinero.ogg</code></td><td>金钱</td><td>国库有显著变化。一声钱币。</td></tr>
+<tr><td><code>protesta.ogg</code></td><td>抗议</td><td>存在不满、罢工或骚乱。躁动的低语。</td></tr>
+<tr><td><code>eleccion.ogg</code></td><td>选举</td><td>有选举或继承。一声槌响与三个音符。</td></tr>
+<tr><td><code>megaestructura.ogg</code></td><td>巨型结构</td><td>一项宏伟工程推进或完成。巨大而低沉的和弦。</td></tr>
+<tr><td><code>contacto.ogg</code></td><td>接触</td><td>与另一文明的首次接触。五个音符的奇异信号。</td></tr>
+<tr><td><code>hambre.ogg</code></td><td>饥饿</td><td>某处缺少食物。两个下沉的空洞音符。</td></tr>
+<tr><td><code>epidemia.ogg</code></td><td>疫病</td><td>疾病蔓延。不规则而浑浊的脉动。</td></tr>
+<tr><td><code>victoria.ogg</code></td><td>胜利</td><td>你达成了胜利目标。辉煌的号角齐鸣。</td></tr>
+</tbody>
+</table>
+<h3 id="seccion-7">界面音效</h3>
+<table>
+<thead><tr><th scope="col">文件</th><th scope="col">名称</th><th scope="col">含义</th></tr></thead>
+<tbody>
+<tr><td><code>menu_mover.ogg</code></td><td>移动</td><td>你在列表或菜单中切换选项。</td></tr>
+<tr><td><code>menu_borde.ogg</code></td><td>边界</td><td>你到达了列表的开头或末尾。</td></tr>
+<tr><td><code>menu_ok.ogg</code></td><td>接受</td><td>你接受或进入。两个音符上扬。</td></tr>
+<tr><td><code>menu_atras.ogg</code></td><td>返回</td><td>你返回或取消。两个下沉的音符。</td></tr>
+<tr><td><code>menu_ajuste.ogg</code></td><td>设置</td><td>你更改一个数值。</td></tr>
+<tr><td><code>pestana.ogg</code></td><td>切换标签页</td><td>你切换到窗口的另一区域。</td></tr>
+<tr><td><code>abrir_dialogo.ogg</code></td><td>打开对话</td><td>打开窗口或对话。</td></tr>
+<tr><td><code>cerrar_dialogo.ogg</code></td><td>关闭对话</td><td>关闭窗口或对话。</td></tr>
+<tr><td><code>turno_inicio.ogg</code></td><td>回合开始</td><td>时间开始流动。</td></tr>
+<tr><td><code>turno_fin.ogg</code></td><td>结束回合</td><td>回合已结束，你可以下达命令。</td></tr>
+<tr><td><code>guardado.ogg</code></td><td>对局已保存</td><td>对局已保存。</td></tr>
+<tr><td><code>cargado.ogg</code></td><td>对局已加载</td><td>对局已加载。</td></tr>
+<tr><td><code>marca.ogg</code></td><td>日志标记</td><td>你在日志中留下标记以提示故障。</td></tr>
+<tr><td><code>progreso.ogg</code></td><td>进展</td><td>一项长期任务仍在推进。</td></tr>
+<tr><td><code>busqueda_sin_resultados.ogg</code></td><td>搜索无结果</td><td>搜索未找到任何结果。</td></tr>
+<tr><td><code>casilla_si.ogg</code></td><td>复选框已勾选</td><td>你勾选了一个复选框。</td></tr>
+<tr><td><code>casilla_no.ogg</code></td><td>复选框未勾选</td><td>你取消勾选了一个复选框。</td></tr>
+<tr><td><code>arbol_expandir.ogg</code></td><td>展开</td><td>你展开树状结构的一个分支。</td></tr>
+<tr><td><code>arbol_contraer.ogg</code></td><td>折叠</td><td>你折起树状结构的一个分支。</td></tr>
+<tr><td><code>texto_tecla.ogg</code></td><td>输入时的按键</td><td>你在文本框中输入了一个字符。</td></tr>
+<tr><td><code>texto_borrar.ogg</code></td><td>输入时删除</td><td>你在文本框中删除了一个字符。</td></tr>
+<tr><td><code>lista_columna.ogg</code></td><td>切换列</td><td>你切换到表格的另一列。</td></tr>
+</tbody>
+</table>
+<h3 id="seccion-8">各时代的环境</h3>
+<table>
+<thead><tr><th scope="col">文件</th><th scope="col">名称</th><th scope="col">含义</th></tr></thead>
+<tbody>
+<tr><td><code>amb_cosmogenesis.ogg</code></td><td>环境：宇宙创生</td><td>原始海洋、气泡与火山般的低响。（循环播放）</td></tr>
+<tr><td><code>amb_evolucion.ogg</code></td><td>环境：演化</td><td>活水、拍水声与早期生命的嗡鸣。（循环播放）</td></tr>
+<tr><td><code>amb_primitiva.ogg</code></td><td>环境：原始社会</td><td>噼啪的火焰、风声与远处的鼓。（循环播放）</td></tr>
+<tr><td><code>amb_antigua.ogg</code></td><td>环境：古代文明</td><td>遥远市场、钟声与风声。（循环播放）</td></tr>
+<tr><td><code>amb_industrial.ogg</code></td><td>环境：工业化</td><td>蒸汽机、锤击与喷气声。（循环播放）</td></tr>
+<tr><td><code>amb_contemporanea.ogg</code></td><td>环境：当代</td><td>城市的电流嗡鸣与数据滴滴声。（循环播放）</td></tr>
+<tr><td><code>amb_orbital.ogg</code></td><td>环境：轨道时代</td><td>控制室：通风与遥测。（循环播放）</td></tr>
+<tr><td><code>amb_interplanetaria.ogg</code></td><td>环境：行星际时代</td><td>飞船内部：低沉的暗反应堆声与信号声。（循环播放）</td></tr>
+<tr><td><code>amb_interestelar.ogg</code></td><td>环境：星际时代</td><td>深沉的虚空与缓慢的回声。（循环播放）</td></tr>
+<tr><td><code>amb_galactica.ogg</code></td><td>环境：银河时代</td><td>遥远的信号合唱与一片宽广的脉动。（循环播放）</td></tr>
+<tr><td><code>amb_intergalactica.ogg</code></td><td>环境：星系际时代</td><td>浩瀚：极低的音符与零散的闪光。（循环播放）</td></tr>
+<tr><td><code>amb_trascendencia.ogg</code></td><td>环境：超越</td><td>漂浮的水晶般和音。（循环播放）</td></tr>
+</tbody>
+</table>
+<h3 id="seccion-9">各地点的环境</h3>
+<table>
+<thead><tr><th scope="col">文件</th><th scope="col">名称</th><th scope="col">含义</th></tr></thead>
+<tbody>
+<tr><td><code>amb_oceano.ogg</code></td><td>环境：海洋</td><td>潮起潮落。（循环播放）</td></tr>
+<tr><td><code>amb_bosque.ogg</code></td><td>环境：森林</td><td>风中树叶与鸟鸣。（循环播放）</td></tr>
+<tr><td><code>amb_desierto.ogg</code></td><td>环境：沙漠</td><td>干燥的风与沙。（循环播放）</td></tr>
+<tr><td><code>amb_hielo.ogg</code></td><td>环境：冰封</td><td>刺骨的寒风与嘎吱声。（循环播放）</td></tr>
+<tr><td><code>amb_ciudad.ogg</code></td><td>环境：城市</td><td>人声与活动的低语。（循环播放）</td></tr>
+<tr><td><code>amb_estacion.ogg</code></td><td>环境：空间站</td><td>持续的通风与平静的滴滴声。（循环播放）</td></tr>
+<tr><td><code>amb_vacio.ogg</code></td><td>环境：虚空</td><td>近乎寂静，只有极低的一个音。（循环播放）</td></tr>
+</tbody>
+</table>
+<h2 id="seccion-10">制作自己的音效包</h2>
+<ol>
+<li>在 <code>data/sonidos</code> 下新建一个文件夹，例如 <code>mi_pack</code>。</li>
+<li>将 <code>sintetico</code> 音效包中的文件复制进去。</li>
+<li>用你自己的文件替换想换的，文件名保持不变。支持 OGG、FLAC 与 WAV。</li>
+<li>创建 <code>pack.json</code> 文件，写上名称、描述、作者与许可证。</li>
+<li>创建 <code>CREDITOS.txt</code> 文件，写明每个音效的来源与许可证。</li>
+<li>在选项中选用你的音效包。</li>
+</ol>
+<p><code>pack.json</code> 示例：</p>
+<pre><code>{
+	"nombre": "Mi pack",
+	"descripcion": "Mis sonidos favoritos.",
+	"autor": "Tu nombre",
+	"licencia": "CC0",
+	"igualar": true,
+	"volumenes": {"exito": 0.8}
+}</code></pre>
+<ul>
+<li><code>igualar</code> 会让每个音效对齐到默认音效的音量，以免某个音效过响。</li>
+<li><code>volumenes</code> 可提高或降低特定音效的音量。</li>
+</ul>
+<p>环境音效会循环播放：结尾必须能与开头衔接。</p>
+<p>请只使用可以再分发的音效：公有领域、CC0 或你自己制作的。</p>
+<h2 id="seccion-11">音乐</h2>
+<p>音乐按时刻组织。每个时刻是一个文件夹：</p>
+<ul>
+<li><code>data/musica/menu/</code></li>
+<li><code>data/musica/era_cosmogenesis/</code></li>
+<li><code>data/musica/era_evolucion/</code></li>
+<li><code>data/musica/era_primitiva/</code></li>
+<li><code>data/musica/era_antigua/</code></li>
+<li><code>data/musica/era_industrial/</code></li>
+<li><code>data/musica/era_contemporanea/</code></li>
+<li><code>data/musica/era_orbital/</code></li>
+<li><code>data/musica/era_interplanetaria/</code></li>
+<li><code>data/musica/era_interestelar/</code></li>
+<li><code>data/musica/era_galactica/</code></li>
+<li><code>data/musica/era_intergalactica/</code></li>
+<li><code>data/musica/era_trascendencia/</code></li>
+<li><code>data/musica/crisis/</code></li>
+<li><code>data/musica/guerra/</code></li>
+<li><code>data/musica/paz/</code></li>
+<li><code>data/musica/descubrimiento/</code></li>
+<li><code>data/musica/victoria/</code></li>
+<li><code>data/musica/derrota/</code></li>
+<li><code>data/musica/transicion_era/</code></li>
+<li><code>data/musica/tutorial/</code></li>
+<li><code>data/musica/creditos/</code></li>
+<li><code>data/musica/exploracion_espacial/</code></li>
+<li><code>data/musica/diplomacia/</code></li>
+<li><code>data/musica/calma/</code></li>
+<li><code>data/musica/tension/</code></li>
+</ul>
+<p>默认曲目以 <code>gen_</code> 开头，由游戏自身生成。</p>
+<h3 id="seccion-12">添加你的音乐</h3>
+<ol>
+<li>打开 <code>data/musica</code> 下你想要的那个时刻文件夹。</li>
+<li>将你的文件复制进去。支持 OGG、FLAC、WAV 与 MP3。</li>
+<li>无需其他操作：下次该时刻播放时，你的曲目会加入轮播。</li>
+</ol>
+<h3 id="seccion-13">播放什么音乐</h3>
+<p>在“选项”、“声音与音乐”、“播放什么音乐”中：</p>
+<ul>
+<li>仅生成的。</li>
+<li>生成的与你的，混合播放。</li>
+<li>仅你的。</li>
+<li>都不播放。</li>
+</ul>
+<p>游戏更新不会改动你的音乐。</p>
+<h2 id="seccion-14">音量</h2>
+<p>在“选项”、“声音与音乐”中，每一类都有独立音量：总音量、界面、提示、环境、音乐、旁白与导航音。若未关闭相应选项，语音说话时音乐与环境音会自动降低。</p>
+</main>
+</body>
+</html>

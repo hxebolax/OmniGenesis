@@ -3121,6 +3121,9 @@
 			"contenido/crisis/terremoto#nombre",
 			"contenido/crisis/tormenta_solar#nombre"
 		],
+		"Ahorro de materiales": [
+			"contenido/crisis/agotamiento_minas#origen"
+		],
 		"Aislar, auditar y poner límites verificables.": [
 			"contenido/crisis/ia_desalineada#descripcion"
 		],
@@ -3172,6 +3175,9 @@
 		"Avisos de mantenimiento aplazado en la central de {lugar}.": [
 			"contenido/crisis/accidente_nuclear#senal"
 		],
+		"Barbecho": [
+			"contenido/crisis/agotamiento_suelos#origen"
+		],
 		"Barbecho y rotación": [
 			"contenido/crisis/agotamiento_suelos#nombre"
 		],
@@ -3214,6 +3220,9 @@
 		"Ceniza, lava y un cielo oscurecido.": [
 			"contenido/crisis/erupcion#descripcion"
 		],
+		"Cierre de fábricas": [
+			"contenido/crisis/colapso_ecologico#origen"
+		],
 		"Coalición galáctica": [
 			"contenido/crisis/invasion_extragalactica#nombre"
 		],
@@ -3232,6 +3241,9 @@
 		"Comprar grano fuera": [
 			"contenido/crisis/hambruna#nombre"
 		],
+		"Confinamiento": [
+			"contenido/crisis/pandemia#origen"
+		],
 		"Confinamiento general": [
 			"contenido/crisis/pandemia#nombre"
 		],
@@ -3245,7 +3257,8 @@
 			"contenido/crisis/colapso_vacio#nombre"
 		],
 		"Control de precios": [
-			"contenido/crisis/hiperinflacion#nombre"
+			"contenido/crisis/hiperinflacion#nombre",
+			"contenido/crisis/hiperinflacion#origen"
 		],
 		"Convoy de emergencia": [
 			"contenido/crisis/aislamiento_colonial#nombre"
@@ -3466,6 +3479,9 @@
 		"Gran pacto nacional": [
 			"contenido/crisis/guerra_civil_latente#nombre"
 		],
+		"Gran proyecto común": [
+			"contenido/crisis/decadencia_cultural#origen"
+		],
 		"Hambruna": [
 			"contenido/crisis/hambruna#nombre"
 		],
@@ -3646,6 +3662,9 @@
 		"Mover mundos enteros de gente.": [
 			"contenido/crisis/anomalia_agujero_negro#descripcion"
 		],
+		"Movilización": [
+			"contenido/crisis/primer_contacto_hostil#origen"
+		],
 		"Movilización defensiva": [
 			"contenido/crisis/primer_contacto_hostil#nombre"
 		],
@@ -3823,6 +3842,9 @@
 		"Repartir el poder": [
 			"contenido/crisis/guerra_civil_latente#nombre"
 		],
+		"Replicadores domesticados": [
+			"contenido/crisis/plaga_replicadores#origen"
+		],
 		"Requisar reservas": [
 			"contenido/crisis/hambruna#nombre"
 		],
@@ -3840,6 +3862,9 @@
 		],
 		"Roturar tierras nuevas": [
 			"contenido/crisis/agotamiento_suelos#nombre"
+		],
+		"Rutas restringidas": [
+			"contenido/crisis/fallo_logistico#origen"
 		],
 		"Saber que no se está solo trastorna a toda una civilización.": [
 			"contenido/crisis/primer_contacto_hostil#descripcion"
@@ -3897,6 +3922,9 @@
 		],
 		"Si se copian solas, que trabajen para nosotros.": [
 			"contenido/crisis/plaga_replicadores#descripcion"
+		],
+		"Sistemas apagados": [
+			"contenido/crisis/ia_desalineada#origen"
 		],
 		"Sobrevivir bajo tierra con lo almacenado.": [
 			"contenido/crisis/invierno_nuclear#descripcion"
@@ -5518,6 +5546,13 @@
 		"Adelantarse con reformas": [
 			"contenido/eventos/ev_panfleto#texto"
 		],
+		"Agente doble": [
+			"contenido/eventos/ev_espia_capturado#origen"
+		],
+		"Ahorro estelar": [
+			"contenido/eventos/ev_estrellas_apagandose#origen",
+			"contenido/eventos/ev_estrellas_apagandose#origen"
+		],
 		"Al mar": [
 			"contenido/eventos/ev_residuos#texto"
 		],
@@ -5599,6 +5634,9 @@
 		"Canjearlo discretamente": [
 			"contenido/eventos/ev_espia_capturado#texto"
 		],
+		"Carrera espacial": [
+			"contenido/eventos/ev_carrera_espacial#origen"
+		],
 		"Castigar a los cabecillas": [
 			"contenido/eventos/ev_revuelta_impuestos#texto"
 		],
@@ -5613,6 +5651,9 @@
 		],
 		"Cerrar lo que mienta": [
 			"contenido/eventos/ev_desinformacion#texto"
+		],
+		"Ciencia bien pagada": [
+			"contenido/eventos/ev_fuga_cerebros#origen"
 		],
 		"Cobrarles peaje": [
 			"contenido/eventos/ev_caravana#texto"
@@ -5632,17 +5673,27 @@
 		"Comprarles lujos": [
 			"contenido/eventos/ev_caravana#texto"
 		],
+		"Compromiso climático": [
+			"contenido/eventos/ev_juventud#origen"
+		],
 		"Con las nuevas terapias, quienes mandan en {pueblo} pueden seguir mandando siglos.": [
 			"contenido/eventos/ev_longevos#descripcion"
 		],
 		"Conceder mejoras": [
 			"contenido/eventos/ev_huelga_general#texto"
 		],
+		"Concesiones espaciales": [
+			"contenido/eventos/ev_minerales_luna#origen"
+		],
 		"Confiscarle todo, sin juicio": [
 			"contenido/eventos/ev_corrupto#texto"
 		],
 		"Conocer: hasta el último rincón": [
 			"contenido/eventos/ev_ultima_pregunta#texto"
+		],
+		"Consejo galáctico": [
+			"contenido/eventos/ev_senado#origen",
+			"contenido/eventos/ev_senado#origen"
 		],
 		"Construirlo": [
 			"contenido/eventos/ev_obra_publica#texto"
@@ -5664,6 +5715,9 @@
 		],
 		"Cuidar: de quienes vienen detrás": [
 			"contenido/eventos/ev_ultima_pregunta#texto"
+		],
+		"Culto de la gran obra": [
+			"contenido/eventos/ev_culto_maquina#origen"
 		],
 		"Dar concesiones privadas": [
 			"contenido/eventos/ev_ferrocarril_pide#texto"
@@ -5755,6 +5809,9 @@
 		],
 		"Echarlos": [
 			"contenido/eventos/ev_forasteros#texto"
+		],
+		"Edad de oro de las artes": [
+			"contenido/eventos/ev_artista#origen"
 		],
 		"El agua que mata": [
 			"contenido/eventos/ev_epidemia_colera#nombre"
@@ -5858,11 +5915,23 @@
 		"Es un presagio": [
 			"contenido/eventos/ev_eclipse#texto"
 		],
+		"Escucha paciente": [
+			"contenido/eventos/ev_idioma_alien#origen"
+		],
+		"Espacio para todos": [
+			"contenido/eventos/ev_turismo_orbital#origen"
+		],
 		"Esperar a que pase": [
 			"contenido/eventos/ev_peste_ganado#texto"
 		],
+		"Estrellas al máximo": [
+			"contenido/eventos/ev_estrellas_apagandose#origen"
+		],
 		"Excavar con cuidado": [
 			"contenido/eventos/ev_ruinas#texto"
+		],
+		"Expedición de voluntarios": [
+			"contenido/eventos/ev_nave_generacional#origen"
 		],
 		"Explicar cómo funciona": [
 			"contenido/eventos/ev_culto_maquina#texto"
@@ -5876,6 +5945,18 @@
 		"Explotarlo ya": [
 			"contenido/eventos/ev_asteroide_rico#texto"
 		],
+		"Exposición universal": [
+			"contenido/eventos/ev_expo#origen"
+		],
+		"Familia divergente": [
+			"contenido/eventos/ev_hijos_extranos#origen"
+		],
+		"Fiebre ferroviaria": [
+			"contenido/eventos/ev_ferrocarril_pide#origen"
+		],
+		"Filtros obligatorios": [
+			"contenido/eventos/ev_smog#origen"
+		],
 		"Financiarla": [
 			"contenido/eventos/ev_inventor#texto"
 		],
@@ -5886,7 +5967,8 @@
 			"contenido/eventos/ev_automatizacion#texto"
 		],
 		"Fuga de cerebros": [
-			"contenido/eventos/ev_fuga_cerebros#nombre"
+			"contenido/eventos/ev_fuga_cerebros#nombre",
+			"contenido/eventos/ev_fuga_cerebros#origen"
 		],
 		"Fundar retiros en el vacío": [
 			"contenido/eventos/ev_vacio#texto"
@@ -5902,6 +5984,9 @@
 		],
 		"Gastar despacio": [
 			"contenido/eventos/ev_estrellas_apagandose#texto"
+		],
+		"Gran biblioteca": [
+			"contenido/eventos/ev_biblioteca#origen"
 		],
 		"Guardar para los años malos": [
 			"contenido/eventos/ev_cosecha_record#texto"
@@ -5939,8 +6024,17 @@
 		"Huelga general": [
 			"contenido/eventos/ev_huelga_general#nombre"
 		],
+		"Impago de la deuda": [
+			"contenido/eventos/ev_deuda_vence#origen"
+		],
+		"Impuesto a la automatización": [
+			"contenido/eventos/ev_automatizacion#origen"
+		],
 		"Impuesto a los robots": [
 			"contenido/eventos/ev_automatizacion#texto"
+		],
+		"Ingeniería estelar": [
+			"contenido/eventos/ev_estrella_muere#origen"
 		],
 		"Insistir en la orden": [
 			"contenido/eventos/ev_retardo#texto"
@@ -5959,6 +6053,9 @@
 		],
 		"Ir despacio": [
 			"contenido/eventos/ev_ferrocarril_pide#texto"
+		],
+		"Juegos mundiales": [
+			"contenido/eventos/ev_juegos#origen"
 		],
 		"Juicio público": [
 			"contenido/eventos/ev_corrupto#texto",
@@ -6009,11 +6106,17 @@
 		"La primera persona de {pueblo} que ha visto el mundo desde fuera vuelve, y todos quieren oírla.": [
 			"contenido/eventos/ev_primer_astronauta#descripcion"
 		],
+		"La señal": [
+			"contenido/eventos/ev_senal_falsa#origen"
+		],
 		"La tripulación de una estación se niega a seguir el plan de trabajo que llega desde {lugar}.": [
 			"contenido/eventos/ev_motin_estacion#descripcion"
 		],
 		"La visión": [
 			"contenido/eventos/ev_chaman_vision#nombre"
+		],
+		"Lanzadores comerciales": [
+			"contenido/eventos/ev_turismo_orbital#origen"
 		],
 		"Lanzar una misión de alcance": [
 			"contenido/eventos/ev_cometa_interestelar#texto"
@@ -6117,8 +6220,14 @@
 		"Mandarlos a otra parte": [
 			"contenido/eventos/ev_residuos#texto"
 		],
+		"Mandato de terraformación": [
+			"contenido/eventos/ev_terraformar_debate#origen"
+		],
 		"Mantenerlo encendido y estudiarlo": [
 			"contenido/eventos/ev_mente_despierta#texto"
+		],
+		"Mapas de mercaderes": [
+			"contenido/eventos/ev_caravana#origen"
 		],
 		"Marea negra": [
 			"contenido/eventos/ev_vertido#nombre"
@@ -6126,11 +6235,17 @@
 		"Mejor un acueducto": [
 			"contenido/eventos/ev_obra_publica#texto"
 		],
+		"Mejoras laborales": [
+			"contenido/eventos/ev_huelga_general#origen"
+		],
 		"Mentiras fabricadas circulan por las redes de {pueblo} más deprisa que cualquier desmentido.": [
 			"contenido/eventos/ev_desinformacion#descripcion"
 		],
 		"Mercaderes de tierras desconocidas llegan a {lugar} con especias, telas y noticias.": [
 			"contenido/eventos/ev_caravana#descripcion"
+		],
+		"Migración de invierno": [
+			"contenido/eventos/ev_invierno_duro#origen"
 		],
 		"Miles de voluntarios de {lugar} piden una nave para irse a otra estrella y no volver.": [
 			"contenido/eventos/ev_nave_generacional#descripcion"
@@ -6138,11 +6253,20 @@
 		"Millones en {pueblo} veneran una megaestructura como si estuviera viva.": [
 			"contenido/eventos/ev_culto_maquina#descripcion"
 		],
+		"Minería automática": [
+			"contenido/eventos/ev_huelga_mineros#origen"
+		],
+		"Monumento": [
+			"contenido/eventos/ev_obra_publica#origen"
+		],
 		"Motín del impuesto": [
 			"contenido/eventos/ev_revuelta_impuestos#nombre"
 		],
 		"Motín en la estación": [
 			"contenido/eventos/ev_motin_estacion#nombre"
+		],
+		"Máquinas prohibidas": [
+			"contenido/eventos/ev_inventor#origen"
 		],
 		"Nadie se queda en el vacío": [
 			"contenido/eventos/ev_vacio#texto"
@@ -6174,8 +6298,14 @@
 		"Noticias viejas": [
 			"contenido/eventos/ev_retardo#nombre"
 		],
+		"Nueva expedición": [
+			"contenido/eventos/ev_exploradores_vuelven#origen"
+		],
 		"Obligar a poner chimeneas altas y filtros": [
 			"contenido/eventos/ev_smog#texto"
+		],
+		"Observadores del consejo": [
+			"contenido/eventos/ev_senado#origen"
 		],
 		"Observarlo desde aquí": [
 			"contenido/eventos/ev_cometa_interestelar#texto"
@@ -6185,6 +6315,9 @@
 		],
 		"Organizarla": [
 			"contenido/eventos/ev_expo#texto"
+		],
+		"Orgullo nacional": [
+			"contenido/eventos/ev_primer_astronauta#origen"
 		],
 		"Pagar lo que se pueda": [
 			"contenido/eventos/ev_deuda_vence#texto"
@@ -6324,6 +6457,12 @@
 		"Red del Estado": [
 			"contenido/eventos/ev_ferrocarril_pide#texto"
 		],
+		"Red ferroviaria estatal": [
+			"contenido/eventos/ev_ferrocarril_pide#origen"
+		],
+		"Relatos de exploradores": [
+			"contenido/eventos/ev_exploradores_vuelven#origen"
+		],
 		"Relevarlos": [
 			"contenido/eventos/ev_motin_estacion#texto"
 		],
@@ -6356,6 +6495,9 @@
 		],
 		"Ruinas bajo el polvo": [
 			"contenido/eventos/ev_ruinas#nombre"
+		],
+		"Rutas inseguras": [
+			"contenido/eventos/ev_piratas#origen"
 		],
 		"Sacrificar a los enfermos": [
 			"contenido/eventos/ev_peste_ganado#texto"
@@ -6417,6 +6559,9 @@
 		"Terapias para toda la población": [
 			"contenido/eventos/ev_longevos#texto"
 		],
+		"Terraformación con reservas": [
+			"contenido/eventos/ev_terraformar_debate#origen"
+		],
 		"Todo ha salido bien en los campos de {lugar}.": [
 			"contenido/eventos/ev_cosecha_record#descripcion"
 		],
@@ -6431,6 +6576,9 @@
 		],
 		"Tras años de trabajo, se entiende por primera vez una frase completa de otra especie.": [
 			"contenido/eventos/ev_idioma_alien#descripcion"
+		],
+		"Tras la manada": [
+			"contenido/eventos/ev_gran_caza#origen"
 		],
 		"Un animal que no huye": [
 			"contenido/eventos/ev_animal_manso#nombre"
@@ -6615,8 +6763,20 @@
 		"Vivir ahora": [
 			"contenido/eventos/ev_estrellas_apagandose#texto"
 		],
+		"Vocación creadora": [
+			"contenido/eventos/ev_ultima_pregunta#origen"
+		],
+		"Vocación de conocer": [
+			"contenido/eventos/ev_ultima_pregunta#origen"
+		],
+		"Vocación de cuidar": [
+			"contenido/eventos/ev_ultima_pregunta#origen"
+		],
 		"Vuelven los exploradores": [
 			"contenido/eventos/ev_exploradores_vuelven#nombre"
+		],
+		"Vías, poco a poco": [
+			"contenido/eventos/ev_ferrocarril_pide#origen"
 		],
 		"Ya se verá": [
 			"contenido/eventos/ev_estrella_muere#texto"
@@ -7503,9 +7663,6 @@
 		],
 		"Comunicaciones, navegación y observación en todo el mundo.": [
 			"contenido/megaestructuras/red_satelites_global#descripcion"
-		],
-		"Confinamiento": [
-			"contenido/megaestructuras/computacion_agujero_negro#nombre"
 		],
 		"Constelación completa": [
 			"contenido/megaestructuras/espejo_solar#nombre"
@@ -9928,9 +10085,6 @@
 		],
 		"Ingeniería del vacío": [
 			"contenido/tecnologias_espacio/ingenieria_del_vacio#nombre"
-		],
-		"Ingeniería estelar": [
-			"contenido/tecnologias_espacio/ingenieria_estelar#nombre"
 		],
 		"Ingeniería genética": [
 			"contenido/tecnologias_sociedad/ingenieria_genetica#nombre"
@@ -21337,7 +21491,7 @@
 	},
 	"nucleo": {
 		" Restablecerla permitirá que se recupere.": [
-			"omnigenesis/nucleo/sistemas/logistica.py:448"
+			"omnigenesis/nucleo/sistemas/logistica.py:454"
 		],
 		". Están en el menú principal, en Componentes y actualizaciones.": [
 			"omnigenesis/servicios/componentes.py:501"
@@ -21506,7 +21660,7 @@
 			"omnigenesis/nucleo/condiciones.py:79"
 		],
 		"Carga fija establecida: la ruta llevará eso cada turno del origen al destino.": [
-			"omnigenesis/nucleo/sistemas/logistica.py:631"
+			"omnigenesis/nucleo/sistemas/logistica.py:637"
 		],
 		"Carácter de su gobierno": [
 			"omnigenesis/nucleo/sistemas/diplomacia.py:213"
@@ -21646,7 +21800,7 @@
 			"omnigenesis/nucleo/sistemas/politica.py:188"
 		],
 		"Depende de un tratado: si deja de estar en vigor, la ruta se cierra.": [
-			"omnigenesis/nucleo/sistemas/logistica.py:723"
+			"omnigenesis/nucleo/sistemas/logistica.py:729"
 		],
 		"Depende de: {mods}.": [
 			"omnigenesis/servicios/gestor_mods.py:426"
@@ -21855,7 +22009,7 @@
 		],
 		"El origen o el destino no existen.": [
 			"omnigenesis/nucleo/sistemas/economia.py:860",
-			"omnigenesis/nucleo/sistemas/logistica.py:551"
+			"omnigenesis/nucleo/sistemas/logistica.py:557"
 		],
 		"El origen se ha quedado sin combustible para los transportes.": [
 			"omnigenesis/nucleo/sistemas/logistica.py:161"
@@ -21939,10 +22093,10 @@
 			"omnigenesis/nucleo/sistemas/economia.py:820"
 		],
 		"En el último turno movió: {lista}.": [
-			"omnigenesis/nucleo/sistemas/logistica.py:711"
+			"omnigenesis/nucleo/sistemas/logistica.py:717"
 		],
 		"En el último turno no movió nada: a ningún extremo le faltaba algo que al otro le sobrara.": [
-			"omnigenesis/nucleo/sistemas/logistica.py:713"
+			"omnigenesis/nucleo/sistemas/logistica.py:719"
 		],
 		"En la región de {lugar} no hay yacimiento de {recurso}, ni en las regiones vecinas libres.": [
 			"omnigenesis/nucleo/sistemas/infraestructura.py:103"
@@ -22033,7 +22187,7 @@
 			"omnigenesis/nucleo/sistemas/exploracion.py:367"
 		],
 		"Entre {origen} y {destino} la ruta tiene que ser de tipo {tipo}.": [
-			"omnigenesis/nucleo/sistemas/logistica.py:575"
+			"omnigenesis/nucleo/sistemas/logistica.py:581"
 		],
 		"Envías un obsequio a {faccion}. Su opinión de ti mejora en {puntos} puntos.": [
 			"omnigenesis/nucleo/sistemas/diplomacia.py:1177"
@@ -22151,16 +22305,16 @@
 			"omnigenesis/nucleo/sistemas/crisis.py:257"
 		],
 		"Esa ruta no es tuya.": [
-			"omnigenesis/nucleo/sistemas/logistica.py:603"
+			"omnigenesis/nucleo/sistemas/logistica.py:609"
 		],
 		"Esa ruta no está interrumpida.": [
-			"omnigenesis/nucleo/sistemas/logistica.py:652"
+			"omnigenesis/nucleo/sistemas/logistica.py:658"
 		],
 		"Esa ruta no existe o ya está cerrada.": [
-			"omnigenesis/nucleo/sistemas/logistica.py:601"
+			"omnigenesis/nucleo/sistemas/logistica.py:607"
 		],
 		"Esa ruta ya está interrumpida.": [
-			"omnigenesis/nucleo/sistemas/logistica.py:641"
+			"omnigenesis/nucleo/sistemas/logistica.py:647"
 		],
 		"Esa tecnología no está en la cola de investigación.": [
 			"omnigenesis/nucleo/sistemas/tecnologia.py:429"
@@ -22304,15 +22458,15 @@
 			"omnigenesis/servicios/gestor_mods.py:49"
 		],
 		"Este recurso no se puede transportar: {recurso}.": [
-			"omnigenesis/nucleo/sistemas/logistica.py:584",
-			"omnigenesis/nucleo/sistemas/logistica.py:627"
+			"omnigenesis/nucleo/sistemas/logistica.py:590",
+			"omnigenesis/nucleo/sistemas/logistica.py:633"
 		],
 		"Está apagado.": [
 			"omnigenesis/nucleo/sistemas/economia.py:906",
 			"omnigenesis/presentacion/vistas_asentamientos.py:288"
 		],
 		"Está cerrada. ": [
-			"omnigenesis/nucleo/sistemas/logistica.py:703"
+			"omnigenesis/nucleo/sistemas/logistica.py:709"
 		],
 		"Está en guerra y conoce ese objetivo.": [
 			"omnigenesis/nucleo/sistemas/ia.py:535"
@@ -22321,7 +22475,7 @@
 			"omnigenesis/nucleo/sistemas/economia.py:904"
 		],
 		"Está interrumpida y no mueve nada. ": [
-			"omnigenesis/nucleo/sistemas/logistica.py:707"
+			"omnigenesis/nucleo/sistemas/logistica.py:713"
 		],
 		"Está parada porque no hay trabajadores libres para las obras.": [
 			"omnigenesis/nucleo/sistemas/infraestructura.py:641"
@@ -22451,7 +22605,7 @@
 			"omnigenesis/nucleo/sistemas/economia.py:901"
 		],
 		"Funciona en automático: lleva en cada sentido lo que falta en un extremo y sobra en el otro.": [
-			"omnigenesis/nucleo/sistemas/logistica.py:719"
+			"omnigenesis/nucleo/sistemas/logistica.py:725"
 		],
 		"Fundir cuerpo y máquina poco a poco. Más capacidad y más desigualdad entre quienes se integran y quienes no.": [
 			"omnigenesis/nucleo/sistemas/dominios.py:63"
@@ -22460,7 +22614,7 @@
 			"omnigenesis/nucleo/sistemas/diplomacia.py:557"
 		],
 		"Gasta {n} de combustible por unidad transportada.": [
-			"omnigenesis/nucleo/sistemas/logistica.py:721"
+			"omnigenesis/nucleo/sistemas/logistica.py:727"
 		],
 		"Gasto en {partida} fijado en {n} por turno.": [
 			"omnigenesis/nucleo/sistemas/economia.py:788"
@@ -22607,7 +22761,7 @@
 			"omnigenesis/nucleo/sistemas/ingenieria.py:156"
 		],
 		"Hay {n} unidades en camino.": [
-			"omnigenesis/nucleo/sistemas/logistica.py:715"
+			"omnigenesis/nucleo/sistemas/logistica.py:721"
 		],
 		"Hay {total} habitantes y vivienda para {capacidad}: el hacinamiento frena los nacimientos.": [
 			"omnigenesis/nucleo/sistemas/poblacion.py:591"
@@ -22755,7 +22909,7 @@
 			"omnigenesis/nucleo/sistemas/dominios.py:320"
 		],
 		"La carga debe indicar una cantidad por cada recurso.": [
-			"omnigenesis/nucleo/sistemas/logistica.py:624"
+			"omnigenesis/nucleo/sistemas/logistica.py:630"
 		],
 		"La carga pesa {carga} y las bodegas admiten {bodega}.": [
 			"omnigenesis/nucleo/sistemas/misiones.py:191"
@@ -22939,13 +23093,13 @@
 			"omnigenesis/nucleo/sistemas/diplomacia.py:1068"
 		],
 		"La ruta comercial entre {origen} y {destino} se cierra: el tratado que la amparaba ya no está en vigor.": [
-			"omnigenesis/nucleo/sistemas/logistica.py:398"
+			"omnigenesis/nucleo/sistemas/logistica.py:404"
 		],
 		"La ruta de suministro está interrumpida.": [
 			"omnigenesis/nucleo/sistemas/economia.py:914"
 		],
 		"La ruta debe salir de un asentamiento tuyo.": [
-			"omnigenesis/nucleo/sistemas/logistica.py:555"
+			"omnigenesis/nucleo/sistemas/logistica.py:561"
 		],
 		"La ruta entre {origen} y {destino} estaba parada sin motivo.": [
 			"omnigenesis/nucleo/sistemas/automatizacion.py:229"
@@ -22960,7 +23114,7 @@
 			"omnigenesis/nucleo/sistemas/logistica.py:143"
 		],
 		"La ruta queda en automático: llevará en cada sentido lo que falte y sobre.": [
-			"omnigenesis/nucleo/sistemas/logistica.py:632"
+			"omnigenesis/nucleo/sistemas/logistica.py:638"
 		],
 		"La ruta solo puede llevar {n} por turno.": [
 			"omnigenesis/nucleo/sistemas/economia.py:879"
@@ -23097,7 +23251,7 @@
 			"omnigenesis/nucleo/sistemas/exploracion.py:371"
 		],
 		"Lleva una carga fija del origen al destino.": [
-			"omnigenesis/nucleo/sistemas/logistica.py:717"
+			"omnigenesis/nucleo/sistemas/logistica.py:723"
 		],
 		"Lo necesita para alcanzar la era siguiente.": [
 			"omnigenesis/nucleo/sistemas/ia.py:570"
@@ -23418,7 +23572,7 @@
 			"omnigenesis/nucleo/sistemas/misiones.py:783"
 		],
 		"No se puede abrir una ruta con una facción con la que estás en guerra.": [
-			"omnigenesis/nucleo/sistemas/logistica.py:562"
+			"omnigenesis/nucleo/sistemas/logistica.py:568"
 		],
 		"No se puede cambiar el ámbito de una política que tiene asentamientos asignados.": [
 			"omnigenesis/nucleo/sistemas/automatizacion.py:446"
@@ -23428,7 +23582,7 @@
 			"omnigenesis/nucleo/sistemas/biologia.py:727"
 		],
 		"No se puede restablecer mientras dure la guerra entre sus extremos.": [
-			"omnigenesis/nucleo/sistemas/logistica.py:655"
+			"omnigenesis/nucleo/sistemas/logistica.py:661"
 		],
 		"No tiene propulsión: solo las estaciones pueden prescindir de ella.": [
 			"omnigenesis/nucleo/sistemas/ingenieria.py:164"
@@ -23510,10 +23664,10 @@
 			"omnigenesis/nucleo/sistemas/infraestructura.py:433",
 			"omnigenesis/nucleo/sistemas/infraestructura.py:511",
 			"omnigenesis/nucleo/sistemas/infraestructura.py:533",
-			"omnigenesis/nucleo/sistemas/logistica.py:611",
-			"omnigenesis/nucleo/sistemas/logistica.py:620",
-			"omnigenesis/nucleo/sistemas/logistica.py:639",
-			"omnigenesis/nucleo/sistemas/logistica.py:650",
+			"omnigenesis/nucleo/sistemas/logistica.py:617",
+			"omnigenesis/nucleo/sistemas/logistica.py:626",
+			"omnigenesis/nucleo/sistemas/logistica.py:645",
+			"omnigenesis/nucleo/sistemas/logistica.py:656",
 			"omnigenesis/nucleo/sistemas/poblacion.py:445",
 			"omnigenesis/nucleo/sistemas/poblacion.py:488",
 			"omnigenesis/nucleo/sistemas/poblacion.py:491",
@@ -23550,7 +23704,7 @@
 			"omnigenesis/nucleo/sistemas/conflictos.py:1296"
 		],
 		"Para comerciar con {lugar} hace falta un tratado en vigor con su facción.": [
-			"omnigenesis/nucleo/sistemas/logistica.py:560"
+			"omnigenesis/nucleo/sistemas/logistica.py:566"
 		],
 		"Para construir {edificio} hace falta llevar a producción industrial: {lista}.": [
 			"omnigenesis/nucleo/sistemas/infraestructura.py:72"
@@ -23681,7 +23835,7 @@
 			"omnigenesis/nucleo/sistemas/tecnologia.py:531"
 		],
 		"Puede llevar {n} unidades por turno en cada sentido y la mercancía tarda {turnos} turnos.": [
-			"omnigenesis/nucleo/sistemas/logistica.py:708"
+			"omnigenesis/nucleo/sistemas/logistica.py:714"
 		],
 		"Quedan sin cubrir {n} de {recurso} por turno.": [
 			"omnigenesis/nucleo/sistemas/economia.py:1024"
@@ -23800,19 +23954,19 @@
 			"omnigenesis/nucleo/sistemas/conflictos.py:1002"
 		],
 		"Ruta abierta entre {origen} y {destino}: hasta {n} unidades por turno, {turnos} turnos de viaje.": [
-			"omnigenesis/nucleo/sistemas/logistica.py:590"
+			"omnigenesis/nucleo/sistemas/logistica.py:596"
 		],
 		"Ruta cerrada.": [
-			"omnigenesis/nucleo/sistemas/logistica.py:613"
+			"omnigenesis/nucleo/sistemas/logistica.py:619"
 		],
 		"Ruta de tipo {tipo} entre {origen} y {destino}.": [
-			"omnigenesis/nucleo/sistemas/logistica.py:700"
+			"omnigenesis/nucleo/sistemas/logistica.py:706"
 		],
 		"Ruta interrumpida.": [
-			"omnigenesis/nucleo/sistemas/logistica.py:643"
+			"omnigenesis/nucleo/sistemas/logistica.py:649"
 		],
 		"Ruta restablecida.": [
-			"omnigenesis/nucleo/sistemas/logistica.py:659"
+			"omnigenesis/nucleo/sistemas/logistica.py:665"
 		],
 		"Rutas activas": [
 			"omnigenesis/nucleo/condiciones.py:238"
@@ -24016,7 +24170,7 @@
 			"omnigenesis/nucleo/sistemas/ingenieria.py:174"
 		],
 		"Tipo de ruta desconocido: {tipo}.": [
-			"omnigenesis/nucleo/sistemas/logistica.py:572"
+			"omnigenesis/nucleo/sistemas/logistica.py:578"
 		],
 		"Toda la vida ha desaparecido de este mundo. La química continúa: elige una nueva cuna y vuelve a empezar.": [
 			"omnigenesis/nucleo/sistemas/biologia.py:579"
@@ -24200,7 +24354,7 @@
 			"omnigenesis/nucleo/sistemas/politica.py:189"
 		],
 		"Una ruta necesita dos lugares distintos.": [
-			"omnigenesis/nucleo/sistemas/logistica.py:553"
+			"omnigenesis/nucleo/sistemas/logistica.py:559"
 		],
 		"Una vela láser no puede frenar en destino: solo sirve para sondas de paso.": [
 			"omnigenesis/nucleo/sistemas/misiones.py:286"
@@ -24283,7 +24437,7 @@
 			"omnigenesis/nucleo/sistemas/exploracion.py:420"
 		],
 		"Ya hay una ruta de ese tipo entre {origen} y {destino}.": [
-			"omnigenesis/nucleo/sistemas/logistica.py:577"
+			"omnigenesis/nucleo/sistemas/logistica.py:583"
 		],
 		"Ya no se puede preparar más.": [
 			"omnigenesis/nucleo/sistemas/crisis.py:271",
@@ -24636,7 +24790,7 @@
 			"omnigenesis/nucleo/sistemas/conflictos.py:1223"
 		],
 		"{faccion} abre una ruta entre {origen} y {destino}.": [
-			"omnigenesis/nucleo/sistemas/logistica.py:589"
+			"omnigenesis/nucleo/sistemas/logistica.py:595"
 		],
 		"{faccion} acepta la propuesta.": [
 			"omnigenesis/nucleo/sistemas/diplomacia.py:717"
@@ -24823,7 +24977,7 @@
 			"omnigenesis/nucleo/sistemas/colonizacion.py:323"
 		],
 		"{lugar} lleva sin recibir suministros estos turnos: {n}. Le falta {lista}. Su ruta con {otro} está interrumpida. ": [
-			"omnigenesis/nucleo/sistemas/logistica.py:447"
+			"omnigenesis/nucleo/sistemas/logistica.py:453"
 		],
 		"{lugar} mengua y queda como {tipo}.": [
 			"omnigenesis/nucleo/sistemas/poblacion.py:288"
@@ -24833,7 +24987,7 @@
 			"omnigenesis/nucleo/sistemas/poblacion.py:416"
 		],
 		"{lugar} no produce lo que necesita y no le llega ninguna ruta de suministro. Le falta: {lista}.": [
-			"omnigenesis/nucleo/sistemas/logistica.py:454"
+			"omnigenesis/nucleo/sistemas/logistica.py:460"
 		],
 		"{lugar} no puede desprenderse de {personas} personas: debe conservar al menos {minimo}.": [
 			"omnigenesis/nucleo/sistemas/misiones.py:204"
@@ -24851,7 +25005,7 @@
 			"omnigenesis/nucleo/sistemas/exploracion.py:424"
 		],
 		"{lugar} no tiene infraestructura para una ruta de tipo {tipo}. Construye antes el edificio de transporte adecuado.": [
-			"omnigenesis/nucleo/sistemas/logistica.py:580"
+			"omnigenesis/nucleo/sistemas/logistica.py:586"
 		],
 		"{lugar} pasa a tener una autonomía del {nivel} por ciento.": [
 			"omnigenesis/nucleo/sistemas/politica.py:644"
@@ -24878,7 +25032,7 @@
 			"omnigenesis/nucleo/sistemas/conflictos.py:339"
 		],
 		"{lugar} sigue sin combustible para los transportes.": [
-			"omnigenesis/nucleo/sistemas/logistica.py:657"
+			"omnigenesis/nucleo/sistemas/logistica.py:663"
 		],
 		"{lugar} solo tiene {hay} de {recurso}.": [
 			"omnigenesis/nucleo/sistemas/economia.py:876"

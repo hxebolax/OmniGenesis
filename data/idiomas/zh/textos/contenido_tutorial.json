@@ -1,0 +1,24 @@
+{
+	"textos": {
+		"Abre Ciencia y tecnología y pon algo a investigar. Una tecnología pasa por cuatro pasos: conocerla, hacer el prototipo, producirla y que la gente la adopte.": "打开“科学与技术”，把某项研究加入队列。一项技术要经历四步：了解它、制造原型、生产它，并让人们采纳它。",
+		"Abre la sección Hábitats. Cada fila es una región de tu mundo. Con Tabulador oyes su explicación completa: temperatura, luz, energía química y nutrientes.": "打开“栖息地”版块。每一行都是你世界上的一个区域。按 Tab 可听取完整说明：温度、光照、化学能与养分。",
+		"Adopta una membrana y un metabolismo: quimiosíntesis si vives de la energía química, fotosíntesis si tienes luz. Sin metabolismo propio tu linaje depende de lo que encuentre.": "采纳细胞膜与代谢方式：若靠化学能生存，选化能合成；若有光照，选光合作用。没有自身代谢，你的世系就只能依赖偶然发现。",
+		"Cuando tu campamento crezca, funda otro: en Asentamientos, Fundar desde aquí. Los colonos y sus provisiones salen del asentamiento de origen.": "当你的营地发展后，再建立一处新聚落：在“聚落”中选择“从此处建立”。殖民者与给养来自原聚落。",
+		"Elegir la cuna de la vida": "选择生命的摇篮",
+		"Elige tu asentamiento, pulsa Intro y usa Construir. La lista dice qué puedes levantar y qué te falta para lo demás. Un campo de cultivo o un secadero aseguran la comida.": "选择你的聚落，按回车并使用“建造”。列表会说明你能建造什么，以及其余项目还缺什么。农田或烘干室可以保障食物。",
+		"Elige un hábitat con energía, pulsa Intro y usa Elegir cuna. Ahí empezará la química de la vida. Las fumarolas dan energía química; las charcas y costas, luz.": "选择一个有能量的栖息地，按回车并使用“选择摇篮”。生命的化学将由此开始。热液喷口提供化学能；水洼与海岸提供光照。",
+		"En Asentamientos, Tabulador te cuenta cómo está tu campamento: población, comida, agua y lo que le falta. Si hay carencias, la explicación dice la causa.": "在“聚落”中，按 Tab 会讲述你营地的情况：人口、食物、水以及短缺。若有短缺，说明会指出原因。",
+		"En Gobierno y sociedad puedes promulgar tu primera ley. Cada ley gusta a unos grupos y molesta a otros: mira los apoyos antes de decidir.": "在“政体与社会”中，你可以颁布第一部法律。每条法律都会取悦一些群体、冒犯另一些：决定前先看看支持情况。",
+		"Estás en el centro de mando. Es un menú: con las flechas te mueves, con Intro entras y con Escape vuelves. F1 explica siempre la opción en la que estás.": "你在指挥中心。这是一个菜单：用方向键移动，按回车进入，按 Escape 返回。F1 会随时解释你当前所在的选项。",
+		"Extiende tu linaje: en Hábitats, elige un vecino y usa Migrar. Vivir en varios hábitats protege de una catástrofe local y hace crecer la población.": "扩展你的世系：在“栖息地”中选择一个邻近区域并使用“迁徙”。生活在多个栖息地可抵御局部灾难，并促进人口增长。",
+		"Guía para los primeros turnos de la campaña: elegir dónde nace la vida, darle sus primeros rasgos y extenderla.": "战役最初几回合的指南：选择生命诞生之地，赋予最初特性并扩展。",
+		"Guía para los primeros turnos de una sociedad: trabajo, obras, ciencia, un segundo asentamiento y la primera ley.": "社会最初几回合的指南：工作、工程、科学、第二处聚落与第一部法律。",
+		"Primeros pasos: del caldo primordial a la vida": "最初几步：从原始汤到生命",
+		"Pulsa F7 cuando quieras: dice qué falta para la era siguiente, condición a condición. Y F8 te aconseja qué hacer ahora. Con eso ya sabes lo esencial: el resto lo irás descubriendo.": "随时按 F7：它会逐条说明进入下一个时代还缺什么。F8 会建议你现在做什么。掌握这些就足够；其余边走边发现。",
+		"Tu especie ya forma un pueblo. El centro de mando tiene ahora áreas: asentamientos y economía, ciencia, gobierno, diplomacia y más. Empieza por Asentamientos y economía.": "你的物种已形成一个民族。指挥中心现在有了各个版块：聚落与经济、科学、政体、外交等。从“聚落与经济”开始。",
+		"Un edificio que dé alimento": "一座能提供食物的建筑",
+		"Vuelve al centro de mando y pasa turnos con F5. Cada turno son millones de años. La química prebiótica avanza sola hasta que aparecen los primeros replicadores.": "回到指挥中心，按 F5 推进回合。每回合代表数百万年。前生命化学自行发展，直到最初的复制者出现。",
+		"Ya hay vida. Abre Linaje y rasgos. Tu linaje acumula variación genética con el tiempo y la gasta en adoptar rasgos. Cada rasgo tiene un coste y una compensación: F1 lo explica.": "生命已经出现。打开“世系与特性”。你的世系会随时间积累基因变异，并把它用于采纳特性。每项特性都有代价与补偿：F1 会解释。",
+		"Ya sabes mover una sociedad. F7 te dirá qué falta para la era antigua: hay varias rutas, y basta con cumplir una.": "你已懂得如何运转一个社会。F7 会告诉你进入古代时代还缺什么：有多条路径，满足其中一条即可。"
+	}
+}

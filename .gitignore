@@ -36,6 +36,8 @@ data/phonon/*.gguf
 data/mods/*
 !data/mods/LEEME_mods.txt
 !data/mods/README_mods_en.txt
+!data/mods/LEEME_mods_zh.txt
+!data/mods/README_mods_zh.txt
 !data/mods/ejemplo_*/
 !data/mods/horizontes/
 

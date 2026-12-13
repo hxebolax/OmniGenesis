@@ -2,12 +2,23 @@
 	"id": "mod-ejemplo_leyes",
 	"tipo": "mod",
 	"nombre": "Leyes de ejemplo",
-	"nombres": {"en": "Example laws"},
+	"nombres": {
+		"en": "Example laws",
+		"zh": "示例法律"
+	},
 	"descripcion": "Cuatro leyes nuevas sobre trabajo, bosques y enseñanza. Sirve de plantilla para tu primer mod.",
-	"descripciones": {"en": "Four new laws about work, forests and teaching. A template for making mods."},
+	"descripciones": {
+		"en": "Four new laws about work, forests and teaching. A template for making mods.",
+		"zh": "四条关于劳动、森林与教育的新法律，可用作你的第一个模组的模板。"
+	},
 	"autor": "Héctor J. Benítez Corredera",
 	"licencia": "MIT",
 	"requiere_juego": "0.1.0",
-	"archivos": [{"origen": "../../data/mods/ejemplo_leyes", "destino": "data/mods/ejemplo_leyes"}],
+	"archivos": [
+		{
+			"origen": "../../data/mods/ejemplo_leyes",
+			"destino": "data/mods/ejemplo_leyes"
+		}
+	],
 	"borra": []
 }

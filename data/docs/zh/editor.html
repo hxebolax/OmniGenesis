@@ -1,0 +1,113 @@
+<!DOCTYPE html>
+<html lang="zh">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>《万象创世》模组编辑器</title>
+<style>body{font-family:Segoe UI,Arial,sans-serif;font-size:1.1rem;line-height:1.6;max-width:52rem;margin:1rem auto;padding:0 1rem;color:#111;background:#fff}
+h1,h2,h3,h4{line-height:1.25}a{color:#0b3d91}a:focus{outline:3px solid #b35900}
+table{border-collapse:collapse;margin:1rem 0}th,td{border:1px solid #444;padding:.35rem .6rem;text-align:left;vertical-align:top}
+th{background:#e8e8e8}code{background:#eee;padding:0 .2rem}pre{background:#eee;padding:.6rem;overflow:auto}
+@media (prefers-color-scheme:dark){body{color:#f2f2f2;background:#121212}a{color:#9cc4ff}th{background:#333}code,pre{background:#2a2a2a}th,td{border-color:#aaa}}</style>
+</head>
+<body>
+<main>
+<h1>《万象创世》模组编辑器</h1>
+<nav aria-label="目录">
+<h2 id="indice">目录</h2>
+<ul>
+<li><a href="#seccion">打开编辑器</a></li>
+<li><a href="#seccion-2">窗口</a></li>
+<li><a href="#seccion-3">创建模组</a></li>
+<li><a href="#seccion-4">字段类型</a></li>
+<li><a href="#seccion-5">从原版游戏复制</a></li>
+<li><a href="#seccion-6">校验模组</a></li>
+<li><a href="#seccion-7">翻译</a></li>
+<li><a href="#seccion-8">语音与音效</a></li>
+<li><a href="#seccion-9">在游戏中测试</a></li>
+<li><a href="#seccion-10">保存与受保护格式</a></li>
+<li><a href="#seccion-11">编辑游戏内容</a></li>
+<li><a href="#seccion-12">启用与停用模组</a></li>
+<li><a href="#seccion-13">导出</a></li>
+<li><a href="#seccion-14">游戏元素的补丁</a></li>
+</ul>
+</nav>
+<p>编辑器用于在不手写文件的情况下创建与修改模组和场景。它是与游戏分开的程序，使用可由屏幕阅读器朗读的 Windows 窗口。</p>
+<h2 id="seccion">打开编辑器</h2>
+<ul>
+<li>从游戏中：在“模组”中打开通用操作，选择“打开模组编辑器”。</li>
+<li>从游戏文件夹：运行 <code>EditorOmniGenesis.exe</code>。</li>
+<li>从源码：运行 <code>editor.bat</code>。</li>
+</ul>
+<h2 id="seccion-2">窗口</h2>
+<p>窗口分为三个部分，用 Tab 依次浏览：</p>
+<ol>
+<li>分区列表：法律、技术、建筑、事件等。</li>
+<li>所选分区的元素列表。</li>
+<li>所选元素的表单，每个数据一个字段。</li>
+</ol>
+<p>每个字段都有标签与访问字母。Ctrl+H 会说明当前焦点字段的用途。</p>
+<h2 id="seccion-3">创建模组</h2>
+<ol>
+<li>在“文件”菜单中选择“新建模组”，或按 Ctrl+Shift+N。</li>
+<li>输入其标识符（小写字母、数字与下划线）与名称。</li>
+<li>按 Ctrl+D 填写模组数据：版本、作者、描述以及依赖的其他模组。</li>
+<li>在分区列表中选择一个分区。</li>
+<li>按 Ctrl+N 创建一个元素并填写其表单。</li>
+<li>按 Ctrl+S 保存。</li>
+</ol>
+<h2 id="seccion-4">字段类型</h2>
+<table>
+<thead><tr><th scope="col">字段类别</th><th scope="col">填写方式</th></tr></thead>
+<tbody>
+<tr><td>文本</td><td>直接输入</td></tr>
+<tr><td>数字</td><td>直接输入；若不是数字，编辑器会提示</td></tr>
+<tr><td>是或否</td><td>复选框</td></tr>
+<tr><td>选项</td><td>下拉列表</td></tr>
+<tr><td>引用</td><td>下拉列表，含所有现存内容：游戏、其他模组与你的模组</td></tr>
+<tr><td>多个引用</td><td>复选框列表</td></tr>
+<tr><td>名称与数字表格</td><td>每项一行，形式为 <code>clave = número</code>；F4 可从列表中选择并添加一项</td></tr>
+<tr><td>文本列表</td><td>每行一项</td></tr>
+<tr><td>对象列表</td><td>按钮会打开其专用编辑器；没有专用表单的地方，使用带清晰错误提示的 JSON 文本框</td></tr>
+</tbody>
+</table>
+<p>表单不认识的字段数据会保存在“其他字段（JSON）”中。</p>
+<h2 id="seccion-5">从原版游戏复制</h2>
+<p>要更改游戏中的某样东西，请把它带入你的模组：</p>
+<ol>
+<li>在“元素”菜单中选择“从原版游戏复制”，或按 Ctrl+J。</li>
+<li>选择该元素。</li>
+<li>若保留其标识符，你的版本会替换游戏中的版本。若改用其他标识符，则会作为新元素添加。</li>
+</ol>
+<h2 id="seccion-6">校验模组</h2>
+<p>F5 会检查整个模组：必填字段、类型、重复标识符以及指向不存在内容的引用。问题会显示在列表中；在某一项上按回车会跳到出错的元素。</p>
+<h2 id="seccion-7">翻译</h2>
+<p>Ctrl+T 打开模组翻译。编辑器会汇集可翻译文本，即名称、描述与事件文本，并允许你为每种语言填写翻译。</p>
+<h2 id="seccion-8">语音与音效</h2>
+<ul>
+<li>Ctrl+G 导出模组叙述句子的脚本，用于生成其语音。</li>
+<li>Ctrl+Shift+A 为模组添加一个音效。</li>
+</ul>
+<h2 id="seccion-9">在游戏中测试</h2>
+<p>F9 会保存模组、校验它，并带着它打开游戏。</p>
+<h2 id="seccion-10">保存与受保护格式</h2>
+<p>编辑器始终以编译版游戏使用的受保护格式保存。你也可以要求一份便于调试的可读副本。若你打开手工编写的模组，保存时会进行转换，原文件会以 <code>.json.original</code> 扩展名另存。</p>
+<p>保存是原子性的：若中途失败，之前的模组保持原样。若模组有严重错误，编辑器会在保存前询问。</p>
+<h2 id="seccion-11">编辑游戏内容</h2>
+<p>编辑器也可以打开游戏的默认内容，处于“编辑游戏本体”模式，并会明确警告你正在更改游戏而非模组。建议不要使用：用替换元素的模组可以达到同样效果，而且可以停用。</p>
+<h2 id="seccion-12">启用与停用模组</h2>
+<p>Ctrl+M 会打开已安装模组列表，可在不删除任何内容的情况下启用或停用它们。</p>
+<h2 id="seccion-13">导出</h2>
+<p>在“文件”菜单中选择“导出为 ZIP”，或按 Ctrl+E，可创建一个用于分享模组的文件。</p>
+<h2 id="seccion-14">游戏元素的补丁</h2>
+<p>补丁只更改游戏元素的少数几个字段，而不整体复制它：其余部分仍属于游戏，即使新版本中有所更改。</p>
+<ol>
+<li>选择分区，在“元素”菜单中选择“创建游戏元素的补丁”，或按 Ctrl+P。</li>
+<li>选择该元素。会打开该分区的补丁编辑器（JSON）。</li>
+<li>填写你需要的操作：<code>poner</code>、<code>anadir</code>、<code>fusionar</code> 与 <code>quitar</code>。留空的操作不会被保存。</li>
+<li>确定。若某个补丁无法应用，编辑器会说明原因且不会保存它。</li>
+</ol>
+<p>“编辑本分区的补丁”，或按 Ctrl+Shift+P，会重新打开它们。“校验”（F5）也会检查补丁以及游戏不认识的效果键。</p>
+</main>
+</body>
+</html>

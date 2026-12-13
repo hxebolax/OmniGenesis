@@ -43,7 +43,7 @@ LLAMADAS_INTERNAS = {"debug", "info", "warning", "error", "exception", "critical
 	"sub", "match", "search", "findall", "strftime", "format", "ValueError", "RuntimeError", "TypeError", "KeyError", "SystemExit",
 	"AssertionError", "NotImplementedError", "print", "add_argument", "ArgumentParser"}
 # Claves del contenido que son texto visible, estén al nivel que estén.
-CLAVES_TEXTO = {"nombre", "descripcion", "texto", "senal", "titulo", "ruta", "narracion_texto", "ayuda", "resumen"}
+CLAVES_TEXTO = {"nombre", "descripcion", "texto", "senal", "titulo", "ruta", "narracion_texto", "ayuda", "resumen", "origen"}
 # Secciones en las que «ruta» o «nombre» no son texto visible.
 EXCLUIR_POR_SECCION = {"nombres": {"nombre", "ruta"}, "ajustes": CLAVES_TEXTO, "eras": set()}
 

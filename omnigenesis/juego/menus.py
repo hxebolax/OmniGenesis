@@ -19,10 +19,27 @@ from typing import Any, Callable, Sequence
 
 import pygame
 
-from ..nucleo.i18n import tr
+from ..nucleo.i18n import codigo, tr
 from ..presentacion.modelo import Campo
 
 Texto = str | Callable[[], str]
+
+
+def separador() -> str:
+	"""Signo que separa las partes de una pantalla, según el idioma."""
+	return "。" if codigo() == "zh" else ". "
+
+
+def unir(partes: Sequence[str]) -> str:
+	"""Une títulos, opciones y celdas sin duplicar el punto final."""
+	limpias = [parte.strip().rstrip("。.") for parte in partes if parte and parte.strip()]
+	return separador().join(limpias)
+
+
+def enumerar(partes: Sequence[str]) -> str:
+	"""Separa elementos de una lista con la puntuación del idioma."""
+	limpias = [parte.strip() for parte in partes if parte and parte.strip()]
+	return "、".join(limpias) if codigo() == "zh" else ", ".join(limpias)
 
 
 def llana(letra: str) -> str:
@@ -145,7 +162,7 @@ class Menu(Pantalla):
 			self.intro = None
 		if self.opciones:
 			partes.append(tr("{texto}. {n} de {total}", texto=self.opciones[self.i].texto, n=self.i + 1, total=len(self.opciones)))
-		self.app.decir_menu(". ".join(parte.rstrip(". ") for parte in partes if parte))
+		self.app.decir_menu(unir(partes))
 
 	def leer(self) -> None:
 		"""Dice la opción actual, con su posición y, con mucho detalle, su ayuda."""
@@ -153,9 +170,9 @@ class Menu(Pantalla):
 			return
 		opcion = self.opciones[self.i]
 		posicion = tr(". {n} de {total}", n=self.i + 1, total=len(self.opciones)) if self.app.opcion("voz.posicion_menus", True) else ""
-		extra = f". {opcion.ayuda}" if self.app.opcion("voz.detalle", "normal") == "mucho" and opcion.ayuda else ""
+		extra = separador() + opcion.ayuda if self.app.opcion("voz.detalle", "normal") == "mucho" and opcion.ayuda else ""
 		texto = opcion.texto
-		self.app.decir_menu((texto.rstrip(".") if posicion or extra else texto) + posicion + extra)
+		self.app.decir_menu((texto.rstrip("。.") if posicion or extra else texto) + posicion + extra)
 
 	def _mover(self, nuevo: int) -> None:
 		total = len(self.opciones)
@@ -363,13 +380,13 @@ class Tabla(Pantalla):
 			return self.vacia
 		if completa:
 			trozos = [f"{self.columnas[c]}: {self._celda(c)}" if c else self._celda(0) for c in range(len(self.columnas))]
-			return ". ".join(trozos)
+			return unir(trozos)
 		posicion = tr(". {n} de {total}", n=self.i + 1, total=len(self.filas)) if self.app.opcion("voz.posicion_menus", True) else ""
 		# La posición empieza por un punto: si la celda ya acaba en uno, no se dice dos veces.
 		if self.c == 0:
-			return (self._celda(0).rstrip(".") if posicion else self._celda(0)) + posicion
+			return (self._celda(0).rstrip("。.") if posicion else self._celda(0)) + posicion
 		valor = self._celda(self.c)
-		return f"{self._celda(0).rstrip('.')}. {self.columnas[self.c]}: {valor.rstrip('.') if posicion else valor}{posicion}"
+		return f"{self._celda(0).rstrip('。.')}{separador()}{self.columnas[self.c]}: {valor.rstrip('。.') if posicion else valor}{posicion}"
 
 	def al_entrar(self) -> None:
 		self.refrescar()
@@ -379,7 +396,7 @@ class Tabla(Pantalla):
 		partes.append(tr("{total} elementos", total=len(self.filas)) if self.filas else self.vacia)
 		if self.filas:
 			partes.append(self._fila())
-		self.app.decir_menu(". ".join(partes))
+		self.app.decir_menu(unir(partes))
 
 	def tecla(self, ev: Any) -> None:
 		tecla = ev.key
@@ -575,7 +592,7 @@ class EntradaTexto(Pantalla):
 		if self.propuestas():
 			partes.append(tr("Tabulador propone valores"))
 		partes.append(tr("Escribe y pulsa Intro; Escape cancela"))
-		self.app.decir_menu(". ".join(partes))
+		self.app.decir_menu(unir(partes))
 
 	def _anadir(self, trozo: str) -> None:
 		for letra in trozo:
@@ -615,7 +632,7 @@ class EntradaTexto(Pantalla):
 			else:
 				self.app.son("menu_borde")
 		elif tecla in (pygame.K_UP, pygame.K_F1):
-			self.app.decir((self.ayuda + ". " if self.ayuda and tecla == pygame.K_F1 else "") + self._leer(), True, False)
+			self.app.decir((self.ayuda.rstrip("。.") + separador() if self.ayuda and tecla == pygame.K_F1 else "") + self._leer(), True, False)
 		elif tecla == pygame.K_TAB:
 			lista = self.propuestas()
 			if lista:
@@ -705,7 +722,7 @@ class Formulario(Menu):
 			return tr("sin opciones disponibles")
 		if campo.tipo == "multiple":
 			elegidos = [texto for candidato, texto in self._lista(campo) if candidato in valor]
-			return ", ".join(elegidos) if elegidos else tr("ninguno")
+			return enumerar(elegidos) if elegidos else tr("ninguno")
 		if campo.tipo == "si_no":
 			return tr("sí") if valor else tr("no")
 		if campo.tipo == "decimal":

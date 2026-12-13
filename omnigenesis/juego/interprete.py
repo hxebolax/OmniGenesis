@@ -382,7 +382,7 @@ class Espera(menus.Pantalla):
 			cancelar=tr(" y Escape cancela") if self.tarea.cancelable else ""))
 
 	def _estado(self) -> str:
-		return (self.texto + ". " if self.texto else "") + tr("{n} por ciento", n=round(self.fraccion * 100))
+		return menus.unir([self.texto, tr("{n} por ciento", n=round(self.fraccion * 100))])
 
 	def tecla(self, ev: Any) -> None:
 		if ev.key == pygame.K_ESCAPE and self.tarea.cancelable:

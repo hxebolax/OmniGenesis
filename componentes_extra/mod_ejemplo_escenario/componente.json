@@ -2,12 +2,23 @@
 	"id": "escenario-pueblos_del_delta",
 	"tipo": "escenario",
 	"nombre": "Los pueblos del delta",
-	"nombres": {"en": "The delta villages"},
+	"nombres": {
+		"en": "The delta villages",
+		"zh": "三角洲村庄"
+	},
 	"descripcion": "Escenario de comienzo tranquilo. Necesita el mod «Leyes de ejemplo».",
-	"descripciones": {"en": "A scenario with a calm start. It needs the \"Example laws\" mod."},
+	"descripciones": {
+		"en": "A scenario with a calm start. It needs the \"Example laws\" mod.",
+		"zh": "开局平稳的场景，需要“示例法律”模组。"
+	},
 	"autor": "Héctor J. Benítez Corredera",
 	"licencia": "MIT",
 	"requiere_juego": "0.1.0",
-	"archivos": [{"origen": "../../data/mods/ejemplo_escenario", "destino": "data/mods/ejemplo_escenario"}],
+	"archivos": [
+		{
+			"origen": "../../data/mods/ejemplo_escenario",
+			"destino": "data/mods/ejemplo_escenario"
+		}
+	],
 	"borra": []
 }
